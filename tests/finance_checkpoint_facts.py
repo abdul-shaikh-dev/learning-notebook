@@ -200,6 +200,7 @@ FACTS = {
     'from-exceptions-to-sign-off-the-monthly-ipv-pack/2': pack_value_coverage,
     'reserves-and-the-accounting-value-bridge/2': lambda: f'+${35 - 25}k',
     'adjustments-in-the-ledger-journals-reversals-and-corrections/2': march_release,
+    'counterparty-and-funding-adjustments-cva-dva-and-fva/2': lambda: money(calc('Calc.cva([10], 2, 60, [0.97]).cva * 1e6')),
     'level-1-level-2-level-3/2': lambda: fvh(False, True),
     'fvh-classification-and-reporting-exercises/2': lambda: str(50 + 10 - 6 + 2 + 4 - 1),
     'pruval-avas-and-capital/2': increment,

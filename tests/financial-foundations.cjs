@@ -19,6 +19,8 @@ near(book.net,500);near(book.gross,64500);assert.deepEqual(book.rows.map(r=>r.br
 const parallel=C.curve([2000,-20000,21000,-4000].map((pv01,i)=>({pv01,gap:1.5,tol:[.5,.5,.75,1.5][i]})));
 near(parallel.net,-1500);near(parallel.gross,70500);assert.equal(parallel.breaches,3);checks++;
 assert.equal(C.curve([{pv01:1000,gap:-.75,tol:.75}]).breaches,0,'A gap equal to the tolerance is not a breach');checks++;
+// CVA (#183): three buckets of exposure × default probability × discount factor, times loss given default.
+near(C.cva([10,8,4],2,60,[.97,.94,.91]).cva*1e6,250320);near(C.cva([10,8,4],2,60,[.97,.94,.91],80).cva*1e6,50064);near(C.cva([10,8,4],4,60,[.97,.94,.91]).cva*1e6,500640);
 near(C.pv(1000000,5,5),783526.1664684589);
 near(C.pv(1000000,0,50),1000000);
 near(C.pv(1000000,5,0),1000000);

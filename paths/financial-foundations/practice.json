@@ -296,6 +296,66 @@
           1000000
         ]
       ]
+    },
+    "cva": {
+      "name": "Counterparty CVA",
+      "title": "Build a simple CVA from exposure, default and loss",
+      "intro": "Three yearly buckets. Each bucket multiplies expected exposure, the probability of default in that year and its discount factor. CVA is the sum times loss given default. Collateral coverage reduces exposure in every bucket. This is a teaching model with supplied inputs.",
+      "fields": [
+        [
+          "ee1",
+          "Year 1 expected exposure ($m)",
+          10,
+          0,
+          10000,
+          1
+        ],
+        [
+          "ee2",
+          "Year 2 expected exposure ($m)",
+          8,
+          0,
+          10000,
+          1
+        ],
+        [
+          "ee3",
+          "Year 3 expected exposure ($m)",
+          4,
+          0,
+          10000,
+          1
+        ],
+        [
+          "pd",
+          "Default probability per year (%)",
+          2,
+          0,
+          100,
+          0.5
+        ],
+        [
+          "lgd",
+          "Loss given default (%)",
+          60,
+          0,
+          100,
+          5
+        ],
+        [
+          "covered",
+          "Exposure covered by collateral (%)",
+          0,
+          0,
+          100,
+          10
+        ]
+      ],
+      "discountFactors": [
+        0.97,
+        0.94,
+        0.91
+      ]
     }
   },
   "labGuides": [
@@ -338,6 +398,11 @@
       "id": "capital",
       "prompt": "Use CET1 $1,000m, final AVA $3m, RWA $10,000m. Calculate the new ratio and basis-point reduction. Double only RWA. Keep all other adjustments fixed. This uses a supplied final AVA rather than deriving it.",
       "answer": "CET1 after = $997m. Ratio 10.00% → 9.97%, a 3bp reduction. At RWA $20,000m the ratio is 5.00% → 4.985%, a 1.5bp reduction (a two-decimal display rounds 4.985% to 4.99%). AVA changes regulatory capital, not an extra cash payment or automatic accounting journal."
+    },
+    {
+      "id": "cva",
+      "prompt": "Start with exposures of $10m, $8m and $4m, 2% default probability, 60% loss given default and no collateral. Read the CVA. Then set collateral coverage to 80%. Finally put coverage back to 0 and double the default probability.",
+      "answer": "The bucket products are $194,000, $150,400 and $72,800, which sum to $417,200, so CVA is $250,320. With 80% coverage, exposure falls to 20% and CVA is $50,064. With no coverage and 4% default probability, CVA doubles to $500,640. In this simple model CVA moves in proportion to exposure, default probability and loss given default."
     }
   ],
   "caseSteps": [
@@ -458,7 +523,8 @@
           "from-exceptions-to-sign-off-the-monthly-ipv-pack",
           "reserves-and-the-accounting-value-bridge",
           "adjustments-in-the-ledger-journals-reversals-and-corrections",
-          "bid-offer-liquidity-and-model-uncertainty"
+          "bid-offer-liquidity-and-model-uncertainty",
+          "counterparty-and-funding-adjustments-cva-dva-and-fva"
         ],
         "tasks": [
           {
@@ -597,6 +663,32 @@
               "Escalate the oldest evidence gap with an owner.",
               "Ask for a decision on the largest open difference.",
               "Compare coverage by count with coverage by value."
+            ]
+          },
+          {
+            "id": "control-cva-numeric",
+            "type": "numeric",
+            "prompt": "A netting set has expected exposures of USD 10m, 8m and 4m in years 1, 2 and 3. The probability of default is 2% in each year, discount factors are 0.97, 0.94 and 0.91, and loss given default is 60%. Calculate the CVA in USD.",
+            "numericAnswer": 250320,
+            "tolerance": 0.01,
+            "answer": "USD 250,320.",
+            "reasoning": "The bucket products are 10m × 2% × 0.97 = 194,000, 8m × 2% × 0.94 = 150,400 and 4m × 2% × 0.91 = 72,800. They sum to 417,200, and 60% of that is 250,320.",
+            "rubric": [
+              "Multiply exposure, default probability and discount factor in each bucket.",
+              "Apply loss given default to the sum.",
+              "Calculate at netting-set level, not per trade."
+            ]
+          },
+          {
+            "id": "control-cva-explain",
+            "type": "explain",
+            "prompt": "A counterparty's CVA falls from USD 250,000 to USD 50,000 overnight. Its credit spread did not change. Explain two possible causes and how you would check which one happened.",
+            "answer": "A new collateral agreement or a margin change could have cut expected exposure. Alternatively, a netting set mapping changed, so trades now offset or moved to another set. Compare the exposure profiles and the NettingSetId and CollateralAgreementId on both days.",
+            "reasoning": "With the credit spread unchanged, the change must come from exposure or loss given default. Collateral and netting are the usual drivers, and a mapping error can move CVA as much as a real agreement.",
+            "rubric": [
+              "Rule out the credit spread as stated.",
+              "Name collateral and netting as exposure drivers.",
+              "Check the agreement and netting set identifiers, not only the amounts."
             ]
           }
         ]
