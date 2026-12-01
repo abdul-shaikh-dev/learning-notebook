@@ -114,6 +114,24 @@
       "href": "paths/financial-foundations/practice/ipv-pack.md",
       "role": "guide",
       "description": "Paper-first pack figures, expected results and three findings to escalate"
+    },
+    {
+      "id": "pnl_explain-py",
+      "href": "paths/financial-foundations/practice/pnl_explain.py",
+      "role": "reference",
+      "description": "Risk-based explain for one day, with the unexplained, the tolerance and a PV01 unit error"
+    },
+    {
+      "id": "test_pnl_explain-py",
+      "href": "paths/financial-foundations/practice/test_pnl_explain.py",
+      "role": "test",
+      "description": "Explain lines, the residual, the tolerance rule and the unit error"
+    },
+    {
+      "id": "pnl-explain-md",
+      "href": "paths/financial-foundations/practice/pnl-explain.md",
+      "role": "guide",
+      "description": "Paper-first explain, expected results and wrong answers"
     }
   ],
   "tasks": [
@@ -293,6 +311,40 @@
         "Paper is enough. The optional Python needs 3.14 or later.",
         "Synthetic positions and values."
       ]
+    },
+    {
+      "id": "pnl-explain",
+      "title": "Explain one day's P&L",
+      "goal": "Build a risk-based explain from sensitivities and moves, measure the unexplained and recognise a unit error.",
+      "fileIds": [
+        "pnl_explain-py",
+        "test_pnl_explain-py",
+        "pnl-explain-md"
+      ],
+      "steps": [
+        "Work out the delta and gamma lines from yesterday's risk and today's move.",
+        "Add carry, the new trade and the reserve change.",
+        "Subtract the explained P&L from the actual P&L.",
+        "Test the unexplained against the tolerance.",
+        "Repeat with PV01 quoted per 1% and explain the result."
+      ],
+      "commands": [
+        {
+          "label": "Optional Python reference and checks",
+          "command": "python pnl_explain.py\npython -m unittest -v test_pnl_explain.py",
+          "expected": "Explained −115,500 and unexplained −1,300, within tolerance. Four tests pass."
+        }
+      ],
+      "prerequisites": [
+        {
+          "label": "Translate an input move into money",
+          "href": "#topic/financial-foundations/translate-an-input-move-into-money"
+        }
+      ],
+      "notes": [
+        "Paper is enough. The optional Python needs 3.14 or later.",
+        "Synthetic one-day example with a single parallel move."
+      ]
     }
   ],
   "lessonTasks": {
@@ -330,6 +382,7 @@
     "model-risk-and-the-other-ava-categories": "practice",
     "approaches-aggregation-and-cet1": "practice",
     "day-one-pnl-and-valuation-movements": "daily-pnl-and-curves",
+    "explain-the-days-pnl-risk-based-and-revaluation": "pnl-explain",
     "when-a-trade-changes-amendments-cancellations-and-late-bookings": "daily-pnl-and-curves",
     "data-lineage-controls-and-debugging": "practice",
     "put-it-all-together-at-month-end": "practice"

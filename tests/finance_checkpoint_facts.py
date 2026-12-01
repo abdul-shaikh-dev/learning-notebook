@@ -183,6 +183,11 @@ def pack_value_coverage():
     return f"{book.pack(book.rows())['coverage_value'][1]}%"
 
 
+def unexplained():
+    book = workbook('pnl_explain')
+    return f"{book.explain(book.DAY)['unexplained']:,.0f}".replace('-', '−')
+
+
 FACTS = {
     'a-trade-is-an-event-a-position-is-what-remains/2': position_value,
     'price-value-cash-and-profit-are-not-the-same/2': unrealised_gain,
@@ -203,6 +208,7 @@ FACTS = {
     'approaches-aggregation-and-cet1/2': ratio_change,
     'day-one-pnl-and-valuation-movements/2': lambda: money(1990000 - 2000000 + 15000, True),
     'when-a-trade-changes-amendments-cancellations-and-late-bookings/2': lambda: money(calc('Calc.bond(2000000, 99.30).clean - Calc.bond(2000000, 99.00).clean'), True),
+    'explain-the-days-pnl-risk-based-and-revaluation/2': unexplained,
     'put-it-all-together-at-month-end/2': lambda: ipv(10000000, 99.80, 99.65, 1e9).split(', ')[0],
     'stage/start/1': stage_proceeds,
     'stage/start/3': lambda: f'{money(calc("Calc.bond(1000, 98.5).clean"))} before accrued interest',
