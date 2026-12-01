@@ -188,6 +188,39 @@ def unexplained():
     return f"{book.explain(book.DAY)['unexplained']:,.0f}".replace('-', '−')
 
 
+
+def thirty_360(start, end):
+    return (end.year - start.year) * 360 + (end.month - start.month) * 30 + min(end.day, 30) - min(start.day, 30)
+
+
+def explainer_figures():
+    """Recomputes the day-count, accrual, units and repricing figures quoted in foundation explainers 7, 9 and 14."""
+    from datetime import date
+    course = json.loads((ROOT / 'paths' / COURSE / 'path.json').read_text(encoding='utf-8'))
+    text = {l['id']: json.dumps(l, ensure_ascii=False) for l in course['lessons']}
+    coupon, settle, trade = date(2026, 1, 15), date(2026, 3, 16), date(2026, 3, 12)
+    actual, thirty = (settle - coupon).days, thirty_360(coupon, settle)
+    assert settle.weekday() == 0 and trade.weekday() == 3, 'trade on a Thursday, settlement on the Monday'
+    accrued = {basis: calc(f'Calc.accrued(1000000, 5, {days}, {basis[1]})') for basis, days in
+               {('ACT/365', 365): actual, ('ACT/360', 360): actual, ('30/360', 360): thirty}.items()}
+    on_trade = calc(f'Calc.accrued(1000000, 5, {thirty_360(coupon, trade)}, 360)')
+    dirty = calc(f'Calc.bond(1000000, 99.5, {accrued[("30/360", 360)]}).dirty')
+    cents = lambda v: f'${v:,.2f}'
+    wanted = {
+        'a-bond-is-a-timeline-of-payments': [f'{actual} days / 365', f'{thirty} days / 360', *map(cents, accrued.values()),
+                                             cents(dirty), cents(on_trade), cents(accrued[('30/360', 360)] - on_trade)],
+        'translate-an-input-move-into-money': [money(12000 * 100 * -2, True), money(12000 * -2, True)],
+    }
+    pv = lambda days, basis: D(1000000) / (1 + D('0.04') * days / basis)
+    two = lambda v: f'{v.quantize(D("0.01")):,}'.replace('-', '−')
+    wanted['reprice-the-same-cash-flows-with-different-inputs'] = [
+        two(pv(182, 360)), two(pv(182, 365)), two(pv(184, 365)),
+        two(pv(182, 360) - pv(182, 365)), two(pv(184, 365) - pv(182, 365))]
+    for lesson, figures in wanted.items():
+        for figure in figures:
+            assert figure in text[lesson], f'{lesson} does not show {figure}'
+    print('PASS: foundation explainer figures for day count, accrual, units and repricing recomputed and found.')
+
 FACTS = {
     'a-trade-is-an-event-a-position-is-what-remains/2': position_value,
     'price-value-cash-and-profit-are-not-the-same/2': unrealised_gain,
@@ -272,3 +305,4 @@ SOURCED = {
 
 if __name__ == '__main__':
     check(COURSE, 'Financial foundations', FACTS, SOURCED)
+    explainer_figures()
