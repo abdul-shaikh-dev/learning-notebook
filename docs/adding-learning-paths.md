@@ -51,9 +51,15 @@ Edit the finance lessons, sources, glossary and diagrams in `path.json`, `glossa
 for any other course. The practice studio and the handbook read them from the generated course data
 (`content/courses/financial-foundations.js`) through `runtime/course-data.js`, so they need no copy. The files in
 `paths/financial-foundations/content/` hold only studio material: labs and worksheets, the month-end case, module
-practice, the practice population and the trade journey. Exercises and studio links still number the main lessons
-1–18 (lesson 15 to 32 on the shared page). `tests/finance-parity.cjs` checks that every feature of the original reader
-still has a home.
+practice, the practice population and the trade journey. `tests/finance-parity.cjs` checks that every feature of the
+original reader still has a home.
+
+Finance lesson titles start with their position, for example `20. IPV on inputs: …`. Lessons cite each other as
+`lesson 9 (Translate an input move into money)`. After you add, remove or move a lesson, run
+`node scripts/number-finance-lessons.cjs --write`. It renumbers the titles from their order and rewrites each citation
+from the title it names. `tests/financial-foundations.cjs` fails when a title or citation is out of step. A lab is an
+entry in `labs` in `practice.json`, with its fields. Its calculation is in `runtime/calculations.js`, and its result
+panel is in `updateLab` in `runtime/app.js`.
 
 The finance printable pack and interactive app read the same practice population, built from the canonical CSV and answer key under the finance practice directory. After editing them, run `node scripts/sync-catalog.cjs` to rebuild the course data and `node scripts/sync-finance.cjs` to refresh the old download aliases in the site root. The sample CSV is unquoted; the build fails clearly if quoted fields are introduced, requiring a real CSV parser.
 

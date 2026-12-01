@@ -33,6 +33,9 @@
     "sources-tolerances-and-exceptions": [
       {"question": "A $5m short face is marked at 99.80; the independent price is 99.65. What is the signed difference?", "options": ["−$7,500", "+$75,000", "+$7,500"], "correct": 2, "explanation": "−$5m × (99.65 − 99.80) / 100 = +$7,500. For a short, a lower independent price is a positive signed difference."}
     ],
+    "ipv-on-inputs-sensitivities-netting-and-tolerances": [
+      {"question": "A 5y bucket has PV01 −$20,000 per bp. The independent 5y rate is 1.5 bp above the FO rate. What is the approximate value impact?", "options": ["+$30,000", "−$30,000", "−$13,333"], "correct": 1, "explanation": "−$20,000 × +1.5 = −$30,000. Multiply and keep both signs. Dividing by the gap gives a meaningless number."}
+    ],
     "reserves-and-the-accounting-value-bridge": [
       {"question": "A long-asset reserve deduction falls from $35k to $25k, with nothing else changing. What is the valuation movement?", "options": ["+$10k", "−$25k", "−$10k"], "correct": 0, "explanation": "The balance falls by $10k, so releasing that part of the deduction is a positive $10k movement. The new balance is not booked again."}
     ],

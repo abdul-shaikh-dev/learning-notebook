@@ -101,6 +101,95 @@
         ]
       ]
     },
+    "curve": {
+      "name": "Curve IPV",
+      "title": "Turn input gaps into money, then net and gross them",
+      "intro": "Compare a curve tenor by tenor. Each gap is independent minus FO, in bp. The gap times its bucketed PV01 gives an approximate value impact. Each tenor has its own illustrative tolerance in bp. A gap strictly greater than the tolerance is investigated, whatever the net.",
+      "fields": [
+        [
+          "gap2",
+          "2y gap (bp)",
+          0.5,
+          -100,
+          100,
+          0.25
+        ],
+        [
+          "gap5",
+          "5y gap (bp)",
+          1.5,
+          -100,
+          100,
+          0.25
+        ],
+        [
+          "gap10",
+          "10y gap (bp)",
+          1.5,
+          -100,
+          100,
+          0.25
+        ],
+        [
+          "gap30",
+          "30y gap (bp)",
+          0.5,
+          -100,
+          100,
+          0.25
+        ],
+        [
+          "pv2",
+          "2y PV01 ($ per bp)",
+          2000,
+          -1000000,
+          1000000,
+          1000
+        ],
+        [
+          "pv5",
+          "5y PV01 ($ per bp)",
+          -20000,
+          -1000000,
+          1000000,
+          1000
+        ],
+        [
+          "pv10",
+          "10y PV01 ($ per bp)",
+          21000,
+          -1000000,
+          1000000,
+          1000
+        ],
+        [
+          "pv30",
+          "30y PV01 ($ per bp)",
+          -4000,
+          -1000000,
+          1000000,
+          1000
+        ]
+      ],
+      "tolerances": [
+        [
+          "2y",
+          0.5
+        ],
+        [
+          "5y",
+          0.5
+        ],
+        [
+          "10y",
+          0.75
+        ],
+        [
+          "30y",
+          1.5
+        ]
+      ]
+    },
     "bridge": {
       "name": "Value bridge",
       "title": "See what is already captured",
@@ -224,6 +313,11 @@
       "id": "ipv",
       "prompt": "Face +$20m, FO 99.80, independent 99.65, amount tolerance $25k. Compute the signed difference and amount breach. Switch source from current/comparable to stale and then missing; finally reverse the face sign.",
       "answer": "FO $19.96m; independent $19.93m; difference −$30k. Absolute difference exceeds $25k. Stale evidence remains unverified despite computable arithmetic. Missing evidence means no difference can be determined, not zero. A −$20m face produces +$30k. The result is diagnostic, not automatic booking authority. The lab rounds the difference and tolerance to cents before its strictly-greater comparison."
+    },
+    {
+      "id": "curve",
+      "prompt": "Start with the hedged book. Gaps are +0.5, +1.5, +1.5 and +0.5 bp, and PV01s are +2,000, −20,000, +21,000 and −4,000. Read the net, the gross and the tenors to investigate. Then set every gap to +1.5 bp, a parallel shift. Finally set the 5y gap to 0.",
+      "answer": "Impacts are +$1,000, −$30,000, +$31,500 and −$2,000. The net is +$500, the gross is $64,500, and the 5y and 10y tenors are investigated. A parallel +1.5 bp shift gives +$3,000, −$30,000, +$31,500 and −$6,000. The net is −$1,500, the gross is $70,500, and 2y, 5y and 10y exceed tolerance. With the 5y gap at 0, the net rises to +$30,500 and only 10y exceeds tolerance. The net is the value change under the independent curve. It never clears a breach in a single tenor."
     },
     {
       "id": "bridge",
@@ -359,6 +453,7 @@
         "lessonIds": [
           "ipv-an-independent-challenge",
           "sources-tolerances-and-exceptions",
+          "ipv-on-inputs-sensitivities-netting-and-tolerances",
           "reserves-and-the-accounting-value-bridge",
           "bid-offer-liquidity-and-model-uncertainty"
         ],
@@ -411,6 +506,32 @@
               "Distinguish the numerical result from evidence status.",
               "State what corroborating facts would support acceptance.",
               "Describe the unresolved outcome without inventing a production age limit."
+            ]
+          },
+          {
+            "id": "control-curve-numeric",
+            "type": "numeric",
+            "prompt": "A rates book has bucketed PV01 of +USD 2,000 (2y), −USD 20,000 (5y), +USD 21,000 (10y) and −USD 4,000 (30y) per bp. Independent − FO input gaps are +0.5, +1.5, +1.5 and +0.5 bp. Calculate the gross (sum of absolute) impact in USD using the linear approximation.",
+            "numericAnswer": 64500,
+            "tolerance": 0.01,
+            "answer": "Gross is USD 64,500. The signed net is only +USD 500.",
+            "reasoning": "The impacts are +1,000, −30,000, +31,500 and −2,000. Their absolute values sum to 64,500, and their signed sum is +500. The net is the value change under the independent curve. The gross shows how much the evidence disagrees.",
+            "rubric": [
+              "Multiply each bucket PV01 by its own gap, keeping signs.",
+              "Sum absolute values for gross and signed values for net.",
+              "Explain why the small net does not clear the 5y and 10y differences."
+            ]
+          },
+          {
+            "id": "control-tolerance-design",
+            "type": "explain",
+            "prompt": "A colleague proposes one 2 bp tolerance for every tenor of a swap curve, \"because it rarely triggers\". The 2y swap trades with a bid-offer of about 0.2 bp and the 30y with about 1.5 bp. Explain what is wrong and what you would propose instead.",
+            "answer": "One 2 bp tolerance is ten times the width of the liquid 2y market, so real disagreement at the short end goes undetected. Set tolerances per tenor from evidence such as the bid-offer width or contributor dispersion, add a money floor, record the basis and review how often each tolerance triggers.",
+            "reasoning": "A tolerance that rarely triggers is not evidence of a good control. It may be wider than the market's own uncertainty. Tenor-specific tolerances reflect how precisely the market measures each point.",
+            "rubric": [
+              "Compare the tolerance with the market's own bid-offer width by tenor.",
+              "Propose a per-tenor basis and a money floor.",
+              "Record the basis and monitor how often each tolerance triggers."
             ]
           }
         ]
@@ -739,6 +860,18 @@
           "Identify liability issuance and bank perspective.",
           "Correct the apparent result to a USD 3 loss.",
           "Separate sign correction from recognition/deferral and identify missing evidence."
+        ]
+      },
+      {
+        "id": "revision-net-hides-gross",
+        "type": "diagnose",
+        "prompt": "Return to this after a break. An IPV report shows one line per curve: \"USD swap curve: net impact +USD 800, within tolerance\". The underlying file shows a −USD 25,000 gap at 7y and +USD 25,800 at 10y. What is wrong with the report?",
+        "answer": "The report decides and reports on the net. Each tenor needs its own tolerance check. The report should show the gross as well as the net, so offsetting gaps stay visible.",
+        "reasoning": "Offsetting differences across tenors give a small net, but each one is a separate disagreement in the evidence. A report that keeps only the net loses the information needed to investigate.",
+        "rubric": [
+          "Identify testing the net, instead of each tenor, as the defect.",
+          "Require per-tenor tests and a gross figure.",
+          "Keep the rows, not just the total."
         ]
       }
     ]
