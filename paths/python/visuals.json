@@ -1,8 +1,8 @@
 {
  "iterators-and-generators": {
   "title": "A generator is read once",
-  "intro": "Read the same filtered minutes twice: once through one generator object, then through a fresh call or a saved list.",
-  "scope": "The lesson's valid_minutes generator yields each value of [10, -1, 20] that is at least 0. A generator object keeps its position, so a second reader starts where the first stopped. Lists are reusable iterables; materializing one keeps every value in memory.",
+  "intro": "Read the same filtered minutes twice, once through one generator object and once through a new call or a saved list.",
+  "scope": "The lesson's valid_minutes generator yields each value of [10, -1, 20] that is at least 0. A generator object keeps its position, so a second reader starts where the first stopped. Lists are reusable iterables. Turning a generator into a list keeps every value in memory.",
   "sources": [
    {
     "title": "Python documentation: Generators",

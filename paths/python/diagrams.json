@@ -1,7 +1,7 @@
 {
   "values-and-names": {
     "title": "From names to a computed value",
-    "summary": "A data-dependency map for the lesson's study-time calculation. Arrows mean \"supplies a value to\"; they do not mean that a name stores another name.",
+    "summary": "A data-dependency map for the lesson's study-time calculation. An arrow means \"supplies a value to\". It does not mean that one name stores another name.",
     "nodes": [
       {
         "id": "minutes",
@@ -21,7 +21,7 @@
       {
         "id": "total",
         "label": "total = 100",
-        "description": "Assignment binds total to the result; the two input bindings remain unchanged."
+        "description": "Assignment binds total to the result. The two input bindings do not change."
       },
       {
         "id": "display",
@@ -100,12 +100,12 @@
   },
   "functions": {
     "title": "One function call, from arguments to return value",
-    "summary": "Follow print(study_minutes(3)). The default length supplies 25 for this call; return and print have separate jobs.",
+    "summary": "Follow print(study_minutes(3)). The default length supplies 25 for this call. return and print have separate jobs.",
     "nodes": [
       {
         "id": "call",
         "label": "study_minutes(3)",
-        "description": "The caller supplies one positional argument: sessions is 3."
+        "description": "The caller supplies one positional argument, so sessions is 3."
       },
       {
         "id": "locals",
@@ -160,7 +160,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "The definition already exists. Calling it creates this call's parameter bindings; it does not run both example calls at once."
+        "explanation": "The definition already exists. Calling it creates this call's parameter bindings. It does not run both example calls at once."
       },
       {
         "title": "Compute locally",
@@ -199,7 +199,7 @@
   },
   "conditions": {
     "title": "First matching score branch",
-    "summary": "The score example tests the highest threshold first. A false test continues; a true test selects one result.",
+    "summary": "The score example tests the highest threshold first. A false test moves on, and a true test selects one result.",
     "nodes": [
       {
         "id": "n0",
@@ -286,7 +286,7 @@
           2,
           3
         ],
-        "explanation": "Only a score below 80 reaches the passing test; 50 is accepted."
+        "explanation": "Only a score below 80 reaches the passing test, and 50 is accepted."
       },
       {
         "title": "Handle the remaining scores",
@@ -328,7 +328,7 @@
       {
         "id": "n4",
         "label": "Python values",
-        "description": "json.loads decodes the recovered text; the example then reads its fields."
+        "description": "json.loads decodes the recovered text, and the example then reads its fields."
       }
     ],
     "edges": [
@@ -396,13 +396,13 @@
         "activeEdges": [
           3
         ],
-        "explanation": "json.loads decodes the recovered text; the example then reads its fields."
+        "explanation": "json.loads decodes the recovered text, and the example then reads its fields."
       }
     ]
   },
   "iterators-and-generators": {
     "title": "A stream is consumed once",
-    "summary": "Follow the same generator object from creation through exhaustion; making a new generator is a separate operation.",
+    "summary": "Follow the same generator object from creation until it runs out. Making a new generator is a separate operation.",
     "nodes": [
       {
         "id": "n0",
@@ -412,7 +412,7 @@
       {
         "id": "n1",
         "label": "Consume with sum",
-        "description": "sum requests values; the generator yields 10 and 20 and skips -1."
+        "description": "sum asks for values. The generator yields 10 and 20 and skips -1."
       },
       {
         "id": "n2",
@@ -452,7 +452,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "sum requests values; the generator yields 10 and 20 and skips -1."
+        "explanation": "sum asks for values. The generator yields 10 and 20 and skips -1."
       },
       {
         "title": "Return 30",
@@ -495,7 +495,7 @@
       {
         "id": "n2",
         "label": "Raise ValueError",
-        "description": "The body raises failed; normal body execution stops."
+        "description": "The body raises failed, and normal body execution stops."
       },
       {
         "id": "n3",
@@ -551,7 +551,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "The body raises failed; normal body execution stops."
+        "explanation": "The body raises failed, and normal body execution stops."
       },
       {
         "title": "Finally: close",
@@ -579,7 +579,7 @@
   },
   "packaging-and-cli": {
     "title": "Verify the wheel outside the checkout",
-    "summary": "The optional installed-package exercise checks the built artifact. Missing exact build tooling is a skip; nothing is published.",
+    "summary": "The optional installed-package exercise checks the built artifact. If the exact build tooling is missing, it reports a skip. Nothing is published.",
     "nodes": [
       {
         "id": "n0",
@@ -693,7 +693,7 @@
       {
         "id": "n2",
         "label": "Flush, fsync, close",
-        "description": "Flush and fsync contents; close before replacement, including on Windows."
+        "description": "Flush and fsync the contents. Close the file before replacement, including on Windows."
       },
       {
         "id": "n3",
@@ -768,7 +768,7 @@
           2,
           3
         ],
-        "explanation": "Close the prepared file, then replace; success exposes the complete new output."
+        "explanation": "Close the prepared file, then replace. On success, the complete new output appears."
       },
       {
         "title": "Clean failed preparation or replacement",
@@ -797,7 +797,7 @@
       {
         "id": "n1",
         "label": "Parse and validate rows",
-        "description": "Workers return validated rows; a failing worker is not a forceful stop of other threads."
+        "description": "Workers return validated rows. A failing worker does not force other threads to stop."
       },
       {
         "id": "n2",
@@ -812,7 +812,7 @@
       {
         "id": "n4",
         "label": "Replace output once",
-        "description": "Publish the prepared report once; failed validation does not publish partial results."
+        "description": "Publish the prepared report once. A failed validation does not publish partial results."
       }
     ],
     "edges": [
@@ -847,7 +847,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Workers return validated rows; a failing worker is not a forceful stop of other threads."
+        "explanation": "Workers return validated rows. A failing worker does not force other threads to stop."
       },
       {
         "title": "Check unique IDs",
@@ -880,7 +880,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Publish the prepared report once; failed validation does not publish partial results."
+        "explanation": "Publish the prepared report once. A failed validation does not publish partial results."
       }
     ]
   }
