@@ -24,6 +24,10 @@
       "definition": "A change to a booked trade, such as its amount, price, dates or book. It is stored as a new trade version, not an overwrite."
     },
     {
+      "term": "Amortised cost",
+      "definition": "A measurement category for debt assets held to collect cash flows that pass the cash flow test. Price moves do not change the carrying amount."
+    },
+    {
       "term": "Asset",
       "definition": "Something that provides an economic resource or right. A positive-value claim can be an asset for its holder."
     },
@@ -54,6 +58,10 @@
     {
       "term": "Bucketed sensitivity",
       "definition": "A sensitivity measured separately for each tenor or input point, such as PV01 by tenor. Each bucket moves one point while the other points stay fixed."
+    },
+    {
+      "term": "Business model test",
+      "definition": "The IFRS 9 test of how assets are managed: to collect cash flows, to collect and sell, or to trade. It decides the category with the cash flow test."
     },
     {
       "term": "Calibration",
@@ -164,8 +172,20 @@
       "definition": "Funding Valuation Adjustment. The term and methodology need context; it is not a universal notional percentage."
     },
     {
+      "term": "FVOCI",
+      "definition": "Fair value through other comprehensive income. Value changes go to OCI; for debt assets they are moved to P&L on sale."
+    },
+    {
+      "term": "FVTPL",
+      "definition": "Fair value through profit or loss. Value changes go straight to P&L. Trading positions and derivatives are generally in this category."
+    },
+    {
       "term": "Gross / net difference",
       "definition": "The net adds signed impacts, so opposite impacts offset. The gross adds absolute impacts and shows the total disagreement. A small net can come from large gross differences."
+    },
+    {
+      "term": "Hedge accounting",
+      "definition": "Optional accounting that changes where a hedge's value changes are reported, so they offset the hedged item. It needs designation and effectiveness testing."
     },
     {
       "term": "Idempotency",
@@ -250,6 +270,10 @@
     {
       "term": "Observability",
       "definition": "The extent to which relevant market evidence supports an input used in the valuation."
+    },
+    {
+      "term": "OCI",
+      "definition": "Other comprehensive income: gains and losses reported outside P&L, such as FVOCI value changes and the effective part of cash flow hedges."
     },
     {
       "term": "Override",
@@ -338,6 +362,10 @@
     {
       "term": "Skew / smile",
       "definition": "How implied volatility changes with strike. Two surfaces can agree at-the-money and still have different skews."
+    },
+    {
+      "term": "SPPI test",
+      "definition": "The IFRS 9 cash flow test: are the contractual cash flows solely payments of principal and interest?"
     },
     {
       "term": "Stale price",

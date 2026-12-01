@@ -457,6 +457,7 @@
         "lessonIds": [
           "from-a-trade-to-a-value",
           "what-fair-value-is-trying-to-measure",
+          "which-positions-are-at-fair-value",
           "market-data-and-the-model-underneath"
         ],
         "tasks": [
@@ -508,6 +509,18 @@
               "Make a provisional choice with a reason tied to evidence.",
               "Name at least three missing comparability checks.",
               "Describe evidence that could reverse the provisional choice and avoid asserting a final value."
+            ]
+          },
+          {
+            "id": "foundations-classification",
+            "type": "explain",
+            "prompt": "The same bond, USD 10m face bought at 100, falls to 98. One copy sits in a hold-to-collect portfolio, one in a collect-and-sell portfolio and one on a trading desk. The bond passes the cash flow test. Explain the carrying amount, P&L and OCI effect for each.",
+            "answer": "Hold to collect is amortised cost: carrying amount 10.0m, no P&L, no OCI. Collect and sell is FVOCI: carrying amount 9.8m, −200,000 in OCI. Trading is FVTPL: carrying amount 9.8m, −200,000 in P&L.",
+            "reasoning": "The price move is the same, but the business model decides the category, and the category decides where the change is reported. Interest, expected credit losses and FX are left out.",
+            "rubric": [
+              "Name the category for each business model.",
+              "Give the carrying amount for each.",
+              "Route the −200,000 to P&L, OCI or neither."
             ]
           }
         ]

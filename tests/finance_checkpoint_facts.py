@@ -192,6 +192,7 @@ FACTS = {
     'a-trade-is-an-event-a-position-is-what-remains/2': position_value,
     'price-value-cash-and-profit-are-not-the-same/2': unrealised_gain,
     'from-a-trade-to-a-value/2': lambda: money(calc('Calc.bond(5000000, 101.25, 15000).dirty')),
+    'which-positions-are-at-fair-value/2': lambda: money(calc('Calc.bond(10000000, 98).clean - Calc.bond(10000000, 100).clean'), True) + ' in P&L',
     'market-data-and-the-model-underneath/2': present_value,
     'ipv-an-independent-challenge/2': lambda: ipv(10000000, 100.10, 99.95, 10000),
     'sources-tolerances-and-exceptions/2': lambda: ipv(-5000000, 99.80, 99.65, 1e9).split(', ')[0],
