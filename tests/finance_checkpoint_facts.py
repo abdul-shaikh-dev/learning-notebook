@@ -202,6 +202,7 @@ FACTS = {
     'close-out-cost-and-concentration/2': half_spread,
     'approaches-aggregation-and-cet1/2': ratio_change,
     'day-one-pnl-and-valuation-movements/2': lambda: money(1990000 - 2000000 + 15000, True),
+    'when-a-trade-changes-amendments-cancellations-and-late-bookings/2': lambda: money(calc('Calc.bond(2000000, 99.30).clean - Calc.bond(2000000, 99.00).clean'), True),
     'put-it-all-together-at-month-end/2': lambda: ipv(10000000, 99.80, 99.65, 1e9).split(', ')[0],
     'stage/start/1': stage_proceeds,
     'stage/start/3': lambda: f'{money(calc("Calc.bond(1000, 98.5).clean"))} before accrued interest',

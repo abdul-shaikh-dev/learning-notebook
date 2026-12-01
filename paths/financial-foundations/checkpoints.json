@@ -78,6 +78,9 @@
     "day-one-pnl-and-valuation-movements": [
       {"question": "Dirty value falls from $2,000,000 to $1,990,000 while a $15,000 coupon is received. What is the simplified total return?", "options": ["−$10,000", "+$5,000", "+$15,000"], "correct": 1, "explanation": "$1,990,000 − $2,000,000 + $15,000 = +$5,000. Ignoring the coupon would show a misleading $10,000 loss."}
     ],
+    "when-a-trade-changes-amendments-cancellations-and-late-bookings": [
+      {"question": "A bond buy booked at 10m face is amended to 12m, effective two days earlier. The trade price was 99.00 and the last signed-off close was 99.30. What is the catch-up P&L for the extra 2m up to that close?", "options": ["+$6,000", "+$36,000", "−$6,000"], "correct": 0, "explanation": "2m × (99.30 − 99.00) / 100 = +$6,000. Only the extra 2m is new. The first 10m was already in the reported P&L."}
+    ],
     "data-lineage-controls-and-debugging": [
       {"question": "One 100-unit position is duplicated and another 100-unit position is dropped. Total value and row count are unchanged. What finds the error?", "options": ["Checking the total value", "Checking the row count", "Reconciling identifiers and multiplicity"], "correct": 2, "explanation": "A zero aggregate difference can conceal different errors, so amounts alone are not enough."}
     ],
