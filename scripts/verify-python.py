@@ -50,6 +50,7 @@ SUITES = (
     ("agent-harnesses/practice", "test_durable_state.py"),
     ("agent-harnesses/practice", "test_parser_properties.py"),
     ("financial-foundations/practice", "test_finance_workbook.py"),
+    ("financial-foundations/practice", "test_adjustment_journals.py"),
     ("python/practice", "test_projects.py"),
     ("ai-agents", "test_workshop.py"),
     ("agent-harnesses/practice", "test_harness_workshop.py"),

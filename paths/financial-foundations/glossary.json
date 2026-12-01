@@ -24,6 +24,10 @@
       "definition": "Something that provides an economic resource or right. A positive-value claim can be an asset for its holder."
     },
     {
+      "term": "Auto-reversing journal",
+      "definition": "A journal that the ledger reverses automatically on a set date, usually the first day of the next period. Month-end reserves are often booked this way."
+    },
+    {
       "term": "AVA",
       "definition": "Additional Valuation Adjustment: a prudential increment for valuation uncertainty under the applicable framework. Distinct from an accounting journal."
     },
@@ -144,6 +148,10 @@
       "definition": "Independent Price Verification: independent challenge of prices or model inputs and investigation of supporting evidence."
     },
     {
+      "term": "Journal",
+      "definition": "A set of debit and credit lines that balance, posted to the ledger with an id, a period, a reason and an approval."
+    },
+    {
       "term": "Legal entity",
       "definition": "The legally recognised company that owns rights and obligations. Several desks and books may belong to the same legal entity."
     },
@@ -212,6 +220,14 @@
       "definition": "What remains held or owed at a point in time after trades and other changes. Multiple trades can contribute to one position."
     },
     {
+      "term": "Posting period",
+      "definition": "The accounting period a journal is booked in. It can differ from the effective date when a correction arrives after the period has closed."
+    },
+    {
+      "term": "Prior-period correction",
+      "definition": "A correction of an error in figures already reported. Whether to restate the comparatives is an accounting decision under IAS 8."
+    },
+    {
       "term": "Product",
       "definition": "A category of instruments with similar features, such as equities, bonds or swaps."
     },
@@ -232,6 +248,14 @@
       "definition": "Running the valuation again with a specified alternative input set or model configuration."
     },
     {
+      "term": "Reserve release",
+      "definition": "A decrease in a valuation reserve. For a long asset, a release increases value and is a gain in P&L."
+    },
+    {
+      "term": "Reversal",
+      "definition": "A journal that cancels an earlier journal line for line and references it. A posted journal is reversed, not edited or deleted."
+    },
+    {
       "term": "RWA",
       "definition": "Risk-weighted assets, the denominator in a CET1 capital ratio. It is not total notional or total accounting assets."
     },
@@ -250,6 +274,10 @@
     {
       "term": "Stale price",
       "definition": "An observation too old to support the current measurement under the relevant policy and market conditions."
+    },
+    {
+      "term": "Sub-ledger",
+      "definition": "A detailed ledger, such as a valuation reserve engine, that holds position-level amounts and sends summarised journals to the general ledger."
     },
     {
       "term": "Tolerance",

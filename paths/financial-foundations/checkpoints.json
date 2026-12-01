@@ -39,6 +39,9 @@
     "reserves-and-the-accounting-value-bridge": [
       {"question": "A long-asset reserve deduction falls from $35k to $25k, with nothing else changing. What is the valuation movement?", "options": ["+$10k", "−$25k", "−$10k"], "correct": 0, "explanation": "The balance falls by $10k, so releasing that part of the deduction is a positive $10k movement. The new balance is not booked again."}
     ],
+    "adjustments-in-the-ledger-journals-reversals-and-corrections": [
+      {"question": "In the incremental style, the required reserve on a long asset falls from 55,000 at the end of February to 30,000 at the end of March. What does the March journal do?", "options": ["Debits P&L 30,000", "Credits P&L 25,000, a release", "Debits P&L 25,000"], "correct": 1, "explanation": "The incremental style books only the movement. The reserve falls by 25,000, so the journal debits the reserve and credits P&L 25,000. Booking 30,000 would post the balance as if it were a movement."}
+    ],
     "bid-offer-liquidity-and-model-uncertainty": [
       {"question": "Is a CVA amount the same as a regulatory CVA risk capital charge?", "options": ["Yes, both measure counterparty credit", "No, they answer different questions", "Yes, once netting is applied"], "correct": 1, "explanation": "CVA is part of derivative valuation; the capital charge covers the risk of its future movement."}
     ],

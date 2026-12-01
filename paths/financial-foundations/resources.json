@@ -72,6 +72,24 @@
       "href": "paths/financial-foundations/practice/test_valuation_transfer.py",
       "role": "test",
       "description": "Verify valuation direction, bp conversion and fixing precedence"
+    },
+    {
+      "id": "adjustment_journals-py",
+      "href": "paths/financial-foundations/practice/adjustment_journals.py",
+      "role": "reference",
+      "description": "Auto-reversing and incremental postings for one reserve, with balances and P&L by month"
+    },
+    {
+      "id": "test_adjustment_journals-py",
+      "href": "paths/financial-foundations/practice/test_adjustment_journals.py",
+      "role": "test",
+      "description": "Same balances in both styles, balanced journals, linked reversals and two double counts"
+    },
+    {
+      "id": "adjustment-journals-md",
+      "href": "paths/financial-foundations/practice/adjustment-journals.md",
+      "role": "guide",
+      "description": "Paper-first journals for three month-ends, expected results and wrong answers"
     }
   ],
   "tasks": [
@@ -182,6 +200,40 @@
         "Synthetic supplied factors, projections and accruals; no market calibration or production pricer.",
         "The daily-P&L and FX workbook is a later, separate investigation. It is not a prerequisite for this same-time swap comparison."
       ]
+    },
+    {
+      "id": "adjustment-journals",
+      "title": "Post a valuation reserve in two styles",
+      "goal": "Write the journals for one reserve in the auto-reversing and incremental styles, and find the double count a missed step creates.",
+      "fileIds": [
+        "adjustment_journals-py",
+        "test_adjustment_journals-py",
+        "adjustment-journals-md"
+      ],
+      "steps": [
+        "Read the required reserve for three month-ends in adjustment-journals.md.",
+        "Write the auto-reversing journals, then the incremental journals.",
+        "Work out the reserve balance and P&L for each month in both styles.",
+        "Remove the February reversal, then book February as the full balance. Find the 95,000 in both cases.",
+        "Explain why a posted journal is reversed and rebooked instead of edited."
+      ],
+      "commands": [
+        {
+          "label": "Optional Python reference and checks",
+          "command": "python adjustment_journals.py\npython -m unittest -v test_adjustment_journals.py",
+          "expected": "Both styles show reserves of 40,000, 55,000 and 30,000. A missed February reversal shows 95,000. Five tests pass."
+        }
+      ],
+      "prerequisites": [
+        {
+          "label": "Reserves and the accounting value bridge",
+          "href": "#topic/financial-foundations/reserves-and-the-accounting-value-bridge"
+        }
+      ],
+      "notes": [
+        "Paper is enough. The optional Python needs 3.14 or later.",
+        "Two accounts and synthetic amounts. This is a teaching model, not a ledger."
+      ]
     }
   ],
   "lessonTasks": {
@@ -206,6 +258,7 @@
     "sources-tolerances-and-exceptions": "practice",
     "ipv-on-inputs-sensitivities-netting-and-tolerances": "practice",
     "reserves-and-the-accounting-value-bridge": "practice",
+    "adjustments-in-the-ledger-journals-reversals-and-corrections": "adjustment-journals",
     "bid-offer-liquidity-and-model-uncertainty": "practice",
     "level-1-level-2-level-3": "practice",
     "observability-and-significance-in-practice": "practice",
