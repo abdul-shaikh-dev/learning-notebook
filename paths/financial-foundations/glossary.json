@@ -248,8 +248,20 @@
       "definition": "The contract's scheduled end or repayment date."
     },
     {
+      "term": "Model inventory",
+      "definition": "A list of every model in use, with its approved scope, owner, validation status and known limitations."
+    },
+    {
+      "term": "Model reserve",
+      "definition": "An amount held in fair value against a known model limitation until the model is fixed and validated again."
+    },
+    {
       "term": "Model risk",
       "definition": "Uncertainty from model choice, assumptions or limitations. Known code defects require correction and impact assessment."
+    },
+    {
+      "term": "Model validation",
+      "definition": "An independent review of whether a model is fit for its purpose: theory, code, calibration and the products and conditions it is approved for."
     },
     {
       "term": "MPU",
