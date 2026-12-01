@@ -2,7 +2,7 @@
   "joins-and-grain": {
     "title": "Join rows and preserve grain",
     "intro": "Compare INNER and LEFT on real rows, then see why summing repeated parent values is wrong.",
-    "scope": "Two-order subset of setup.sql; zero in the corrected report explicitly means no payment after COALESCE.",
+    "scope": "A two-order subset of setup.sql. In the corrected report, zero means no payment after COALESCE.",
     "scenarios": [
       {
         "id": "inner",
@@ -15,7 +15,7 @@
               {
                 "id": "0",
                 "label": "Orders",
-                "detail": "101: 100; 104: 120",
+                "detail": "101: 100, 104: 120",
                 "x": 40,
                 "y": 50,
                 "tone": "neutral"
@@ -23,7 +23,7 @@
               {
                 "id": "1",
                 "label": "Payments",
-                "detail": "201: 60; 202: 40",
+                "detail": "201: 60, 202: 40",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -226,7 +226,7 @@
               {
                 "id": "0",
                 "label": "Orders",
-                "detail": "101: 100; 104: 120",
+                "detail": "101: 100, 104: 120",
                 "x": 40,
                 "y": 50,
                 "tone": "neutral"
@@ -234,7 +234,7 @@
               {
                 "id": "1",
                 "label": "Payments",
-                "detail": "201: 60; 202: 40",
+                "detail": "201: 60, 202: 40",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -448,7 +448,7 @@
   "concurrency-lost-updates": {
     "title": "Two sessions, one stale decision",
     "intro": "Compare blind replacement with an expected-revision predicate.",
-    "scope": "Teaching schedule: separate READ COMMITTED statements, no lock held across the read/write gap; RCSI either OFF or ON yields these committed reads. Not SNAPSHOT transactions. Integer Revision is maintained by both writers; no engine execution claim.",
+    "scope": "A teaching schedule. Each READ COMMITTED statement runs separately, and no lock is held across the gap between read and write. RCSI OFF or ON gives the same committed reads. These are not SNAPSHOT transactions. Both writers maintain the integer Revision. There is no claim that this ran on an engine.",
     "scenarios": [
       {
         "id": "blind",
@@ -456,7 +456,7 @@
         "steps": [
           {
             "title": "Both sessions read",
-            "explanation": "At t1 A reads 100/revision 1; at t2 B reads the same committed state. Reads finish before either UPDATE. A chooses 110 and B chooses 120.",
+            "explanation": "At t1, A reads 100 at revision 1. At t2, B reads the same committed state. Both reads finish before either UPDATE. A chooses 110 and B chooses 120.",
             "nodes": [
               {
                 "id": "0",
@@ -469,7 +469,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 100; Revision 1",
+                "detail": "Amount 100, Revision 1",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -507,7 +507,7 @@
               {
                 "id": "0",
                 "label": "Session A",
-                "detail": "t3: UPDATE; COMMIT",
+                "detail": "t3: UPDATE, then COMMIT",
                 "x": 40,
                 "y": 50,
                 "tone": "success"
@@ -515,7 +515,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 110; Revision 2",
+                "detail": "Amount 110, Revision 2",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -556,7 +556,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 120; Revision 3",
+                "detail": "Amount 120, Revision 3",
                 "x": 390,
                 "y": 50,
                 "tone": "warning"
@@ -564,7 +564,7 @@
               {
                 "id": "2",
                 "label": "Session B",
-                "detail": "1 row: overwrite",
+                "detail": "1 row, overwrite",
                 "x": 740,
                 "y": 50,
                 "tone": "warning"
@@ -623,7 +623,7 @@
         "steps": [
           {
             "title": "Both sessions read",
-            "explanation": "At t1 A reads 100/revision 1; at t2 B reads the same committed state. Reads finish before either UPDATE. A chooses 110 and B chooses 120.",
+            "explanation": "At t1, A reads 100 at revision 1. At t2, B reads the same committed state. Both reads finish before either UPDATE. A chooses 110 and B chooses 120.",
             "nodes": [
               {
                 "id": "0",
@@ -636,7 +636,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 100; Revision 1",
+                "detail": "Amount 100, Revision 1",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -674,7 +674,7 @@
               {
                 "id": "0",
                 "label": "Session A",
-                "detail": "t3: UPDATE; COMMIT",
+                "detail": "t3: UPDATE, then COMMIT",
                 "x": 40,
                 "y": 50,
                 "tone": "success"
@@ -682,7 +682,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 110; Revision 2",
+                "detail": "Amount 110, Revision 2",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -709,7 +709,7 @@
             "focus": [
               "session-b"
             ],
-            "explanation": "At t4 B uses WHERE Id=1 AND Revision=1: zero rows change. Reload and resolve the conflict; do not blindly repeat the stale decision.",
+            "explanation": "At t4, B uses WHERE Id=1 AND Revision=1, and zero rows change. Reload and resolve the conflict. Do not blindly repeat the stale decision.",
             "nodes": [
               {
                 "id": "0",
@@ -722,7 +722,7 @@
               {
                 "id": "1",
                 "label": "Shared row",
-                "detail": "Amount 110; Revision 2",
+                "detail": "Amount 110, Revision 2",
                 "x": 390,
                 "y": 50,
                 "tone": "success"
@@ -730,7 +730,7 @@
               {
                 "id": "2",
                 "label": "Session B",
-                "detail": "0 rows: conflict",
+                "detail": "0 rows, conflict",
                 "x": 740,
                 "y": 50,
                 "tone": "warning"
@@ -794,7 +794,7 @@
   "indexes-and-plans": {
     "title": "Seek and scan are workload choices",
     "intro": "Compare selective and broad predicates with the same covering index.",
-    "scope": "Invented page layout; leaf visits omit cache, read-ahead, CPU, tree details and writes. No elapsed-time prediction or guaranteed optimizer choice. The course five-row fixture cannot demonstrate a speedup.",
+    "scope": "A made-up page layout. The leaf visits leave out cache, read-ahead, CPU, tree details and writes. It predicts no elapsed time and guarantees no optimiser choice. The course's five-row fixture cannot show a speedup.",
     "scenarios": [
       {
         "id": "selective",
@@ -815,7 +815,7 @@
               {
                 "id": "1",
                 "label": "Covering index",
-                "detail": "CustomerId, OrderDate; INCLUDE Amount",
+                "detail": "CustomerId, OrderDate, INCLUDE Amount",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -823,7 +823,7 @@
               {
                 "id": "2",
                 "label": "Table",
-                "detail": "100,000 rows; index has 1,000 leaf pages",
+                "detail": "100,000 rows, and the index has 1,000 leaf pages",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -844,7 +844,7 @@
               "scan-candidate"
             ],
             "focusLabel": "Compare",
-            "explanation": "The selective customer has 20 rows on two index leaf pages. The model counts three internal navigation visits plus two leaf visits; a full index scan visits all 1,000 leaves.",
+            "explanation": "The selective customer has 20 rows on two index leaf pages. The model counts three internal navigation visits plus two leaf visits. A full index scan visits all 1,000 leaves.",
             "nodes": [
               {
                 "id": "0",
@@ -887,7 +887,7 @@
           {
             "title": "Inspect an actual plan",
             "focus": [],
-            "explanation": "A covered selective seek can avoid scanning unrelated rows; this model favors that access path. Verify estimates, actual rows and logical reads on representative data.",
+            "explanation": "A covered, selective seek can avoid scanning unrelated rows, and this model favours that access path. Check the estimates, actual rows and logical reads on representative data.",
             "nodes": [
               {
                 "id": "0",
@@ -965,7 +965,7 @@
               {
                 "id": "1",
                 "label": "Covering index",
-                "detail": "CustomerId, OrderDate; INCLUDE Amount",
+                "detail": "CustomerId, OrderDate, INCLUDE Amount",
                 "x": 390,
                 "y": 50,
                 "tone": "neutral"
@@ -973,7 +973,7 @@
               {
                 "id": "2",
                 "label": "Table",
-                "detail": "100,000 rows; index has 1,000 leaf pages",
+                "detail": "100,000 rows, and the index has 1,000 leaf pages",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -994,7 +994,7 @@
               "scan-candidate"
             ],
             "focusLabel": "Compare",
-            "explanation": "All 100,000 rows qualify. A scan reads 1,000 leaf pages sequentially; a seek with an unbounded range still visits all qualifying leaves.",
+            "explanation": "All 100,000 rows qualify. A scan reads 1,000 leaf pages in sequence. A seek with an open-ended range still visits every qualifying leaf.",
             "nodes": [
               {
                 "id": "0",
@@ -1037,7 +1037,7 @@
           {
             "title": "Inspect an actual plan",
             "focus": [],
-            "explanation": "A broad scan can be sensible. Operator names alone do not establish quality: inspect total work, estimates, actual rows and logical reads before tuning.",
+            "explanation": "A broad scan can be sensible. Operator names alone do not show quality. Inspect the total work, estimates, actual rows and logical reads before tuning.",
             "nodes": [
               {
                 "id": "0",

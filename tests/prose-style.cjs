@@ -10,7 +10,7 @@ const fs = require('node:fs'),
 process.chdir(process.env.LEARNING_REPO || path.resolve(__dirname, '..'));
 
 // Courses already rewritten to the rules. Add each course here in the pull request that cleans it.
-const CLEAN = ['financial-foundations', 'react', 'python'];
+const CLEAN = ['financial-foundations', 'react', 'python', 'sql-server'];
 
 const FILES = [
   'path.json',
@@ -84,10 +84,9 @@ function problems(course) {
     const file = path.join(dir, f);
     if (fs.existsSync(file)) walk(JSON.parse(fs.readFileSync(file, 'utf8')), '', null, `${course}/${f}`, out);
   }
-  const kit = path.join(dir, 'practice');
-  if (fs.existsSync(kit))
-    for (const f of fs.readdirSync(kit, { recursive: true }))
-      if (String(f).endsWith('.md') && !/node_modules/.test(String(f))) markdown(path.join(kit, String(f)), out);
+  // Kit guides live in the course folder or its practice folder. Installed packages are not course text.
+  for (const f of fs.readdirSync(dir, { recursive: true }))
+    if (String(f).endsWith('.md') && !/node_modules/.test(String(f))) markdown(path.join(dir, String(f)), out);
   return out;
 }
 
