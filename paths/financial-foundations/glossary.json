@@ -9,11 +9,11 @@
     },
     {
       "term": "Accrued interest",
-      "definition": "Interest earned since the last coupon date but not yet paid. Dirty bond value includes it; clean price excludes it."
+      "definition": "Interest earned since the last coupon date but not yet paid. The dirty bond value includes it, and the clean price excludes it."
     },
     {
       "term": "Adjustment / reserve",
-      "definition": "A valuation change with a defined reason and basis. \"Reserve\" is bank-specific terminology; identify whether it is accounting, prudential or another item."
+      "definition": "A valuation change with a defined reason and basis. \"Reserve\" is bank-specific wording. Find out whether it is an accounting, prudential or other item."
     },
     {
       "term": "Aggregation",
@@ -37,7 +37,7 @@
     },
     {
       "term": "AVA",
-      "definition": "Additional Valuation Adjustment: a prudential increment for valuation uncertainty under the applicable framework. Distinct from an accounting journal."
+      "definition": "Additional Valuation Adjustment. A prudential amount for valuation uncertainty under the applicable framework. It is separate from an accounting journal."
     },
     {
       "term": "Backdated booking",
@@ -45,11 +45,11 @@
     },
     {
       "term": "Basis point (bp)",
-      "definition": "0.01 percentage point; 0.0001 as a decimal. For a per-100 bond quote, 0.01 price point corresponds to 1bp of face value, not necessarily 1bp of yield."
+      "definition": "0.01 percentage point, or 0.0001 as a decimal. For a per-100 bond quote, a 0.01 price point is 1bp of face value, not necessarily 1bp of yield."
     },
     {
       "term": "Bid / ask / mid",
-      "definition": "Bid is a dealer's buying price; ask is their selling price; mid is their midpoint. Always specify perspective."
+      "definition": "Bid is a dealer's buying price, and ask is the dealer's selling price. Mid is halfway between them. Always say whose side you mean."
     },
     {
       "term": "Book",
@@ -81,7 +81,7 @@
     },
     {
       "term": "Clean / dirty",
-      "definition": "Clean bond price excludes accrued interest; dirty includes it. Compare prices on the same basis."
+      "definition": "The clean bond price excludes accrued interest, and the dirty price includes it. Compare prices on the same basis."
     },
     {
       "term": "Close-out cost (COC)",
@@ -93,7 +93,7 @@
     },
     {
       "term": "Consensus price",
-      "definition": "A price derived from multiple submitted observations; quality depends on contributor independence and relevance."
+      "definition": "A price built from several submitted observations. Its quality depends on how independent and relevant the contributors are."
     },
     {
       "term": "Correlation",
@@ -109,7 +109,7 @@
     },
     {
       "term": "CSA",
-      "definition": "Credit support annex: the collateral agreement under a derivatives master agreement. It sets margin terms such as threshold and minimum transfer amount."
+      "definition": "Credit support annex. The collateral agreement under a derivatives master agreement. It sets margin terms such as the threshold and the minimum transfer amount."
     },
     {
       "term": "Currency",
@@ -117,11 +117,11 @@
     },
     {
       "term": "CVA / DVA",
-      "definition": "Credit / Debit Valuation Adjustment: counterparty-credit / own-credit effects in valuation. Not the same as CVA risk capital."
+      "definition": "Credit and debit valuation adjustments. CVA reflects counterparty credit and DVA reflects own credit in valuation. Neither is the same as CVA risk capital."
     },
     {
       "term": "Day-one difference",
-      "definition": "Difference between transaction price and model fair value at inception; recognition or deferral follows specific accounting criteria."
+      "definition": "The difference between the transaction price and the model fair value at inception. Specific accounting criteria decide whether it is recognised or deferred."
     },
     {
       "term": "Desk",
@@ -169,11 +169,11 @@
     },
     {
       "term": "FVA",
-      "definition": "Funding Valuation Adjustment. The term and methodology need context; it is not a universal notional percentage."
+      "definition": "Funding valuation adjustment. The term and the methodology need context. It is not a fixed percentage of notional."
     },
     {
       "term": "FVOCI",
-      "definition": "Fair value through other comprehensive income. Value changes go to OCI; for debt assets they are moved to P&L on sale."
+      "definition": "Fair value through other comprehensive income. Value changes go to OCI. For debt assets, they are moved to P&L on sale."
     },
     {
       "term": "FVTPL",
@@ -201,7 +201,7 @@
     },
     {
       "term": "IPV",
-      "definition": "Independent Price Verification: independent challenge of prices or model inputs and investigation of supporting evidence."
+      "definition": "Independent price verification. An independent challenge of prices or model inputs, with an investigation of the supporting evidence."
     },
     {
       "term": "IPV coverage",
@@ -225,7 +225,7 @@
     },
     {
       "term": "Long / short",
-      "definition": "In the simple price examples, long means holding a positive exposure; short means an opposite exposure that generally benefits from a price fall. Borrowing, delivery and collateral can also matter for an actual short sale."
+      "definition": "In the simple price examples, long means holding a positive exposure. Short means an opposite exposure that generally gains from a price fall. Borrowing, delivery and collateral can also matter for a real short sale."
     },
     {
       "term": "Loss given default",
@@ -261,11 +261,11 @@
     },
     {
       "term": "Model validation",
-      "definition": "An independent review of whether a model is fit for its purpose: theory, code, calibration and the products and conditions it is approved for."
+      "definition": "An independent review of whether a model is fit for its purpose. It covers the theory, code, calibration, and the products and conditions the model is approved for."
     },
     {
       "term": "MPU",
-      "definition": "Market Price Uncertainty: uncertainty around the current market price or input, distinct from future market risk."
+      "definition": "Market price uncertainty. Uncertainty around the current market price or input. It is separate from future market risk."
     },
     {
       "term": "Netting set",
@@ -285,7 +285,7 @@
     },
     {
       "term": "OCI",
-      "definition": "Other comprehensive income: gains and losses reported outside P&L, such as FVOCI value changes and the effective part of cash flow hedges."
+      "definition": "Other comprehensive income. Gains and losses reported outside P&L, such as FVOCI value changes and the effective part of cash flow hedges."
     },
     {
       "term": "Override",
@@ -297,7 +297,7 @@
     },
     {
       "term": "P&L",
-      "definition": "Profit and loss. Valuation movement is only one contributor; cash flows, trades and other effects matter."
+      "definition": "Profit and loss. A valuation movement is only one part of it. Cash flows, trades and other effects also count."
     },
     {
       "term": "P&L explain",
@@ -305,7 +305,7 @@
     },
     {
       "term": "Portfolio",
-      "definition": "A collection of positions considered together. Its boundary depends on the purpose: a person, book, desk, fund or risk analysis."
+      "definition": "A collection of positions considered together. Its boundary depends on the purpose, such as a person, a book, a desk, a fund or a risk analysis."
     },
     {
       "term": "Position",
@@ -369,7 +369,7 @@
     },
     {
       "term": "Significance",
-      "definition": "Importance of an input to the overall measurement; not merely whether the input appears in the model."
+      "definition": "How much an input matters to the overall measurement. It is not just whether the input appears in the model."
     },
     {
       "term": "Skew / smile",
@@ -471,7 +471,7 @@
     },
     {
       "term": "Portfolio",
-      "definition": "A collection of positions considered together. Its boundary depends on the purpose: a person, book, desk, fund or risk analysis."
+      "definition": "A collection of positions considered together. Its boundary depends on the purpose, such as a person, a book, a desk, a fund or a risk analysis."
     },
     {
       "term": "Legal entity",
@@ -499,7 +499,7 @@
     },
     {
       "term": "Long / short",
-      "definition": "In the simple price examples, long means holding a positive exposure; short means an opposite exposure that generally benefits from a price fall. Borrowing, delivery and collateral can also matter for an actual short sale."
+      "definition": "In the simple price examples, long means holding a positive exposure. Short means an opposite exposure that generally gains from a price fall. Borrowing, delivery and collateral can also matter for a real short sale."
     },
     {
       "term": "Mark",
@@ -609,11 +609,11 @@
       "title": "Scope and limits",
       "intro": "This reference edition was researched on 26 September 2026. It teaches general concepts first, using IFRS and EU prudent valuation as explicit reference frameworks.",
       "items": [
-        "What this guide covers: trade and model foundations; source quality; IPV workflow and exceptions; accounting adjustments; all three FVH levels; all nine EU AVA categories; aggregation concepts; capital effects; day-one differences; governance and data lineage.",
-        "Where deeper implementation starts: this is a substantial learning foundation, not an exhaustive bank methodology or regulatory implementation specification. It does not implement full curve construction, option pricing, xVA exposure simulation, legal netting tests, production AVA calibration, all Annex conditions or jurisdiction-specific reporting templates. Each requires the applicable bank policy and current authoritative rules.",
+        "This guide covers trade and model foundations, source quality, the IPV workflow and exceptions, accounting adjustments, all three FVH levels, all nine EU AVA categories, aggregation, capital effects, day-one differences, governance and data lineage.",
+        "This is a learning foundation, not a full bank methodology or a regulatory implementation specification. It does not cover full curve construction, option pricing, xVA exposure simulation, legal netting tests, production AVA calibration, every Annex condition or jurisdiction-specific reporting templates. Each of those needs the applicable bank policy and the current authoritative rules.",
         "Numbers, tolerances, decisions and positions are invented for teaching. The normal-distribution lab and pre-aggregation bridge use simplified assumptions shown beside the controls.",
-        "Publication date is not effective date: the 2024 EBA targeted-amendment material is a consultation, and this guide does not treat it as enacted law. The PRA restatement published in January 2026 has relevant provisions effective in January 2027. Verify the rule version for the reporting date before implementing a production calculation.",
-        "Keep your learning portable: the lessons and labs work without the internet; source links need an internet connection. Progress is local to this browser; use Progress & backups before moving the folder or switching browsers. No account or external service is used."
+        "Publication date is not effective date. The 2024 EBA targeted-amendment material is a consultation, and this guide does not treat it as law in force. The PRA restatement published in January 2026 has relevant provisions in force from January 2027. Check the rule version for the reporting date before you build a production calculation.",
+        "The lessons and labs work without the internet. Source links need a connection. Progress is stored in this browser only. Use Progress & backups before you move the folder or switch browsers. No account or external service is used."
       ]
     }
   ]

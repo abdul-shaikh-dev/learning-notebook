@@ -144,10 +144,10 @@
         "answers-md"
       ],
       "steps": [
-        "Extract the bundle; sample-positions.csv and answers.md are at the financial-foundations-practice folder root.",
+        "Extract the bundle. sample-positions.csv and answers.md are in the root of the financial-foundations-practice folder.",
         "Start with the bond rows in the CSV after the IPV lessons. Preserve missing values and short-position signs. Read the lesson on market data and the model underneath before interpreting swap and option rows.",
-        "Compare like-for-like independent and front-office values; separate amount thresholds from evidence quality and stale-price review.",
-        "Write your decisions before opening answers.md; compare the bond, swap and option interpretations."
+        "Compare like-for-like independent and front-office values. Keep amount thresholds apart from evidence quality and stale-price review.",
+        "Write your decisions before you open answers.md. Compare the bond, swap and option interpretations."
       ],
       "commands": [],
       "prerequisites": [
@@ -158,13 +158,13 @@
       ],
       "notes": [
         "Synthetic educational positions, not market prices or trading advice. The CSV and worked answers are the downloadable exercise. The printable study pack is available separately through the finance reader.",
-        "The amount trigger is strict greater-than: a difference equal to the threshold does not trigger it. Missing or stale evidence still needs review."
+        "The amount trigger is strictly greater-than, so a difference equal to the threshold does not trigger it. Missing or stale evidence still needs review."
       ]
     },
     {
       "id": "daily-pnl-and-curves",
       "title": "Two-date P&L and curve investigation",
-      "goal": "Reconcile positions, cash, FX and deductions; derive independent value from a second curve.",
+      "goal": "Reconcile positions, cash, FX and deductions. Work out the independent value from a second curve.",
       "fileIds": [
         "two-date-events-csv",
         "curve-inputs-csv",
@@ -173,17 +173,17 @@
         "test-finance-workbook-py"
       ],
       "steps": [
-        "Extract the complete finance ZIP; all files are together in financial-foundations-practice.",
+        "Extract the complete finance ZIP. All files are together in financial-foundations-practice.",
         "Open daily-pnl-and-curves.md and the two CSVs. Work the calculations before reading the worked answers.",
         "Explain the local-return, opening-FX and cash-FX bridge. Compare FIFO and weighted-average allocation.",
-        "Calculate both curve values; compare an exact rate revaluation with a first-order approximation.",
+        "Calculate both curve values. Compare an exact rate revaluation with a first-order approximation.",
         "Optionally run the Python reference and five tests. Change one input and predict its effect first."
       ],
       "commands": [
         {
           "label": "Optional · Python 3.14+ · kit folder",
           "command": "python finance_workbook.py\npython -m unittest -v test_finance_workbook.py",
-          "expected": "USD period result 765.20; curve difference EUR -21.50; five tests pass."
+          "expected": "USD period result 765.20. Curve difference EUR -21.50. Five tests pass."
         }
       ],
       "prerequisites": [
@@ -197,14 +197,14 @@
         }
       ],
       "notes": [
-        "Python is optional: all tasks and worked answers also work on paper or in a spreadsheet.",
+        "Python is optional. All tasks and worked answers also work on paper or in a spreadsheet.",
         "All event rates, evidence and accounting deductions are supplied synthetic assumptions. This is not a production accounting or pricing engine."
       ]
     },
     {
       "id": "swap-repricing",
       "title": "Forecast and discount a floating-leg swap",
-      "goal": "Build net interest payments and reconcile a same-time input difference; distinguish forecasts from known fixings.",
+      "goal": "Build the net interest payments and reconcile an input difference at the same time. Keep forecasts apart from known fixings.",
       "fileIds": [
         "swap_repricing-py",
         "test_swap_repricing-py",
@@ -213,7 +213,7 @@
         "depth-test-valuation-transfer-py"
       ],
       "steps": [
-        "Read the contract in swap-repricing.md; principal is not exchanged.",
+        "Read the contract in swap-repricing.md. Principal is not exchanged.",
         "Compute each signed net payment, then discount and sum.",
         "Change forecasts before factors and reconcile the two effects.",
         "Reverse the attribution order and then substitute a known first fixing.",
@@ -223,7 +223,7 @@
         {
           "label": "Optional Python reference and checks",
           "command": "python swap_repricing.py\npython -m unittest -v test_swap_repricing.py",
-          "expected": "FO EUR -100; independent EUR -573.50; difference EUR -473.50; five tests pass."
+          "expected": "FO EUR -100, independent EUR -573.50, difference EUR -473.50. Five tests pass."
         },
         {
           "label": "Optional depth exercise · extracted kit root",
@@ -238,8 +238,8 @@
         }
       ],
       "notes": [
-        "Paper/spreadsheet is sufficient; optional Python needs 3.14+.",
-        "Synthetic supplied factors, projections and accruals; no market calibration or production pricer.",
+        "Paper or a spreadsheet is enough. The optional Python needs 3.14+.",
+        "Made-up supplied factors, projections and accruals. No market calibration or production pricer.",
         "The daily-P&L and FX workbook is a later, separate investigation. It is not a prerequisite for this same-time swap comparison."
       ]
     },
