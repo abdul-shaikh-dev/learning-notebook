@@ -143,11 +143,11 @@ def collections():
     out = node('javascript-steps.js').strip()
     return pick(('assert.equal(lessons[0].done, false); // State was not mutated.' in steps, out),
                 {(True, 'PASS: conversion, arrays, immutable update and async failure'):
-                 'false: the original record is unchanged'})
+                 'false, because the original record is unchanged'})
 
 
 def functions():
-    return pick(tuple(value('transition_pure')), {(False, False, True): 'Nothing: a new array is returned and rows is unchanged'})
+    return pick(tuple(value('transition_pure')), {(False, False, True): 'Nothing. A new array is returned and rows is unchanged'})
 
 
 def async_():
@@ -323,8 +323,8 @@ def main():
             failures.append(f'{key}: the lab supports {answer!r}, the question marks {q["options"][q["correct"]]!r}')
     failures += [f'{key}: fact has no question' for key in set(FACTS) | set(SOURCED) if key not in seen]
     if failures:
-        sys.exit('JavaScript → TypeScript → React checkpoint facts failed:\n' + '\n'.join(failures))
-    print(f'PASS: {len(FACTS)} JavaScript → TypeScript → React checkpoint answers checked against the course labs; '
+        sys.exit('JavaScript, TypeScript and React checkpoint facts failed:\n' + '\n'.join(failures))
+    print(f'PASS: {len(FACTS)} JavaScript, TypeScript and React checkpoint answers checked against the course labs; '
           f'{len(SOURCED)} cited from the lessons.')
 
 

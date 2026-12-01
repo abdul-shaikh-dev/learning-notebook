@@ -2,7 +2,7 @@
   "components": {
     "title": "Props move down the tree",
     "intro": "Trace how a parent supplies data to keyed rows and how a callback requests a parent update.",
-    "scope": "A small conceptual component tree. Edges show data or callback flow, not DOM ancestry. Props are read-only; key is React's identity hint, not an ordinary child prop.",
+    "scope": "A small conceptual component tree. Edges show data or callback flow, not DOM ancestry. Props are read-only. key is React's identity hint, not an ordinary child prop.",
     "scenarios": [
       {
         "id": "props",
@@ -100,7 +100,7 @@
             "focus": [
               "components-types"
             ],
-            "explanation": "The next render supplies Data types to the row with key types. The state row still receives State; the key itself is not a title prop.",
+            "explanation": "The next render gives Data types to the row with key types. The state row still receives State. The key itself is not a title prop.",
             "nodes": [
               {
                 "id": "app",
@@ -161,7 +161,7 @@
               {
                 "id": "types",
                 "label": "LessonRow: types",
-                "detail": "done=false; onComplete supplied",
+                "detail": "done=false, onComplete supplied",
                 "x": 390,
                 "y": 45,
                 "tone": "neutral"
@@ -169,7 +169,7 @@
               {
                 "id": "state",
                 "label": "LessonRow: state",
-                "detail": "done=false; onComplete supplied",
+                "detail": "done=false, onComplete supplied",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -194,7 +194,7 @@
               "components-types",
               "components-app"
             ],
-            "explanation": "Clicking the types row calls onComplete. App receives the intent for types; the row does not assign to props.done.",
+            "explanation": "Clicking the types row calls onComplete. App receives the intent for types. The row does not assign to props.done.",
             "nodes": [
               {
                 "id": "app",
@@ -240,7 +240,7 @@
               "components-app",
               "components-types"
             ],
-            "explanation": "App replaces the changed record and requests a render. The types row now receives done=true; state stays incomplete.",
+            "explanation": "App replaces the changed record and requests a render. The types row now receives done=true, and state stays incomplete.",
             "nodes": [
               {
                 "id": "app",
@@ -293,7 +293,7 @@
   "state": {
     "title": "A handler sees one snapshot",
     "intro": "Compare repeated replacement updates with queued updater functions.",
-    "scope": "A single click handler, count starts at zero, three updates batched in that event. Diagrams distinguish the current render snapshot from pending updates; they do not describe React internals or scheduling guarantees.",
+    "scope": "A single click handler. The count starts at zero, and the event batches three updates. The diagrams separate the current render snapshot from pending updates. They do not describe React internals or scheduling guarantees.",
     "scenarios": [
       {
         "id": "replace",
@@ -372,7 +372,7 @@
               {
                 "id": "queue",
                 "label": "Pending updates",
-                "detail": "Replace 1; replace 1; replace 1",
+                "detail": "Replace 1, replace 1, replace 1",
                 "x": 750,
                 "y": 45,
                 "tone": "warning"
@@ -527,7 +527,7 @@
               {
                 "id": "queue",
                 "label": "Pending updates",
-                "detail": "0 → 1 → 2 → 3",
+                "detail": "0, then 1, then 2, then 3",
                 "x": 750,
                 "y": 45,
                 "tone": "active"
@@ -620,7 +620,7 @@
   "effects": {
     "title": "Cleanup owns the connection",
     "intro": "Trace an Effect that subscribes to the selected room as its dependency changes.",
-    "scope": "Conceptual subscription API: setup creates one connection and cleanup disconnects it. React cleans up the old Effect before setup with changed dependencies. Development Strict Mode adds a setup/cleanup check; exact timing relative to paint is omitted.",
+    "scope": "A conceptual subscription API. Setup creates one connection, and cleanup disconnects it. React cleans up the old Effect before it runs setup with changed dependencies. Strict Mode in development adds a setup and cleanup check. Exact timing relative to paint is left out.",
     "scenarios": [
       {
         "id": "cleanup",
@@ -641,7 +641,7 @@
               {
                 "id": "effect",
                 "label": "Effect [roomId]",
-                "detail": "Setup A; cleanup captures A1",
+                "detail": "Setup A. Cleanup captures A1",
                 "x": 390,
                 "y": 45,
                 "tone": "active"
@@ -683,7 +683,7 @@
               "effects-effect",
               "effects-roomA"
             ],
-            "explanation": "Before setting up B, React runs A's cleanup. A1 closes; the cleanup uses its captured connection, not the new room's connection.",
+            "explanation": "Before setting up B, React runs A's cleanup. A1 closes. The cleanup uses its captured connection, not the new room's connection.",
             "nodes": [
               {
                 "id": "selection",
@@ -731,12 +731,12 @@
             "focus": [
               "effects-roomB"
             ],
-            "explanation": "Setup opens B1. When the component unmounts its returned cleanup closes B1; neither room retains an active subscription.",
+            "explanation": "Setup opens B1. When the component unmounts, its returned cleanup closes B1. Neither room keeps an active subscription.",
             "nodes": [
               {
                 "id": "selection",
                 "label": "Selected room",
-                "detail": "B; component unmounts",
+                "detail": "B, then the component unmounts",
                 "x": 30,
                 "y": 45,
                 "tone": "neutral"
@@ -795,7 +795,7 @@
               {
                 "id": "effect",
                 "label": "Effect [roomId]",
-                "detail": "Setup A; no cleanup",
+                "detail": "Setup A, no cleanup",
                 "x": 390,
                 "y": 45,
                 "tone": "warning"
@@ -844,7 +844,7 @@
               {
                 "id": "effect",
                 "label": "Effect [roomId]",
-                "detail": "Setup B; no cleanup",
+                "detail": "Setup B, no cleanup",
                 "x": 390,
                 "y": 45,
                 "tone": "warning"
@@ -931,7 +931,7 @@
   "race-safe-loading": {
     "title": "An old response must not win",
     "intro": "Resolve request B before A to reveal why arrival order cannot decide what the screen shows.",
-    "scope": "Controlled promises model a fetch adapter that ignores AbortSignal. Cleanup marks A inactive and requests abort; the active flag guards state commits even if A still settles. This is a trace, not a network benchmark or a production test.",
+    "scope": "Controlled promises model a fetch adapter that ignores AbortSignal. Cleanup marks A inactive and requests an abort. The active flag guards state commits even if A still settles. This is a trace, not a network benchmark or a production test.",
     "scenarios": [
       {
         "id": "unguarded",
@@ -968,7 +968,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading A; loading",
+                "detail": "Heading A, loading",
                 "x": 30,
                 "y": 265,
                 "tone": "neutral"
@@ -983,7 +983,7 @@
             ]
           },
           {
-            "title": "Select B; B resolves first",
+            "title": "Select B, and B resolves first",
             "focus": [
               "race-reqB",
               "race-screen"
@@ -1017,7 +1017,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading B; data B",
+                "detail": "Heading B, data B",
                 "x": 30,
                 "y": 265,
                 "tone": "success"
@@ -1071,7 +1071,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading B; data A",
+                "detail": "Heading B, data A",
                 "x": 30,
                 "y": 265,
                 "tone": "warning"
@@ -1106,7 +1106,7 @@
               {
                 "id": "reqA",
                 "label": "Request A",
-                "detail": "Pending; active=true",
+                "detail": "Pending, active=true",
                 "x": 390,
                 "y": 45,
                 "tone": "neutral"
@@ -1122,7 +1122,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading A; loading",
+                "detail": "Heading A, loading",
                 "x": 30,
                 "y": 265,
                 "tone": "neutral"
@@ -1137,13 +1137,13 @@
             ]
           },
           {
-            "title": "Cleanup A; resolve B",
+            "title": "Cleanup A, resolve B",
             "focus": [
               "race-reqA",
               "race-reqB",
               "race-screen"
             ],
-            "explanation": "Changing to B runs A's cleanup: active=false and abort requested. B has its own active flag, resolves, and commits B data.",
+            "explanation": "Changing to B runs A's cleanup, which sets active=false and requests an abort. B has its own active flag. It resolves and commits B's data.",
             "nodes": [
               {
                 "id": "selection",
@@ -1156,7 +1156,7 @@
               {
                 "id": "reqA",
                 "label": "Request A",
-                "detail": "active=false; abort requested",
+                "detail": "active=false, abort requested",
                 "x": 390,
                 "y": 45,
                 "tone": "warning"
@@ -1164,7 +1164,7 @@
               {
                 "id": "reqB",
                 "label": "Request B",
-                "detail": "Resolved B; active=true",
+                "detail": "Resolved B, active=true",
                 "x": 750,
                 "y": 45,
                 "tone": "success"
@@ -1172,7 +1172,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading B; data B",
+                "detail": "Heading B, data B",
                 "x": 30,
                 "y": 265,
                 "tone": "success"
@@ -1209,7 +1209,7 @@
               {
                 "id": "reqA",
                 "label": "Request A",
-                "detail": "Resolved A; commit skipped",
+                "detail": "Resolved A, commit skipped",
                 "x": 390,
                 "y": 45,
                 "tone": "success"
@@ -1217,7 +1217,7 @@
               {
                 "id": "reqB",
                 "label": "Request B",
-                "detail": "Resolved B; still current",
+                "detail": "Resolved B, still current",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -1225,7 +1225,7 @@
               {
                 "id": "screen",
                 "label": "Screen",
-                "detail": "Heading B; data B",
+                "detail": "Heading B, data B",
                 "x": 30,
                 "y": 265,
                 "tone": "success"

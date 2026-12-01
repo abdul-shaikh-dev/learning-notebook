@@ -10,7 +10,7 @@ const fs = require('node:fs'),
 process.chdir(process.env.LEARNING_REPO || path.resolve(__dirname, '..'));
 
 // Courses already rewritten to the rules. Add each course here in the pull request that cleans it.
-const CLEAN = ['financial-foundations'];
+const CLEAN = ['financial-foundations', 'react'];
 
 const FILES = [
   'path.json',
@@ -87,7 +87,7 @@ function problems(course) {
   const kit = path.join(dir, 'practice');
   if (fs.existsSync(kit))
     for (const f of fs.readdirSync(kit, { recursive: true }))
-      if (String(f).endsWith('.md')) markdown(path.join(kit, String(f)), out);
+      if (String(f).endsWith('.md') && !/node_modules/.test(String(f))) markdown(path.join(kit, String(f)), out);
   return out;
 }
 
