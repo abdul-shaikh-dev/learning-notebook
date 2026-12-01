@@ -853,6 +853,18 @@
               "Request evidence defining what each amount measures.",
               "Avoid a fabricated final total or unapproved offset."
             ]
+          },
+          {
+            "id": "prudence-ava-map",
+            "type": "scenario",
+            "prompt": "Map each uncertainty to its AVA category, then find the amount counted twice. (1) Three dealer quotes for a bond are 0.3 points apart. (2) A large equity block would take 25 days to sell. (3) Two accepted models value a callable swap 0.5m apart. (4) Exotic trades valued at mid need staff and hedging for four more years. (5) Corporate clients often break swaps early, and the bank waives part of the break cost. (6) The CVA proxy spread could be 120bp to 160bp. Its 20,000 effect is in the MPU total and is also listed as a separate unearned credit spreads line.",
+            "answer": "(1) Market price uncertainty. (2) Concentrated positions. (3) Model risk. (4) Future administrative costs. (5) Early termination. (6) Unearned credit spreads, reported inside MPU. The separate 20,000 line is the double count, so remove it.",
+            "reasoning": "Unearned credit spreads and investing and funding costs are split into market price, close-out and model risk parts, and each part is reported inside that category. Listing the same amount again adds it twice.",
+            "rubric": [
+              "Map all six items to the right category.",
+              "Find the separate unearned credit spreads line as the double count.",
+              "Explain that the amount is reported inside MPU."
+            ]
           }
         ]
       },
