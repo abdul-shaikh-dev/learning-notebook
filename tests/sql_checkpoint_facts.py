@@ -110,7 +110,7 @@ INSERT dbo.FTrigOrders SELECT OrderId, CustomerId FROM #LNOrders;
 EXEC(N'CREATE TRIGGER dbo.FTrig ON dbo.FTrigOrders AFTER UPDATE AS INSERT dbo.FTrigLog SELECT COUNT(*) FROM inserted;');
 UPDATE dbo.FTrigOrders SET CustomerId = CustomerId WHERE CustomerId = 1;
 SET @a = CONCAT((SELECT COUNT(*) FROM dbo.FTrigLog), N'|', (SELECT MAX(RowsSeen) FROM dbo.FTrigLog));
-ROLLBACK;""", {'1|2': 'One entry that saw 2 rows', '2|1': 'Two entries that each saw 1 row', '0|': 'No entries: triggers skip multi-row statements'}),
+ROLLBACK;""", {'1|2': 'One entry that saw 2 rows', '2|1': 'Two entries that each saw 1 row', '0|': 'No entries, because triggers skip multi-row statements'}),
     'reshape-recursive-text-dates/2': ("SET @a = DATEDIFF(month, '20260131', '20260201');", None),
     'json-merge-temporal/2': ("""SELECT OrderId, Amount INTO #FMerge FROM #LNOrders WHERE OrderId = 102;
 BEGIN TRY
@@ -140,7 +140,7 @@ INSERT #FRowversion (Id, Amount) VALUES (1, 100);
 DECLARE @before binary(8) = (SELECT Version FROM #FRowversion);
 UPDATE #FRowversion SET Amount = 110 WHERE Id = 1;
 SET @a = CASE WHEN (SELECT Version FROM #FRowversion) > @before THEN N'greater' WHEN (SELECT Version FROM #FRowversion) = @before THEN N'same' ELSE N'other' END;
-DROP TABLE #FRowversion;""", {'greater': 'It is greater: every change gets a new, higher value', 'same': 'It is the same, because only another column changed'}),
+DROP TABLE #FRowversion;""", {'greater': 'It is greater, because every change gets a new, higher value', 'same': 'It is the same, because only another column changed'}),
     # Runs last: the capstone solution leaves SET XACT_ABORT ON for the session.
     'advanced-import-capstone/2': ("SET @a = (SELECT COUNT(*) FROM #LNClassifiedEvents WHERE Disposition = 'duplicate');", None),
 }

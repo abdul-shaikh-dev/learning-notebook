@@ -1,7 +1,7 @@
 {
   "joins-and-grain": {
     "title": "Why a joined order amount appears twice",
-    "summary": "Order 101 has Amount 100 and two payments, 60 and 40. This is a row-matching map: both payment rows are valid, but joined rows are no longer one row per order.",
+    "summary": "Order 101 has Amount 100 and two payments, 60 and 40. This map shows how rows match. Both payment rows are valid, but the joined rows are no longer one row per order.",
     "nodes": [
       {
         "id": "order",
@@ -30,8 +30,8 @@
       },
       {
         "id": "sums",
-        "label": "SUM(order amount) = 200; SUM(payment) = 100",
-        "description": "The payment sum is meaningful here; the order sum double counts the original 100."
+        "label": "SUM(order amount) = 200, SUM(payment) = 100",
+        "description": "The payment sum is meaningful here. The order sum counts the original 100 twice."
       }
     ],
     "edges": [
@@ -88,7 +88,7 @@
           0,
           1
         ],
-        "explanation": "SQL attaches the complete order amount 100 to payment 60; it does not allocate the order amount."
+        "explanation": "SQL attaches the whole order amount of 100 to payment 60. It does not split the order amount."
       },
       {
         "title": "Build the second match",
@@ -135,7 +135,7 @@
       {
         "id": "failure",
         "label": "THROW 51001",
-        "description": "The simulated failure transfers control to CATCH; the following COMMIT is not reached."
+        "description": "The simulated failure passes control to CATCH, and the following COMMIT is not reached."
       },
       {
         "id": "catch",
@@ -212,7 +212,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "The final SELECT returns 100, not 999. The demonstration catches the error for teaching; production code should usually propagate failure."
+        "explanation": "The final SELECT returns 100, not 999. The demonstration catches the error for teaching. Production code should usually pass the failure on."
       }
     ]
   },
@@ -238,7 +238,7 @@
       {
         "id": "n3",
         "label": "Paid total plus missing indicator",
-        "description": "COALESCE supplies zero only for this calculation; a separate indicator preserves absence."
+        "description": "COALESCE supplies zero for this calculation only. A separate flag keeps the absence."
       }
     ],
     "edges": [
@@ -282,7 +282,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "COALESCE supplies zero only for this calculation; a separate indicator preserves absence.",
+        "explanation": "COALESCE supplies zero for this calculation only. A separate flag keeps the absence.",
         "activeNodes": [
           "n2",
           "n3"
@@ -299,7 +299,7 @@
     "nodes": [
       {
         "id": "n0",
-        "label": "Six payments: total 285",
+        "label": "Six payments, total 285",
         "description": "Incoming total includes 20 for unknown OrderId 999."
       },
       {
@@ -310,7 +310,7 @@
       {
         "id": "n2",
         "label": "Five-order balance report",
-        "description": "LEFT JOIN retains all five orders; outstanding is due minus matched payments."
+        "description": "LEFT JOIN keeps all five orders. Outstanding is due minus matched payments."
       },
       {
         "id": "orphans",
@@ -320,7 +320,7 @@
       {
         "id": "n3",
         "label": "Report plus orphan list",
-        "description": "Net outstanding 125; orphan 206/999/20 remains a separate output."
+        "description": "Net outstanding is 125. The orphan 206/999/20 stays a separate output."
       }
     ],
     "edges": [
@@ -361,7 +361,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Aggregate payments before attaching them to orders. LEFT JOIN retains all five orders; outstanding is due minus matched payments.",
+        "explanation": "Aggregate payments before attaching them to orders. LEFT JOIN keeps all five orders. Outstanding is due minus matched payments.",
         "activeNodes": [
           "n0",
           "n1",
@@ -385,7 +385,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Check both outputs: five order balances with net outstanding 125, plus orphan 206/999/20 from the independent exception query. Incoming payments total 285, while only 265 matches the order population.",
+        "explanation": "Check both outputs: five order balances with net outstanding 125, and the orphan 206/999/20 from the separate exception query. Incoming payments total 285, while only 265 match the order population.",
         "activeNodes": [
           "n2",
           "orphans",
@@ -400,7 +400,7 @@
   },
   "deadlocks-retries": {
     "title": "Two sessions form a wait cycle",
-    "summary": "Reasoning schedule from the lesson; this graph is not an induced engine deadlock.",
+    "summary": "A reasoning schedule from the lesson. This graph is not a deadlock produced on an engine.",
     "nodes": [
       {
         "id": "n0",
@@ -487,7 +487,7 @@
       },
       {
         "title": "Classify before retry",
-        "explanation": "Error 1205 differs from timeout or unknown commit outcome; connection loss needs operation-status reconciliation.",
+        "explanation": "Error 1205 is different from a timeout or an unknown commit outcome. A lost connection needs a check of the operation's status.",
         "activeNodes": [
           "n3",
           "n4"
@@ -504,7 +504,7 @@
   },
   "migrations-and-release": {
     "title": "Expand before contracting a schema",
-    "summary": "The temporary CurrencyCode fixture demonstrates migration shape; real currency needs authoritative evidence.",
+    "summary": "The temporary CurrencyCode fixture shows the shape of a migration. Real currency needs authoritative evidence.",
     "nodes": [
       {
         "id": "n0",
@@ -519,7 +519,7 @@
       {
         "id": "n2",
         "label": "Backfill with authoritative mapping",
-        "description": "USD is stipulated only for this synthetic fixture; real data cannot inherit that assumption."
+        "description": "USD is declared only for this made-up fixture. Real data cannot inherit that assumption."
       },
       {
         "id": "n3",
@@ -565,7 +565,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Old and new application versions must remain supported. USD is stipulated only for this synthetic fixture; real data cannot inherit that assumption. Check null/invalid codes, business-key population and reconciled amounts.",
+        "explanation": "Old and new application versions must both stay supported. USD is declared only for this made-up fixture, and real data cannot inherit that assumption. Check null or invalid codes, the business-key population and the reconciled amounts.",
         "activeNodes": [
           "n0",
           "n1",
@@ -603,12 +603,12 @@
       {
         "id": "n1",
         "label": "Parse and compare payloads",
-        "description": "TRY_CONVERT permits the declared decimal scale conversion; compare same-key raw payloads."
+        "description": "TRY_CONVERT allows the declared decimal scale conversion. Compare the raw payloads for the same key."
       },
       {
         "id": "n2",
         "label": "Conflict or exact duplicate",
-        "description": "Conflict takes priority; otherwise later exact copies are duplicate observations."
+        "description": "A conflict takes priority. Otherwise, later exact copies are duplicate observations."
       },
       {
         "id": "n3",
@@ -623,7 +623,7 @@
       {
         "id": "n5",
         "label": "Ledger and reconciliation",
-        "description": "First run inserts 3 totaling 215; replay inserts 0. Five-order report has net outstanding 175."
+        "description": "The first run inserts 3, totalling 215, and the replay inserts 0. The five-order report has net outstanding 175."
       }
     ],
     "edges": [
@@ -635,7 +635,7 @@
       {
         "from": "n1",
         "to": "n2",
-        "label": "conflict first; duplicate second"
+        "label": "conflict first, duplicate second"
       },
       {
         "from": "n1",
@@ -650,7 +650,7 @@
       {
         "from": "n4",
         "to": "n5",
-        "label": "insert unseen keys; preserve replay result"
+        "label": "insert unseen keys, keep the replay result"
       }
     ],
     "steps": [
