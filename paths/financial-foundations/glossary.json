@@ -20,6 +20,10 @@
       "definition": "Combining calculation components under defined rules, including only permitted offsets or diversification."
     },
     {
+      "term": "Amendment",
+      "definition": "A change to a booked trade, such as its amount, price, dates or book. It is stored as a new trade version, not an overwrite."
+    },
+    {
       "term": "Asset",
       "definition": "Something that provides an economic resource or right. A positive-value claim can be an asset for its holder."
     },
@@ -30,6 +34,10 @@
     {
       "term": "AVA",
       "definition": "Additional Valuation Adjustment: a prudential increment for valuation uncertainty under the applicable framework. Distinct from an accounting journal."
+    },
+    {
+      "term": "Backdated booking",
+      "definition": "A booking or amendment whose effective date is earlier than the day it is booked. It changes positions that earlier reports did not include."
     },
     {
       "term": "Basis point (bp)",
@@ -50,6 +58,10 @@
     {
       "term": "Calibration",
       "definition": "Selecting model parameters so a model fits chosen observations or objectives."
+    },
+    {
+      "term": "Cancellation",
+      "definition": "The removal of a trade that should never have existed, such as a duplicate. The trade stays in the history with its reason."
     },
     {
       "term": "CET1",
@@ -212,6 +224,10 @@
       "definition": "Contractual reference amount used in calculations. For derivatives it is generally not the fair value."
     },
     {
+      "term": "Novation",
+      "definition": "The transfer of one side of a trade to a new counterparty. It changes netting, collateral and credit treatment."
+    },
+    {
       "term": "Observability",
       "definition": "The extent to which relevant market evidence supports an input used in the valuation."
     },
@@ -302,6 +318,10 @@
     {
       "term": "Trade",
       "definition": "An agreement to buy, sell or exchange something on specified terms. It is an event, not the total amount still held."
+    },
+    {
+      "term": "Trade version",
+      "definition": "One state of a trade, with its booking time, effective date and the reason it changed. A trade keeps its TradeId across versions."
     },
     {
       "term": "Unrealised P&L",

@@ -2920,8 +2920,92 @@
       ]
     },
     {
+      "id": "when-a-trade-changes-amendments-cancellations-and-late-bookings",
+      "title": "35. When a trade changes: amendments, cancellations and late bookings",
+      "stage": "working-knowledge",
+      "takeaway": "Keep every trade change as a new version with an effective date and a booking time. Report a late change as its own line in the current period, and never delete a cancelled trade.",
+      "minutes": 11,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson follows what happens when a booked trade changes.",
+            "A trade is booked once, but it can change afterwards. An amendment changes its terms, such as the amount, the price or a date, or its static data, such as the book. A cancellation removes a trade that should never have existed, for example a duplicate booking. A novation moves one side of the trade to a new counterparty. A partial termination or an early unwind ends part or all of the trade before maturity.",
+            "Systems keep each change as a new trade version. The trade keeps its TradeId, and each version records what changed, when it was booked and the date it takes effect. Downstream systems often process an amendment as a reversal of the old version and a booking of the new one, so position, P&L and risk move by the difference.",
+            "A late or backdated booking has an effective date in the past. It changes an earlier day's position, which that day's reports did not include. If the earlier day is already signed off, the change is reported in the current day's numbers with an explanation, unless the policy requires the earlier report to be reissued. The earlier day's P&L is not rewritten without a record.",
+            "Each change also affects controls. An amended trade may need fresh IPV evidence, and a cancelled trade leaves the IPV population. A novated trade changes the counterparty for netting, collateral and credit adjustments. A cancelled trade stays in the history with its reason, so the history explains why it is no longer in the position."
+          ]
+        },
+        {
+          "title": "Worked example: A late amendment in the daily P&L",
+          "paragraphs": [],
+          "example": "Mon  buy 10m face at 99.00       close 99.20   P&L +20,000\nTue                              close 99.30   P&L +10,000\nWed  amended to 12m, from Mon    close 99.10\n     market move on 12m  12m × (99.10 − 99.30) / 100   −24,000\n     late amendment       2m × (99.30 − 99.00) / 100    +6,000\n     Wed P&L                                           −18,000\n\nCheck  12m × (99.10 − 99.00) / 100 = +12,000\n       = 20,000 + 10,000 − 18,000",
+          "exampleFormat": "text",
+          "exampleNote": "Monday and Tuesday stay as reported. Wednesday shows the late amendment as its own line, so the market move is not mixed with the correction. Accrued interest and funding are left out."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "A partial termination or an unwind usually produces a cash payment for the part that ends. That payment is realised P&L, and the rest of the trade keeps being valued. In a novation where the bank keeps its side, the cash flows do not change, but the counterparty does. Netting sets, collateral agreements and credit adjustments then move to the new counterparty.",
+            "Count amendments and late bookings by desk and by reason. A high rate is an operational risk signal. Amendments booked just before or after month-end deserve a review, because they can move reported P&L from one period to another."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Keep TradeId, TradeVersion, EventType, EffectiveDate, BookedAt, PreviousVersionId, Reason, AmendedFields and ApprovedBy on every version. Store versions instead of overwriting the trade. A position built from the latest version only cannot reproduce yesterday's report. Build each day's position from the versions known at the time of that run, using BookedAt as well as EffectiveDate."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not delete a cancelled trade. The position is right without it, but nobody can then explain yesterday's numbers or show that the error was caught."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 2 (A trade is an event; a position is what remains) and lesson 6 (Read one trade record with confidence)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "On Wednesday a trade is amended from 10m to 12m face, effective Monday. Monday and Tuesday are signed off. Where does the effect on Monday and Tuesday appear?",
+        "options": [
+          "Monday and Tuesday are rewritten without a record",
+          "In Wednesday's P&L, as a separately labelled late amendment",
+          "Nowhere, because the market move already covers it"
+        ],
+        "correct": 1,
+        "explanation": "The signed-off days stay as reported unless policy requires a reissue. The catch-up for the extra 2m is reported in Wednesday's P&L on its own line, so it is not mixed with the market move."
+      },
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Bond value",
+          "href": "course.html#labs/bond"
+        },
+        {
+          "title": "Follow one trade: Book the trade",
+          "href": "course.html#journey/booking"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Working knowledge)",
+          "href": "course.html#practice/working-knowledge"
+        }
+      ]
+    },
+    {
       "id": "data-lineage-controls-and-debugging",
-      "title": "35. Data lineage, controls and debugging",
+      "title": "36. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -3034,7 +3118,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "36. Put it all together at month-end",
+      "title": "37. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,

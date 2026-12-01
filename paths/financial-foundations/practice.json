@@ -730,6 +730,7 @@
         "title": "Working knowledge",
         "lessonIds": [
           "day-one-pnl-and-valuation-movements",
+          "when-a-trade-changes-amendments-cancellations-and-late-bookings",
           "data-lineage-controls-and-debugging",
           "put-it-all-together-at-month-end"
         ],
@@ -782,6 +783,32 @@
               "Distinguish qualifying observable evidence from the unsupported assumption.",
               "Separate the initial decision from later recognition events.",
               "Avoid treating Level 3 status or an invented time schedule as the complete recognition rule."
+            ]
+          },
+          {
+            "id": "working-late-amendment-numeric",
+            "type": "numeric",
+            "prompt": "A long bond position was booked on Monday at 10m face and a price of 99.00. Closes were 99.20 on Monday and 99.30 on Tuesday, and both days are signed off. On Wednesday the trade is amended to 12m face, effective Monday. Wednesday's close is 99.10. Calculate Wednesday's reported P&L in USD, including the late amendment.",
+            "numericAnswer": -18000,
+            "tolerance": 0.01,
+            "answer": "−USD 18,000: a −24,000 market move and a +6,000 late amendment.",
+            "reasoning": "The market move on the full 12m is 12m × (99.10 − 99.30) / 100 = −24,000. The catch-up for the extra 2m to Tuesday's close is 2m × (99.30 − 99.00) / 100 = +6,000. The total from Monday is 20,000 + 10,000 − 18,000 = 12,000, which equals 12m × (99.10 − 99.00) / 100.",
+            "rubric": [
+              "Keep the signed-off days unchanged.",
+              "Separate the market move from the late amendment.",
+              "Check the cumulative total against the corrected position."
+            ]
+          },
+          {
+            "id": "working-late-cancellation",
+            "type": "diagnose",
+            "prompt": "The IPV run for 31 March used 1,204 positions. On 2 April, the position report for 31 March shows 1,203. Nobody changed the IPV run. Find the most likely cause and how to make the two agree.",
+            "answer": "A trade was cancelled after the IPV run, with an effective date on or before 31 March. The report rebuilt 31 March from the latest versions. Rebuild it from the versions known at the IPV run time, using BookedAt, and report the cancellation as a separate change.",
+            "reasoning": "Two reports for the same date disagree because they used different knowledge times. Keeping versions with BookedAt lets both be reproduced and the difference explained.",
+            "rubric": [
+              "Name a late cancellation as the likely cause.",
+              "Separate the effective date from the booking time.",
+              "Reproduce the earlier run from the versions it used."
             ]
           }
         ]
