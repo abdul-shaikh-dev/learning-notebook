@@ -152,7 +152,7 @@
       "steps": [
         "Extract the bundle and open react-practice. All listed files are directly inside that folder.",
         "Read README.md before running the references.",
-        "Run the reference and check its output. The foundation reference is the domain decoder and tests; implement a pure importer function first. The UI belongs to the later components/forms stage.",
+        "Run the reference and check its output. The foundation reference is the domain decoder and its tests. Write a pure importer function first. The UI belongs to the later components and forms stage.",
         "Convert an unknown JSON payload into a useful summary without trusting type assertions.",
         "Build the project described in the lesson. Accept a versioned object containing unique lesson IDs, titles and completion booleans. Reject malformed JSON, duplicate IDs, blank titles and unsupported versions. Return a completion summary without modifying caller-owned records. Write repeatable valid and invalid-input tests.",
         "Check the following results. Every malformed case produces an explicit failure. Zero and false are not treated as missing. Original data is unchanged. Explain where runtime validation ends and static typing begins.",
@@ -167,7 +167,7 @@
         {
           "label": "Install the pinned test/build tools once",
           "command": "npm ci",
-          "expected": "Dependencies from package-lock.json are installed. Needed before the npm test/build commands below; the first install needs network access."
+          "expected": "Dependencies from package-lock.json are installed. You need them before the npm test and build commands below. The first install needs network access."
         },
         {
           "label": "Run the focused depth lab from the extracted bundle root",
@@ -177,7 +177,7 @@
         {
           "label": "Run the focused depth lab from the extracted bundle root",
           "command": "npm run build",
-          "expected": "The pinned TypeScript and Vite project builds; this is separate from runtime validation."
+          "expected": "The pinned TypeScript and Vite project builds. This is separate from runtime validation."
         }
       ],
       "prerequisites": [
@@ -187,8 +187,8 @@
         }
       ],
       "notes": [
-        "Node.js 24 and npm for the reference checks; the bundled pinned Vite/Vitest project for UI checks.",
-        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection; persistence and real server integration remain extensions. App.tsx is the smaller introductory reference; AdvancedApp.tsx is the editable tracker.",
+        "Node.js 24 and npm for the reference checks. The bundled, pinned Vite and Vitest project for the UI checks.",
+        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection. Persistence and real server integration are extensions. App.tsx is the smaller introductory reference, and AdvancedApp.tsx is the editable tracker.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -232,7 +232,7 @@
         {
           "label": "PowerShell · extracted kit root · pinned UI harness",
           "command": "npm ci\nnpm test\nnpm run build\nnpm run dev",
-          "expected": "Domain checks, five component regressions and production build pass; Vite serves the tracker."
+          "expected": "The domain checks, five component regression tests and the production build pass. Vite serves the tracker."
         },
         {
           "label": "Run the focused depth lab from the extracted bundle root",
@@ -242,7 +242,7 @@
         {
           "label": "Run the focused depth lab from the extracted bundle root",
           "command": "npm run build",
-          "expected": "The pinned TypeScript and Vite project builds; this is separate from runtime validation."
+          "expected": "The pinned TypeScript and Vite project builds. This is separate from runtime validation."
         }
       ],
       "prerequisites": [
@@ -252,8 +252,8 @@
         }
       ],
       "notes": [
-        "Node.js 24 and npm for the reference checks; the bundled pinned Vite/Vitest project for UI checks.",
-        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection; persistence and real server integration remain extensions. App.tsx is the smaller introductory reference; AdvancedApp.tsx is the editable tracker.",
+        "Node.js 24 and npm for the reference checks. The bundled, pinned Vite and Vitest project for the UI checks.",
+        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection. Persistence and real server integration are extensions. App.tsx is the smaller introductory reference, and AdvancedApp.tsx is the editable tracker.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -293,7 +293,7 @@
         {
           "label": "PowerShell · extracted kit root · pinned UI harness",
           "command": "npm ci\nnpm test\nnpm run build\nnpm run dev",
-          "expected": "Domain checks, five component regressions and production build pass; Vite serves the tracker."
+          "expected": "The domain checks, five component regression tests and the production build pass. Vite serves the tracker."
         }
       ],
       "prerequisites": [
@@ -303,8 +303,8 @@
         }
       ],
       "notes": [
-        "Node.js 24 and npm for the reference checks; the bundled pinned Vite/Vitest project for UI checks.",
-        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection; persistence and real server integration remain extensions. App.tsx is the smaller introductory reference; AdvancedApp.tsx is the editable tracker.",
+        "Node.js 24 and npm for the reference checks. The bundled, pinned Vite and Vitest project for the UI checks.",
+        "The supplied UI supports in-memory edits and backup validation. The bundled remote demo covers loading, stale responses and URL selection. Persistence and real server integration are extensions. App.tsx is the smaller introductory reference, and AdvancedApp.tsx is the editable tracker.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     }

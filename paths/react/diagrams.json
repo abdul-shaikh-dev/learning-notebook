@@ -91,7 +91,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "The button now shows Sessions: 1. The previous snapshot has not been rewritten; the UI reflects the newly rendered state."
+        "explanation": "The button now shows Sessions: 1. The previous snapshot has not been rewritten. The UI shows the newly rendered state."
       }
     ]
   },
@@ -122,7 +122,7 @@
       {
         "id": "n4",
         "label": "Visible list",
-        "description": "Render the filtered records; no extra result state is required."
+        "description": "Render the filtered records. No extra result state is needed."
       },
       {
         "id": "n5",
@@ -215,7 +215,7 @@
       {
         "id": "n1",
         "label": "Schedule callback B",
-        "description": "Register the promise callback; this does not log B immediately."
+        "description": "Register the promise callback. This does not log B immediately."
       },
       {
         "id": "n2",
@@ -255,7 +255,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Register the promise callback; this does not log B immediately."
+        "explanation": "Register the promise callback. This does not log B immediately."
       },
       {
         "title": "Log C",
@@ -283,7 +283,7 @@
   },
   "reducers": {
     "title": "Actions and previous state produce next state",
-    "summary": "The reducer is pure: event handlers create inputs and the reducer returns immutable next rows. Effects remain outside it.",
+    "summary": "The reducer is pure. Event handlers create the inputs, and the reducer returns new immutable rows. Effects stay outside it.",
     "nodes": [
       {
         "id": "n0",
@@ -303,7 +303,7 @@
       {
         "id": "n3",
         "label": "Reducer",
-        "description": "toggle maps to a changed object; remove filters the ID."
+        "description": "toggle maps to a changed object, and remove filters out the ID."
       },
       {
         "id": "n4",
@@ -378,7 +378,7 @@
       {
         "id": "n0",
         "label": "Type-check",
-        "description": "Check static contracts; external values still need runtime validation."
+        "description": "Check static contracts. External values still need runtime validation."
       },
       {
         "id": "n1",
