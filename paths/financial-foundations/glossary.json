@@ -116,6 +116,10 @@
       "definition": "A market-participant perspective on selling an asset or transferring a liability at the measurement date."
     },
     {
+      "term": "Extrapolation",
+      "definition": "A value beyond the last observed point of a curve or surface. It comes from model assumptions, not from market evidence."
+    },
+    {
       "term": "Face value / principal",
       "definition": "For a plain bond, the reference amount the issuer promises to repay at maturity, subject to its terms and ability to pay. It can differ from the bond's current market value."
     },
@@ -272,6 +276,10 @@
       "definition": "Importance of an input to the overall measurement; not merely whether the input appears in the model."
     },
     {
+      "term": "Skew / smile",
+      "definition": "How implied volatility changes with strike. Two surfaces can agree at-the-money and still have different skews."
+    },
+    {
       "term": "Stale price",
       "definition": "An observation too old to support the current measurement under the relevant policy and market conditions."
     },
@@ -306,6 +314,10 @@
     {
       "term": "Volatility surface",
       "definition": "Implied volatilities across strikes and maturities, used in option valuation."
+    },
+    {
+      "term": "Wing",
+      "definition": "The strikes far from the money on a volatility surface. They usually have fewer quotes than at-the-money."
     }
   ],
   "plainTerms": [
