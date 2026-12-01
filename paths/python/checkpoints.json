@@ -1,10 +1,10 @@
 {
   "lessons": {
     "run-a-program": [
-      {"question": "What does print(\"Hello\") show in the terminal?", "options": ["Hello", "\"Hello\"", "print(\"Hello\")"], "correct": 0, "explanation": "The quotation marks delimit the string in the source; they are not part of the output."}
+      {"question": "What does print(\"Hello\") show in the terminal?", "options": ["Hello", "\"Hello\"", "print(\"Hello\")"], "correct": 0, "explanation": "The quotation marks mark the string in the source. They are not part of the output."}
     ],
     "values-and-names": [
-      {"question": "What do 7 // 2 and 7 % 2 produce?", "options": ["3.5 and 1", "3 and 1", "3 and 0.5"], "correct": 1, "explanation": "// is floor division, giving 3; % gives the remainder, 1."}
+      {"question": "What do 7 // 2 and 7 % 2 produce?", "options": ["3.5 and 1", "3 and 1", "3 and 0.5"], "correct": 1, "explanation": "// is floor division and gives 3. % gives the remainder, 1."}
     ],
     "text-and-input": [
       {"question": "name = \"  Ada \" is followed by a line containing only name.strip(). What is len(name) afterwards?", "options": ["3", "4", "6"], "correct": 2, "explanation": "Strings do not change in place. strip returns a new string, and this code never assigns it, so name still has 6 characters."}
@@ -25,7 +25,7 @@
       {"question": "In def f(a, *, b): ..., how must b be supplied?", "options": ["As the second positional argument", "By name, as b=...", "It cannot be supplied"], "correct": 1, "explanation": "Parameters after a bare * are keyword-only. f(1, 2) raises TypeError; f(1, b=2) works."}
     ],
     "errors": [
-      {"question": "Why avoid a bare except: around a calculation?", "options": ["It can hide programming errors and interrupt signals", "Python refuses to run a bare except", "It makes every call noticeably slower"], "correct": 0, "explanation": "A bare except catches everything, including mistakes you need to see and KeyboardInterrupt. Catch the narrow exception you know how to handle."}
+      {"question": "Why avoid a bare except around a calculation?", "options": ["It can hide programming errors and interrupt signals", "Python refuses to run a bare except", "It makes every call noticeably slower"], "correct": 0, "explanation": "A bare except catches everything, including mistakes you need to see and KeyboardInterrupt. Catch the narrow exception you know how to handle."}
     ],
     "files-and-json": [
       {"question": "What does json.loads(json.dumps({1: \"a\"})) return?", "options": ["{1: 'a'}", "{'1': 'a'}", "[1, 'a']"], "correct": 1, "explanation": "JSON object keys are always strings, so the integer key 1 comes back as the string '1'."}
@@ -34,7 +34,7 @@
       {"question": "What does if __name__ == \"__main__\": stop from happening?", "options": ["Other modules importing the file", "Errors inside the module's functions", "Script entry code running when the file is imported"], "correct": 2, "explanation": "The guarded block runs only when the file is executed directly, so importing its functions does not also run the program."}
     ],
     "testing-and-api-boundaries": [
-      {"question": "A test calls the parser and prints the result. What is it missing?", "options": ["An assertion that checks the expected value", "A live request to the real service", "A longer network timeout"], "correct": 0, "explanation": "Printing does not check anything; the test passes whatever the parser returns. An assertion states the expected behavior."}
+      {"question": "A test calls the parser and prints the result. What is it missing?", "options": ["An assertion that checks the expected value", "A live request to the real service", "A longer network timeout"], "correct": 0, "explanation": "Printing does not check anything, so the test passes whatever the parser returns. An assertion states the expected behaviour."}
     ],
     "study-log-capstone": [
       {"question": "For the first version of the study log, which data structure is enough?", "options": ["A class hierarchy for each record type", "A list of dictionaries", "A database server"], "correct": 1, "explanation": "A list of dictionaries holds topic and minutes records. A class is optional, and a database is beyond this one-process version."}
@@ -46,22 +46,22 @@
       {"question": "class Status(Enum): DONE = \"done\". What is Status.DONE == \"done\"?", "options": ["True", "False", "It raises TypeError"], "correct": 1, "explanation": "A plain Enum member is not equal to its value. Compare Status.DONE.value, convert input with Status(\"done\"), or use StrEnum."}
     ],
     "typing-and-protocols": [
-      {"question": "A class has every method a Protocol requires but does not inherit from it. Does a static checker accept it where the Protocol is expected?", "options": ["No; it must subclass the Protocol", "Yes; protocols are matched by structure", "Only when the Protocol is runtime_checkable"], "correct": 1, "explanation": "Protocols describe required operations, so any object that provides them fits. runtime_checkable only affects isinstance checks."}
+      {"question": "A class has every method a Protocol requires but does not inherit from it. Does a static checker accept it where the Protocol is expected?", "options": ["No. It must subclass the Protocol", "Yes. Protocols are matched by structure", "Only when the Protocol is runtime_checkable"], "correct": 1, "explanation": "Protocols describe required operations, so any object that provides them fits. runtime_checkable only affects isinstance checks."}
     ],
     "iterators-and-generators": [
       {"question": "When does the body of a generator function start running?", "options": ["When the function is called", "When the module is imported", "When iteration asks for the first value"], "correct": 2, "explanation": "Calling a generator function only creates the generator object. Its body runs when next() or a for loop asks for a value, so its errors and effects can be delayed."}
     ],
     "closures-and-decorators": [
-      {"question": "funcs = [lambda: i for i in range(3)]. What does [f() for f in funcs] give?", "options": ["[0, 1, 2]", "[2, 2, 2]", "[3, 3, 3]"], "correct": 1, "explanation": "Each lambda looks up i when it is called, after the loop has finished with i = 2. Bind the value with lambda i=i: i to keep 0, 1, 2."}
+      {"question": "funcs = [lambda: i for i in range(3)]. What does [f() for f in funcs] give?", "options": ["[0, 1, 2]", "[2, 2, 2]", "[3, 3, 3]"], "correct": 1, "explanation": "Each lambda looks up i when it is called, after the loop has finished with i = 2. Bind the value with lambda i=i: i to keep 0, 1 and 2."}
     ],
     "context-managers": [
-      {"question": "How many times should a @contextmanager function yield?", "options": ["Exactly once", "Once per exception it handles", "Twice: once for setup and once for cleanup"], "correct": 0, "explanation": "Code before the single yield acquires the resource; code after it, in finally, cleans up."}
+      {"question": "How many times should a @contextmanager function yield?", "options": ["Exactly once", "Once per exception it handles", "Twice, once for setup and once for cleanup"], "correct": 0, "explanation": "Code before the single yield acquires the resource. Code after it, in finally, cleans up."}
     ],
     "standard-library": [
-      {"question": "What does re.fullmatch(r\"\\d+\", \"45m\") return?", "options": ["A match for 45", "None", "The string \"45\""], "correct": 1, "explanation": "fullmatch must consume the whole string. The trailing m is not a digit, so there is no match; re.search would find 45."}
+      {"question": "What does re.fullmatch(r\"\\d+\", \"45m\") return?", "options": ["A match for 45", "None", "The string \"45\""], "correct": 1, "explanation": "fullmatch must use up the whole string. The trailing m is not a digit, so there is no match. re.search would find 45."}
     ],
     "packaging-and-cli": [
-      {"question": "argparse reads --minutes with type=int. Which value is accepted by argparse but still needs a domain check?", "options": ["12", "-5", "abc"], "correct": 1, "explanation": "int(\"-5\") succeeds, so argparse accepts it; the rule that minutes are nonnegative is yours to check. argparse already rejects abc."}
+      {"question": "argparse reads --minutes with type=int. Which value is accepted by argparse but still needs a domain check?", "options": ["12", "-5", "abc"], "correct": 1, "explanation": "int(\"-5\") succeeds, so argparse accepts it. You must check the rule that minutes are nonnegative. argparse already rejects abc."}
     ],
     "logging-and-test-design": [
       {"question": "Where should unittest.mock.patch replace a dependency?", "options": ["Where the code under test looks it up", "In the module that originally defined it, always", "Globally, for every test module"], "correct": 0, "explanation": "patch replaces a name in one namespace. If the consumer imported the function into its own module, patch it there, and only for the test that needs the failure."}
@@ -79,7 +79,7 @@
       {"question": "Why close the temporary file before calling os.replace?", "options": ["Windows can refuse to replace using a file that is still open", "Closing the file deletes it", "os.replace accepts only closed file objects"], "correct": 0, "explanation": "On Windows an open file can block the replacement, and closing also ensures buffered data has been written. os.replace takes paths, not file objects."}
     ],
     "robust-import-capstone": [
-      {"question": "One record in a batch of 100 repeats an earlier id. What does the importer publish?", "options": ["The 99 valid records", "Nothing; the batch is rejected", "All 100 records with a warning"], "correct": 1, "explanation": "The batch must pass every record and batch invariant before one commit, so partial success never looks like a complete import."}
+      {"question": "One record in a batch of 100 repeats an earlier id. What does the importer publish?", "options": ["The 99 valid records", "Nothing. The batch is rejected", "All 100 records with a warning"], "correct": 1, "explanation": "The batch must pass every record and batch invariant before one commit, so partial success never looks like a complete import."}
     ]
   },
   "stages": {
@@ -95,7 +95,7 @@
     ],
     "advanced": [
       {"question": "A coroutine calls time.sleep(2). What happens to the other tasks on the event loop?", "options": ["They keep running on other threads", "They wait, because the event loop is blocked", "asyncio cancels the sleeping coroutine"], "correct": 1, "explanation": "Blocking code inside a coroutine stops the event loop. Use await asyncio.sleep, or run blocking work elsewhere."},
-      {"question": "A new aggregation is twice as fast but returns a different result for empty input. What is it?", "options": ["Not an optimization until the results match", "An optimization with a known edge case", "Acceptable, because the speedup was measured"], "correct": 0, "explanation": "Compare behavior on representative and edge inputs before timing; a fast wrong answer is not an improvement."},
+      {"question": "A new aggregation is twice as fast but returns a different result for empty input. What is it?", "options": ["Not an optimization until the results match", "An optimization with a known edge case", "Acceptable, because the speedup was measured"], "correct": 0, "explanation": "Compare behaviour on representative and edge inputs before timing. A fast wrong answer is not an improvement."},
       {"question": "The importer rejects a batch. What should happen to the previous report file?", "options": ["It is replaced with an empty report", "It stays unchanged", "It is deleted so stale data cannot be read"], "correct": 1, "explanation": "Validation happens before the write path, and replacement is atomic, so a rejected batch leaves the earlier output intact."}
     ]
   }

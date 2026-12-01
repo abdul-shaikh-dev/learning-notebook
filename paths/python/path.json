@@ -4,9 +4,9 @@
   "category": "Programming",
   "status": "ready",
   "description": "Learn Python through 27 lessons and three projects. Write scripts, model validated records, build a CLI, manage resources, and test concurrent imports and file replacement.",
-  "level": "Foundations → intermediate → selected advanced topics",
+  "level": "Foundations, then intermediate topics, then selected advanced topics",
   "prerequisites": [
-    "Comfort creating files and opening a terminal; no programming experience required.",
+    "You are comfortable creating files and opening a terminal. No programming experience is required.",
     "A computer with a current supported Python 3 interpreter."
   ],
   "outcomes": [
@@ -16,26 +16,26 @@
     "Organize modules and understand project environments.",
     "Write small deterministic tests and distinguish API I/O from data processing.",
     "Build and extend a local study log with explicit limitations.",
-    "Model invariants with dataclasses; distinguish static contracts from runtime validation.",
+    "Model invariants with dataclasses. Separate static contracts from runtime validation.",
     "Build a reusable CLI with cleanup, logging and meaningful failure tests.",
     "Explain threads, async task lifetimes and measurement-based optimization.",
     "Bound external data and preserve prior output on batch or replacement failure."
   ],
   "setup": [
-    "Install a supported Python 3 release from python.org if needed; this path uses only the standard library.",
-    "Confirm python --version (Windows may use py; macOS/Linux may use python3).",
+    "Install a supported Python 3 release from python.org if you need one. This path uses only the standard library.",
+    "Run python --version to confirm. Windows may use py, and macOS or Linux may use python3.",
     "Create an empty practice folder. Save each example as a .py file and run it from that folder.",
-    "Examples show expected output as comments; the exercise starter and solution are separate snippets. Predict the result, attempt the exercise, then compare the solution.",
-    "In lesson 11 create an optional project virtual environment; no third-party packages or live API credentials are required.",
+    "Examples show the expected output as comments. The exercise starter and solution are separate snippets. Predict the result, try the exercise, then compare with the solution.",
+    "Lesson 11 shows how to create an optional project virtual environment. No third-party packages or live API credentials are needed.",
     "Intermediate and advanced practice require Python 3.14+. Download the three project scripts and test_projects.py into one folder, then run python -m unittest -v test_projects.py there. No external packages are required."
   ],
   "nextSteps": [
-    "Rebuild each stage project from its brief before comparing the reference; explain its failure tests.",
-    "Run a separate static type checker and improve contracts; executing annotations does not certify checker coverage.",
+    "Rebuild each stage project from its brief before you compare it with the reference. Explain its failure tests.",
+    "Run a separate static type checker and improve the contracts. Running annotations does not prove what the checker covers.",
     "Package the intermediate tool with pyproject.toml, a build backend and an installed-artifact test in a clean environment.",
     "Use transactional storage when multiple writers or durable service guarantees are required.",
     "Study production API authentication, deadlines, retries, deployment and observability on a real project.",
-    "Explore process pools and advanced asyncio cancellation on measured workloads; this path introduces these topics through advanced practice."
+    "Explore process pools and advanced asyncio cancellation on measured workloads. This path introduces these topics through advanced practice."
   ],
   "sources": [
     {
@@ -112,14 +112,14 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Python reads your source code and performs its instructions. A script is a plain text file ending in .py. The interpreter is the program that runs it; a terminal is where you ask the interpreter to run a file.",
-            "Save the example as `hello.py` in a folder you can find. Open a terminal in that folder and run `python hello.py`. On Windows, `py hello.py` may work instead; on macOS or Linux the command is often `python3 hello.py`. Use the same interpreter command throughout this path."
+            "Python reads your source code and carries out its instructions. A script is a plain text file ending in .py. The interpreter is the program that runs it. A terminal is where you ask the interpreter to run a file.",
+            "Save the example as `hello.py` in a folder you can find. Open a terminal in that folder and run `python hello.py`. On Windows, `py hello.py` may work instead. On macOS or Linux the command is often `python3 hello.py`. Use the same interpreter command throughout this path."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "`print` sends a value to the terminal. Quotation marks delimit text, called a string; they do not appear in the output. Python runs these lines from top to bottom."
+            "`print` sends a value to the terminal. Quotation marks mark the start and end of text, called a string. They do not appear in the output. Python runs these lines from top to bottom."
           ],
           "example": "print(\"Hello, Python!\")\nprint(\"One small step\")\n\n# Expected output:\n# Hello, Python!\n# One small step"
         },
@@ -137,7 +137,7 @@
         "checks": [
           "Running the script finishes without an error.",
           "There are two lines: Asha, then Build a useful script.",
-          "Change both strings and run the file again; the output changes."
+          "Change both strings and run the file again. The output changes."
         ]
       },
       "quiz": {
@@ -157,19 +157,19 @@
           "url": "https://docs.python.org/3/tutorial/interpreter.html",
           "section": "Using the Python interpreter",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
     {
       "id": "values-and-names",
       "title": "2. Values, variables, and numbers",
-      "takeaway": "Variables name values; arithmetic produces new values.",
+      "takeaway": "Variables name values. Arithmetic produces new values.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "An assignment such as count = 3 binds a name to a value. Reading count later retrieves that value. Reassigning count changes what the name refers to; = is assignment, while == compares values.",
+            "An assignment such as count = 3 binds a name to a value. Reading count later gets that value back. Reassigning count changes what the name refers to. = is assignment, and == compares values.",
             "Integers represent whole numbers, floats represent approximate fractional numbers, strings represent text, and booleans are `True` or `False`. Choose names that describe the value, such as `minutes_per_day`, and use `type(value)` when you need to inspect a type."
           ]
         },
@@ -183,7 +183,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Decimal floats can have tiny representation errors: `0.1 + 0.2` need not equal `0.3` exactly. Avoid exact equality for measured fractional values; for money use integer smallest units or learn `decimal.Decimal`. A name is case sensitive: `Minutes` and `minutes` are different names."
+            "Decimal floats can have tiny representation errors, so `0.1 + 0.2` need not equal `0.3` exactly. Avoid exact equality for measured fractional values. For money, use whole numbers of the smallest unit or learn `decimal.Decimal`. Names are case sensitive, so `Minutes` and `minutes` are different names."
           ]
         }
       ],
@@ -205,7 +205,7 @@
           "True, because = compares the two values"
         ],
         "correct": 1,
-        "explanation": "The expression reads the previous value 4, adds 1 and binds total to 5; = assigns rather than compares."
+        "explanation": "The expression reads the previous value 4, adds 1 and binds total to 5. = assigns. It does not compare."
       },
       "stage": "foundation",
       "references": [
@@ -214,7 +214,7 @@
           "url": "https://docs.python.org/3/tutorial/introduction.html",
           "section": "Numbers and strings",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -227,7 +227,7 @@
           "title": "Concept",
           "paragraphs": [
             "Strings are sequences of Unicode code points. Indexing starts at zero: `name[0]` is the first character. A slice such as `name[:3]` selects a portion. `len(name)` counts code points, which may differ from the number of visible characters. Methods such as `strip` and `lower` return transformed strings.",
-            "`input` displays an optional prompt and returns a string, even when a user types digits. `int` converts suitable text to an integer; `float` converts suitable text to a floating-point number. This lesson uses fixed input text so the example runs without waiting for a person."
+            "`input` displays an optional prompt and returns a string, even when the user types digits. `int` converts suitable text to an integer. `float` converts suitable text to a floating-point number. This lesson uses fixed input text, so the example runs without waiting for a person."
           ]
         },
         {
@@ -240,7 +240,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Strings do not change in place: `name.strip()` returns a value you must use or assign. `int(\"twenty\")` raises `ValueError`; we handle this in lesson 9. Never use `eval` to interpret user input. Indexing an empty string fails, so inspect length before reading its first character."
+            "Strings do not change in place. `name.strip()` returns a value that you must use or assign. `int(\"twenty\")` raises `ValueError`, and lesson 9 shows how to handle it. Never use `eval` to interpret user input. Indexing an empty string fails, so check the length before you read the first character."
           ]
         }
       ],
@@ -271,7 +271,7 @@
           "url": "https://docs.python.org/3/tutorial/introduction.html",
           "section": "Strings",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -284,7 +284,7 @@
           "title": "Concept",
           "paragraphs": [
             "A comparison returns a boolean: score >= 50 asks whether the score meets a threshold. An `if` block runs only when its condition is true. `elif` tests another condition, and `else` handles the remaining cases.",
-            "Indentation defines the body of a block. Use four spaces consistently. Combine conditions with and, or, and not; use parentheses when the intended grouping is not obvious."
+            "Indentation marks the body of a block. Use four spaces every time. Combine conditions with and, or, and not. Use parentheses when the grouping you mean is not obvious."
           ]
         },
         {
@@ -297,17 +297,17 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Use == to compare, not =. Separate conditions such as score >= 50 and score < 80 must each express a comparison; Python also supports 50 <= score < 80. Put boundary values in your checks because > and >= differ at exactly the threshold."
+            "Use == to compare, not =. Separate conditions such as score >= 50 and score < 80 must each be a full comparison. Python also supports 50 <= score < 80. Put boundary values in your checks, because > and >= differ exactly at the threshold."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Classify a temperature: below 10 is cold, from 10 through 29 is mild, and 30 or above is hot. Start with 30.",
+        "prompt": "Classify a temperature. Below 10 is cold, 10 through 29 is mild, and 30 or above is hot. Start with 30.",
         "starter": "temperature = 30\n# Select a label",
         "solution": "temperature = 30\nif temperature < 10:\n    label = \"cold\"\nelif temperature < 30:\n    label = \"mild\"\nelse:\n    label = \"hot\"\nprint(label)",
         "checks": [
           "30 prints hot.",
-          "10 prints mild; 9 prints cold.",
+          "10 prints mild, and 9 prints cold.",
           "29 prints mild, covering both boundaries."
         ]
       },
@@ -328,7 +328,7 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html",
           "section": "if statements",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -340,8 +340,8 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A list stores an ordered sequence and can be changed with append or item assignment. A tuple is an ordered sequence whose item references cannot be reassigned. A dictionary maps unique keys to values; use meaningful keys for records such as a task title and status.",
-            "A set stores unique values and is useful for membership checks and removing duplicates. Set iteration order is not a display contract, so sort a set before producing predictable output. Dictionary indexing raises `KeyError` for a missing key; get supplies an optional fallback."
+            "A list stores an ordered sequence, and you can change it with append or item assignment. A tuple is an ordered sequence whose item references cannot be reassigned. A dictionary maps unique keys to values. Use meaningful keys for records, such as a task title and status.",
+            "A set stores unique values. It is useful for membership checks and for removing duplicates. Set iteration order is not guaranteed for display, so sort a set before you produce predictable output. Dictionary indexing raises `KeyError` for a missing key, and get supplies an optional fallback."
           ]
         },
         {
@@ -354,7 +354,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Assigning `second = first` shares the same list; editing either name edits that list. Use `first.copy()` for a shallow copy, remembering that nested objects remain shared. `{}` makes an empty dictionary; `set()` makes an empty set. List indices start at zero."
+            "Assigning `second = first` shares the same list, so editing either name edits that list. Use `first.copy()` for a shallow copy, and remember that nested objects are still shared. `{}` makes an empty dictionary, and `set()` makes an empty set. List indices start at zero."
           ]
         }
       ],
@@ -385,7 +385,7 @@
           "url": "https://docs.python.org/3/tutorial/datastructures.html",
           "section": "Lists, sets and dictionaries",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -397,8 +397,8 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A `for` loop iterates over items in a sequence or other iterable. `range(3)` produces 0, 1, and 2; its stop is excluded. An accumulator starts at a neutral value such as 0 and is updated during each iteration.",
-            "A while loop repeats while a condition remains true. It is useful when the number of repetitions is unknown. To terminate normally, the loop must eventually make the condition false or reach break; return or an exception can also leave the loop. break exits a loop and continue skips the remainder of the current iteration."
+            "A `for` loop goes through the items in a sequence or other iterable. `range(3)` produces 0, 1 and 2, and its stop value is excluded. An accumulator starts at a neutral value such as 0, and each iteration updates it.",
+            "A while loop repeats while a condition stays true. It is useful when you do not know the number of repetitions. To end normally, the loop must at some point make the condition false or reach break. return or an exception can also leave the loop. break exits a loop, and continue skips the rest of the current iteration."
           ]
         },
         {
@@ -411,14 +411,14 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Resetting total inside the loop discards earlier work. Avoid removing list items while iterating over that same list; build a new filtered list. Watch for infinite while loops whose counters never change."
+            "Resetting total inside the loop throws away earlier work. Do not remove list items while you loop over that same list. Build a new filtered list instead. Watch for infinite while loops whose counters never change."
           ]
         },
         {
           "title": "Work through a grouping operation",
           "paragraphs": [
-            "Suppose the input topics are Python 20, SQL 30 and Python 10. A list preserves individual sessions; a dictionary answers the different question of total time per topic. Start with an empty dictionary, add 20 under Python, add 30 under SQL, then update Python to 30. Choosing a structure follows the question you need to answer.",
-            "Each item is a two-value tuple. The loop assigns its first value to `topic` and its second to `minutes`. `totals.get(topic, 0)` starts a missing topic at zero; adding minutes updates that topic without erasing earlier sessions. Two sessions with the same topic and duration may both be valid, so do not remove them with a set."
+            "Suppose the input topics are Python 20, SQL 30 and Python 10. A list keeps each session. A dictionary answers a different question, the total time per topic. Start with an empty dictionary, add 20 under Python, add 30 under SQL, then update Python to 30. The question you need to answer decides the structure.",
+            "Each item is a tuple of two values. The loop assigns its first value to `topic` and its second to `minutes`. `totals.get(topic, 0)` starts a missing topic at zero. Adding minutes updates that topic without erasing earlier sessions. Two sessions with the same topic and duration can both be valid, so do not remove them with a set."
           ],
           "example": "totals = {}\nfor topic, minutes in [(\"Python\", 20), (\"SQL\", 30), (\"Python\", 10)]:\n    totals[topic] = totals.get(topic, 0) + minutes\nprint(totals)\n\n# Expected output:\n# {'Python': 30, 'SQL': 30}"
         },
@@ -457,7 +457,7 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html",
           "section": "for and range",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -469,7 +469,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "`def` defines a function with parameters: names for its inputs. Calling the function supplies arguments. return sends a result to the caller and ends that call. A function that reaches the end without `return` produces `None`.",
+            "`def` defines a function with parameters, which are names for its inputs. Calling the function supplies arguments. return sends a result to the caller and ends that call. A function that reaches the end without `return` produces `None`.",
             "Variables created inside a function are usually local to that call. Prefer passing data in and returning data out instead of changing global variables. This makes the function easier to reuse and test. A short docstring can explain its contract."
           ]
         },
@@ -483,7 +483,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Printing a number does not return it. Avoid mutable defaults such as items=[] because the same list can be reused across calls; use `None` and create a list inside the function. Name parameters consistently and distinguish a function definition from a function call."
+            "Printing a number does not return it. Avoid mutable defaults such as items=[], because the same list can be reused across calls. Use `None`, and create a list inside the function. Name parameters consistently. Keep a function definition and a function call apart in your mind."
           ]
         },
         {
@@ -496,9 +496,9 @@
         {
           "title": "Move from an example to a checked function",
           "paragraphs": [
-            "The Python Problem Solving path starts with these same building blocks. Its test runner calls your function with supplied arguments and compares the returned value. You do not need `input()` or `print()` inside the function. A starter that raises `NotImplementedError` is deliberately unfinished; replace that line with your calculation.",
+            "The Python Problem Solving path starts with these same building blocks. Its test runner calls your function with supplied arguments and compares the returned value. You do not need `input()` or `print()` inside the function. A starter that raises `NotImplementedError` is unfinished on purpose. Replace that line with your calculation.",
             "In a signature such as `total(values: list[int]) -> int`, `list[int]` describes the expected input and `-> int` describes the return type. These annotations do not validate values at runtime. The problem constraints tell you which inputs the tests supply.",
-            "An assert checks a claim while you develop: it does nothing if the comparison is true and raises `AssertionError` if false. Try changing an expected value below to see a failure, then restore it. These checks are for development, not validation of untrusted input."
+            "An assert checks a claim while you develop. It does nothing if the comparison is true, and it raises `AssertionError` if it is false. Change an expected value below to see a failure, then put it back. These checks are for development. They do not validate untrusted input."
           ],
           "example": "def doubled(value: int) -> int:\n    return value * 2\n\nassert doubled(3) == 6\nassert doubled(0) == 0\nassert doubled(-2) == -4\n# All three checks pass without output."
         }
@@ -530,7 +530,7 @@
           "url": "https://docs.python.org/3/tutorial/controlflow.html",
           "section": "Defining functions",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -538,35 +538,35 @@
       "id": "pythonic-idioms",
       "stage": "foundation",
       "title": "8. Slicing, comprehensions and flexible arguments",
-      "takeaway": "Slices, unpacking and comprehensions build new values in one readable step; argument markers decide how a caller must pass values.",
+      "takeaway": "Slices, unpacking and comprehensions build new values in one readable step. Argument markers decide how a caller must pass values.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "A slice `values[start:stop:step]` builds a new sequence from `start` up to, but not including, `stop`. Missing bounds mean the beginning or the end, negative positions count from the end, and a step of 2 takes every second item. Slicing never raises for out-of-range bounds; it simply returns fewer items.",
+            "A slice `values[start:stop:step]` builds a new sequence from `start` up to, but not including, `stop`. A missing bound means the beginning or the end. Negative positions count from the end, and a step of 2 takes every second item. Slicing never raises for out-of-range bounds. It returns fewer items.",
             "Unpacking assigns several names at once: `first, last = pair`. A starred name collects the rest into a list, so `head, *tail = values` works for any length of at least one. Swapping is `a, b = b, a`.",
-            "A comprehension builds a list, set or dictionary from a loop and an optional condition: `[m for m in minutes if m >= 30]`. Write it when the result is the point; write an ordinary loop when the body has side effects or needs several statements. A generator expression such as `sum(m for m in minutes)` produces values one at a time without building a list."
+            "A comprehension builds a list, set or dictionary from a loop and an optional condition, for example `[m for m in minutes if m >= 30]`. Use one when the result is the point. Use an ordinary loop when the body has side effects or needs several statements. A generator expression such as `sum(m for m in minutes)` produces values one at a time without building a list."
           ],
           "example": "minutes = [25, 40, 15, 50, 30]\nprint(minutes[1:3])\nprint(minutes[-2:])\nprint(minutes[::2])\nfirst, *middle, last = minutes\nprint(first, middle, last)\nlong_sessions = [m for m in minutes if m >= 30]\nprint(long_sessions)\nlabels = {m: \"long\" if m >= 30 else \"short\" for m in minutes[:3]}\nprint(labels)\nprint(sum(m for m in minutes if m < 30))\n\n# Expected output:\n# [40, 15]\n# [50, 30]\n# [25, 15, 30]\n# 25 [40, 15, 50] 30\n# [40, 50, 30]\n# {25: 'short', 40: 'long', 15: 'short'}\n# 40"
         },
         {
           "title": "Flexible arguments",
           "paragraphs": [
-            "`*args` collects extra positional arguments into a tuple and `**kwargs` collects extra named arguments into a dictionary. The names are conventions; the stars do the work.",
-            "Every parameter after `*` or `*args` is keyword-only: callers must write its name. Use this for options such as `unit=\"hours\"` so a later positional value cannot be mistaken for one. At the call site, `*items` spreads a sequence into positional arguments and `**options` spreads a dictionary into named ones."
+            "`*args` collects extra positional arguments into a tuple. `**kwargs` collects extra named arguments into a dictionary. The names are conventions. The stars do the work.",
+            "Every parameter after `*` or `*args` is keyword-only, so callers must write its name. Use this for options such as `unit=\"hours\"`, so that a later positional value cannot be taken for one. At the call site, `*items` spreads a sequence into positional arguments, and `**options` spreads a dictionary into named ones."
           ],
           "example": "def total(*minutes):\n    return sum(minutes)\n\ndef describe(topic, *, unit=\"min\", **tags):\n    extra = \", \".join(f\"{key}={value}\" for key, value in sorted(tags.items()))\n    return f\"{topic} ({unit}) {extra}\".rstrip()\n\nprint(total(25, 15, 10))\nweek = [30, 45]\nprint(total(*week))\nprint(describe(\"SQL\", room=\"B\", mode=\"review\"))\nsettings = {\"unit\": \"hours\", \"mode\": \"exam\"}\nprint(describe(\"Python\", **settings))\ntry:\n    describe(\"Git\", \"hours\")\nexcept TypeError:\n    print(\"unit must be passed by name\")\n\n# Expected output:\n# 50\n# 75\n# SQL (min) mode=review, room=B\n# Python (hours) mode=exam\n# unit must be passed by name"
         },
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "A slice copy is shallow: `rows[:]` is a new list, but the dictionaries inside it are the same objects. Nested comprehensions with two `for` clauses read left to right like nested loops; if you have to pause to decode one, use a loop.",
-            "Do not use a comprehension only for its side effects, such as `[print(x) for x in rows]`; it builds a throwaway list of `None`. A starred target cannot be empty-proofed: `first, *rest = []` still raises `ValueError` because `first` has nothing to bind."
+            "A slice copy is shallow. `rows[:]` is a new list, but the dictionaries inside it are the same objects. A nested comprehension with two `for` clauses reads left to right, like nested loops. If you have to stop and decode one, use a loop.",
+            "Do not use a comprehension only for its side effects, such as `[print(x) for x in rows]`. It builds a throwaway list of `None`. A starred target does not protect against an empty input. `first, *rest = []` still raises `ValueError`, because `first` has nothing to bind."
           ]
         }
       ],
       "exercise": {
-        "prompt": "sessions = [(\"Python\", 25), (\"SQL\", 40), (\"Python\", 35), (\"Git\", 10), (\"SQL\", 20)]. Use a comprehension to list the topics of sessions lasting at least 30 minutes, a slice to take the last three sessions, and write summary(*minutes, unit=\"min\") returning text such as \"65 min\". Print the topics, the recent sessions and the summary of the recent minutes.",
+        "prompt": "sessions = [(\"Python\", 25), (\"SQL\", 40), (\"Python\", 35), (\"Git\", 10), (\"SQL\", 20)]. Use a comprehension to list the topics of sessions that last at least 30 minutes. Use a slice to take the last three sessions. Write summary(*minutes, unit=\"min\"), which returns text such as \"65 min\". Print the topics, the recent sessions and the summary of the recent minutes.",
         "starter": "sessions = [(\"Python\", 25), (\"SQL\", 40), (\"Python\", 35), (\"Git\", 10), (\"SQL\", 20)]\n# TODO: long_topics with a comprehension\n# TODO: recent with a slice\ndef summary(*minutes, unit=\"min\"):\n    raise NotImplementedError\n# Print three results",
         "solution": "sessions = [(\"Python\", 25), (\"SQL\", 40), (\"Python\", 35), (\"Git\", 10), (\"SQL\", 20)]\nlong_topics = [topic for topic, minutes in sessions if minutes >= 30]\nrecent = sessions[-3:]\n\ndef summary(*minutes, unit=\"min\"):\n    return f\"{sum(minutes)} {unit}\"\n\nprint(long_topics)\nprint(recent)\nprint(summary(*[minutes for _, minutes in recent]))",
         "checks": [
@@ -591,14 +591,14 @@
           "url": "https://docs.python.org/3/tutorial/datastructures.html",
           "section": "Sequence slicing and comprehensions",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/tutorial/controlflow.html#special-parameters",
           "section": "Special parameters and argument unpacking",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -611,7 +611,7 @@
           "title": "Concept",
           "paragraphs": [
             "A syntax error means Python could not parse the program. An exception occurs while a valid program runs, such as converting \"abc\" to an integer. Read the exception type and message, then find the relevant line in the traceback.",
-            "try contains an operation that may fail; except names the failure you know how to handle. raise reports a violated rule. Validation establishes a function contract before the rest of the program uses the data."
+            "try holds an operation that may fail. except names the failure you know how to handle. raise reports a broken rule. Validation sets up a function's contract before the rest of the program uses the data."
           ]
         },
         {
@@ -624,7 +624,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "A bare except can hide programming errors and interrupt signals. Catch a narrow type near the operation you understand. Do not return a fake success value after a failure; the caller should be able to distinguish valid zero minutes from invalid input."
+            "A bare except can hide programming errors and interrupt signals. Catch a narrow type near the operation you understand. Do not return a fake success value after a failure. The caller should be able to tell a valid zero minutes from invalid input."
           ]
         },
         {
@@ -642,7 +642,7 @@
         "checks": [
           "Output is 3 then count must be positive.",
           "\"abc\" also raises ValueError from int.",
-          "\"1\" is accepted; do not reject the lower valid boundary."
+          "\"1\" is accepted. Do not reject the lowest valid value."
         ]
       },
       "quiz": {
@@ -650,7 +650,7 @@
         "options": [
           "TypeError because strings cannot be passed to int",
           "ValueError because this string is not an integer representation",
-          "No exception; int rounds the text to 4"
+          "No exception, because int rounds the text to 4"
         ],
         "correct": 1,
         "explanation": "int accepts an integer string, but \"3.5\" is not one. int(float(\"3.5\")) would explicitly truncate to 3."
@@ -662,7 +662,7 @@
           "url": "https://docs.python.org/3/tutorial/errors.html",
           "section": "Exceptions and handling",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -674,15 +674,15 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A file stores data after the process ends. `pathlib.Path` describes a filesystem path. `read_text` and `write_text` work with text; specify `encoding=\"utf-8\"` so behavior is consistent across machines. A relative path is resolved from the current working directory.",
-            "JSON represents objects, arrays, strings, numbers, booleans, and null. `json.dumps` converts supported Python values to JSON text; `json.loads` reads JSON text into Python values. Saving and loading are separate operations, and loaded data still needs validation."
+            "A file keeps data after the process ends. `pathlib.Path` describes a filesystem path. `read_text` and `write_text` work with text. Set `encoding=\"utf-8\"` so behaviour is the same on every machine. Python resolves a relative path from the current working directory.",
+            "JSON represents objects, arrays, strings, numbers, booleans and null. `json.dumps` converts supported Python values to JSON text. `json.loads` reads JSON text into Python values. Saving and loading are separate operations, and loaded data still needs validation."
           ]
         },
         {
           "title": "Read the setup lines first",
           "paragraphs": [
-            "`import json` makes the standard-library module available under the name `json`. `from pathlib import Path` imports one named tool, so the example calls `Path` directly. These imports use Python's built-in library; there is nothing to install.",
-            "`with TemporaryDirectory() as folder` creates a temporary folder, gives its name to `folder`, and removes it when the indented block ends. Keep writing and reading inside that block. `Path(folder) / \"tasks.json\"` joins path parts; this slash is a `Path` operation, not numeric division. The later context-managers lesson explains how cleanup works when an operation fails."
+            "`import json` makes the standard-library module available under the name `json`. `from pathlib import Path` imports one named tool, so the example calls `Path` directly. These imports use Python's built-in library, so there is nothing to install.",
+            "`with TemporaryDirectory() as folder` creates a temporary folder, gives its name to `folder`, and removes it when the indented block ends. Keep writing and reading inside that block. `Path(folder) / \"tasks.json\"` joins path parts. This slash is a `Path` operation, not numeric division. The later context managers lesson explains how cleanup works when an operation fails."
           ]
         },
         {
@@ -695,7 +695,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Writing a file replaces its previous contents. Do not use a valuable existing file for experiments. JSON object keys become strings, and JSON does not automatically preserve custom classes or tuples. A missing file raises `FileNotFoundError` and broken JSON raises `json.JSONDecodeError`; these are different recovery cases."
+            "Writing a file replaces its previous contents. Do not experiment on a valuable existing file. JSON object keys become strings, and JSON does not keep custom classes or tuples. A missing file raises `FileNotFoundError`, and broken JSON raises `json.JSONDecodeError`. These are different recovery cases."
           ]
         }
       ],
@@ -717,7 +717,7 @@
           "A compiled Python function"
         ],
         "correct": 0,
-        "explanation": "loads parses JSON text; load is the related function that reads from a file-like object."
+        "explanation": "loads parses JSON text. load is the related function that reads from a file-like object."
       },
       "stage": "foundation",
       "references": [
@@ -726,7 +726,7 @@
           "url": "https://docs.python.org/3/library/json.html",
           "section": "Basic usage and encoders/decoders",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -739,7 +739,7 @@
           "title": "Concept",
           "paragraphs": [
             "A module is a Python file whose definitions can be imported. A package groups modules. Standard library modules ship with Python, while third-party packages require separate installation. Avoid naming your files `json.py`, `unittest.py`, or other library names.",
-            "A virtual environment gives a project its own interpreter context and installed packages. Create one with `python -m venv .venv`. On Windows call `.venv\\Scripts\\python.exe` directly; on macOS/Linux call `.venv/bin/python`. Direct invocation avoids shell activation differences. Use that interpreter with `-m pip` when installing a needed dependency."
+            "A virtual environment gives a project its own interpreter context and installed packages. Create one with `python -m venv .venv`. On Windows, call `.venv\\Scripts\\python.exe` directly. On macOS or Linux, call `.venv/bin/python`. Calling it directly avoids differences in how shells activate it. Use that interpreter with `-m pip` when you install a dependency you need."
           ]
         },
         {
@@ -752,7 +752,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Installing into one interpreter and running another causes confusing missing-module errors. Inspect `sys.executable` to see which interpreter is active. Keep `.venv` out of version control and document dependencies; do not copy an environment between machines. No third-party installation is needed for this path."
+            "Installing into one interpreter and running another causes confusing missing-module errors. Inspect `sys.executable` to see which interpreter is active. Keep `.venv` out of version control and document the dependencies. Do not copy an environment between machines. This path needs no third-party installation."
           ]
         }
       ],
@@ -785,7 +785,7 @@
           "url": "https://docs.python.org/3/tutorial/venv.html",
           "section": "Creating virtual environments",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -797,8 +797,8 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A test states an expected behavior for an input. Start with a normal case, an empty case, and an invalid or boundary case. `unittest.TestCase` supplies assertions and a runner in the standard library; a test failure should identify a behavior worth investigating.",
-            "An HTTP API is a remote service accepting requests and returning responses. A response has a status, headers, and body. JSON is one common body format. Networks can time out, services can reject requests, and returned data can differ from what you expected; HTTP success alone does not prove a usable schema."
+            "A test states the expected behaviour for an input. Start with a normal case, an empty case, and an invalid or boundary case. `unittest.TestCase` supplies assertions and a runner in the standard library. A test failure should point to a behaviour worth investigating.",
+            "An HTTP API is a remote service that accepts requests and returns responses. A response has a status, headers and a body. JSON is one common body format. Networks can time out, services can reject requests, and returned data can differ from what you expected. HTTP success alone does not prove a usable schema."
           ]
         },
         {
@@ -811,7 +811,7 @@
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "A test that only prints a value does not check it. Keep a unit test deterministic: do not depend on a live service staying available. Never place API keys in source or publish them; load credentials from environment variables when a real service needs them. Retrying writes can duplicate actions, so learn the API semantics before retrying."
+            "A test that only prints a value does not check it. Keep a unit test deterministic, and do not depend on a live service staying up. Never put API keys in source code or publish them. Load credentials from environment variables when a real service needs them. Retrying writes can repeat actions, so learn the API's behaviour before you retry."
           ]
         },
         {
@@ -828,10 +828,10 @@
         "solution": "import unittest\n\ndef count_completed(tasks):\n    return sum(1 for task in tasks if task[\"done\"])\n\nclass TaskTests(unittest.TestCase):\n    def test_empty(self):\n        self.assertEqual(count_completed([]), 0)\n    def test_mixed(self):\n        self.assertEqual(count_completed([{\"done\": True}, {\"done\": False}]), 1)\n\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(TaskTests)\nresult = unittest.TestResult()\nsuite.run(result)\nprint(result.testsRun)\nprint(result.wasSuccessful())",
         "checks": [
           "Output is 2 then True.",
-          "Temporarily change the expected mixed result to 2; success becomes False.",
+          "Change the expected mixed result to 2 for a moment. success becomes False.",
           "Restore the correct expectation after proving the test can fail.",
           "Explain which fields a real API response must provide before this function can use it.",
-          "Run python -m unittest -v test_io_failure_bridge.py; deliberately change a boolean to a string and verify the old report remains."
+          "Run python -m unittest -v test_io_failure_bridge.py. Change a boolean to a string on purpose, and check that the old report is still there."
         ]
       },
       "quiz": {
@@ -851,7 +851,7 @@
           "url": "https://docs.python.org/3/library/unittest.html",
           "section": "Test cases and assertions",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -863,28 +863,28 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Build a study log that stores records with a topic and nonnegative whole minutes, and reports total minutes. Plan the data format and functions before writing the terminal interface: validate a record, add it to a list, save/load the list, and summarize it.",
-            "Keep this first version small. A list of dictionaries is enough; a class is optional, not a requirement. A class would bundle state and methods into objects, useful when behavior grows, but dictionaries and functions make the current contract easy to inspect."
+            "Build a study log that stores records with a topic and a whole, nonnegative number of minutes, and reports the total minutes. Plan the data format and functions before you write the terminal interface. The functions validate a record, add it to a list, save and load the list, and summarise it.",
+            "Keep this first version small. A list of dictionaries is enough, and a class is optional. A class would bundle state and methods into objects, which helps when behaviour grows. Dictionaries and functions keep the current contract easy to inspect."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "The example adds two validated records, saves them in a temporary folder, reloads them, and summarizes the result. The practical exercise extends the program with a topic summary. A real CLI could use `argparse` for commands such as `add` and `summary`; learn that module after the core functions work."
+            "The example adds two validated records, saves them in a temporary folder, reloads them and summarises the result. The practical exercise extends the program with a topic summary. A real CLI could use `argparse` for commands such as `add` and `summary`. Learn that module after the core functions work."
           ],
           "example": "from pathlib import Path\nfrom tempfile import TemporaryDirectory\nimport json\n\ndef add_session(log, topic, minutes):\n    if not isinstance(topic, str) or not topic.strip():\n        raise ValueError(\"topic is required\")\n    if type(minutes) is not int or minutes < 0:\n        raise ValueError(\"minutes must be a nonnegative integer\")\n    log.append({\"topic\": topic.strip(), \"minutes\": minutes})\n\nwith TemporaryDirectory() as folder:\n    log = []\n    add_session(log, \"Python\", 25)\n    add_session(log, \"Python\", 15)\n    path = Path(folder) / \"study.json\"\n    path.write_text(json.dumps(log, indent=2), encoding=\"utf-8\")\n    restored = json.loads(path.read_text(encoding=\"utf-8\"))\n    print(f\"Sessions: {len(restored)}\")\n    print(f\"Minutes: {sum(s['minutes'] for s in restored)}\")\n\n# Expected output:\n# Sessions: 2\n# Minutes: 40"
         },
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "Do not silently overwrite malformed data with an empty log. Report JSON or schema errors and keep the file for recovery. Concurrent writers and interrupted writes require more careful storage; this beginner version is for one local process. Before using a permanent file, back it up and add tests for invalid records."
+            "Do not overwrite malformed data with an empty log. Report JSON or schema errors, and keep the file for recovery. Concurrent writers and interrupted writes need more careful storage. This beginner version is for one local process. Before you use a permanent file, back it up and add tests for invalid records."
           ]
         },
         {
           "title": "Build a summary without copying its implementation",
           "paragraphs": [
             "Open `summary-challenge.md` and create `my_summary.py` with `summarize(rows)`. The supplied `summary_checks.py` imports your module by name, so you can solve the contract independently and run `python summary_checks.py my_summary`. It checks grouping, deterministic ties, input preservation and invalid records. The reference is a separate file you can inspect after an attempt.",
-            "One transfer check splits a seven-minute X session into distinct three-minute and four-minute sessions. The summary must stay the same. This property catches implementations tied to the example row count. It complements concrete expected values: a function always returning [] could satisfy reorder invariance but still be wrong."
+            "One transfer check splits a seven-minute X session into separate three-minute and four-minute sessions. The summary must stay the same. This property catches code that depends on the example's row count. It adds to the concrete expected values, because a function that always returns [] could pass the reorder check and still be wrong."
           ]
         }
       ],
@@ -896,9 +896,9 @@
           "Output is {'Python': 40, 'Reading': 10}.",
           "An empty log returns {}.",
           "Two records with the same topic add instead of replacing the earlier minutes.",
-          "Save and reload the sample log; totals stay the same.",
+          "Save and reload the sample log. The totals stay the same.",
           "Add tests proving blank topics, negative minutes, and True as minutes are rejected by add_session.",
-          "Explain an intentional limitation: one process, local file storage, no account system."
+          "Explain a deliberate limitation, such as one process, local file storage or no account system."
         ]
       },
       "quiz": {
@@ -918,7 +918,7 @@
           "url": "https://docs.python.org/3/library/pathlib.html",
           "section": "Reading and writing files",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -926,13 +926,13 @@
       "id": "classes-and-dataclasses",
       "stage": "intermediate",
       "title": "14. Classes, invariants and dataclasses",
-      "takeaway": "Classes group state and behavior; dataclasses generate common methods without enforcing types.",
+      "takeaway": "Classes group state and behaviour. Dataclasses generate common methods, but they do not enforce types.",
       "sections": [
         {
           "title": "Design",
           "paragraphs": [
-            "A class groups data and its rules; each instance carries its own state. Methods receive the instance as self. Use a class when this relationship helps explain behavior, rather than wrapping unrelated functions.",
-            "A dataclass generates construction, representation and equality from annotated fields. It does not enforce annotated types. `__post_init__` can enforce invariants after construction; `frozen=True` blocks ordinary assignment but is not deep immutability."
+            "A class groups data and its rules, and each instance carries its own state. Methods receive the instance as self. Use a class when this relationship helps explain behaviour. Do not wrap unrelated functions in one.",
+            "A dataclass generates construction, representation and equality from annotated fields. It does not enforce the annotated types. `__post_init__` can enforce invariants after construction. `frozen=True` blocks ordinary assignment, but it does not make nested objects immutable."
           ]
         },
         {
@@ -946,7 +946,7 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Mutable defaults need `field(default_factory=list)` to create a new list per instance. Prefer composition until inheritance has a clear substitutability contract.",
-            "Equality compares fields; it is not persistent identity. Equal topic/duration records can still represent separate events."
+            "Equality compares fields. It is not a lasting identity. Two records with the same topic and duration can still be separate events."
           ]
         }
       ],
@@ -955,7 +955,7 @@
         "starter": "from dataclasses import dataclass, field\n\n@dataclass\nclass Playlist:\n    # TODO: declare tracks as a list[str] with a fresh list per instance.\n    def add(self, title: str):\n        # TODO: trim the title, reject blanks, then append it.\n        raise NotImplementedError\n\na, b = Playlist(), Playlist()\na.add(\"  Intro  \")\nassert a.tracks == [\"Intro\"]\nassert b.tracks == []\ntry:\n    a.add(\"   \")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"blank title accepted\")\nassert a.tracks == [\"Intro\"]\nprint(\"playlist checks passed\")",
         "solution": "from dataclasses import dataclass, field\n@dataclass\nclass Playlist:\n    tracks: list[str] = field(default_factory=list)\n    def add(self, title):\n        if not title.strip():\n            raise ValueError(\"title required\")\n        self.tracks.append(title.strip())\na, b = Playlist(), Playlist()\na.add(\"  Intro  \")\nassert a.tracks == [\"Intro\"] and b.tracks == []\ntry:\n    a.add(\" \")\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"blank accepted\")\nassert a.tracks == [\"Intro\"]\nprint(\"playlist checks passed\")",
         "checks": [
-          "A trimmed title appears only in the playlist you changed; the second playlist stays empty.",
+          "A trimmed title appears only in the playlist you changed. The second playlist stays empty.",
           "A blank title raises ValueError and leaves existing tracks unchanged. Successful checks print playlist checks passed."
         ]
       },
@@ -963,7 +963,7 @@
         "question": "Does @dataclass enforce int annotations at runtime?",
         "options": [
           "Yes",
-          "No; explicit validation is separate",
+          "No. Explicit validation is separate",
           "Only with frozen=True"
         ],
         "correct": 1,
@@ -975,7 +975,7 @@
           "url": "https://docs.python.org/3/library/dataclasses.html",
           "section": "Dataclass parameters and frozen instances",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -997,7 +997,7 @@
           "title": "Properties",
           "paragraphs": [
             "`@property` turns a method into an attribute that is computed on access, written without parentheses. A matching `@name.setter` runs validation on assignment, so callers keep writing `goal.target = 60` while the class enforces its rule. Assigning in `__init__` goes through the setter too.",
-            "A property without a setter is read-only, and assignment raises `AttributeError`. Keep properties cheap and free of surprising side effects; a slow network call that looks like an attribute read misleads the caller."
+            "A property without a setter is read-only, and assignment raises `AttributeError`. Keep properties cheap and free of surprising side effects. A slow network call that looks like an attribute read misleads the caller."
           ],
           "example": "class Goal:\n    def __init__(self, target):\n        self.target = target\n        self.done = 0\n\n    @property\n    def target(self):\n        return self._target\n\n    @target.setter\n    def target(self, value):\n        if type(value) is not int or value <= 0:\n            raise ValueError(\"target must be a positive integer\")\n        self._target = value\n\n    @property\n    def remaining(self):\n        return max(self.target - self.done, 0)\n\ngoal = Goal(120)\ngoal.done = 45\nprint(goal.remaining)\ngoal.target = 60\nprint(goal.remaining)\ntry:\n    goal.target = 0\nexcept ValueError as error:\n    print(error)\nprint(goal.target)\n\n# Expected output:\n# 75\n# 15\n# target must be a positive integer\n# 60"
         },
@@ -1005,21 +1005,21 @@
           "title": "Inheritance and super()",
           "paragraphs": [
             "A subclass inherits its base class's methods and can override them. `super()` calls the next class's version, which is how a subclass extends behaviour instead of copying it. `isinstance(obj, Base)` is true for every subclass instance.",
-            "Inheritance is a promise: code written for the base class must keep working with any subclass. A subclass that rejects inputs the base accepts, or returns a different kind of result, breaks callers. An abstract base class from `abc` marks methods with `@abstractmethod`; Python refuses to create an instance until a subclass implements them. When you only want to reuse code, composition from lesson 14 is usually simpler."
+            "Inheritance is a promise. Code written for the base class must keep working with any subclass. A subclass that rejects inputs the base accepts, or returns a different kind of result, breaks callers. An abstract base class from `abc` marks methods with `@abstractmethod`. Python refuses to create an instance until a subclass implements them. When you only want to reuse code, composition from lesson 14 is usually simpler."
           ],
           "example": "from abc import ABC, abstractmethod\n\nclass Exporter(ABC):\n    def __init__(self, rows):\n        self.rows = list(rows)\n\n    def export(self):\n        return \"\\n\".join(self.format_row(row) for row in self.rows)\n\n    @abstractmethod\n    def format_row(self, row): ...\n\nclass CsvExporter(Exporter):\n    def format_row(self, row):\n        return \",\".join(str(value) for value in row)\n\nclass LabelledCsvExporter(CsvExporter):\n    def __init__(self, rows, label):\n        super().__init__(rows)\n        self.label = label\n\n    def export(self):\n        return f\"# {self.label}\\n\" + super().export()\n\nrows = [(\"Python\", 25), (\"SQL\", 40)]\nprint(LabelledCsvExporter(rows, \"week 1\").export())\nprint(isinstance(LabelledCsvExporter(rows, \"x\"), Exporter))\ntry:\n    Exporter(rows)\nexcept TypeError:\n    print(\"Exporter is abstract\")\n\n# Expected output:\n# # week 1\n# Python,25\n# SQL,40\n# True\n# Exporter is abstract"
         },
         {
           "title": "Enums for fixed choices",
           "paragraphs": [
-            "An `Enum` names a closed set of values. `Status(\"active\")` looks a member up by value and raises `ValueError` for anything else, so invalid input is rejected at the boundary instead of travelling as a misspelt string. Members are singletons: compare them with `is` or `==`, and iterate over the class to list them.",
+            "An `Enum` names a closed set of values. `Status(\"active\")` looks up a member by value and raises `ValueError` for anything else. So invalid input is rejected at the boundary, instead of travelling on as a misspelt string. Members are singletons. Compare them with `is` or `==`, and loop over the class to list them.",
             "A plain `Enum` member is not equal to its value: `Status.DONE == \"done\"` is `False`. Compare `.value`, convert input with `Status(text)`, or use `StrEnum` when members must behave as strings."
           ],
           "example": "from enum import Enum\n\nclass Status(Enum):\n    PLANNED = \"planned\"\n    ACTIVE = \"active\"\n    DONE = \"done\"\n\nstatus = Status(\"active\")\nprint(status, status.value, status.name)\nprint(status is Status.ACTIVE)\nprint([s.value for s in Status])\nprint(Status.DONE == \"done\")\ntry:\n    Status(\"finished\")\nexcept ValueError:\n    print(\"unknown status rejected\")\n\n# Expected output:\n# Status.ACTIVE active ACTIVE\n# True\n# ['planned', 'active', 'done']\n# False\n# unknown status rejected"
         }
       ],
       "exercise": {
-        "prompt": "Build a Money class holding integer cents and a currency code. Give it a read-only cents property, __repr__, __eq__ and __add__. Adding a different currency raises ValueError; adding a non-Money returns NotImplemented. Show a sum, an equality check, the currency error and that cents cannot be assigned.",
+        "prompt": "Build a Money class that holds integer cents and a currency code. Give it a read-only cents property, __repr__, __eq__ and __add__. Adding a different currency raises ValueError. Adding something that is not Money returns NotImplemented. Show a sum, an equality check, the currency error, and that cents cannot be assigned.",
         "starter": "class Money:\n    def __init__(self, cents, currency):\n        # TODO: reject non-integer cents; store _cents and currency\n        raise NotImplementedError\n\n    # TODO: cents property (no setter), __repr__, __eq__, __add__\n\ntotal = Money(250, \"EUR\") + Money(125, \"EUR\")\nprint(total)",
         "solution": "class Money:\n    def __init__(self, cents, currency):\n        if type(cents) is not int:\n            raise ValueError(\"cents must be an integer\")\n        self._cents = cents\n        self.currency = currency\n\n    @property\n    def cents(self):\n        return self._cents\n\n    def __repr__(self):\n        return f\"Money({self._cents}, {self.currency!r})\"\n\n    def __eq__(self, other):\n        if not isinstance(other, Money):\n            return NotImplemented\n        return (self._cents, self.currency) == (other._cents, other.currency)\n\n    def __add__(self, other):\n        if not isinstance(other, Money):\n            return NotImplemented\n        if other.currency != self.currency:\n            raise ValueError(\"currency mismatch\")\n        return Money(self._cents + other._cents, self.currency)\n\ntotal = Money(250, \"EUR\") + Money(125, \"EUR\")\nprint(total)\nprint(total == Money(375, \"EUR\"))\ntry:\n    Money(1, \"EUR\") + Money(1, \"USD\")\nexcept ValueError as error:\n    print(error)\ntry:\n    total.cents = 0\nexcept AttributeError:\n    print(\"cents is read-only\")",
         "checks": [
@@ -1044,14 +1044,14 @@
           "url": "https://docs.python.org/3/reference/datamodel.html#special-method-names",
           "section": "Special method names",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/library/enum.html",
           "section": "Property, abc and enum",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1059,19 +1059,19 @@
       "id": "typing-and-protocols",
       "stage": "intermediate",
       "title": "16. Type contracts and protocols",
-      "takeaway": "Annotations express static contracts; runtime validation still checks external data.",
+      "takeaway": "Annotations express static contracts. Runtime validation still checks external data.",
       "sections": [
         {
           "title": "Design",
           "paragraphs": [
-            "Annotations express intended inputs and outputs to readers and static checkers. Python execution normally does not enforce them. A checker is a separate tool; this lesson runs without installing one.",
+            "Annotations tell readers and static checkers the intended inputs and outputs. Python normally does not enforce them when it runs. A checker is a separate tool, and this lesson runs without installing one.",
             "A Protocol describes required operations structurally. An object can satisfy it without inheriting from it, letting consumers depend on a small interface instead of a specific disk or network client."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "`summarize` accepts anything with `records()`. `MemorySource` gives predictable data without I/O. The declared `list[int]` is a contract, not a JSON validator; external data needs runtime checks before use."
+            "`summarize` accepts anything with `records()`. `MemorySource` gives predictable data without I/O. The declared `list[int]` is a contract, not a JSON validator. External data needs runtime checks before you use it."
           ],
           "example": "from typing import Protocol\nclass MinuteSource(Protocol):\n    def records(self) -> list[int]: ...\nclass MemorySource:\n    def records(self) -> list[int]:\n        return [10, 20]\ndef summarize(source: MinuteSource) -> int:\n    return sum(source.records())\nprint(summarize(MemorySource()))\n\n# Expected output:\n# 30"
         },
@@ -1084,7 +1084,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Write normalize_minutes(value: object) -> int accepting actual nonnegative integers. Test zero, True, a string and negative input.",
+        "prompt": "Write normalize_minutes(value: object) -> int, which accepts only real nonnegative integers. Test zero, True, a string and a negative input.",
         "starter": "def normalize_minutes(value: object) -> int:\n    # TODO: accept only nonnegative integers; otherwise raise ValueError.\n    raise NotImplementedError\n\nassert normalize_minutes(0) == 0\nassert normalize_minutes(12) == 12\nfor bad in [True, \"3\", -1, 2.5]:\n    try:\n        normalize_minutes(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"accepted {bad!r}\")\nprint(\"type boundary checks passed\")",
         "solution": "def normalize_minutes(value: object) -> int:\n    if type(value) is not int or value < 0:\n        raise ValueError(\"expected nonnegative integer\")\n    return value\nassert normalize_minutes(0) == 0\nassert normalize_minutes(12) == 12\nfor bad in [True, \"3\", -1, 2.5]:\n    try:\n        normalize_minutes(bad)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(f\"accepted {bad!r}\")\nprint(\"type boundary checks passed\")",
         "checks": [
@@ -1108,7 +1108,7 @@
           "url": "https://docs.python.org/3/library/typing.html",
           "section": "Protocols",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1116,12 +1116,12 @@
       "id": "iterators-and-generators",
       "stage": "intermediate",
       "title": "17. Iterators and lazy pipelines",
-      "takeaway": "Iterators yield values until exhausted; generators support lazy, usually one-pass processing.",
+      "takeaway": "Iterators yield values until they run out. Generators support lazy processing, usually in one pass.",
       "sections": [
         {
           "title": "Design",
           "paragraphs": [
-            "An iterable supplies an iterator through `iter()`. `next()` retrieves values until `StopIteration`. Lists are reusable iterables; a generator object is typically a one-pass iterator.",
+            "An iterable gives an iterator through `iter()`. `next()` gets values until `StopIteration`. Lists are reusable iterables. A generator object is usually a one-pass iterator.",
             "A generator function yields values while preserving local state. Its body starts during iteration, so errors and effects can be delayed. Lazy stages avoid intermediate lists, but `list(...)` materializes all results."
           ]
         },
@@ -1135,17 +1135,17 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Generators are not automatically faster; choose streaming for its memory/lifetime properties and measure relevant workloads.",
+            "Generators are not automatically faster. Choose streaming for its memory and lifetime properties, and measure the workloads that matter.",
             "Do not return an iterator over a file you already closed. Iterate within with or let the generator own a with block and close it on early exit."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Implement running_totals(values) yielding cumulative sums; check empty and partially consumed streams.",
+        "prompt": "Write running_totals(values), which yields running sums. Check empty and partly consumed streams.",
         "starter": "def running_totals(values):\n    # TODO: keep a total and yield it after each input value.\n    raise NotImplementedError\n\nassert list(running_totals([])) == []\nassert list(running_totals([2, 3, -1])) == [2, 5, 4]\nstream = running_totals([1, 2])\nassert next(stream) == 1\nassert list(stream) == [3]\nassert list(stream) == []\nprint(\"generator checks passed\")",
         "solution": "def running_totals(values):\n    total = 0\n    for value in values:\n        total += value\n        yield total\nassert list(running_totals([])) == []\nassert list(running_totals([2, 3, -1])) == [2, 5, 4]\ng = running_totals([1, 2])\nassert next(g) == 1\nassert list(g) == [3]\nassert list(g) == []\nprint(\"generator checks passed\")",
         "checks": [
-          "The inputs [2, 3, -1] produce [2, 5, 4]; an empty input produces no values.",
+          "The inputs [2, 3, -1] produce [2, 5, 4]. An empty input produces no values.",
           "After next() returns 1, the remaining stream contains only 3. Reading the exhausted stream again produces an empty list."
         ]
       },
@@ -1157,7 +1157,7 @@
           "The total"
         ],
         "correct": 1,
-        "explanation": "An exhausted iterator has no remaining values; create a fresh one for another pass."
+        "explanation": "An exhausted iterator has no values left. Create a new one for another pass."
       },
       "references": [
         {
@@ -1165,7 +1165,7 @@
           "url": "https://docs.python.org/3/tutorial/classes.html",
           "section": "Iterators and generators",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1179,7 +1179,7 @@
           "title": "Scope",
           "paragraphs": [
             "Python looks names up in four scopes, in order: Local, Enclosing function, Global (the module) and Built-in. Assigning to a name anywhere in a function makes it local for the whole function, so `count += 1` on a module-level `count` raises `UnboundLocalError`.",
-            "`global` and `nonlocal` declare that an assignment targets the module or the enclosing function instead. Use `nonlocal` for small pieces of private state; prefer passing values in and returning them out over `global`."
+            "`global` and `nonlocal` declare that an assignment targets the module or the enclosing function instead. Use `nonlocal` for small pieces of private state. Prefer passing values in and returning them out over `global`."
           ],
           "example": "count = 0\n\ndef broken():\n    try:\n        count += 1\n    except UnboundLocalError:\n        return \"count is local here, and unassigned\"\n\nprint(broken())\n\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\ntick = make_counter()\ntick()\ntick()\nprint(tick())\nother = make_counter()\nprint(other())\n\n# Expected output:\n# count is local here, and unassigned\n# 3\n# 1"
         },
@@ -1187,7 +1187,7 @@
           "title": "Closures",
           "paragraphs": [
             "A nested function that uses a variable from its enclosing function keeps that variable alive after the outer call returns. Each call of the outer function creates fresh variables, so `threshold(30)` and `threshold(60)` give independent checks.",
-            "Closures capture variables, not values. Functions created in a loop all see the loop variable's final value. Bind the current value with a default argument (`lambda i=i: i`) or create each function with a factory call."
+            "Closures capture variables, not values. Functions created in a loop all see the loop variable's final value. Bind the current value with a default argument (`lambda i=i: i`), or create each function with a factory call."
           ],
           "example": "def threshold(limit):\n    def check(minutes):\n        return minutes >= limit\n    return check\n\nis_long = threshold(30)\nprint([m for m in [10, 30, 45] if is_long(m)])\n\nlate = [lambda: i for i in range(3)]\nprint([f() for f in late])\nbound = [lambda i=i: i for i in range(3)]\nprint([f() for f in bound])\n\n# Expected output:\n# [30, 45]\n# [2, 2, 2]\n# [0, 1, 2]"
         },
@@ -1195,15 +1195,15 @@
           "title": "Decorators",
           "paragraphs": [
             "`@retry(times=3)` above `def fetch` means `fetch = retry(times=3)(fetch)`. A decorator receives a function and returns a replacement, usually a wrapper that accepts `*args, **kwargs`, does something around the call and returns the original result. `functools.wraps` copies the name and docstring so tracebacks and help still describe the real function.",
-            "A decorator that takes arguments is a factory: it returns the actual decorator. Stacked decorators apply bottom-up, so below `fetch.calls` counts calls to the retrying wrapper, not individual attempts. Retrying is only safe for operations that can be repeated without duplicating an effect."
+            "A decorator that takes arguments is a factory that returns the actual decorator. Stacked decorators apply from the bottom up. So below, `fetch.calls` counts calls to the retrying wrapper, not the separate attempts. Retrying is safe only for operations that can be repeated without repeating an effect."
           ],
           "example": "import functools\n\ndef counted(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\ndef retry(times):\n    def decorate(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError:\n                    if attempt == times:\n                        raise\n        return wrapper\n    return decorate\n\nfailures = [ConnectionError(), ConnectionError()]\n\n@counted\n@retry(times=3)\ndef fetch(name):\n    \"\"\"Return a record, failing while failures remain.\"\"\"\n    if failures:\n        raise failures.pop()\n    return {\"name\": name}\n\nprint(fetch(\"ada\"))\nprint(fetch.calls, fetch.__name__, fetch.__doc__)\n\n# Expected output:\n# {'name': 'ada'}\n# 1 fetch Return a record, failing while failures remain."
         },
         {
           "title": "Decorators from the standard library",
           "paragraphs": [
-            "`functools.lru_cache` stores results by argument, which turns repeated recursive work into lookups. Use it only for functions whose result depends on their hashable arguments alone; caching a function that reads a file or the clock returns stale answers. `functools.partial` fixes some arguments of a function to make a simpler one.",
-            "You have already met `@property` and `@dataclass`. `@staticmethod` and `@classmethod` are decorators too; a class method receives the class, which makes it a natural place for alternative constructors such as `Session.from_row(row)`."
+            "`functools.lru_cache` stores results by argument, which turns repeated recursive work into lookups. Use it only for functions whose result depends on their hashable arguments alone. Caching a function that reads a file or the clock returns stale answers. `functools.partial` fixes some arguments of a function to make a simpler one.",
+            "You have already met `@property` and `@dataclass`. `@staticmethod` and `@classmethod` are decorators too. A class method receives the class, so it is a natural place for alternative constructors such as `Session.from_row(row)`."
           ],
           "example": "import functools\n\n@functools.lru_cache(maxsize=None)\ndef paths(rows, cols):\n    if rows == 1 or cols == 1:\n        return 1\n    return paths(rows - 1, cols) + paths(rows, cols - 1)\n\nprint(paths(10, 10))\nprint(paths.cache_info().hits > 0)\n\ndef scaled(value, factor):\n    return value * factor\n\nto_hours = functools.partial(scaled, factor=1 / 60)\nprint(to_hours(90))\n\n# Expected output:\n# 48620\n# True\n# 1.5"
         },
@@ -1240,14 +1240,14 @@
           "url": "https://docs.python.org/3/reference/compound_stmts.html#function-definitions",
           "section": "Function definitions and decorators",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/library/functools.html",
           "section": "functools.wraps, lru_cache and partial",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1261,7 +1261,7 @@
           "title": "Design",
           "paragraphs": [
             "with gives a resource a bounded lifetime and exits whether the body succeeds or raises. Files and temporary directories already implement this protocol.",
-            "`contextlib.contextmanager` expresses acquisition before `yield` and cleanup in `finally`. Yield exactly once. An exception in the body is delivered at `yield`; do not accidentally suppress it."
+            "`contextlib.contextmanager` puts acquisition before `yield` and cleanup in `finally`. Yield exactly once. An exception in the body arrives at `yield`, so take care not to suppress it by accident."
           ]
         },
         {
@@ -1304,7 +1304,7 @@
           "url": "https://docs.python.org/3/library/contextlib.html",
           "section": "contextmanager and closing",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1312,20 +1312,20 @@
       "id": "standard-library",
       "stage": "intermediate",
       "title": "20. Dates, text patterns and the standard library",
-      "takeaway": "Reach for the standard library first: aware datetimes, re for patterns, collections and itertools for counting and grouping, csv for quoted files and match for structured input.",
+      "takeaway": "Use the standard library first: aware datetimes, re for patterns, collections and itertools for counting and grouping, csv for quoted files, and match for structured input.",
       "sections": [
         {
           "title": "Dates and times",
           "paragraphs": [
-            "A `datetime` with `tzinfo` is aware and represents one instant; one without is naive and means whatever the reader assumes. Store and compare aware UTC values, created with `datetime.now(timezone.utc)`, and convert to a local zone such as `ZoneInfo(\"Europe/London\")` only for display. `zoneinfo` needs the time zone database, which Windows provides through the `tzdata` package.",
-            "Subtracting datetimes gives a `timedelta`; adding one moves an instant. Comparing an aware and a naive value raises `TypeError` rather than guessing. `isoformat()` and `fromisoformat()` round-trip text without a custom format; use `strftime` only for display."
+            "A `datetime` with `tzinfo` is aware and represents one instant. One without it is naive and means whatever the reader assumes. Store and compare aware UTC values, created with `datetime.now(timezone.utc)`. Convert to a local zone such as `ZoneInfo(\"Europe/London\")` only for display. `zoneinfo` needs the time zone database, which Windows gets through the `tzdata` package.",
+            "Subtracting datetimes gives a `timedelta`, and adding one moves an instant. Comparing an aware and a naive value raises `TypeError` instead of guessing. `isoformat()` and `fromisoformat()` round-trip text without a custom format. Use `strftime` only for display."
           ],
           "example": "from datetime import datetime, timedelta, timezone\n\nstart = datetime(2026, 3, 29, 0, 30, tzinfo=timezone.utc)\nend = start + timedelta(hours=1, minutes=45)\nprint(end.isoformat())\nprint((end - start).total_seconds() / 60)\nparsed = datetime.fromisoformat(\"2026-03-29T02:15:00+00:00\")\nprint(parsed == end)\ntry:\n    print(end > datetime(2026, 3, 29))\nexcept TypeError:\n    print(\"cannot compare aware and naive\")\nprint(end.strftime(\"%d %b %Y\"))\n\n# Expected output:\n# 2026-03-29T02:15:00+00:00\n# 105.0\n# True\n# cannot compare aware and naive\n# 29 Mar 2026"
         },
         {
           "title": "Text patterns with re",
           "paragraphs": [
-            "Write patterns as raw strings, `r\"\\d+\"`, so backslashes reach the regex engine. `re.fullmatch` checks the whole string, which is what validation needs; `re.search` finds a match anywhere, and `re.findall` returns every match. Named groups such as `(?P<minutes>\\d+)` make the extracted parts readable.",
+            "Write patterns as raw strings, `r\"\\d+\"`, so that backslashes reach the regex engine. `re.fullmatch` checks the whole string, which is what validation needs. `re.search` finds a match anywhere, and `re.findall` returns every match. Named groups such as `(?P<minutes>\\d+)` make the extracted parts readable.",
             "Compile a pattern you use repeatedly. Prefer string methods for simple tests such as `startswith`, and use a real parser for nested formats like JSON or HTML rather than a regular expression."
           ],
           "example": "import re\n\nLINE = re.compile(r\"(?P<topic>[A-Za-z ]+?)\\s*:\\s*(?P<minutes>\\d+)m\")\nmatch = LINE.fullmatch(\"Data structures: 45m\")\nprint(match[\"topic\"], int(match[\"minutes\"]))\nprint(LINE.fullmatch(\"Python: 45m extra\"))\nprint(re.search(r\"\\d+\", \"Python: 45m extra\").group())\nprint(re.findall(r\"#(\\w+)\", \"Read #python then #sql\"))\nprint(re.sub(r\"\\s+\", \" \", \"too   many    spaces\"))\n\n# Expected output:\n# Data structures 45\n# None\n# 45\n# ['python', 'sql']\n# too many spaces"
@@ -1333,7 +1333,7 @@
         {
           "title": "collections and itertools",
           "paragraphs": [
-            "`Counter` counts hashable items and reports `most_common`; a missing key counts as 0. `defaultdict(list)` creates an empty list the first time a key is used, which makes grouping a one-line loop. `deque(maxlen=3)` keeps only the newest three items and appends or pops at either end in constant time.",
+            "`Counter` counts hashable items and reports `most_common`, and a missing key counts as 0. `defaultdict(list)` creates an empty list the first time a key is used, which makes grouping a one-line loop. `deque(maxlen=3)` keeps only the newest three items. It appends or pops at either end in constant time.",
             "`itertools` composes iterators lazily. `groupby` groups consecutive equal keys only, so sort by the same key first. `islice` takes part of any iterator, `chain` joins several, and `pairwise` yields neighbouring pairs."
           ],
           "example": "from collections import Counter, defaultdict, deque\nfrom itertools import groupby, islice, pairwise\n\ntopics = [\"sql\", \"python\", \"sql\", \"git\", \"python\", \"sql\"]\nprint(Counter(topics).most_common(2))\n\nby_letter = defaultdict(list)\nfor topic in topics:\n    by_letter[topic[0]].append(topic)\nprint(dict(by_letter))\n\nrecent = deque(maxlen=3)\nfor minutes in [10, 20, 30, 40]:\n    recent.append(minutes)\nprint(list(recent))\n\nprint([(key, len(list(group))) for key, group in groupby(sorted(topics))])\nprint(list(islice(pairwise([1, 4, 9, 16]), 2)))\n\n# Expected output:\n# [('sql', 3), ('python', 2)]\n# {'s': ['sql', 'sql', 'sql'], 'p': ['python', 'python'], 'g': ['git']}\n# [20, 30, 40]\n# [('git', 1), ('python', 2), ('sql', 3)]\n# [(1, 4), (4, 9)]"
@@ -1342,14 +1342,14 @@
           "title": "CSV files and structural matching",
           "paragraphs": [
             "The `csv` module handles quoted fields that contain commas or newlines, which `line.split(\",\")` gets wrong. Open files with `newline=\"\"` and an explicit encoding. Every value a reader returns is a string, so convert and validate numbers yourself.",
-            "A `match` statement compares the structure of a value against patterns, binds names from it and can add an `if` guard. `case _` handles everything else. A bare name in a pattern always captures, so `case DONE:` matches anything; refer to constants with a dotted name such as `Status.DONE`."
+            "A `match` statement compares the structure of a value against patterns, binds names from it and can add an `if` guard. `case _` handles everything else. A bare name in a pattern always captures, so `case DONE:` matches anything. Refer to constants with a dotted name such as `Status.DONE`."
           ],
           "example": "import csv\nimport io\n\ndata = io.StringIO('topic,minutes\\n\"Data, structures\",45\\nSQL,30\\n')\nrows = [{\"topic\": r[\"topic\"], \"minutes\": int(r[\"minutes\"])} for r in csv.DictReader(data)]\nprint(rows[0])\n\ndef handle(command):\n    match command.split():\n        case [\"add\", topic, minutes] if minutes.isdigit():\n            return f\"add {topic} for {int(minutes)} min\"\n        case [\"list\"]:\n            return \"list sessions\"\n        case [\"remove\", *topics] if topics:\n            return f\"remove {len(topics)} topic(s)\"\n        case _:\n            return \"unknown command\"\n\nfor text in [\"add sql 30\", \"list\", \"remove git sql\", \"add sql many\"]:\n    print(handle(text))\n\n# Expected output:\n# {'topic': 'Data, structures', 'minutes': 45}\n# add sql for 30 min\n# list sessions\n# remove 2 topic(s)\n# unknown command"
         },
         {
           "title": "Pitfalls",
           "paragraphs": [
-            "`datetime.utcnow()` returns a naive value and is deprecated; use `datetime.now(timezone.utc)`. `groupby` on unsorted input produces several groups for the same key. A greedy `.*` in a pattern can swallow more than you expect; anchor with `fullmatch` and use specific character classes."
+            "`datetime.utcnow()` returns a naive value and is deprecated, so use `datetime.now(timezone.utc)`. `groupby` on unsorted input produces several groups for the same key. A greedy `.*` in a pattern can match more than you expect. Anchor with `fullmatch` and use specific character classes."
           ]
         }
       ],
@@ -1379,28 +1379,28 @@
           "url": "https://docs.python.org/3/library/datetime.html#aware-and-naive-objects",
           "section": "Aware and naive objects",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/library/re.html",
           "section": "Regular expression syntax and functions",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/library/collections.html",
           "section": "Counter, defaultdict and deque",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/tutorial/controlflow.html#match-statements",
           "section": "The match statement",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1413,27 +1413,27 @@
         {
           "title": "Design",
           "paragraphs": [
-            "A package groups modules under an import name; a distribution is an installable artifact. `__init__.py` makes a regular package; `__main__.py` supports `python -m package`. For distribution, `pyproject.toml` declares metadata, Python requirements and a build backend. A src layout can prevent accidental imports from the working tree but needs installation or explicit test configuration."
+            "A package groups modules under an import name. A distribution is an installable artifact. `__init__.py` makes a regular package, and `__main__.py` supports `python -m package`. For distribution, `pyproject.toml` declares the metadata, Python requirements and a build backend. A src layout can prevent accidental imports from the working tree, but it needs installation or explicit test configuration."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "`argparse` parses argument text and provides help/errors. A fixed argument list makes this example repeatable. The downloadable intermediate tool keeps calculation functions separate from main; publishing a wheel is optional later practice."
+            "`argparse` parses argument text and provides help and errors. A fixed argument list makes this example repeatable. The downloadable intermediate tool keeps the calculation functions separate from main. Publishing a wheel is optional later practice."
           ],
           "example": "import argparse\ndef parser():\n    result = argparse.ArgumentParser(description=\"Summarize study time\")\n    result.add_argument(\"minutes\", type=int, nargs=\"+\")\n    return result\nargs = parser().parse_args([\"10\", \"20\"])\nprint(sum(args.minutes))\n\n# Expected output:\n# 30"
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "`int` conversion alone accepts negatives. Apply domain constraints after parsing or in a constrained converter; expected errors should return nonzero status.",
+            "`int` conversion alone accepts negatives. Apply domain rules after parsing or in a constrained converter. Expected errors should return a nonzero status.",
             "Importing a module should not parse arguments or write files. Put the entry call beneath the `__main__` guard. Pass argument lists to `subprocess` without `shell=True` rather than constructing shell commands from input."
           ]
         },
         {
           "title": "Verify the installed artifact",
           "paragraphs": [
-            "Use `practice/python_package_starter.py` to generate the complete src-layout package with pinned setuptools 82.0.1, a CLI entry point and a packaged resource. Follow `practice/installed-package-exercise.md` and run `test_installed_package.py`: build a wheel without network dependency resolution, install into a second clean environment and execute outside the source checkout. The local checks passed with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27; unavailable exact build tooling is reported as a skip. No package publication is involved. Extend the supplied implementation after recording module location, command exit statuses and packaged-data evidence."
+            "Use `practice/python_package_starter.py` to generate the complete src-layout package, with pinned setuptools 82.0.1, a CLI entry point and a packaged resource. Follow `practice/installed-package-exercise.md` and run `test_installed_package.py`. It builds a wheel without network dependency resolution, installs it into a second clean environment and runs it outside the source checkout. The local checks passed with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27. If the exact build tooling is unavailable, the test reports a skip. Nothing is published. Record the module location, command exit statuses and packaged-data evidence, then extend the supplied implementation."
           ]
         }
       ],
@@ -1462,14 +1462,14 @@
           "url": "https://docs.python.org/3/library/argparse.html",
           "section": "ArgumentParser",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         },
         {
           "title": "PyPA packaging tutorial",
           "url": "https://packaging.python.org/en/latest/tutorials/packaging-projects/",
           "section": "Generating distribution archives",
           "reviewed": "2026-09-27",
-          "scope": "Complete installed-wheel starter; local wheel build/install/CLI/resource test executed with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27. Other runtime/backend combinations remain unverified."
+          "scope": "A complete installed-wheel starter. The local wheel build, install, CLI and resource test ran with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27. Other runtime and backend combinations are not verified."
         }
       ]
     },
@@ -1482,13 +1482,13 @@
         {
           "title": "Design",
           "paragraphs": [
-            "Use normal cases, boundaries and invariants such as save/load preservation. Temporary fixtures isolate tests from personal files. `unittest` supports `assertRaises`, `assertLogs` and `subTest` for diagnosed failure cases. Logs explain operations; they do not replace return values or assertions."
+            "Use normal cases, boundaries and invariants, such as data surviving a save and load. Temporary fixtures keep tests away from personal files. `unittest` supports `assertRaises`, `assertLogs` and `subTest` for diagnosing failure cases. Logs explain operations. They do not replace return values or assertions."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "A dedicated logger and `StringIO` handler make this warning deterministic. Applications choose handlers and levels; reusable modules should not globally configure logging. The project suite combines real temporary storage with one mock of the replacement boundary."
+            "A dedicated logger and a `StringIO` handler make this warning deterministic. Applications choose handlers and levels. Reusable modules should not configure logging globally. The project suite combines real temporary storage with one mock at the replacement boundary."
           ],
           "example": "import logging\nfrom io import StringIO\nstream = StringIO()\nlogger = logging.getLogger(\"lesson.validation\")\nlogger.handlers.clear()\nlogger.propagate = False\nlogger.setLevel(logging.INFO)\nhandler = logging.StreamHandler(stream)\nhandler.setFormatter(logging.Formatter(\"%(levelname)s:%(message)s\"))\nlogger.addHandler(handler)\nlogger.warning(\"rejected record %s\", 2)\nprint(stream.getvalue().strip())\nlogger.removeHandler(handler)\nhandler.close()\n\n# Expected output:\n# WARNING:rejected record 2"
         },
@@ -1502,8 +1502,8 @@
         {
           "title": "Replace one dependency to force a failure",
           "paragraphs": [
-            "The storage exercise needs an error at a precise point, after preparing new data but before replacing old data. `unittest.mock.patch` temporarily replaces the looked-up function. `side_effect` makes each call raise the supplied exception; leaving `with` restores the real function.",
-            "Use this technique only at the dependency you want to fail. Keep validation and the function under test real. The small example below has no disk access; the later storage exercise applies the same pattern to `os.replace` and checks old file contents."
+            "The storage exercise needs an error at an exact point, after the new data is prepared but before the old data is replaced. `unittest.mock.patch` replaces the looked-up function for a while. `side_effect` makes each call raise the supplied exception. Leaving `with` restores the real function.",
+            "Use this technique only at the dependency you want to fail. Keep validation and the function under test real. The small example below has no disk access. The later storage exercise applies the same pattern to `os.replace` and checks the old file contents."
           ],
           "example": "from unittest.mock import patch\nimport os\n\ndef publish(source, target):\n    os.replace(source, target)\n\nwith patch(\"os.replace\", side_effect=OSError(\"injected\")) as replace:\n    try:\n        publish(\"prepared\", \"report\")\n    except OSError as error:\n        assert str(error) == \"injected\"\n    else:\n        raise AssertionError(\"failure was hidden\")\n    replace.assert_called_once_with(\"prepared\", \"report\")"
         }
@@ -1514,7 +1514,7 @@
         "solution": "import unittest\ndef validate(value):\n    if type(value) is not int or value < 0:\n        raise ValueError(\"bad minutes\")\n    return value\nclass ValidationTests(unittest.TestCase):\n    def test_zero(self):\n        self.assertEqual(validate(0), 0)\n    def test_invalid(self):\n        for value in [True, -1, \"2\", 1.5]:\n            with self.subTest(value=value):\n                with self.assertRaises(ValueError):\n                    validate(value)\nsuite = unittest.defaultTestLoader.loadTestsFromTestCase(ValidationTests)\nresult = unittest.TestResult()\nsuite.run(result)\nassert result.wasSuccessful(), result.errors + result.failures\nprint(f\"{result.testsRun} tests passed\")",
         "checks": [
           "The runner reports 2 tests passed. The four invalid inputs are subtests within one test method.",
-          "Change the validator to accept bool by using isinstance(value, int). Your suite should now fail for True; restore the validator afterward."
+          "Change the validator to accept bool by using isinstance(value, int). Your suite should now fail for True. Restore the validator afterwards."
         ]
       },
       "quiz": {
@@ -1533,7 +1533,7 @@
           "url": "https://docs.python.org/3/howto/logging.html",
           "section": "Logging HOWTO",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1546,7 +1546,7 @@
         {
           "title": "Design",
           "paragraphs": [
-            "Concurrency overlaps progress; parallelism executes simultaneously. Threads commonly suit blocking I/O. CPU-bound Python often benefits from processes on conventional GIL-enabled builds; free-threaded builds/extensions change tradeoffs. `asyncio` cooperatively schedules coroutines at `await` points, and `TaskGroup` provides bounded task lifetimes and failure propagation."
+            "Concurrency lets tasks make progress in overlapping periods. Parallelism runs them at the same moment. Threads usually suit blocking I/O. CPU-bound Python often gains from processes on standard builds with the GIL. Free-threaded builds and extensions change the tradeoffs. `asyncio` schedules coroutines cooperatively at `await` points. `TaskGroup` gives bounded task lifetimes and passes failures on."
           ]
         },
         {
@@ -1562,20 +1562,20 @@
           "paragraphs": [
             "Calling an `async def` function creates a coroutine. `asyncio.run` starts an event loop and runs the top-level coroutine in a normal script. Inside it, `await` suspends the current coroutine while other tasks can make progress. The supplied `read_minutes` uses `sleep(0)` only to give another task a turn.",
             "Enter a `TaskGroup` with `async with`. Call `group.create_task(read_minutes(value))` to schedule each coroutine and retain its task handle. A successful exit waits for every task in that group. Only then read `task.result()`. Keeping the handles in input order keeps the returned values in input order, even when tasks finish in a different order.",
-            "`TaskGroup` owns task lifetimes; it does not limit how many tasks you create. This exercise creates just two. The separate failure lab shows how a child failure cancels siblings and how exceptions leave the group."
+            "`TaskGroup` owns task lifetimes. It does not limit how many tasks you create. This exercise creates just two. The separate failure lab shows how a child failure cancels its siblings and how exceptions leave the group."
           ]
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A `future.result` timeout limits waiting; it does not terminate a running thread. Executor context exit normally waits for work, so real blocking operations need their own deadlines.",
-            "Blocking code inside a coroutine stops event-loop progress. Cancellation is cooperative and must preserve cleanup. Bound tasks and workers; tiny tasks can cost more to schedule than to run. Do not let workers concurrently rewrite one JSON file."
+            "A `future.result` timeout limits the wait. It does not stop a running thread. Leaving the executor context normally waits for work, so real blocking operations need their own deadlines.",
+            "Blocking code inside a coroutine stops the event loop from making progress. Cancellation is cooperative and must keep the cleanup. Limit the number of tasks and workers, because tiny tasks can cost more to schedule than to run. Do not let several workers rewrite one JSON file at the same time."
           ]
         },
         {
           "title": "Fail and cancel a task group",
           "paragraphs": [
-            "Run `practice/async_failure_lab.py` and `python -m unittest test_async_failure_lab.py` from practice with Python 3.14+. An `Event` ensures the sibling is waiting before the failing child raises. Observe an `ExceptionGroup` containing `ValueError`, sibling cancellation and `finally` cleanup before the group exits. The second test cancels the parent and asserts `CancelledError` propagates after child cleanup. Do not swallow cancellation; no forceful thread termination is demonstrated."
+            "Run `practice/async_failure_lab.py` and `python -m unittest test_async_failure_lab.py` from practice with Python 3.14+. An `Event` makes sure the sibling is waiting before the failing child raises. Watch for an `ExceptionGroup` that contains `ValueError`, the sibling's cancellation and the `finally` cleanup before the group exits. The second test cancels the parent and asserts that `CancelledError` passes on after the child cleanup. Do not swallow cancellation. The lab does not show forced thread termination."
           ]
         }
       ],
@@ -1593,11 +1593,11 @@
         "question": "A running worker exceeds future.result(timeout=...). What happens?",
         "options": [
           "The worker is killed before any later effects can occur",
-          "The waiting caller gets TimeoutError; the worker can continue",
+          "The waiting caller gets TimeoutError, and the worker can continue",
           "The caller gets the worker's partial return value"
         ],
         "correct": 1,
-        "explanation": "The timeout bounds that wait. It does not preempt a running worker; operation-level cooperative cancellation is a separate contract."
+        "explanation": "The timeout limits that wait. It does not interrupt a running worker. Cooperative cancellation of the operation itself is a separate contract."
       },
       "references": [
         {
@@ -1605,7 +1605,7 @@
           "url": "https://docs.python.org/3/library/asyncio-task.html#task-groups",
           "section": "Task cancellation and task groups",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1618,31 +1618,31 @@
         {
           "title": "Design",
           "paragraphs": [
-            "Big-O describes cost growth, not exact runtime. Repeated rescans can dominate constant-factor changes. `cProfile` helps locate cumulative time; `timeit` repeats focused measurements. Report workload size, environment and methodology. `tracemalloc` tracks Python allocations rather than every native allocation."
+            "Big-O describes how cost grows, not the exact runtime. Repeated rescans can outweigh constant-factor changes. `cProfile` helps find where cumulative time goes, and `timeit` repeats focused measurements. Report the workload size, environment and method. `tracemalloc` tracks Python allocations, not every native allocation."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "The aggregation visits each row once. Its profile is inspected but only deterministic data and call-count presence are printed. Actual timings vary; the exercise compares equivalent algorithms without a brittle speed assertion."
+            "The aggregation visits each row once. Its profile is inspected, but only deterministic data and the presence of call counts are printed. Real timings vary. The exercise compares equivalent algorithms without a fragile speed assertion."
           ],
           "example": "import cProfile, pstats\nfrom collections import defaultdict\ndef totals(rows):\n    result = defaultdict(int)\n    for topic, minutes in rows:\n        result[topic] += minutes\n    return dict(result)\nprofile = cProfile.Profile()\nanswer = profile.runcall(totals, [(\"Python\", 10), (\"Python\", 20), (\"Reading\", 5)])\nstats = pstats.Stats(profile)\nprint(answer)\nprint(stats.total_calls > 0)\n\n# Expected output:\n# {'Python': 30, 'Reading': 5}\n# True"
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Compare equivalent behavior before timing; a fast incorrect shortcut is not an optimization. Include empty and edge cases.",
+            "Compare equivalent behaviour before timing. A fast but wrong shortcut is not an optimisation. Include empty and edge cases.",
             "Decide whether data setup belongs in timed work. Warm caches, build configuration and input distribution matter. Never turn a particular speedup into a universal unit-test expectation."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Implement repeated-scan and one-pass totals; assert equivalent results, then repeat timings on 2,000 rows. Inspect times locally without asserting a winner.",
+        "prompt": "Write the repeated-scan and one-pass totals, and assert that the results match. Then repeat the timings on 2,000 rows. Inspect the times locally without asserting a winner.",
         "starter": "from timeit import repeat\n\ndef rescans(rows):\n    topics = dict.fromkeys(topic for topic, _ in rows)\n    # TODO: for each distinct topic, scan rows and sum its minutes.\n    raise NotImplementedError\n\ndef one_pass(rows):\n    result = {}\n    # TODO: visit rows once, accumulating minutes under each topic.\n    raise NotImplementedError\n\nsample = [(\"Python\", 10), (\"Reading\", 5), (\"Python\", 20)]\nexpected = {\"Python\": 30, \"Reading\": 5}\nfor calculate in [rescans, one_pass]:\n    assert calculate(sample) == expected\n    assert calculate([]) == {}\n    assert calculate([(\"Python\", 0)]) == {\"Python\": 0}\n\nrows = [(f\"topic-{i % 50}\", i % 30) for i in range(2000)]\nassert rescans(rows) == one_pass(rows)\nscan_times = repeat(lambda: rescans(rows), number=2, repeat=3)\npass_times = repeat(lambda: one_pass(rows), number=2, repeat=3)\nprint(\"Repeated scans, seconds for two calls:\", scan_times)\nprint(\"One pass, seconds for two calls:\", pass_times)",
         "solution": "from timeit import repeat\ndef rescans(rows):\n    return {topic: sum(m for t, m in rows if t == topic) for topic in dict.fromkeys(t for t, _ in rows)}\ndef one_pass(rows):\n    result = {}\n    for topic, minutes in rows:\n        result[topic] = result.get(topic, 0) + minutes\n    return result\nsample = [(\"Python\", 10), (\"Reading\", 5), (\"Python\", 20)]\nexpected = {\"Python\": 30, \"Reading\": 5}\nfor calculate in [rescans, one_pass]:\n    assert calculate(sample) == expected\n    assert calculate([]) == {}\n    assert calculate([(\"Python\", 0)]) == {\"Python\": 0}\n\nrows = [(f\"topic-{i % 50}\", i % 30) for i in range(2000)]\nassert rescans(rows) == one_pass(rows)\nscan_times = repeat(lambda: rescans(rows), number=2, repeat=3)\npass_times = repeat(lambda: one_pass(rows), number=2, repeat=3)\nprint(\"Repeated scans, seconds for two calls:\", scan_times)\nprint(\"One pass, seconds for two calls:\", pass_times)",
         "checks": [
           "Both functions must independently produce {\"Python\": 30, \"Reading\": 5} for the small sample, {} for no rows and {\"Python\": 0} for a zero-minute row.",
-          "Each timing list contains three measurements, each for two calls on 2,000 rows with 50 topics. Times vary; do not assert a winner. Try more distinct topics to compare growth."
+          "Each timing list holds three measurements, each for two calls on 2,000 rows with 50 topics. Times vary, so do not assert a winner. Try more distinct topics to compare growth."
         ]
       },
       "quiz": {
@@ -1661,7 +1661,7 @@
           "url": "https://docs.python.org/3/library/profile.html",
           "section": "Profiling and statistics",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1680,7 +1680,7 @@
         {
           "title": "Example",
           "paragraphs": [
-            "The parser limits encoded bytes, requires exact fields and rejects booleans as minutes. Normalization is an explicit policy; a schema-valid record still does not prove its sender has permission. The full project also rejects duplicate JSON keys."
+            "The parser limits the encoded bytes, requires exact fields and rejects booleans as minutes. Normalisation is an explicit policy. A record that matches the schema still does not prove that its sender has permission. The full project also rejects duplicate JSON keys."
           ],
           "example": "import json\ndef parse_record(text):\n    if len(text.encode(\"utf-8\")) > 1024:\n        raise ValueError(\"record too large\")\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"topic\", \"minutes\"}:\n        raise ValueError(\"invalid fields\")\n    topic, minutes = value[\"topic\"], value[\"minutes\"]\n    if not isinstance(topic, str) or not 1 <= len(topic.strip()) <= 80:\n        raise ValueError(\"invalid topic\")\n    if type(minutes) is not int or not 0 <= minutes <= 1440:\n        raise ValueError(\"invalid minutes\")\n    return {\"topic\": topic.strip(), \"minutes\": minutes}\nprint(parse_record('{\"topic\":\"  Python \",\"minutes\":0}'))\n\n# Expected output:\n# {'topic': 'Python', 'minutes': 0}"
         },
@@ -1688,16 +1688,16 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "A size check after reading an entire file does not prevent the allocation. Read at most limit+1 bytes at the real boundary and reject excess.",
-            "This local project assumes trusted directories. Path containment alone cannot defeat hostile symlink races; production isolation and authentication require a separate deployment design. Bounded JSON still needs care with deeply nested hostile documents."
+            "This local project assumes trusted directories. Checking that a path stays inside a folder cannot stop hostile symlink races. Production isolation and authentication need a separate deployment design. Size-limited JSON still needs care with deeply nested hostile documents."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Parse a JSON object containing only limit, an integer 1 through 100; reject oversized text, bool, extra fields and zero.",
+        "prompt": "Parse a JSON object that contains only limit, an integer from 1 to 100. Reject oversized text, bool, extra fields and zero.",
         "starter": "# Implement the contract and failure checks.",
         "solution": "import json\ndef parse_limit(text):\n    if len(text.encode(\"utf-8\")) > 128:\n        raise ValueError(\"too large\")\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"limit\"}:\n        raise ValueError(\"invalid fields\")\n    count = value[\"limit\"]\n    if type(count) is not int or not 1 <= count <= 100:\n        raise ValueError(\"invalid limit\")\n    return count\nassert parse_limit('{\"limit\":1}') == 1\nassert parse_limit('{\"limit\":100}') == 100\nfor text in ['{\"limit\":true}', '{\"limit\":0}', '{\"limit\":2,\"extra\":1}', ' ' * 129]:\n    try:\n        parse_limit(text)\n    except ValueError:\n        pass\n    else:\n        raise AssertionError(\"bad input accepted\")\nprint(\"input boundary checks passed\")",
         "checks": [
-          "The valid limits 1 and 100 return unchanged; 0, True, extra fields and more than 128 UTF-8 bytes raise ValueError.",
+          "The valid limits 1 and 100 come back unchanged. 0, True, extra fields and more than 128 UTF-8 bytes raise ValueError.",
           "Add limit=101 and malformed JSON as independently expected failures. The supplied project suite checks the reference importer, not this function."
         ]
       },
@@ -1715,9 +1715,9 @@
         {
           "title": "Python documentation",
           "url": "https://docs.python.org/3/library/json.html",
-          "section": "Warning: untrusted JSON resource consumption",
+          "section": "Warning: untrusted JSON can use up resources",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1761,7 +1761,7 @@
         "question": "Does atomic replacement prevent two writers losing updates?",
         "options": [
           "Yes",
-          "No; coordinate ownership or use transactions",
+          "No. Coordinate ownership or use transactions",
           "Only with indent=2"
         ],
         "correct": 1,
@@ -1773,7 +1773,7 @@
           "url": "https://docs.python.org/3/library/os.html#os.replace",
           "section": "os.replace",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     },
@@ -1806,11 +1806,11 @@
         }
       ],
       "exercise": {
-        "prompt": "Inject a publish callback and prove valid rows publish once while duplicate IDs publish zero times; repeat with the full file importer.",
+        "prompt": "Inject a publish callback. Prove that valid rows publish once and duplicate IDs publish zero times. Repeat with the full file importer.",
         "starter": "# Implement the contract and failure checks.",
         "solution": "def import_and_publish(rows, publish):\n    ids = [row[\"id\"] for row in rows]\n    if len(set(ids)) != len(ids):\n        raise ValueError(\"duplicate id\")\n    publish(rows)\ncalls = []\nimport_and_publish([{\"id\": \"a\"}, {\"id\": \"b\"}], calls.append)\nassert len(calls) == 1\ncalls.clear()\ntry:\n    import_and_publish([{\"id\": \"a\"}, {\"id\": \"a\"}], calls.append)\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"duplicate accepted\")\nassert calls == []\nprint(\"commit policy checks passed\")",
         "checks": [
-          "Two unique IDs call publish exactly once; a duplicate ID raises ValueError and calls publish zero times.",
+          "Two unique IDs call publish exactly once. A duplicate ID raises ValueError and calls publish zero times.",
           "Repeat those cases through your full importer with an existing report. Compare its exact bytes before and after rejection, then run the reference project tests separately."
         ]
       },
@@ -1830,7 +1830,7 @@
           "url": "https://docs.python.org/3/library/concurrent.futures.html",
           "section": "Executor.map and shutdown",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ teaching contract; reference section inspected; only downloadable test results establish execution evidence."
+          "scope": "Written for Python 3.14+. The reference section was inspected. Only the downloadable test results show that the code ran."
         }
       ]
     }
@@ -1867,7 +1867,7 @@
       ],
       "project": {
         "title": "Personal study log",
-        "brief": "Build a validated study log and topic summary. Start from a blank file; compare the reference only after attempting the brief.",
+        "brief": "Build a validated study log and topic summary. Start from a blank file, and compare with the reference only after you try the brief.",
         "requirements": [
           "Accept nonblank topics and actual nonnegative whole minutes.",
           "Preserve existing records when validation fails.",
@@ -1898,7 +1898,7 @@
           "Bound file reads and close handles on errors.",
           "Separate main argument parsing from importable calculation functions.",
           "Return 0 on success and 1 on expected read/validation failure.",
-          "Document how to split into a package and add pyproject.toml; no package publication is required."
+          "Document how to split it into a package and add pyproject.toml. You do not need to publish a package."
         ],
         "rubric": [
           "Valid zero and trimmed topics work.",
@@ -1912,7 +1912,7 @@
     {
       "id": "advanced",
       "title": "Selected advanced practice",
-      "description": "Measure concurrency, limit input size and publish complete batches. The exercises cover selected failure cases; they do not establish production readiness.",
+      "description": "Measure concurrency, limit the input size and publish only complete batches. The exercises cover selected failure cases. They do not show that the code is ready for production.",
       "exitCriteria": [
         "Explain worker ordering, cancellation limits and when concurrency may hurt.",
         "Compare equivalent algorithms before interpreting timing results.",
@@ -1928,13 +1928,13 @@
           "Keep worker output order deterministic and commit only after batch validation.",
           "Write a same-directory temporary file, fsync contents, replace once and clean on failure.",
           "Validate loaded report version and recomputed totals.",
-          "Profile sequential versus threaded validation; do not promise a speedup."
+          "Profile sequential against threaded validation. Do not promise a speedup."
         ],
         "rubric": [
           "Round-trip, empty, boundary and corruption tests pass.",
           "Injected replacement failure preserves exact prior bytes and leaves no temporary files.",
           "CLI error status and safe logging are explained.",
-          "Documents trusted-directory, single-writer and power-loss limits; no unsupported production claim."
+          "Documents the trusted-directory, single-writer and power-loss limits. Makes no unsupported production claim."
         ],
         "solution": "\"\"\"Advanced practice: bounded JSONL import, ordered workers and one replacement.\r\nOne writer, trusted local directory. No power-loss durability certification.\r\nRun python advanced_project.py --demo, or input.jsonl output.json --workers 2.\r\n\"\"\"\r\nimport argparse\r\nfrom concurrent.futures import ThreadPoolExecutor\r\nfrom dataclasses import dataclass, asdict\r\nimport json\r\nimport logging\r\nimport os\r\nfrom pathlib import Path\r\nfrom tempfile import TemporaryDirectory, NamedTemporaryFile\r\n\r\nMAX_BYTES = 262144\r\nMAX_RECORDS = 1000\r\nMAX_LINE_BYTES = 2048\r\nMAX_REPORT_BYTES = 1048576\r\nlogger = logging.getLogger(__name__)\r\n\r\n@dataclass(frozen=True)\r\nclass Session:\r\n    id: str\r\n    topic: str\r\n    minutes: int\r\n    def __post_init__(self):\r\n        if not isinstance(self.id, str) or not 1 <= len(self.id) <= 64 or self.id != self.id.strip():\r\n            raise ValueError(\"id must be 1 through 64 characters without edge spaces\")\r\n        if not isinstance(self.topic, str) or not 1 <= len(self.topic.strip()) <= 80:\r\n            raise ValueError(\"topic must contain 1 through 80 characters\")\r\n        if type(self.minutes) is not int or not 0 <= self.minutes <= 1440:\r\n            raise ValueError(\"minutes must be an integer from 0 through 1440\")\r\n        object.__setattr__(self, \"topic\", self.topic.strip())\r\n\r\ndef unique_object(pairs):\r\n    result = {}\r\n    for key, value in pairs:\r\n        if key in result:\r\n            raise ValueError(\"duplicate JSON key\")\r\n        result[key] = value\r\n    return result\r\n\r\ndef decode(text):\r\n    try:\r\n        return json.loads(text, object_pairs_hook=unique_object)\r\n    except RecursionError as error:\r\n        raise ValueError(\"JSON nesting too deep\") from error\r\n\r\ndef make_session(value):\r\n    if type(value) is not dict or set(value) != {\"id\", \"topic\", \"minutes\"}:\r\n        raise ValueError(\"record needs exactly id, topic and minutes\")\r\n    return Session(value[\"id\"], value[\"topic\"], value[\"minutes\"])\r\n\r\ndef bounded_read(path: Path, limit: int = MAX_BYTES) -> str:\r\n    with path.open(\"rb\") as stream:\r\n        raw = stream.read(limit + 1)\r\n    if len(raw) > limit:\r\n        raise ValueError(\"input exceeds byte limit\")\r\n    return raw.decode(\"utf-8\")\r\n\r\ndef parse_line(line: str) -> Session:\r\n    if len(line.encode(\"utf-8\")) > MAX_LINE_BYTES:\r\n        raise ValueError(\"record exceeds byte limit\")\r\n    return make_session(decode(line))\r\n\r\ndef validate_batch(records):\r\n    if len(records) > MAX_RECORDS:\r\n        raise ValueError(\"too many records\")\r\n    if len({record.id for record in records}) != len(records):\r\n        raise ValueError(\"duplicate session id\")\r\n\r\ndef read_batch(path: Path, workers: int = 1) -> list[Session]:\r\n    if type(workers) is not int or not 1 <= workers <= 8:\r\n        raise ValueError(\"workers must be 1 through 8\")\r\n    # JSONL delimiters are LF (optionally preceded by CR), not Unicode separators\r\n    # such as U+2028 that may legitimately occur inside a JSON string.\r\n    lines = bounded_read(path).split(\"\\n\")\r\n    if lines[-1] == \"\":\r\n        lines.pop()  # Empty input or one final newline is not a blank record.\r\n    lines = [line.removesuffix(\"\\r\") for line in lines]\r\n    if len(lines) > MAX_RECORDS:\r\n        raise ValueError(\"too many records\")\r\n    if any(not line.strip() for line in lines):\r\n        raise ValueError(\"blank records are not allowed\")\r\n    if workers == 1:\r\n        records = [parse_line(line) for line in lines]\r\n    else:\r\n        with ThreadPoolExecutor(max_workers=workers) as pool:\r\n            records = list(pool.map(parse_line, lines))\r\n    validate_batch(records)\r\n    return records\r\n\r\ndef summary(records):\r\n    totals = {}\r\n    for record in records:\r\n        totals[record.topic] = totals.get(record.topic, 0) + record.minutes\r\n    return totals\r\n\r\ndef atomic_write(path: Path, value) -> None:\r\n    # Prepare and bound the exact bytes the reader will receive before creating\r\n    # a temporary file or replacing prior output. UTF-8 avoids ASCII-escape\r\n    # expansion for non-ASCII topics appearing in both records and totals.\r\n    payload = (json.dumps(value, indent=2, sort_keys=True, allow_nan=False,\r\n                          ensure_ascii=False) + \"\\n\").encode(\"utf-8\")\r\n    if len(payload) > MAX_REPORT_BYTES:\r\n        raise ValueError(\"report exceeds byte limit\")\r\n    temporary = None\r\n    try:\r\n        with NamedTemporaryFile(\"wb\", dir=path.parent, delete=False) as stream:\r\n            temporary = Path(stream.name)\r\n            stream.write(payload)\r\n            stream.flush()\r\n            os.fsync(stream.fileno())\r\n        os.replace(temporary, path)\r\n    finally:\r\n        if temporary is not None and temporary.exists():\r\n            temporary.unlink()\r\n\r\ndef import_report(source: Path, target: Path, workers: int = 1):\r\n    if source.resolve() == target.resolve():\r\n        raise ValueError(\"input and report must be different files\")\r\n    records = read_batch(source, workers)\r\n    report = {\"version\": 1, \"sessions\": [asdict(r) for r in records], \"totals\": summary(records)}\r\n    atomic_write(target, report)\r\n    logger.info(\"imported %d records\", len(records))\r\n    return report\r\n\r\ndef load_report(path: Path):\r\n    value = decode(bounded_read(path, MAX_REPORT_BYTES))\r\n    if type(value) is not dict or set(value) != {\"version\", \"sessions\", \"totals\"}:\r\n        raise ValueError(\"invalid report fields\")\r\n    if type(value[\"version\"]) is not int or value[\"version\"] != 1:\r\n        raise ValueError(\"unsupported report version\")\r\n    if type(value[\"sessions\"]) is not list or len(value[\"sessions\"]) > MAX_RECORDS:\r\n        raise ValueError(\"invalid report records\")\r\n    records = [make_session(row) for row in value[\"sessions\"]]\r\n    validate_batch(records)\r\n    totals = value[\"totals\"]\r\n    if type(totals) is not dict or any(type(k) is not str or type(v) is not int for k, v in totals.items()):\r\n        raise ValueError(\"invalid totals\")\r\n    if totals != summary(records):\r\n        raise ValueError(\"totals do not match records\")\r\n    return records\r\n\r\ndef main(argv=None) -> int:\r\n    parser = argparse.ArgumentParser(description=\"Validate JSONL and publish one study report\")\r\n    parser.add_argument(\"input\", nargs=\"?\", type=Path)\r\n    parser.add_argument(\"output\", nargs=\"?\", type=Path)\r\n    parser.add_argument(\"--workers\", type=int, default=1)\r\n    parser.add_argument(\"--demo\", action=\"store_true\")\r\n    args = parser.parse_args(argv)\r\n    if args.demo and (args.input or args.output):\r\n        parser.error(\"choose --demo or two file paths\")\r\n    if not args.demo and (args.input is None or args.output is None):\r\n        parser.error(\"provide input and output, or --demo\")\r\n    try:\r\n        if args.demo:\r\n            with TemporaryDirectory() as folder:\r\n                source, target = Path(folder)/\"input.jsonl\", Path(folder)/\"report.json\"\r\n                rows = [{\"id\":\"a\",\"topic\":\"Python\",\"minutes\":25},{\"id\":\"b\",\"topic\":\"Python\",\"minutes\":15}]\r\n                source.write_text(\"\\n\".join(json.dumps(row) for row in rows), encoding=\"utf-8\")\r\n                import_report(source, target, args.workers)\r\n                print(json.dumps(summary(load_report(target)), sort_keys=True))\r\n        else:\r\n            report = import_report(args.input, args.output, args.workers)\r\n            print(json.dumps(report[\"totals\"], sort_keys=True))\r\n        return 0\r\n    except (OSError, ValueError) as error:\r\n        logger.error(\"Import failed: %s\", error)\r\n        return 1\r\n\r\nif __name__ == \"__main__\":\r\n    logging.basicConfig(level=logging.WARNING, format=\"%(levelname)s: %(message)s\")\r\n    raise SystemExit(main())\r\n"
       }
