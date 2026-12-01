@@ -39,7 +39,7 @@ const evidence=mains.flatMap(l=>l.sections).filter(s=>s.evidence);assert.equal(e
 for(const s of evidence){assert.ok(s.paragraphs.length,s.title);for(const e of s.evidence)assert.ok(e.label&&e.url.startsWith('https://')&&e.paragraph&&e.checked&&e.status,s.title);}
 // Diagrams: nine maps attached to ten lessons, with the flow-as-text toggles kept.
 const diagrams=p.lessons.filter(l=>l.diagram);assert.ok(diagrams.length>=10);assert.ok(diagrams.every(l=>l.diagram.title));
-assert.deepEqual(byId.get(MAIN[3]).diagram.textExampleSections,[1]);assert.deepEqual(byId.get(START[2]).diagram.textExampleSections,[1]);
+assert.deepEqual(byId.get('ipv-an-independent-challenge').diagram.textExampleSections,[1]);assert.deepEqual(byId.get(START[2]).diagram.textExampleSections,[1]);
 // Glossary, formula card, questions, scope notes and plain-language words.
 assert.ok(p.glossary.terms.length>=60);assert.ok(p.glossary.plainTerms.length>=20);
 assert.ok(p.glossary.reference[0].rows.length>=10);assert.equal(p.glossary.reference[1].items.length,8);assert.ok(p.glossary.reference[2].items.some(t=>t.startsWith('Publication date is not effective date')));
@@ -63,7 +63,7 @@ let html=show('#topic/financial-foundations/'+MAIN[0]);
 for(const want of ['Lesson 15 of '+p.lessons.length+' · 8 min','The concept','Worked example: One position, four different numbers','Go deeper','Data &amp; systems','Common trap','Related foundations','See this idea in motion: A trade becomes a position','Explore the related lab: Bond value','Follow one trade: Build the position','Apply this module','Words for this lesson','Check your understanding','Sources & version notes for this lesson'])assert.ok(html.includes(want),want);
 assert.ok(html.includes('<a href="course.html#labs/bond">'),'Studio links open the studio');
 html=show('#topic/financial-foundations/'+MAIN[1]);assert.ok(html.includes('Evidence for this section')&&html.includes('Choose the market before measuring the price'),'Advanced section with evidence');
-html=show('#topic/financial-foundations/'+MAIN[3]);assert.ok(html.includes('View this flow as a diagram')&&html.includes('id="lesson-diagram"'),'Diagram with its flow text alternative');
+html=show('#topic/financial-foundations/ipv-an-independent-challenge');assert.ok(html.includes('View this flow as a diagram')&&html.includes('id="lesson-diagram"'),'Diagram with its flow text alternative');
 html=show('#glossary/financial-foundations');for(const want of ['Formula card','Questions worth asking at work','Scope and limits','Plain-language words'])assert.ok(html.includes(want),want);
 html=show('#path/financial-foundations');for(const want of ['Practice studio','Follow one trade','Complete printable handbook','Source register: editions, checks and review triggers'])assert.ok(html.includes(want),want);
 html=show('#pack/financial-foundations');assert.equal((html.match(/<article id="pack-(?!glossary)/g)||[]).length,p.lessons.length);for(const want of ['id="pack-glossary"','Evidence for this section','Practice studio','handbook.html'])assert.ok(html.includes(want),want);

@@ -24,6 +24,9 @@
     "what-fair-value-is-trying-to-measure": [
       {"question": "Venue A is the accessible principal market: price 102, transaction cost 4. Venue B quotes 101 with cost 1. What is fair value?", "options": ["100, venue B's net proceeds", "98, venue A's net proceeds", "102, the principal market price"], "correct": 2, "explanation": "The principal market is used even if another venue looks better, and transaction costs stay outside fair value."}
     ],
+    "which-positions-are-at-fair-value": [
+      {"question": "A trading desk holds $10m face of a bond. The price falls from 100 to 98. What is the effect?", "options": ["−$200,000 in P&L", "−$200,000 in OCI", "No effect until the bond is sold"], "correct": 0, "explanation": "A trading position is at FVTPL, so the −$200,000 fair value change goes straight to P&L. OCI is for FVOCI assets, and amortised cost ignores the price move."}
+    ],
     "market-data-and-the-model-underneath": [
       {"question": "With annual compounding at 4%, what is the present value of 1,000 received in two years?", "options": ["924.56", "960.00", "1,081.60"], "correct": 0, "explanation": "PV = 1,000 / 1.04² = 924.56. 960 subtracts simple interest, and 1,081.60 compounds forward instead of discounting."}
     ],

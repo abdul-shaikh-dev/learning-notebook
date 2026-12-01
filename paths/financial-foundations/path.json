@@ -555,7 +555,7 @@
       "id": "a-bond-is-a-timeline-of-payments",
       "title": "7. A bond is a timeline of payments",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15 (From a trade to a value) and lesson 17 (Market data and the model underneath).",
+      "takeaway": "Background for lesson 15 (From a trade to a value) and lesson 18 (Market data and the model underneath).",
       "sections": [
         {
           "title": "Explanation",
@@ -598,7 +598,7 @@
       "id": "swaps-and-options-payment-is-not-value",
       "title": "8. Swaps and options: payment is not value",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15 (From a trade to a value), lesson 17 (Market data and the model underneath) and lesson 25 (Bid-offer, liquidity and model uncertainty).",
+      "takeaway": "Background for lesson 15 (From a trade to a value), lesson 18 (Market data and the model underneath) and lesson 26 (Bid-offer, liquidity and model uncertainty).",
       "sections": [
         {
           "title": "Explanation",
@@ -607,7 +607,7 @@
             "That one payment is not the entire swap value. Before settlement, value depends on all remaining expected net payments, their dates and discounting. A future floating payment may be unknown today, so a forecast curve is needed. A discount curve supplies discount factors. Different maturities can have different rates.",
             "A call option gives its holder the right to buy an underlying asset at a strike price. With strike $100, its expiry payoff per share is max(share price − 100, 0). At expiry prices $90, $100 and $120, payoffs are $0, $0 and $20. If the premium paid was $7, simple profit at expiry before financing/fees is −$7, −$7 and +$13.",
             "Before expiry, an option price is not simply its payoff at today's share price. Remaining time and possible outcomes matter. Volatility describes dispersion; implied volatility is the model input consistent with an observed option price. A surface supplies inputs at different strikes and maturities. These examples introduce meaning, not a full option-pricing model.",
-            "After lesson 17 (Market data and the model underneath) and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
+            "After lesson 18 (Market data and the model underneath) and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
           ]
         },
         {
@@ -670,7 +670,7 @@
       "id": "translate-an-input-move-into-money",
       "title": "9. Translate an input move into money",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 17 (Market data and the model underneath) and lesson 28 (Observability and significance in practice).",
+      "takeaway": "Background for lesson 18 (Market data and the model underneath) and lesson 29 (Observability and significance in practice).",
       "sections": [
         {
           "title": "Explanation",
@@ -721,7 +721,7 @@
       "id": "netting-and-collateral-change-exposure",
       "title": "10. Netting and collateral change exposure",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 25 (Bid-offer, liquidity and model uncertainty) and lesson 32 (Close-out cost and concentration).",
+      "takeaway": "Background for lesson 26 (Bid-offer, liquidity and model uncertainty) and lesson 33 (Close-out cost and concentration).",
       "sections": [
         {
           "title": "Explanation",
@@ -780,7 +780,7 @@
       "id": "from-a-balance-sheet-to-a-capital-ratio",
       "title": "11. From a balance sheet to a capital ratio",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 30 (PruVal, AVAs and capital) and lesson 34 (Approaches, aggregation and CET1).",
+      "takeaway": "Background for lesson 31 (PruVal, AVAs and capital) and lesson 35 (Approaches, aggregation and CET1).",
       "sections": [
         {
           "title": "Explanation",
@@ -852,7 +852,7 @@
       "id": "read-a-percentile-before-using-it",
       "title": "12. Read a percentile before using it",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 31 (Market price uncertainty).",
+      "takeaway": "Background for lesson 32 (Market price uncertainty).",
       "sections": [
         {
           "title": "Explanation",
@@ -889,7 +889,7 @@
       "id": "reconcile-a-whole-day-including-cash-and-fx",
       "title": "13. Reconcile a whole day, including cash and FX",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 35 (Day-one P&L and valuation movements) and lesson 38 (Data lineage, controls and debugging).",
+      "takeaway": "Background for lesson 36 (Day-one P&L and valuation movements) and lesson 39 (Data lineage, controls and debugging).",
       "sections": [
         {
           "title": "Explanation",
@@ -946,7 +946,7 @@
       "id": "reprice-the-same-cash-flows-with-different-inputs",
       "title": "14. Reprice the same cash flows with different inputs",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 17 (Market data and the model underneath), lesson 18 (IPV: an independent challenge) and lesson 28 (Observability and significance in practice).",
+      "takeaway": "Background for lesson 18 (Market data and the model underneath), lesson 19 (IPV: an independent challenge) and lesson 29 (Observability and significance in practice).",
       "sections": [
         {
           "title": "Explanation",
@@ -1202,8 +1202,102 @@
       ]
     },
     {
+      "id": "which-positions-are-at-fair-value",
+      "title": "17. Which positions are at fair value? Classification and hedge accounting",
+      "stage": "foundations",
+      "takeaway": "IFRS 9 classification decides whether a position is at amortised cost, FVOCI or FVTPL, and so whether a price move reaches P&L, OCI or neither. Hedge accounting changes where a hedge's value changes are reported.",
+      "minutes": 11,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson explains which positions are measured at fair value, and where their value changes are reported.",
+            "IFRS 13 says how to measure fair value. IFRS 9 classification says which financial assets are measured at fair value at all. The answer depends on two tests. The business model test asks how the bank manages the assets: to collect contractual cash flows, to collect and sell, or to trade. The cash flow test asks whether the contractual cash flows are solely payments of principal and interest, often shortened to SPPI.",
+            "Debt assets that pass the cash flow test and are held to collect are measured at amortised cost. Those held to collect and sell are measured at fair value through other comprehensive income, or FVOCI. Their value changes go to OCI and are moved to P&L when the asset is sold. Everything else is measured at fair value through profit or loss, or FVTPL. That includes trading positions, assets that fail the cash flow test and derivatives. A trading book is therefore generally at FVTPL, which is where daily valuation control matters most.",
+            "Two exceptions matter in practice. A bank can designate an asset or a liability at FVTPL to remove an accounting mismatch. A bank can also elect to present changes in a non-trading equity investment in OCI, and those amounts are never moved to P&L. Most financial liabilities are at amortised cost, except trading liabilities and derivatives.",
+            "Hedge accounting changes where a hedge's value changes are reported. In a fair value hedge, the hedged item is remeasured for the hedged risk, and both changes go to P&L, so they offset. In a cash flow hedge, the effective part of the derivative's change goes to OCI and is moved to P&L when the hedged cash flow affects P&L. Hedge accounting needs designation, documentation and effectiveness testing, and it adds reconciliation work for valuation and finance teams."
+          ]
+        },
+        {
+          "title": "Worked example: One price move, three outcomes",
+          "paragraphs": [],
+          "example": "$10m face bought at 100. The price falls to 98: −$200,000.\n\nBusiness model    Category        Carrying P&L        OCI\nHold to collect   Amortised cost  $10.0m   0          0\nCollect and sell  FVOCI           $9.8m    0          −$200,000\nTrading           FVTPL           $9.8m    −$200,000  0",
+          "exampleFormat": "text",
+          "exampleNote": "The bond passes the cash flow test. Interest, expected credit losses and FX are left out. The amortised-cost position still needs a fair value for disclosure."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "US GAAP measures fair value under ASC 820, which follows broadly the same exit-price and hierarchy ideas as IFRS 13. Classification under US GAAP follows different rules, such as trading, available-for-sale and held-to-maturity categories for debt securities. Do not assume that an IFRS category maps one to one to a US GAAP category.",
+            "Classification is decided at initial recognition. It changes only when the business model changes, which is rare. Valuation control should know each position's category, because the same price error has a P&L effect at FVTPL, an OCI effect at FVOCI and no carrying-amount effect at amortised cost."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Store AccountingCategory, BusinessModel, SPPIResult, DesignationReason, HedgeRelationshipId and HedgeType for each position, with the date each was set. Route value changes by category: P&L for FVTPL, OCI for FVOCI, and none for amortised cost. A position with a missing category stops the run instead of defaulting to FVTPL."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not assume that every position in a valuation system is at FVTPL. A bond in a hold-to-collect portfolio is valued for disclosure, but its price move changes neither its carrying amount nor P&L."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 4 (Price, value, cash and profit are not the same) and lesson 16 (What fair value is trying to measure)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A bank holds a bond in a portfolio managed to collect cash flows and to sell, and the bond passes the cash flow test. Its price falls by $200,000. Where does the change appear?",
+        "options": [
+          "In P&L",
+          "In OCI",
+          "Nowhere, because the bond is at amortised cost"
+        ],
+        "correct": 1,
+        "explanation": "Held to collect and sell, with cash flows that pass the test, means FVOCI. The fair value change goes to OCI and is moved to P&L when the bond is sold."
+      },
+      "references": [
+        {
+          "title": "IFRS 9 · Initial recognition and day-one differences",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
+          "section": "IFRS 9: 4.1.1–4.1.5 classification; 5.7.5 equity OCI election; 6.5.8 and 6.5.11 fair value and cash flow hedges.",
+          "reviewed": "2026-09-26",
+          "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
+        },
+        {
+          "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
+          "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
+          "section": "Accessible IFRS-aligned text for the same paragraphs.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
+        },
+        {
+          "title": "IFRS 13 · Fair Value Measurement",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-09-26",
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Bond value",
+          "href": "course.html#labs/bond"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Foundations)",
+          "href": "course.html#practice/foundations"
+        }
+      ]
+    },
+    {
       "id": "market-data-and-the-model-underneath",
-      "title": "17. Market data and the model underneath",
+      "title": "18. Market data and the model underneath",
       "stage": "foundations",
       "takeaway": "A model turns a contract and a set of inputs into a value. Changing the input can change the value without changing the contract.",
       "minutes": 15,
@@ -1287,7 +1381,7 @@
     },
     {
       "id": "ipv-an-independent-challenge",
-      "title": "18. IPV: an independent challenge",
+      "title": "19. IPV: an independent challenge",
       "stage": "valuation-control",
       "takeaway": "IPV tests whether prices or model inputs are independently supportable. It is a process, not merely a subtraction.",
       "minutes": 9,
@@ -1370,7 +1464,7 @@
     },
     {
       "id": "sources-tolerances-and-exceptions",
-      "title": "19. Sources, tolerances and exceptions",
+      "title": "20. Sources, tolerances and exceptions",
       "stage": "valuation-control",
       "takeaway": "A tolerance prioritises investigation; it does not certify that a valuation is correct.",
       "minutes": 11,
@@ -1454,7 +1548,7 @@
     },
     {
       "id": "ipv-on-inputs-sensitivities-netting-and-tolerances",
-      "title": "20. IPV on inputs: sensitivities, netting and tolerances",
+      "title": "21. IPV on inputs: sensitivities, netting and tolerances",
       "stage": "valuation-control",
       "takeaway": "Compare each input and convert each gap to money with its own sensitivity. Decide investigation per input, because a small net can come from large offsetting gaps.",
       "minutes": 12,
@@ -1498,7 +1592,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 17 (Market data and the model underneath)."
+            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 18 (Market data and the model underneath)."
           ]
         }
       ],
@@ -1541,7 +1635,7 @@
     },
     {
       "id": "volatility-ipv-and-evidence-by-asset-class",
-      "title": "21. Volatility IPV and evidence by asset class",
+      "title": "22. Volatility IPV and evidence by asset class",
       "stage": "valuation-control",
       "takeaway": "Test a volatility surface point by point with vega, and check the wings as well as at-the-money. Choose evidence that fits the asset class, and record extrapolated points as model output.",
       "minutes": 12,
@@ -1594,7 +1688,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 8 (Swaps and options: payment is not value) and lesson 20 (IPV on inputs: sensitivities, netting and tolerances)."
+            "Need the background first? Read lesson 8 (Swaps and options: payment is not value) and lesson 21 (IPV on inputs: sensitivities, netting and tolerances)."
           ]
         }
       ],
@@ -1644,7 +1738,7 @@
     },
     {
       "id": "from-exceptions-to-sign-off-the-monthly-ipv-pack",
-      "title": "22. From exceptions to sign-off: the monthly IPV pack",
+      "title": "23. From exceptions to sign-off: the monthly IPV pack",
       "stage": "valuation-control",
       "takeaway": "Report coverage by count and by value, group open exceptions by age, and record a decision for each one. A signed-off pack with old, undecided exceptions is a control failure.",
       "minutes": 11,
@@ -1688,7 +1782,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 18 (IPV: an independent challenge) and lesson 19 (Sources, tolerances and exceptions)."
+            "Need the background first? Read lesson 19 (IPV: an independent challenge) and lesson 20 (Sources, tolerances and exceptions)."
           ]
         }
       ],
@@ -1731,7 +1825,7 @@
     },
     {
       "id": "reserves-and-the-accounting-value-bridge",
-      "title": "23. Reserves and the accounting value bridge",
+      "title": "24. Reserves and the accounting value bridge",
       "stage": "valuation-control",
       "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
       "minutes": 10,
@@ -1819,7 +1913,7 @@
     },
     {
       "id": "adjustments-in-the-ledger-journals-reversals-and-corrections",
-      "title": "24. Adjustments in the ledger: journals, reversals and corrections",
+      "title": "25. Adjustments in the ledger: journals, reversals and corrections",
       "stage": "valuation-control",
       "takeaway": "A posted journal is reversed and rebooked, never edited. Auto-reversing and incremental posting reach the same balance, and the sub-ledger reconciliation catches a missed or duplicated step.",
       "minutes": 12,
@@ -1864,7 +1958,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 23 (Reserves and the accounting value bridge)."
+            "Need the background first? Read lesson 24 (Reserves and the accounting value bridge)."
           ]
         }
       ],
@@ -1907,7 +2001,7 @@
     },
     {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "25. Bid-offer, liquidity and model uncertainty",
+      "title": "26. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -2011,7 +2105,7 @@
     },
     {
       "id": "counterparty-and-funding-adjustments-cva-dva-and-fva",
-      "title": "26. Counterparty and funding adjustments: CVA, DVA and FVA",
+      "title": "27. Counterparty and funding adjustments: CVA, DVA and FVA",
       "stage": "valuation-control",
       "takeaway": "CVA prices the counterparty's default risk from expected exposure, default probability and loss given default, per netting set. Collateral lowers it. DVA is the mirror image and is removed from CET1.",
       "minutes": 13,
@@ -2037,7 +2131,7 @@
           "title": "Go deeper",
           "paragraphs": [
             "IPV for CVA tests its inputs. The main input is the counterparty's credit spread, which gives the default probabilities. Many counterparties have no traded spread, so a proxy curve from a rating and a sector is used. That proxy is a judgement, and it affects both the hierarchy level and prudent valuation. The unearned credit spread AVA covers uncertainty in CVA, and it must not count the CVA already booked a second time.",
-            "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 25 (Bid-offer, liquidity and model uncertainty) notes."
+            "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 26 (Bid-offer, liquidity and model uncertainty) notes."
           ]
         },
         {
@@ -2055,7 +2149,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 10 (Netting and collateral change exposure) and lesson 25 (Bid-offer, liquidity and model uncertainty)."
+            "Need the background first? Read lesson 10 (Netting and collateral change exposure) and lesson 26 (Bid-offer, liquidity and model uncertainty)."
           ]
         }
       ],
@@ -2105,7 +2199,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "27. Level 1, Level 2, Level 3",
+      "title": "28. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -2185,7 +2279,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "28. Observability and significance in practice",
+      "title": "29. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -2271,7 +2365,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "29. FVH classification and reporting exercises",
+      "title": "30. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -2368,7 +2462,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "30. PruVal, AVAs and capital",
+      "title": "31. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2465,7 +2559,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "31. Market price uncertainty",
+      "title": "32. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2569,7 +2663,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "32. Close-out cost and concentration",
+      "title": "33. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2655,7 +2749,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "33. Model risk and the other AVA categories",
+      "title": "34. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2742,7 +2836,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "34. Approaches, aggregation and CET1",
+      "title": "35. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2753,7 +2847,7 @@
             "Understand the regulatory machinery without mistaking it for a toy calculator.",
             "Under the referenced EU RTS, an eligible simplified approach uses 0.1% of the defined aggregate absolute fair-valued asset and liability amount, with a €15bn threshold and specific eligibility/scope rules. It is not 0.1% of derivative notional. Individual and consolidated eligibility both matter.",
             "The core approach calculates valuation uncertainty by category with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods; do not apply a generic \"halve the total AVA\" instruction to all nine categories.",
-            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 17 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
+            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 18 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
             "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These are method-specific aggregation expressions, not universal trade-level bridge formulas.",
             "The UK has separate rules; its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions effective from January 2027. Keep publication date, effective date and reporting date distinct."
           ]
@@ -2922,7 +3016,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "35. Day-one P&L and valuation movements",
+      "title": "36. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -3017,7 +3111,7 @@
     },
     {
       "id": "explain-the-days-pnl-risk-based-and-revaluation",
-      "title": "36. Explain the day's P&L: risk-based and revaluation",
+      "title": "37. Explain the day's P&L: risk-based and revaluation",
       "stage": "working-knowledge",
       "takeaway": "Split the actual P&L into causes, each on its own line, using sensitivities from yesterday. Test the unexplained against a tolerance and investigate its pattern as well as its size.",
       "minutes": 12,
@@ -3061,7 +3155,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 35 (Day-one P&L and valuation movements)."
+            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 36 (Day-one P&L and valuation movements)."
           ]
         }
       ],
@@ -3104,7 +3198,7 @@
     },
     {
       "id": "when-a-trade-changes-amendments-cancellations-and-late-bookings",
-      "title": "37. When a trade changes: amendments, cancellations and late bookings",
+      "title": "38. When a trade changes: amendments, cancellations and late bookings",
       "stage": "working-knowledge",
       "takeaway": "Keep every trade change as a new version with an effective date and a booking time. Report a late change as its own line in the current period, and never delete a cancelled trade.",
       "minutes": 11,
@@ -3188,7 +3282,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "38. Data lineage, controls and debugging",
+      "title": "39. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -3301,7 +3395,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "39. Put it all together at month-end",
+      "title": "40. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
