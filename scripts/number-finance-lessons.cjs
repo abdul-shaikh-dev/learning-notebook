@@ -30,11 +30,17 @@ function renumber(course) {
   return { ...course, lessons };
 }
 
+// A citation without its title cannot be renumbered, so it must not appear at all.
+const UNTITLED = /\blessons? \d+(?!\d| \()/;
+
 function problems(course) {
   const fixed = renumber(course);
-  return course.lessons
-    .filter((l, i) => JSON.stringify(l) !== JSON.stringify(fixed.lessons[i]))
-    .map(l => l.id + ' has a stale number in its title or a citation');
+  return course.lessons.flatMap((l, i) => [
+    ...(JSON.stringify(l) !== JSON.stringify(fixed.lessons[i])
+      ? [l.id + ' has a stale number in its title or a citation']
+      : []),
+    ...(UNTITLED.test(JSON.stringify(l)) ? [l.id + ' cites a lesson by number without its title'] : []),
+  ]);
 }
 
 if (require.main === module) {

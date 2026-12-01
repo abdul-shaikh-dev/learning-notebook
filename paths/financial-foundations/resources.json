@@ -145,7 +145,7 @@
       ],
       "steps": [
         "Extract the bundle; sample-positions.csv and answers.md are at the financial-foundations-practice folder root.",
-        "Start with the bond rows in the CSV after lessons 15–19. Preserve missing values and short-position signs. Use the model-input explanation in lesson 17 before interpreting swap and option rows.",
+        "Start with the bond rows in the CSV after the IPV lessons. Preserve missing values and short-position signs. Read the lesson on market data and the model underneath before interpreting swap and option rows.",
         "Compare like-for-like independent and front-office values; separate amount thresholds from evidence quality and stale-price review.",
         "Write your decisions before opening answers.md; compare the bond, swap and option interpretations."
       ],
@@ -373,6 +373,7 @@
     "reserves-and-the-accounting-value-bridge": "practice",
     "adjustments-in-the-ledger-journals-reversals-and-corrections": "adjustment-journals",
     "bid-offer-liquidity-and-model-uncertainty": "practice",
+    "counterparty-and-funding-adjustments-cva-dva-and-fva": "practice",
     "level-1-level-2-level-3": "practice",
     "observability-and-significance-in-practice": "practice",
     "fvh-classification-and-reporting-exercises": "practice",

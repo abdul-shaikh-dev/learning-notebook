@@ -100,6 +100,10 @@
       "definition": "A bond's interest payment. A 5% annual coupon on $1,000 face is $50 a year before any special conventions."
     },
     {
+      "term": "CSA",
+      "definition": "Credit support annex: the collateral agreement under a derivatives master agreement. It sets margin terms such as threshold and minimum transfer amount."
+    },
+    {
       "term": "Currency",
       "definition": "The unit in which a price or amount is measured, such as USD or INR. Do not add different currencies without an exchange-rate conversion."
     },
@@ -136,6 +140,10 @@
       "definition": "A market-participant perspective on selling an asset or transferring a liability at the measurement date."
     },
     {
+      "term": "Expected exposure",
+      "definition": "The average positive value the bank expects to have against a counterparty at a future date, after netting and collateral."
+    },
+    {
       "term": "Extrapolation",
       "definition": "A value beyond the last observed point of a curve or surface. It comes from model assumptions, not from market evidence."
     },
@@ -162,6 +170,10 @@
     {
       "term": "Idempotency",
       "definition": "Rerunning the same logical operation does not create duplicate business effects, such as extra reserve postings."
+    },
+    {
+      "term": "Initial margin",
+      "definition": "Collateral posted at the start and held against future value changes until a defaulting counterparty's trades can be replaced."
     },
     {
       "term": "Instrument",
@@ -194,6 +206,10 @@
     {
       "term": "Long / short",
       "definition": "In the simple price examples, long means holding a positive exposure; short means an opposite exposure that generally benefits from a price fall. Borrowing, delivery and collateral can also matter for an actual short sale."
+    },
+    {
+      "term": "Loss given default",
+      "definition": "The share of an exposure that is lost if the counterparty defaults, after recoveries."
     },
     {
       "term": "Mark",
@@ -238,6 +254,10 @@
     {
       "term": "Override",
       "definition": "A controlled exception to a default input or decision, with reason, approver and review/expiry."
+    },
+    {
+      "term": "Own credit",
+      "definition": "The effect of the bank's own credit standing on the value of its liabilities. DVA is the derivative form. EU rules remove its gains and losses on derivative liabilities from CET1."
     },
     {
       "term": "P&L",
@@ -328,6 +348,10 @@
       "definition": "A detailed ledger, such as a valuation reserve engine, that holds position-level amounts and sends summarised journals to the general ledger."
     },
     {
+      "term": "Threshold / minimum transfer amount",
+      "definition": "CSA terms that leave some exposure uncovered: no margin is called below the threshold, and no transfer is smaller than the minimum."
+    },
+    {
       "term": "Tolerance",
       "definition": "An investigation or escalation threshold, often set per input from the bid-offer width or the spread between contributors. A value within tolerance is not proven correct."
     },
@@ -358,6 +382,10 @@
     {
       "term": "Valuation exposure",
       "definition": "Under the EU RTS, the amount of a valuation position sensitive to movement in a valuation input. Distinguish it from the valuation position itself (an instrument or portfolio)."
+    },
+    {
+      "term": "Variation margin",
+      "definition": "Collateral exchanged as the current value of the trades changes, usually daily."
     },
     {
       "term": "Vega",

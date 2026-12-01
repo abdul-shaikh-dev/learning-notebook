@@ -555,7 +555,7 @@
       "id": "a-bond-is-a-timeline-of-payments",
       "title": "7. A bond is a timeline of payments",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15 and lesson 17.",
+      "takeaway": "Background for lesson 15 (From a trade to a value) and lesson 17 (Market data and the model underneath).",
       "sections": [
         {
           "title": "Explanation",
@@ -598,7 +598,7 @@
       "id": "swaps-and-options-payment-is-not-value",
       "title": "8. Swaps and options: payment is not value",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15, lesson 17 and lesson 21.",
+      "takeaway": "Background for lesson 15 (From a trade to a value), lesson 17 (Market data and the model underneath) and lesson 25 (Bid-offer, liquidity and model uncertainty).",
       "sections": [
         {
           "title": "Explanation",
@@ -607,7 +607,7 @@
             "That one payment is not the entire swap value. Before settlement, value depends on all remaining expected net payments, their dates and discounting. A future floating payment may be unknown today, so a forecast curve is needed. A discount curve supplies discount factors. Different maturities can have different rates.",
             "A call option gives its holder the right to buy an underlying asset at a strike price. With strike $100, its expiry payoff per share is max(share price − 100, 0). At expiry prices $90, $100 and $120, payoffs are $0, $0 and $20. If the premium paid was $7, simple profit at expiry before financing/fees is −$7, −$7 and +$13.",
             "Before expiry, an option price is not simply its payoff at today's share price. Remaining time and possible outcomes matter. Volatility describes dispersion; implied volatility is the model input consistent with an observed option price. A surface supplies inputs at different strikes and maturities. These examples introduce meaning, not a full option-pricing model.",
-            "After lesson 17 and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
+            "After lesson 17 (Market data and the model underneath) and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
           ]
         },
         {
@@ -670,7 +670,7 @@
       "id": "translate-an-input-move-into-money",
       "title": "9. Translate an input move into money",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 17 and lesson 23.",
+      "takeaway": "Background for lesson 17 (Market data and the model underneath) and lesson 28 (Observability and significance in practice).",
       "sections": [
         {
           "title": "Explanation",
@@ -721,20 +721,22 @@
       "id": "netting-and-collateral-change-exposure",
       "title": "10. Netting and collateral change exposure",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 21 and lesson 27.",
+      "takeaway": "Background for lesson 25 (Bid-offer, liquidity and model uncertainty) and lesson 32 (Close-out cost and concentration).",
       "sections": [
         {
           "title": "Explanation",
           "paragraphs": [
             "Suppose the same counterparty owes the bank $100 on one contract and the bank owes it $80 on another. The arithmetic net is $20. Whether the bank may rely on that net after default depends on enforceable agreements and the applicable method. Matching a customer name in two rows does not establish legal netting.",
             "Collateral is security supporting an obligation. If an eligible $15 collateral amount covers a $20 exposure, the residual in this simplified example is $5. Real exposure calculations also consider timing, eligibility, haircuts, disputes, future changes and agreement terms. Collateral does not erase the original trades.",
+            "Under a collateral agreement, often called a CSA, the two parties exchange variation margin as the value of their trades changes. If the trades are worth $20 to the bank today and $26 tomorrow, the counterparty posts another $6. Variation margin follows the current value, so it shrinks the exposure that exists today.",
+            "Initial margin is posted at the start and held against future moves. It covers how much the value could change before a defaulting counterparty's trades are replaced. A threshold is an exposure below which no margin is called, and a minimum transfer amount stops very small calls. Both leave some exposure uncovered on purpose.",
             "Keep payment netting, close-out netting, accounting balance-sheet offset and valuation aggregation distinct. Permission for one does not automatically permit the others. These concepts explain why agreement and legal-entity identifiers matter to CVA, funding and risk systems."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [],
-          "example": "Contract A: bank is owed $100\nContract B: bank owes $80\nArithmetic net: $20, conditional on the relevant netting treatment\nEligible collateral: $15\nSimplified current uncovered amount: $5",
+          "example": "Contract A: bank is owed $100\nContract B: bank owes $80\nArithmetic net: $20, conditional on the relevant netting treatment\nEligible collateral: $15\nSimplified current uncovered amount: $5\n\nDaily variation margin, threshold $0, minimum transfer $2\nDay 1  value to the bank $20   collateral held $20\nDay 2  value $26   call $6     collateral held $26\nDay 3  value $27   move $1 is below the minimum, no call\n       uncovered amount $1",
           "exampleFormat": "text"
         }
       ],
@@ -778,7 +780,7 @@
       "id": "from-a-balance-sheet-to-a-capital-ratio",
       "title": "11. From a balance sheet to a capital ratio",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 25 and lesson 29.",
+      "takeaway": "Background for lesson 30 (PruVal, AVAs and capital) and lesson 34 (Approaches, aggregation and CET1).",
       "sections": [
         {
           "title": "Explanation",
@@ -850,7 +852,7 @@
       "id": "read-a-percentile-before-using-it",
       "title": "12. Read a percentile before using it",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 26.",
+      "takeaway": "Background for lesson 31 (Market price uncertainty).",
       "sections": [
         {
           "title": "Explanation",
@@ -887,7 +889,7 @@
       "id": "reconcile-a-whole-day-including-cash-and-fx",
       "title": "13. Reconcile a whole day, including cash and FX",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 30 and lesson 31.",
+      "takeaway": "Background for lesson 35 (Day-one P&L and valuation movements) and lesson 38 (Data lineage, controls and debugging).",
       "sections": [
         {
           "title": "Explanation",
@@ -944,7 +946,7 @@
       "id": "reprice-the-same-cash-flows-with-different-inputs",
       "title": "14. Reprice the same cash flows with different inputs",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 17, lesson 18 and lesson 23.",
+      "takeaway": "Background for lesson 17 (Market data and the model underneath), lesson 18 (IPV: an independent challenge) and lesson 28 (Observability and significance in practice).",
       "sections": [
         {
           "title": "Explanation",
@@ -2008,8 +2010,102 @@
       ]
     },
     {
+      "id": "counterparty-and-funding-adjustments-cva-dva-and-fva",
+      "title": "26. Counterparty and funding adjustments: CVA, DVA and FVA",
+      "stage": "valuation-control",
+      "takeaway": "CVA prices the counterparty's default risk from expected exposure, default probability and loss given default, per netting set. Collateral lowers it. DVA is the mirror image and is removed from CET1.",
+      "minutes": 13,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson adds counterparty credit and funding to the value of a derivative.",
+            "A derivative valued from market curves assumes that both parties will pay. Credit valuation adjustment, or CVA, reduces the value for the chance that the counterparty defaults while it owes the bank money. A simple estimate splits the future into time buckets. In each bucket it multiplies the expected exposure, the probability of default in that bucket and the loss given default, then discounts the result and adds the buckets.",
+            "Expected exposure is the average positive value the bank expects to have against the counterparty at a future date. It depends on the trades, the netting and the collateral. Daily variation margin keeps exposure small, so CVA on a well-collateralised netting set is usually much smaller than on an uncollateralised one.",
+            "Debit valuation adjustment, or DVA, is the mirror image. It reflects the chance that the bank itself defaults while it owes the counterparty. IFRS 13 includes the bank's own non-performance risk in fair value, so DVA is part of the accounting value. This has an odd effect: when the bank's own credit worsens, DVA rises and the reported value improves. EU capital rules remove these own-credit gains and losses on derivative liabilities from CET1.",
+            "Funding valuation adjustment, or FVA, reflects the cost of funding uncollateralised positions, or the benefit when they provide funding. Practice varies between banks, so this lesson describes FVA in outline only. Collateral discounting is related. A collateralised derivative is usually discounted at the rate paid on its collateral, often an overnight rate, because that rate is the funding cost for that trade."
+          ]
+        },
+        {
+          "title": "Worked example: A 3-year CVA in three buckets",
+          "paragraphs": [],
+          "example": "Year  Exposure  Default  Discount  EE × PD × DF\n1     $10.0m    2%       0.97      $194,000\n2      $8.0m    2%       0.94      $150,400\n3      $4.0m    2%       0.91       $72,800\nSum                                $417,200\n\nCVA = 60% loss given default × $417,200 = $250,320\n\nWith daily margin, exposure falls to 20%\nCVA = 20% × $250,320 = $50,064",
+          "exampleFormat": "text",
+          "exampleNote": "Exposure is expected exposure (EE), and Default is the probability of default in that year (PD). This is a teaching model with supplied inputs. Real CVA uses simulated exposure, default probabilities implied from credit spreads, and the netting and collateral terms of each agreement."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "IPV for CVA tests its inputs. The main input is the counterparty's credit spread, which gives the default probabilities. Many counterparties have no traded spread, so a proxy curve from a rating and a sector is used. That proxy is a judgement, and it affects both the hierarchy level and prudent valuation. The unearned credit spread AVA covers uncertainty in CVA, and it must not count the CVA already booked a second time.",
+            "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 25 (Bid-offer, liquidity and model uncertainty) notes."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Calculate CVA per netting set, not per trade, because netting and collateral act at that level. Keep NettingSetId, CollateralAgreementId, Threshold, MinimumTransferAmount, ExposureProfileId, CreditCurveId, ProxyFlag, LossGivenDefault and RunId. Allocations of CVA to trades are for reporting. They are not stand-alone CVAs, and they do not add up to separate amounts."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not calculate CVA trade by trade and add the results. Offsetting trades in one netting set reduce exposure, so the sum of trade-level CVAs overstates the netting-set CVA."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 10 (Netting and collateral change exposure) and lesson 25 (Bid-offer, liquidity and model uncertainty)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A bank signs a new collateral agreement with daily variation margin for one counterparty. Nothing else changes. What happens to CVA?",
+        "options": [
+          "It rises, because collateral adds risk",
+          "It falls, because expected exposure falls",
+          "It stays the same, because CVA depends only on the credit spread"
+        ],
+        "correct": 1,
+        "explanation": "CVA multiplies expected exposure by default probability and loss given default. Daily margin keeps the exposure small, so CVA falls even though the credit spread has not changed."
+      },
+      "references": [
+        {
+          "title": "IFRS 13 · Detailed standard (2022 edition)",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
+          "section": "IFRS 13: 42–44, non-performance risk including own credit.",
+          "reviewed": "2026-09-26",
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+        },
+        {
+          "title": "EU CRR · Article 34, prudent valuation and CET1",
+          "url": "https://eur-lex.europa.eu/eli/reg/2013/575/2025-06-29/eng",
+          "section": "Article 33(1)(c): own-credit gains and losses on derivative liabilities are excluded from CET1.",
+          "reviewed": "2026-10-02",
+          "scope": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date."
+        },
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
+          "section": "CAP50.9–14 valuation adjustments, including unearned credit spreads.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Counterparty CVA",
+          "href": "course.html#labs/cva"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Valuation control)",
+          "href": "course.html#practice/valuation-control"
+        }
+      ]
+    },
+    {
       "id": "level-1-level-2-level-3",
-      "title": "26. Level 1, Level 2, Level 3",
+      "title": "27. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -2089,7 +2185,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "27. Observability and significance in practice",
+      "title": "28. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -2175,7 +2271,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "28. FVH classification and reporting exercises",
+      "title": "29. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -2272,7 +2368,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "29. PruVal, AVAs and capital",
+      "title": "30. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2369,7 +2465,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "30. Market price uncertainty",
+      "title": "31. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2473,7 +2569,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "31. Close-out cost and concentration",
+      "title": "32. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2559,7 +2655,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "32. Model risk and the other AVA categories",
+      "title": "33. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2646,7 +2742,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "33. Approaches, aggregation and CET1",
+      "title": "34. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2657,7 +2753,7 @@
             "Understand the regulatory machinery without mistaking it for a toy calculator.",
             "Under the referenced EU RTS, an eligible simplified approach uses 0.1% of the defined aggregate absolute fair-valued asset and liability amount, with a €15bn threshold and specific eligibility/scope rules. It is not 0.1% of derivative notional. Individual and consolidated eligibility both matter.",
             "The core approach calculates valuation uncertainty by category with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods; do not apply a generic \"halve the total AVA\" instruction to all nine categories.",
-            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 17. FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
+            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 17 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
             "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These are method-specific aggregation expressions, not universal trade-level bridge formulas.",
             "The UK has separate rules; its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions effective from January 2027. Keep publication date, effective date and reporting date distinct."
           ]
@@ -2826,7 +2922,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "34. Day-one P&L and valuation movements",
+      "title": "35. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -2921,7 +3017,7 @@
     },
     {
       "id": "explain-the-days-pnl-risk-based-and-revaluation",
-      "title": "35. Explain the day's P&L: risk-based and revaluation",
+      "title": "36. Explain the day's P&L: risk-based and revaluation",
       "stage": "working-knowledge",
       "takeaway": "Split the actual P&L into causes, each on its own line, using sensitivities from yesterday. Test the unexplained against a tolerance and investigate its pattern as well as its size.",
       "minutes": 12,
@@ -2965,7 +3061,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 34 (Day-one P&L and valuation movements)."
+            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 35 (Day-one P&L and valuation movements)."
           ]
         }
       ],
@@ -3008,7 +3104,7 @@
     },
     {
       "id": "when-a-trade-changes-amendments-cancellations-and-late-bookings",
-      "title": "36. When a trade changes: amendments, cancellations and late bookings",
+      "title": "37. When a trade changes: amendments, cancellations and late bookings",
       "stage": "working-knowledge",
       "takeaway": "Keep every trade change as a new version with an effective date and a booking time. Report a late change as its own line in the current period, and never delete a cancelled trade.",
       "minutes": 11,
@@ -3092,7 +3188,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "37. Data lineage, controls and debugging",
+      "title": "38. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -3205,7 +3301,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "38. Put it all together at month-end",
+      "title": "39. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,

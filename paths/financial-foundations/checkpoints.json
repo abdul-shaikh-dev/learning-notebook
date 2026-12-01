@@ -51,6 +51,9 @@
     "bid-offer-liquidity-and-model-uncertainty": [
       {"question": "Is a CVA amount the same as a regulatory CVA risk capital charge?", "options": ["Yes, both measure counterparty credit", "No, they answer different questions", "Yes, once netting is applied"], "correct": 1, "explanation": "CVA is part of derivative valuation; the capital charge covers the risk of its future movement."}
     ],
+    "counterparty-and-funding-adjustments-cva-dva-and-fva": [
+      {"question": "Expected exposure in year 1 is $10m, the probability of default in that year is 2%, the discount factor is 0.97 and loss given default is 60%. What is the CVA for that one bucket?", "options": ["$116,400", "$194,000", "$120,000"], "correct": 0, "explanation": "$10m × 2% × 0.97 × 60% = $116,400. $194,000 leaves out loss given default, and $120,000 leaves out discounting."}
+    ],
     "level-1-level-2-level-3": [
       {"question": "There is no qualifying Level 1 quote. Forty inputs are observable and one unobservable input is significant to the overall measurement. Which level follows?", "options": ["Level 2, because most inputs are observable", "Level 3", "Level 1"], "correct": 1, "explanation": "The lowest significant input level decides the classification. Observable inputs do not cancel one significant unobservable input."}
     ],
