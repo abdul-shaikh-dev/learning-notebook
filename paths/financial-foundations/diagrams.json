@@ -68,7 +68,7 @@
   },
   "who-checks-the-banks-numbers": {
     "title": "Independent checking needs a conclusion",
-    "summary": "A simplified control workflow from the lesson. A numerical difference starts an investigation; it does not authorize a booking.",
+    "summary": "A simplified control workflow from the lesson. A numerical difference starts an investigation. It does not authorise a booking.",
     "nodes": [
       {
         "id": "population",
@@ -137,7 +137,7 @@
   },
   "a-bond-is-a-timeline-of-payments": {
     "title": "Promised payments have dates",
-    "summary": "The two-year bond promises these payments. Default risk can prevent receipt; this timeline is not a guarantee.",
+    "summary": "The two-year bond promises these payments. Default can stop them being paid, so this timeline is not a guarantee.",
     "nodes": [
       {
         "id": "today",
@@ -270,7 +270,7 @@
   },
   "ipv-an-independent-challenge": {
     "title": "Independent checking needs a conclusion",
-    "summary": "A simplified control workflow from the lesson. A numerical difference starts an investigation; it does not authorize a booking.",
+    "summary": "A simplified control workflow from the lesson. A numerical difference starts an investigation. It does not authorise a booking.",
     "nodes": [
       {
         "id": "population",
@@ -352,7 +352,7 @@
       {
         "id": "l1",
         "label": "Level 1",
-        "description": "Use the qualifying measurement; listing alone does not establish these conditions."
+        "description": "Use the qualifying measurement. A listing alone does not establish these conditions."
       },
       {
         "id": "inputs",
@@ -441,7 +441,7 @@
       {
         "id": "remaining",
         "label": "Eligible remaining amount",
-        "description": "Recognize only eligible same-source adjustments at the required level; avoid double counting."
+        "description": "Recognise only eligible adjustments for the same source, at the required level. Avoid double counting."
       },
       {
         "id": "aggregation",
@@ -510,7 +510,7 @@
       {
         "id": "allocation",
         "label": "Allocate by uncertainty source",
-        "description": "Credit and funding uncertainty feed the applicable categories; do not add duplicate totals."
+        "description": "Credit and funding uncertainty feed the applicable categories. Do not add duplicate totals."
       },
       {
         "id": "mpu",
@@ -525,7 +525,7 @@
       {
         "id": "model",
         "label": "Model risk",
-        "description": "Defensible modelling alternatives; exclude input uncertainty already captured in MPU."
+        "description": "Defensible modelling alternatives. Exclude input uncertainty that MPU already captures."
       },
       {
         "id": "others",
@@ -564,7 +564,7 @@
   },
   "approaches-aggregation-and-cet1": {
     "title": "Keep the aggregation sequence visible",
-    "summary": "A conceptual core-approach pipeline from the existing advanced section. Category methods and legal conditions remain in the lesson; this is not a universal haircut formula.",
+    "summary": "A conceptual core-approach pipeline from the advanced section. The category methods and legal conditions are in the lesson. This is not a general haircut formula.",
     "nodes": [
       {
         "id": "evidence",
@@ -579,12 +579,12 @@
       {
         "id": "exposure",
         "label": "Eligible exposure amounts",
-        "description": "Keep scope, currency and CET1 impact consistent; do not deduct a booked amount twice."
+        "description": "Keep scope, currency and CET1 impact consistent. Do not deduct a booked amount twice."
       },
       {
         "id": "category",
         "label": "Prescribed category aggregation",
-        "description": "Apply the method for that category; the Annex factor is not a blanket discount on all categories."
+        "description": "Apply the method for that category. The Annex factor is not a blanket discount on all categories."
       },
       {
         "id": "totals",

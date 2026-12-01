@@ -283,9 +283,9 @@ SOURCED = {
     'bid-offer-liquidity-and-model-uncertainty/2': ('bid-offer-liquidity-and-model-uncertainty', 'a CVA amount and '
                                                     'a regulatory CVA risk capital charge answer different questions'),
     'observability-and-significance-in-practice/2': ('observability-and-significance-in-practice', 'Missing is a '
-                                                     'data/control state; an estimated input can be an intentional '
-                                                     'methodological choice with documentation. Treating null as zero '
-                                                     'collapses that distinction.'),
+                                                     'data or control state. An estimated input can be a '
+                                                     'deliberate, documented methodological choice. Treating null '
+                                                     'as zero removes that distinction.'),
     'model-risk-and-the-other-ava-categories/2': ('model-risk-and-the-other-ava-categories', 'The 0.6m difference '
                                                   'identifies a question; it is not automatically the correct reserve '
                                                   'or AVA.'),

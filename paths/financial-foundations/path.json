@@ -6,8 +6,8 @@
   "description": "From your first trade to independent checks, reserves and prudent valuation. Foundation explainers, applied practice and a complete study pack.",
   "level": "Beginner to intermediate",
   "prerequisites": [
-    "No trading knowledge needed: the six introductions start from everyday examples.",
-    "Basic arithmetic with percentages; each formula is written out with its units."
+    "No trading knowledge is needed. The six introductions start from everyday examples.",
+    "Basic arithmetic with percentages. Each formula is written out with its units."
   ],
   "outcomes": [
     "Separate notional, price, market value and profit.",
@@ -17,7 +17,7 @@
     "Trace a month-end number back through its data."
   ],
   "setup": [
-    "Lessons, labs and diagrams work without the internet; source links need a connection.",
+    "Lessons, labs and diagrams work without the internet. Source links need a connection.",
     "The practice studio holds the calculators, the month-end case, the trade journey and the visual stories.",
     "Practice files run with Python 3 and the standard library."
   ],
@@ -30,11 +30,11 @@
     {
       "title": "EU 2024/1623 · CRR3 amendments",
       "url": "https://eur-lex.europa.eu/eli/reg/2024/1623/oj/eng",
-      "note": "Operational-risk capital reform removes AMA; relevant when interpreting historical cross-references in the prudent valuation RTS.",
-      "edition": "Operational-risk capital reform removes AMA; relevant when interpreting historical cross-references in the prudent valuation RTS.",
+      "note": "The operational-risk capital reform removes AMA. It matters when you read the old cross-references in the prudent valuation RTS.",
+      "edition": "The operational-risk capital reform removes AMA. It matters when you read the old cross-references in the prudent valuation RTS.",
       "checked": "2026-10-02",
-      "access": "Official indexed CRR3 operational-risk reform text checked; historical AMA wording is not presented as a current method",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official indexed CRR3 operational-risk reform text checked. The old AMA wording is not presented as a current method.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EBA question 2025_7506 · Operational-risk AVA",
@@ -42,8 +42,8 @@
       "note": "Rejected question, not a substantive interpretive answer. Included to make the unresolved historical cross-reference explicit.",
       "edition": "Rejected question, not a substantive interpretive answer. Included to make the unresolved historical cross-reference explicit.",
       "checked": "2026-10-02",
-      "access": "Direct retrieval restricted; official indexed question confirms rejection on 30 October 2025, with no substantive interpretive answer",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Direct retrieval restricted. The official indexed question confirms rejection on 30 October 2025, with no substantive answer.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "IFRS 13 · Fair Value Measurement",
@@ -52,34 +52,34 @@
       "edition": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value.",
       "checked": "2026-09-26",
       "access": "Primary text or landing page retrieved during review",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "IFRS 13 · Detailed standard (2022 edition)",
       "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-      "note": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion.",
-      "edition": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion.",
+      "note": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion.",
+      "edition": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion.",
       "checked": "2026-09-26",
       "access": "Sign-in required at last check",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "Basel Framework · CAP50 prudent valuation guidance",
       "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-      "note": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules.",
-      "edition": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules.",
+      "note": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules.",
+      "edition": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules.",
       "checked": "2026-10-02",
-      "access": "Official CAP50 text retrieved; independent verification and valuation-control provisions checked",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official CAP50 text retrieved. Independent verification and valuation-control provisions checked.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
       "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-      "note": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition.",
-      "edition": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition.",
+      "note": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition.",
+      "edition": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition.",
       "checked": "2026-12-02",
       "access": "Consolidated HTML text read directly on 2 December 2026: Articles 9–17, 19 and the Annex checked for the dated teaching mechanics.",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EU CRR · Article 34, prudent valuation and CET1",
@@ -87,8 +87,8 @@
       "note": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date.",
       "edition": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date.",
       "checked": "2026-10-02",
-      "access": "Official indexed Article 34 and Article 105 text checked in the January 2026 consolidation; not a certification of all later amendments",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official indexed Article 34 and Article 105 text checked in the January 2026 consolidation. This does not certify all later amendments.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "IFRS 9 · Initial recognition and day-one differences",
@@ -97,7 +97,7 @@
       "edition": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment.",
       "checked": "2026-09-26",
       "access": "Primary text or landing page retrieved during review",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EBA Q&A 2016_2658 · AVAs and accounting value",
@@ -105,8 +105,8 @@
       "note": "Explains the distinction between AVAs and accounting value and the treatment of tax in AVA calculation.",
       "edition": "Explains the distinction between AVAs and accounting value and the treatment of tax in AVA calculation.",
       "checked": "2026-10-02",
-      "access": "Direct retrieval restricted; official indexed answer checked for accounting-value distinction and tax treatment",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Direct retrieval restricted. The official indexed answer was checked for the accounting-value distinction and tax treatment.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EBA · 2024 consultation on prudent valuation amendments",
@@ -114,8 +114,8 @@
       "note": "A consultation is a proposal. Do not implement proposed changes merely because they appear in this document.",
       "edition": "A consultation is a proposal. Do not implement proposed changes merely because they appear in this document.",
       "checked": "2026-10-02",
-      "access": "Official indexed consultation notice checked; proposed amendments are not treated as adopted law",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official indexed consultation notice checked. Proposed amendments are not treated as adopted law.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "EBA Banking Stakeholder Group · April 2025 minutes",
@@ -123,8 +123,8 @@
       "note": "Paragraph 29 records postponement of finalising the targeted prudent valuation amendments. Not itself a binding legal rule.",
       "edition": "Paragraph 29 records postponement of finalising the targeted prudent valuation amendments. Not itself a binding legal rule.",
       "checked": "2026-10-02",
-      "access": "Direct PDF retrieval failed; official indexed April 2025 minutes corroborate the stated postponement",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Direct PDF retrieval failed. The official indexed April 2025 minutes confirm the stated postponement.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "PRA · 2021/13 technical standards instrument",
@@ -132,8 +132,8 @@
       "note": "UK prudent valuation Article 4 uses a £13bn simplified-approach threshold. Do not substitute the EU €15bn threshold in UK systems.",
       "edition": "UK prudent valuation Article 4 uses a £13bn simplified-approach threshold. Do not substitute the EU €15bn threshold in UK systems.",
       "checked": "2026-10-02",
-      "access": "Official PRA2021/13 instrument retrieved; Article 4 GBP13bn threshold and eligibility provisions checked",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official PRA2021/13 instrument retrieved. The Article 4 GBP13bn threshold and eligibility provisions checked.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "PRA PS3/26 · Restatement of CRR requirements",
@@ -141,17 +141,17 @@
       "note": "Published January 2026, with relevant restatement effective 1 January 2027. Future-effective text must not be treated as current in September 2026.",
       "edition": "Published January 2026, with relevant restatement effective 1 January 2027. Future-effective text must not be treated as current in September 2026.",
       "checked": "2026-10-02",
-      "access": "Official PS3/26 retrieved; 1 January 2027 effective date checked",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official PS3/26 retrieved. The 1 January 2027 effective date checked.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "AASB 13 · accessible IFRS-aligned text",
       "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-      "note": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition.",
-      "edition": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition.",
+      "note": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date.",
+      "edition": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date.",
       "checked": "2026-10-02",
-      "access": "Official adopted full text retrieved; paragraphs 16–26, 42–44, 69–90 checked for market, credit, spread and hierarchy claims",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official adopted full text retrieved. Paragraphs 16–26, 42–44 and 69–90 checked for the market, credit, spread and hierarchy claims.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
@@ -159,8 +159,8 @@
       "note": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date.",
       "edition": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date.",
       "checked": "2026-10-02",
-      "access": "Official adopted full text retrieved; B5.1.2A checked for the qualifying evidence test, deferral and later recognition",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Official adopted full text retrieved. B5.1.2A checked for the qualifying evidence test, deferral and later recognition.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     },
     {
       "title": "IAS 8 · Basis of Preparation of Financial Statements",
@@ -168,8 +168,8 @@
       "note": "Prior-period errors are corrected retrospectively, by restating comparatives, when they are material and correction is practicable. IFRS 18 renamed IAS 8, which was formerly titled Accounting Policies, Changes in Accounting Estimates and Errors.",
       "edition": "Standard page shows the 2026 issued text under the IFRS 18 title. The former title is used by entities that have not yet applied IFRS 18.",
       "checked": "2026-12-01",
-      "access": "Landing page and summary retrieved during review; the full text was not checked",
-      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+      "access": "Landing page and summary retrieved during review. The full text was not checked.",
+      "changeTrigger": "Recheck claims, calculations and exercises together after a new edition, an amendment, a reporting-date change or a supervisory clarification."
     }
   ],
   "sourcesNote": "These are dated teaching references. An access check is not a legal-currentness certification. New technical sections provide their specific paragraph references.",
@@ -177,7 +177,7 @@
     {
       "title": "Follow one trade",
       "href": "course.html#journey/booking",
-      "description": "Eight stages: inputs, owners, controls and a live reporting preview."
+      "description": "Eight stages, each with inputs, owners, controls and a live reporting preview."
     },
     {
       "title": "Visual story: A trade becomes a position",
@@ -197,12 +197,12 @@
     {
       "title": "Interactive labs",
       "href": "course.html#labs",
-      "description": "Seven calculators: change an input and compare the result, each with a worksheet."
+      "description": "Seven calculators. Change an input and compare the result. Each one has a worksheet."
     },
     {
       "title": "The month-end case",
       "href": "course.html#case",
-      "description": "One bond, five different answers: six stages with worked answers and a small practice population."
+      "description": "One bond gives five different answers. Six stages have worked answers and a small practice population."
     },
     {
       "title": "Applied module practice",
@@ -232,8 +232,8 @@
         {
           "title": "The idea",
           "paragraphs": [
-            "You buy a used bicycle for $100. You exchange cash for an item. Tomorrow someone offers $110 for it. The purchase price is still $100, but its possible selling value has changed. This is only an analogy for cost versus current value; bicycles are not financial instruments.",
-            "A share is a small ownership interest in a company. A bond is different: it is a borrowing arrangement, usually with interest payments and a promised repayment. A derivative is a contract whose value depends on something else, such as an interest rate, exchange rate or share price. You will meet swaps and options later; you do not need their pricing formulas yet.",
+            "You buy a used bicycle for $100. You exchange cash for an item. Tomorrow someone offers $110 for it. The purchase price is still $100, but its possible selling value has changed. This is only an analogy for cost against current value. Bicycles are not financial instruments.",
+            "A share is a small ownership interest in a company. A bond is a borrowing arrangement, usually with interest payments and a promised repayment. A derivative is a contract whose value depends on something else, such as an interest rate, an exchange rate or a share price. You will meet swaps and options later. You do not need their pricing formulas yet.",
             "A trade records an agreement: who buys or sells, which instrument, how much, at what price, in what currency and when. The other party is the counterparty. Settlement is when the agreed payment and delivery are completed. Agreement and settlement need not happen on the same day.",
             "A bank may trade to meet a customer's need, manage an existing exposure or pursue an investment/trading strategy. The purpose does not remove the need to record and value the contract correctly."
           ]
@@ -265,22 +265,22 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
     {
       "id": "a-trade-is-an-event-a-position-is-what-remains",
-      "title": "2. A trade is an event; a position is what remains",
+      "title": "2. A trade is an event, and a position is what remains",
       "stage": "start",
       "takeaway": "Several trade events can build one position. Position quantity and position value are different numbers.",
       "minutes": 7,
@@ -288,10 +288,10 @@
         {
           "title": "The idea",
           "paragraphs": [
-            "Imagine a shopping history and the contents of your cupboard. The history lists events; the cupboard shows what remains. In the same way, a trade log lists purchases and sales, while a position records the holding or exposure at a specified time.",
+            "Think of a shopping history and the contents of your cupboard. The history lists events. The cupboard shows what remains. In the same way, a trade log lists purchases and sales, and a position records the holding or exposure at a set time.",
             "Continue with the bank's 10 shares. It buys another 5 of the same shares, then sells 4. Ignoring other changes, the resulting position is 10 + 5 − 4 = 11 shares. There are three trades and one combined position in this example.",
-            "If each share is now worth $102, the position value is 11 × $102 = $1,122. Eleven is a quantity; 102 is a price per share; 1,122 is a currency amount. Always keep the units attached. Derivatives need different valuation methods: their notional is not automatically their market value.",
-            "A positive holding is a simple long position. An opposite exposure is short. A price increase generally helps the long and hurts the short in these simple linear examples. Actual short selling may involve borrowing and delivery obligations; we introduce signed numbers before those mechanics."
+            "If each share is now worth $102, the position value is 11 × $102 = $1,122. Eleven is a quantity, 102 is a price per share, and 1,122 is a currency amount. Always keep the units attached. Derivatives need different valuation methods, because their notional is not their market value.",
+            "A positive holding is a simple long position. An opposite exposure is short. In these simple linear examples, a price rise generally helps the long and hurts the short. Real short selling can involve borrowing and delivery obligations. This lesson introduces signed numbers before those mechanics."
           ]
         },
         {
@@ -321,16 +321,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
@@ -338,7 +338,7 @@
       "id": "where-do-desks-books-and-portfolios-fit",
       "title": "3. Where do desks, books and portfolios fit?",
       "stage": "start",
-      "takeaway": "Books organise positions; desks organise people and trading activity. A book is not a product, a trade or a separate legal company.",
+      "takeaway": "Books organise positions. Desks organise people and trading activity. A book is not a product, a trade or a separate legal company.",
       "minutes": 7,
       "sections": [
         {
@@ -346,7 +346,7 @@
           "paragraphs": [
             "A large bank needs smaller groups to manage its activity. A desk is a team focused on particular trading work. It may manage several books. A book groups positions and their results. It does not refer to a notebook or necessarily to a bank account.",
             "A legal entity is the company that legally holds the rights and obligations. A portfolio is a collection of positions considered together for some purpose. The same positions may be grouped differently for desk management, accounting, risk or regulatory reporting.",
-            "Our simplified map is: legal entity → desk → book → positions. Trade events feed those positions. Actual banks may use more levels or different relationships. In particular, \"trading book versus banking book\" is also regulatory language; it is not just the name of a trading desk's internal book.",
+            "Our simplified map is legal entity, then desk, then book, then positions. Trade events feed those positions. Real banks may use more levels or different relationships. \"Trading book versus banking book\" is also regulatory language. It is more than the name of a trading desk's internal book.",
             "Suppose one team has a customer-trading book and a hedge book. Moving a position between those books changes the grouping, but does not necessarily create a new transaction with an external party. A system must distinguish a book transfer from an external purchase."
           ]
         },
@@ -368,7 +368,7 @@
         "options": [
           "Each book must be a separate legal bank",
           "The bond must have two different issuers",
-          "The books are groupings; check the entity and purpose separately"
+          "The books are groupings. Check the entity and purpose separately."
         ],
         "correct": 2,
         "explanation": "An internal grouping does not establish a separate legal entity or a different instrument."
@@ -377,16 +377,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
@@ -401,9 +401,9 @@
           "title": "The idea",
           "paragraphs": [
             "Use a fresh, simpler example: buy 10 shares at $100 each, for $1,000 before fees. Later the market price is $105. The holding is then worth $1,050. The $50 increase is an unrealised value gain while the holding remains open. Selling all 10 at $105 would produce $1,050 cash proceeds and a simple $50 realised gain before costs.",
-            "Cash proceeds are not the same as profit: the original $1,000 cost must be considered. Nor does a rise in estimated value mean cash has appeared in an account. The accounting treatment of gains depends on the instrument and framework; the arithmetic here isolates the basic idea.",
-            "An asset is a resource or right; a liability is an obligation. A derivative can have positive value for one party and negative value for the other. Not every contract is an asset for both sides. We use long-asset deductions in later labs and label that assumption.",
-            "Percent means \"out of 100\". A 5% change on $1,000 is $50. One basis point is 0.01 percentage point: a rate moving from 5.00% to 5.01% rises by 1 basis point. A bond quote of 98.50 per 100 of face means $985 for $1,000 face before accrued interest. It does not mean $98.50 for the whole bond holding."
+            "Cash proceeds are not the same as profit, because the original $1,000 cost must be taken off. A rise in estimated value also does not mean that cash has arrived in an account. The accounting treatment of gains depends on the instrument and the framework. The arithmetic here isolates the basic idea.",
+            "An asset is a resource or right. A liability is an obligation. A derivative can have positive value for one party and negative value for the other. A contract is not an asset for both sides. Later labs use long-asset deductions and label that assumption.",
+            "Percent means \"out of 100\". A 5% change on $1,000 is $50. One basis point is 0.01 percentage point, so a rate moving from 5.00% to 5.01% rises by 1 basis point. A bond quote of 98.50 per 100 of face means $985 for $1,000 face before accrued interest. It does not mean $98.50 for the whole bond holding."
           ]
         },
         {
@@ -433,16 +433,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
@@ -491,7 +491,7 @@
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
           "section": "Basel CAP50.7–50.8: independent price verification.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
@@ -505,10 +505,10 @@
         {
           "title": "The idea",
           "paragraphs": [
-            "Read this fictional record aloud: \"At this valuation date, Fictional Bank Ltd's equity desk has 10 Company A shares in its customer book, marked at $100 per share in USD.\" That sentence names the owner, group, instrument, quantity, price, currency and time.",
+            "Read this fictional record aloud. \"At this valuation date, Fictional Bank Ltd's equity desk has 10 Company A shares in its customer book, marked at $100 per share in USD.\" That sentence names the owner, group, instrument, quantity, price, currency and time.",
             "Now ask what is missing. Where did the price come from? Is it a current observation? Are the shares the same class as the quoted instrument? Has the trade been cancelled? Does the position include all trades? A tidy row is not enough without those connections.",
-            "Read the explanation and worked example, then try the checkpoint. The glossary defines unfamiliar terms; the labs offer optional numerical practice.",
-            "You are ready to begin the main course when you can explain trade versus position, book versus desk, price versus value and value change versus cash. It is fine to revisit this introduction; the later lessons build on these distinctions."
+            "Read the explanation and worked example, then try the checkpoint. The glossary defines unfamiliar terms. The labs give optional practice with numbers.",
+            "You are ready for the main course when you can explain trade against position, book against desk, price against value, and a value change against cash. You can come back to this introduction at any time. The later lessons build on these distinctions."
           ]
         },
         {
@@ -520,7 +520,7 @@
         {
           "title": "Connect it to work",
           "paragraphs": [
-            "Fair-value foundations build on these distinctions: contract, position, price, value and evidence."
+            "The fair value foundations build on five distinctions: contract, position, price, value and evidence."
           ]
         }
       ],
@@ -538,16 +538,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules. This introduction uses synthetic everyday examples; the source is the formal reference for the main lesson it prepares you for."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules. This introduction uses made-up everyday examples. The source is the formal reference for the main lesson it prepares you for."
         }
       ]
     },
@@ -584,16 +584,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ]
     },
@@ -609,7 +609,7 @@
             "A fixed-for-floating interest-rate swap exchanges interest amounts. Assume a bank pays 4% fixed and receives a floating rate on $1m for a half-year period with accrual fraction 0.5. If the floating rate for that payment is 5%, it receives $25,000 and pays $20,000. If payment netting applies, the net receipt is $5,000. The $1m notional is only the reference amount in this example.",
             "That one payment is not the entire swap value. Before settlement, value depends on all remaining expected net payments, their dates and discounting. A future floating payment may be unknown today, so a forecast curve is needed. A discount curve supplies discount factors. Different maturities can have different rates.",
             "A call option gives its holder the right to buy an underlying asset at a strike price. With strike $100, its expiry payoff per share is max(share price − 100, 0). At expiry prices $90, $100 and $120, payoffs are $0, $0 and $20. If the premium paid was $7, simple profit at expiry before financing/fees is −$7, −$7 and +$13.",
-            "Before expiry, an option price is not simply its payoff at today's share price. Remaining time and possible outcomes matter. Volatility describes dispersion; implied volatility is the model input consistent with an observed option price. A surface supplies inputs at different strikes and maturities. These examples introduce meaning, not a full option-pricing model.",
+            "Before expiry, an option price is not simply its payoff at today's share price. The remaining time and the possible outcomes matter. Volatility describes how widely outcomes spread. Implied volatility is the model input that matches an observed option price. A surface gives inputs at different strikes and maturities. These examples explain meaning. They are not a full option-pricing model.",
             "After lesson 18 (Market data and the model underneath) and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
           ]
         },
@@ -622,44 +622,44 @@
       ],
       "exercise": {
         "prompt": "Try explaining: Can the swap's $1m notional or its next $5,000 payment be used as its total fair value?",
-        "solution": "No. The notional sizes payments; the next payment is only one cash flow. Value considers the remaining contract and current inputs.",
+        "solution": "No. The notional sets the size of the payments, and the next payment is only one cash flow. Value considers the remaining contract and current inputs.",
         "solutionFormat": "prose"
       },
       "references": [
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -703,23 +703,23 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ]
     },
@@ -755,30 +755,30 @@
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ]
     },
@@ -813,42 +813,42 @@
         {
           "title": "EU CRR · Article 34, prudent valuation and CET1",
           "url": "https://eur-lex.europa.eu/eli/reg/2013/575/2025-06-29/eng",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-10-02",
           "scope": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "EBA Q&A 2016_2658 · AVAs and accounting value",
           "url": "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2016_2658",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-10-02",
           "scope": "Explains the distinction between AVAs and accounting value and the treatment of tax in AVA calculation."
         },
         {
           "title": "PRA · 2021/13 technical standards instrument",
           "url": "https://www.prarulebook.co.uk/-/media/pra/files/legal-instruments/2021/pdf/pra2021-13.pdf",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "UK prudent valuation Article 4 uses a £13bn simplified-approach threshold. Do not substitute the EU €15bn threshold in UK systems."
         },
         {
           "title": "PRA PS3/26 · Restatement of CRR requirements",
           "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/restatement-of-crr-requirements-final-policy-statement",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "Published January 2026, with relevant restatement effective 1 January 2027. Future-effective text must not be treated as current in September 2026."
         },
         {
           "title": "EBA · 2024 consultation on prudent valuation amendments",
           "url": "https://eba.europa.eu/publications-and-media/press-releases/eba-consults-targeted-amendments-prudent-valuation-framework",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "A consultation is a proposal. Do not implement proposed changes merely because they appear in this document."
         }
@@ -863,10 +863,10 @@
         {
           "title": "Explanation",
           "paragraphs": [
-            "Imagine 100 equally weighted plausible prices sorted from low to high. A low-tail point has most outcomes above it; a high-tail point has most outcomes below it. Percentiles describe location within a specified distribution, not a guaranteed future selling price.",
+            "Imagine 100 equally weighted plausible prices sorted from low to high. A low-tail point has most outcomes above it. A high-tail point has most outcomes below it. A percentile describes a location within a stated distribution. It is not a guaranteed future selling price.",
             "In the continuous normal distribution assumed by the lab, mean minus 1.28155 standard deviations is the 10th percentile. There is 10% model probability below it and 90% above. For a long asset, a lower price is adverse. For a short position, the adverse direction is higher, so the corresponding point is the 90th percentile.",
             "Mean 100 and standard deviation 0.20 give approximately 99.7437 and 100.2563. Doubling standard deviation doubles the distance from the mean. A standard deviation is a measure of spread, not a bid-offer quote or a fixed regulatory haircut.",
-            "Real valuation evidence is not automatically a normal distribution. Dependent dealer quotes, sparse observations and stale prices can make a naive statistical calculation misleading. The lab illustrates direction and probability only; calibration, expert judgement and the regulatory method are separate steps."
+            "Real valuation evidence is not automatically a normal distribution. Dependent dealer quotes, few observations and stale prices can make a simple statistical calculation misleading. The lab shows direction and probability only. Calibration, expert judgement and the regulatory method are separate steps."
           ]
         },
         {
@@ -885,9 +885,9 @@
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "RTS Articles 7 and 9; fallback and MPU.",
+          "section": "RTS Articles 7 and 9. Fallback and MPU.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         }
       ]
     },
@@ -901,8 +901,8 @@
           "title": "Explanation",
           "paragraphs": [
             "Opening quantity 100 plus 20 bought minus 30 sold leaves 90 shares. In the downloadable EUR case, raw carrying value falls from 10,000 to 9,360, but net cash received is 1,160. Raw period economic return is therefore 520, not a loss of 640.",
-            "A deduction rising from 20 to 35 reduces the local result by 15 to 505 EUR. Translate each carrying value and cash flow at its supplied rate: opening EURUSD 1.10, closing and event rates 1.12. The reporting-currency result is 765.20 USD.",
-            "One explicit attribution convention translates local return at closing FX and separates FX on the opening carrying amount and on cash flows. The bridge is 565.60 + 199.60 + 0 = 765.20 USD. Different attribution order can allocate interactions differently; the total must still reconcile.",
+            "A deduction rising from 20 to 35 reduces the local result by 15 to 505 EUR. Translate each carrying value and cash flow at its supplied rate. The opening EURUSD rate is 1.10, and the closing and event rates are 1.12. The reporting-currency result is 765.20 USD.",
+            "One stated attribution convention translates the local return at the closing FX rate. It shows FX on the opening carrying amount and FX on cash flows as separate lines. The bridge is 565.60 + 199.60 + 0 = 765.20 USD. A different attribution order can allocate the interactions differently, but the total must still reconcile.",
             "The workbook also compares FIFO with weighted-average cost and a two-for-one split. Cost allocation changes the realised/unrealised split, while the stated total economic result is unchanged. A split changes units and per-share price without creating a gain by itself."
           ]
         },
@@ -915,30 +915,30 @@
       ],
       "exercise": {
         "prompt": "Try explaining: If the dividend alone translates at 1.11 instead of 1.12, where does the change appear?",
-        "solution": "The EUR 50 dividend contributes USD 0.50 less cash. Add a −0.50 cash-FX term; USD return becomes 764.70. Local EUR return stays 505.",
+        "solution": "The EUR 50 dividend brings USD 0.50 less cash. Add a −0.50 cash-FX line, and the USD return becomes 764.70. The local EUR return stays 505.",
         "solutionFormat": "prose"
       },
       "references": [
         {
           "title": "IFRS 9 · Initial recognition and day-one differences",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-09-26",
           "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
         },
         {
           "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
           "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-10-02",
           "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -981,23 +981,23 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -1018,9 +1018,9 @@
           "title": "The concept",
           "paragraphs": [
             "Separate notional, price, market value and profit.",
-            "Start with a bond: the issuer borrows money, pays coupons and promises principal at maturity. The holder owns those future cash flows. A quoted price of 98.50 usually means 98.50 per 100 of face value. It does not mean the whole position is worth 98.50.",
-            "An equity position is different: shares × currency price per share gives market value. A swap exchanges streams of cash flows, such as fixed interest for floating interest. Its notional helps calculate payments; the notional is usually not the swap's market value. An option gives a right, rather than an obligation, and its value depends on the possible future outcomes as well as today's underlying price.",
-            "Mark-to-market uses relevant market prices. Mark-to-model calculates value from contractual cash flows and market inputs. A model is not automatically unreliable: a vanilla swap can have a well-supported model value. Equally, a price on a screen is not automatically suitable evidence for your exact position.",
+            "Start with a bond. The issuer borrows money, pays coupons and promises to repay the principal at maturity. The holder owns those future cash flows. A quoted price of 98.50 usually means 98.50 per 100 of face value. It does not mean the whole position is worth 98.50.",
+            "An equity position works differently. Shares × price per share gives the market value. A swap exchanges streams of cash flows, such as fixed interest for floating interest. Its notional is used to calculate the payments, and it is usually not the swap's market value. An option gives a right, not an obligation. Its value depends on the possible future outcomes as well as today's underlying price.",
+            "Mark-to-market uses relevant market prices. Mark-to-model calculates value from contractual cash flows and market inputs. A model is not automatically unreliable, and a vanilla swap can have a well-supported model value. A price on a screen is also not automatically suitable evidence for your exact position.",
             "Always attach a valuation date, currency, position quantity, product identifier and convention to a number. \"Value = 9.85m\" without those attributes is an incomplete record."
           ]
         },
@@ -1029,7 +1029,7 @@
           "paragraphs": [],
           "example": "Face amount       $10,000,000\nClean price        98.50 per 100\nClean market value $9,850,000\nAccrued interest   $40,000\nDirty value        $9,890,000",
           "exampleFormat": "text",
-          "exampleNote": "Divide the per-100 quote by 100 first: 98.50 / 100 = 0.985. Multiply by face amount to get $9,850,000 clean value, then add $40,000 accrued interest once. Clean price excludes that accrued interest; dirty value includes it. The bond lab holds accrued interest fixed to isolate price changes."
+          "exampleNote": "Divide the per-100 quote by 100 first: 98.50 / 100 = 0.985. Multiply by the face amount to get a clean value of $9,850,000, then add the $40,000 accrued interest once. The clean price excludes the accrued interest, and the dirty value includes it. The bond lab holds accrued interest fixed so that only the price changes."
         },
         {
           "title": "Go deeper",
@@ -1070,16 +1070,16 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -1114,7 +1114,7 @@
             "Understand exit value and why a mid price needs context.",
             "Imagine two separate questions: \"What did we pay?\" and \"What is it worth today?\" Historical transaction price answers the first. Fair value answers the second using an orderly market-participant exit perspective. It is not a forced fire-sale estimate or a promise of the exact price your next trade will achieve.",
             "A principal market is the market with the greatest volume and activity for the instrument that the entity can access. This matters when screens show different prices on different venues. Valuation uses the relevant market and consistent measurement-time assumptions.",
-            "For a simple long position, the bid is what a dealer offers to pay; the ask is what they charge to sell. Mid sits between them. Accounting permits the point within the spread that best represents fair value; bid for assets and ask for liabilities are permitted conventions, not an automatic universal formula. Transaction costs are not part of IFRS 13 fair value.",
+            "For a simple long position, the bid is what a dealer offers to pay, and the ask is what the dealer charges to sell. Mid sits between them. Accounting permits the point within the spread that best represents fair value. Bid for assets and ask for liabilities are permitted conventions, not a fixed formula. Transaction costs are not part of IFRS 13 fair value.",
             "A valuation method must produce a result consistent with the fair-value objective and supported by the contract and evidence."
           ]
         },
@@ -1128,7 +1128,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A quoted price for an identical instrument in an active market generally has priority. Holding a large block does not change that: IFRS 13 measures a Level 1 position as quoted price × quantity even when normal daily volume could not absorb it, and does not permit a blockage discount. Prudential concentration adjustments answer a different question. Keep the unit of account, the market-participant premise and the purpose of the adjustment separate."
+            "A quoted price for an identical instrument in an active market generally has priority. Holding a large block does not change that. IFRS 13 measures a Level 1 position as quoted price × quantity, even when normal daily volume could not absorb it, and it does not permit a blockage discount. Prudential concentration adjustments answer a different question. Keep the unit of account, the market-participant premise and the purpose of the adjustment separate."
           ]
         },
         {
@@ -1146,7 +1146,7 @@
         {
           "title": "Choose the market before measuring the price",
           "paragraphs": [
-            "Use the accessible principal market even if another venue offers a better price. Without a principal market, select the most advantageous accessible market using net proceeds after transaction and transport costs. Transaction costs then stay outside fair value; location-related transport costs can affect it."
+            "Use the accessible principal market, even if another venue offers a better price. Without a principal market, pick the most advantageous accessible market using net proceeds after transaction and transport costs. Transaction costs then stay outside fair value. Transport costs that depend on location can affect it."
           ],
           "example": "Synthetic financial asset; no transport costs. Venue A: price 102, transaction cost 4, net 98. Venue B: price 101, cost 1, net 100. If A is principal, fair value is 102. If neither is principal, choose B; fair value is 101, not net proceeds of 100.",
           "exampleFormat": "text",
@@ -1154,7 +1154,7 @@
             {
               "label": "IFRS-aligned AASB 13 (December 2022 compilation)",
               "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-              "paragraph": "16–26; Appendix A, most advantageous market",
+              "paragraph": "16–26, and Appendix A, most advantageous market",
               "checked": "2026-09-26",
               "status": "Accessible primary standard-setter text; Australian-specific provisions excluded."
             }
@@ -1175,23 +1175,23 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "IFRS 13: 16–26, 69–71; market selection and price conventions.",
+          "section": "IFRS 13: 16–26 and 69–71. Market selection and price conventions.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 16–26, 69–71; market selection and price conventions.",
+          "section": "IFRS 13: 16–26 and 69–71. Market selection and price conventions.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 16–26, 69–71; market selection and price conventions.",
+          "section": "IFRS 13: 16–26 and 69–71. Market selection and price conventions.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -1273,7 +1273,7 @@
         {
           "title": "IFRS 9 · Initial recognition and day-one differences",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
-          "section": "IFRS 9: 4.1.1–4.1.5 classification; 5.7.5 equity OCI election; 6.5.8 and 6.5.11 fair value and cash flow hedges.",
+          "section": "IFRS 9: 4.1.1–4.1.5 for classification, 5.7.5 for the equity OCI election, and 6.5.8 and 6.5.11 for fair value and cash flow hedges.",
           "reviewed": "2026-09-26",
           "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
         },
@@ -1287,7 +1287,7 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         }
@@ -1314,10 +1314,10 @@
           "title": "The concept",
           "paragraphs": [
             "Curves, discount factors, spreads, volatility and sensitivity.",
-            "Start with one payment before working with a curve: a supplied discount factor of 0.95 turns a future 100-unit receipt into 95 units of present value. A second receipt of 50 with factor 0.90 contributes 45, giving 140 in total. The factors are supplied inputs here; selecting or constructing a market curve is a separate task.",
+            "Start with one payment before you work with a curve. A supplied discount factor of 0.95 turns a future receipt of 100 units into 95 units of present value. A second receipt of 50 with a factor of 0.90 adds 45, for 140 in total. The factors are supplied inputs here. Picking or building a market curve is a separate task.",
             "A discount factor converts a future cash flow to today's value. In a simple annual-compounding example, PV = cash flow / (1 + rate)^years. A curve is a set of rates or discount factors across maturities. Real pricing also needs calendars, day-count conventions, interpolation and settlement rules.",
-            "For a fixed-versus-floating swap, think \"PV of what I receive minus PV of what I pay.\" Forecast curves estimate future floating payments; discount curves bring the payments back to today. Collateral and currency affect the appropriate curves. A curve mismatch can therefore produce an IPV difference even when both systems use the same contract.",
-            "A credit spread is an additional yield associated with credit and other market effects relative to a reference. Volatility describes the variability used in option pricing; an implied volatility is backed out of traded option prices. A volatility surface varies by strike and maturity. Correlation describes joint movement and can matter greatly for multi-asset products.",
+            "For a fixed-versus-floating swap, think \"PV of what I receive minus PV of what I pay.\" Forecast curves estimate the future floating payments. Discount curves bring the payments back to today. Collateral and currency affect which curves are right. A curve mismatch can therefore produce an IPV difference even when both systems use the same contract.",
+            "A credit spread is the extra yield, over a reference rate, that reflects credit and other market effects. Volatility describes the variability used in option pricing. An implied volatility is solved from traded option prices. A volatility surface varies by strike and maturity. Correlation describes how two variables move together, and it can matter a great deal for products on several assets.",
             "Sensitivity connects input differences to currency amounts. DV01 is a rate sensitivity per basis point under a stated sign convention. Vega measures sensitivity to volatility under a stated unit. Exact repricing is the safer reference when nonlinear effects are material."
           ]
         },
@@ -1367,9 +1367,9 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -1399,8 +1399,8 @@
           "paragraphs": [
             "Follow the full process from population to sign-off.",
             "Independent price verification adds a control separate from the desk that owns the position. Basel guidance distinguishes it from daily marking and calls for independent verification at least monthly, with greater frequency where appropriate. Your bank can impose a more frequent cycle.",
-            "Begin by reconciling the population: which positions are in scope, and are any missing? Obtain independent evidence, validate the source, align units and conventions, compare or reprice, investigate differences, then record a conclusion. A control is incomplete if it produces an exception but nobody owns the resolution.",
-            "Direct-price IPV compares a usable independent price with the front-office mark. Input IPV compares curves, volatilities or other inputs, often by repricing the same position. Keep market-data differences distinct from model differences: otherwise a model fault can be hidden in a price exception.",
+            "Start by reconciling the population. Which positions are in scope, and are any missing? Get independent evidence, validate the source, align units and conventions, compare or reprice, and investigate differences. Then record a conclusion. A control is incomplete if it produces an exception that nobody owns.",
+            "Direct-price IPV compares a usable independent price with the front-office mark. Input IPV compares curves, volatilities or other inputs, often by repricing the same position. Keep market-data differences apart from model differences. Otherwise a model fault can hide inside a price exception.",
             "A zero difference is evidence only if the comparator is credible. Copying the front-office mark into the independent field produces a perfect match and no independent assurance. Track independence, coverage and evidence quality alongside differences."
           ]
         },
@@ -1414,7 +1414,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Possible outcomes include \"verified\", \"requires investigation\", \"unverified due to insufficient evidence\", \"mark corrected\", or \"adjustment approved\". Missing evidence must not become a zero difference. Coverage measures should distinguish verified, proxy-verified, unverified and excluded positions; document why exclusions are legitimate."
+            "Possible outcomes include \"verified\", \"requires investigation\", \"unverified due to insufficient evidence\", \"mark corrected\" and \"adjustment approved\". Missing evidence must not become a zero difference. Coverage measures should separate verified, proxy-verified, unverified and excluded positions. Document why each exclusion is legitimate."
           ]
         },
         {
@@ -1452,7 +1452,7 @@
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
           "section": "Basel CAP50.7–50.8: independent price verification.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -1474,17 +1474,17 @@
       "id": "sources-tolerances-and-exceptions",
       "title": "20. Sources, tolerances and exceptions",
       "stage": "valuation-control",
-      "takeaway": "A tolerance prioritises investigation; it does not certify that a valuation is correct.",
+      "takeaway": "A tolerance sets the order of investigation. It does not certify that a valuation is correct.",
       "minutes": 11,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
             "Learn what makes a price usable and a difference actionable.",
-            "Source quality is multidimensional: relevance to the instrument, timestamp, executability, size, independence, number of contributors and whether the market is active. A consensus price can be useful, but ten contributors repeating the same stale information are not ten independent observations.",
-            "A practical source preference might start with relevant transactions or executable quotes and then use evaluated prices, consensus, proxies or expert judgement. This is not a universal ranking: a current, well-matched evaluated price may be more relevant than a tiny stale transaction.",
-            "An exception can arise from a currency impact, a price/input threshold or a data-quality failure. Record each trigger separately. A toy rule in this hub flags a monetary difference over a configurable tolerance; an unreliable source separately produces \"unverified\". These are learning rules, not industry-wide limits.",
-            "Investigate the cause before the accounting action: incorrect position, timestamp mismatch, clean/dirty mismatch, stale source, different curves, real price disagreement or a model problem. Retain both signed impact and absolute magnitude so favourable and adverse differences cannot disappear through netting."
+            "Source quality has several parts. They include relevance to the instrument, timestamp, executability, size, independence, number of contributors and whether the market is active. A consensus price can be useful. Ten contributors repeating the same stale information are still not ten independent observations.",
+            "A practical source preference might start with relevant transactions or executable quotes. It then uses evaluated prices, consensus, proxies or expert judgement. This is not a fixed ranking. A current, well-matched evaluated price may be more relevant than a tiny stale transaction.",
+            "An exception can come from a currency impact, a price or input threshold, or a data-quality failure. Record each trigger separately. A toy rule in this course flags a money difference over a configurable tolerance. An unreliable source separately produces \"unverified\". These are learning rules, not industry-wide limits.",
+            "Investigate the cause before the accounting action. Possible causes are an incorrect position, a timestamp mismatch, a clean and dirty mismatch, a stale source, different curves, a real price disagreement or a model problem. Keep both the signed impact and the absolute size, so favourable and adverse differences cannot cancel out through netting."
           ]
         },
         {
@@ -1492,12 +1492,12 @@
           "paragraphs": [],
           "example": "FO 99.80; independent 99.65\nDifference = −0.15 price points\n$2m long face   → −$3,000\n$20m long face  → −$30,000\n$20m short face → +$30,000",
           "exampleFormat": "text",
-          "exampleNote": "Signed notional determines the P&L direction. Absolute impact can be useful for triage; it is not the signed adjustment to book."
+          "exampleNote": "Signed notional sets the P&L direction. Absolute impact can be useful for triage, but it is not the signed adjustment to book."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "An exception record should answer these questions: what failed, how much is affected, which evidence was used, who investigated, what decision was made and when it expires. Ageing matters: recurring exceptions may reveal a structural coverage gap. Overrides need a reason, an approver and an expiry or review date. A source hierarchy should be versioned so a rerun is explainable."
+            "An exception record should answer these questions: what failed, how much is affected, which evidence was used, who investigated, what was decided and when the decision expires. Ageing matters, because recurring exceptions can show a gap in coverage. Overrides need a reason, an approver and an expiry or review date. Version the source hierarchy so that a rerun can be explained."
           ]
         },
         {
@@ -1527,16 +1527,16 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         }
       ],
       "activities": [
@@ -1608,7 +1608,7 @@
         "question": "A hedged swap book shows a net input-IPV impact of +$500. The 5y and 10y tenors show −$30,000 and +$31,500, and both gaps exceed their tolerances. What follows?",
         "options": [
           "Pass: the net is immaterial",
-          "Investigate both tenors; the net does not clear them",
+          "Investigate both tenors. The net does not clear them.",
           "Widen the tolerances until both tenors pass"
         ],
         "correct": 1,
@@ -1618,16 +1618,16 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         }
       ],
       "activities": [
@@ -1714,21 +1714,21 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         }
@@ -1808,16 +1808,16 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         }
       ],
       "activities": [
@@ -1843,8 +1843,8 @@
           "paragraphs": [
             "Keep mark corrections, reserves and movements separate.",
             "Banks use \"reserve\" in different ways. Here, an accounting valuation adjustment changes the value recognised in the accounts to reflect the applicable measurement basis. A mark correction fixes an identified wrong mark. A reserve may address uncertainty or an aspect not already captured. Both require a clear basis and must avoid overlap.",
-            "For a long asset in our examples, a downward adjustment is shown as a positive deduction: accounting fair value = raw value − deductions. Ledger systems may instead store the adjustment as a signed negative number. For liabilities, cash flows and own-credit effects, a generic \"always subtract\" rule is unsafe.",
-            "Reserve balance and reserve movement are different fields. If a deduction rises from $20k to $35k, the incremental negative valuation effect is $15k, not $35k again. Releasing a deduction can create a positive movement; explain why the underlying need changed.",
+            "For a long asset in our examples, a downward adjustment is shown as a positive deduction, so accounting fair value = raw value − deductions. Ledger systems may store the adjustment as a signed negative number instead. For liabilities, cash flows and own-credit effects, a fixed \"always subtract\" rule is unsafe.",
+            "Reserve balance and reserve movement are different fields. If a deduction rises from $20k to $35k, the extra negative valuation effect is $15k, not $35k again. Releasing a deduction can create a positive movement. Explain why the underlying need changed.",
             "Accounting presentation can involve P&L or other comprehensive income depending on the instrument and classification. A regulatory AVA belongs to the capital calculation rather than automatically becoming an additional accounting journal."
           ]
         },
@@ -1858,7 +1858,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A reserve engine needs stock, movement and attribution. Opening balance + new positions + market change + methodology change + FX translation + releases + other approved effects should reconcile to closing balance under defined sign conventions. Attribution is often approximate when inputs interact; a residual should be visible rather than silently forced to zero."
+            "A reserve engine needs stock, movement and attribution. Under stated sign conventions, opening balance + new positions + market change + methodology change + FX translation + releases + other approved effects should reconcile to the closing balance. Attribution is often approximate when inputs interact. Show the residual instead of forcing it to zero."
           ]
         },
         {
@@ -1888,14 +1888,14 @@
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         },
         {
           "title": "EBA Q&A 2016_2658 · AVAs and accounting value",
           "url": "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2016_2658",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
           "scope": "Explains the distinction between AVAs and accounting value and the treatment of tax in AVA calculation."
         }
@@ -1984,14 +1984,14 @@
         {
           "title": "IAS 8 · Basis of Preparation of Financial Statements",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
-          "section": "Prior-period errors; use the standard for the full requirements.",
+          "section": "Prior-period errors. Use the standard for the full requirements.",
           "reviewed": "2026-12-01",
           "scope": "Material prior-period errors are corrected retrospectively by restating comparatives, unless that is impracticable. This lesson describes the system record, not the accounting judgement."
         },
         {
           "title": "IFRS 13 · Fair Value Measurement",
           "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
           "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
         }
@@ -2019,8 +2019,8 @@
           "paragraphs": [
             "Distinguish the reasons behind adjustments.",
             "Bid-offer captures the difference between a reference mark and an appropriate exit basis. Liquidity concerns include the availability and depth of trading. Concentration adds the issue of position size relative to market capacity. These can interact, so separate labels alone do not prove that adjustments are independent.",
-            "Model uncertainty arises when plausible modelling choices produce different values. A programming defect is different: a known implementation error should be corrected and its effects assessed. Reserving for a known defect without fixing it is not a durable control.",
-            "CVA reflects counterparty credit effects in derivative valuation; DVA reflects own-credit effects. Funding valuation adjustments address relevant funding economics under the methodology used. Their calculation can depend on netting, collateral, future exposure and funding assumptions. They are not simply fixed percentages of notional.",
+            "Model uncertainty arises when plausible modelling choices produce different values. A programming defect is different. Correct a known implementation error and assess its effects. Holding a reserve for a known defect without fixing it is not a lasting control.",
+            "CVA reflects counterparty credit effects in derivative valuation. DVA reflects own-credit effects. Funding valuation adjustments cover the funding costs that the methodology includes. Their calculation can depend on netting, collateral, future exposure and funding assumptions. They are not fixed percentages of notional.",
             "A valuation adjustment is not the same as a capital requirement for the risk of its future movement. In particular, a CVA amount and a regulatory CVA risk capital charge answer different questions. Also distinguish loan-loss allowances from the fair-value reserves studied here."
           ]
         },
@@ -2034,7 +2034,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A model comparison should hold other conditions constant if the goal is isolating model uncertainty. Repricing with a different model and a different market snapshot mixes two effects. For options, interpolation and extrapolation can matter even when the headline volatility input looks identical. For portfolios, netting may alter close-out or credit calculations; never infer netting eligibility from a shared customer name."
+            "To isolate model uncertainty, a model comparison should hold the other conditions constant. Repricing with a different model and a different market snapshot mixes two effects. For options, interpolation and extrapolation can matter even when the headline volatility input looks identical. For portfolios, netting can change close-out or credit calculations. Never infer netting eligibility from a shared customer name."
           ]
         },
         {
@@ -2070,30 +2070,30 @@
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 42–44, 48–56, 69; credit, portfolios and premiums/discounts.",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -2124,7 +2124,7 @@
             "This lesson adds counterparty credit and funding to the value of a derivative.",
             "A derivative valued from market curves assumes that both parties will pay. Credit valuation adjustment, or CVA, reduces the value for the chance that the counterparty defaults while it owes the bank money. A simple estimate splits the future into time buckets. In each bucket it multiplies the expected exposure, the probability of default in that bucket and the loss given default, then discounts the result and adds the buckets.",
             "Expected exposure is the average positive value the bank expects to have against the counterparty at a future date. It depends on the trades, the netting and the collateral. Daily variation margin keeps exposure small, so CVA on a well-collateralised netting set is usually much smaller than on an uncollateralised one.",
-            "Debit valuation adjustment, or DVA, is the mirror image. It reflects the chance that the bank itself defaults while it owes the counterparty. IFRS 13 includes the bank's own non-performance risk in fair value, so DVA is part of the accounting value. This has an odd effect: when the bank's own credit worsens, DVA rises and the reported value improves. EU capital rules remove these own-credit gains and losses on derivative liabilities from CET1.",
+            "Debit valuation adjustment, or DVA, is the mirror image. It reflects the chance that the bank itself defaults while it owes the counterparty. IFRS 13 includes the bank's own non-performance risk in fair value, so DVA is part of the accounting value. This has an odd effect. When the bank's own credit worsens, DVA rises and the reported value improves. EU capital rules remove these own-credit gains and losses on derivative liabilities from CET1.",
             "Funding valuation adjustment, or FVA, reflects the cost of funding uncollateralised positions, or the benefit when they provide funding. Practice varies between banks, so this lesson describes FVA in outline only. Collateral discounting is related. A collateralised derivative is usually discounted at the rate paid on its collateral, often an overnight rate, because that rate is the funding cost for that trade."
           ]
         },
@@ -2177,12 +2177,12 @@
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
           "section": "IFRS 13: 42–44, non-performance risk including own credit.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "EU CRR · Article 34, prudent valuation and CET1",
           "url": "https://eur-lex.europa.eu/eli/reg/2013/575/2025-06-29/eng",
-          "section": "Article 33(1)(c): own-credit gains and losses on derivative liabilities are excluded from CET1.",
+          "section": "Article 33(1)(c) excludes own-credit gains and losses on derivative liabilities from CET1.",
           "reviewed": "2026-10-02",
           "scope": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date."
         },
@@ -2191,7 +2191,7 @@
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
           "section": "CAP50.9–14 valuation adjustments, including unearned credit spreads.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -2262,16 +2262,16 @@
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 72–90; hierarchy and input significance.",
+          "section": "IFRS 13: 72–90. Hierarchy and input significance.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 72–90; hierarchy and input significance.",
+          "section": "IFRS 13: 72–90. Hierarchy and input significance.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -2298,7 +2298,7 @@
             "Move from a flag to a defensible assessment.",
             "An input may be well supported at a five-year tenor and weakly supported at twenty years. Extrapolating a curve beyond available market evidence introduces assumptions even when the earlier curve points are observable. A price source name cannot resolve this alone.",
             "One way to understand significance is to change the uncertain input across a defensible range and examine the effect on the complete value. That does not create a universal numerical threshold. Banks establish assessment methods and governance, and qualitative factors can matter.",
-            "For technology work, distinguish missing data from an approved unobservable estimate. Missing is a data/control state; an estimated input can be an intentional methodological choice with documentation. Treating null as zero collapses that distinction.",
+            "For technology work, separate missing data from an approved unobservable estimate. Missing is a data or control state. An estimated input can be a deliberate, documented methodological choice. Treating null as zero removes that distinction.",
             "Classification can change when markets become inactive, a significant input loses observable support, or new evidence becomes available. A transfer is not necessarily a trade event. It can be an evidence event."
           ]
         },
@@ -2312,7 +2312,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Document the alternative inputs, why the range is plausible, how the valuation was rerun, the measure used to assess significance and who approved the conclusion. Near-zero net values can make percentage tests misleading: a $10k change relative to a $1k net value is huge, even though the gross cash-flow legs may be much larger. Avoid invented automatic thresholds."
+            "Document the alternative inputs, why the range is plausible, how the valuation was rerun, the measure used to assess significance and who approved the conclusion. Net values near zero can make percentage tests misleading. A $10k change against a $1k net value looks huge, even though the gross cash-flow legs may be much larger. Do not invent automatic thresholds."
           ]
         },
         {
@@ -2338,8 +2338,8 @@
         "question": "An unobservable input exists but is not significant to the overall measurement. Does its mere presence force Level 3?",
         "options": [
           "Yes, any unobservable input does",
-          "No; significance must be assessed",
-          "No; all broker inputs are Level 1"
+          "No. Significance must be assessed.",
+          "No. All broker inputs are Level 1."
         ],
         "correct": 1,
         "explanation": "The overall hierarchy follows the lowest significant input level, not every immaterial input."
@@ -2348,16 +2348,16 @@
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 73, 81–90; significance and observability.",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -2383,7 +2383,7 @@
           "paragraphs": [
             "Explain the level, the evidence and what could change it.",
             "Consider a bond valued using comparable bonds and an observable issuer spread. If the significant inputs are observable and there is no qualifying identical active-market quote, Level 2 can be appropriate. If an important spread must instead be estimated without market support, the outcome may change.",
-            "Consider an illiquid listed share. The word \"listed\" is not enough to establish Level 1. Investigate market activity and how the value is actually measured. Conversely, a Level 3 position is not automatically mispriced: its valuation relies on significant judgement that must be explained.",
+            "Consider an illiquid listed share. The word \"listed\" is not enough to establish Level 1. Investigate market activity and how the value is actually measured. A Level 3 position is also not automatically mispriced. Its valuation relies on significant judgement that must be explained.",
             "Reporting usually requires reconciling the hierarchy population to accounting fair values, with consistent currency conversion and scope. A total of trade notionals is not a fair-value disclosure total. Netting and presentation must follow the relevant reporting rules.",
             "Explain the proposed level, its supporting evidence and a fact that would change the classification."
           ]
@@ -2435,7 +2435,7 @@
         "question": "A position moves from Level 2 to Level 3. Must its fair value immediately decrease?",
         "options": [
           "Yes, Level 3 always means a loss",
-          "No; classification and value are different outputs",
+          "No. Classification and value are different outputs.",
           "Yes, by 10%"
         ],
         "correct": 1,
@@ -2445,16 +2445,16 @@
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "IFRS 13: 93–95; reporting and transfers.",
+          "section": "IFRS 13: 93–95. Reporting and transfers.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         },
         {
           "title": "AASB 13 · accessible IFRS-aligned text",
           "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
-          "section": "IFRS 13: 93–95; reporting and transfers.",
+          "section": "IFRS 13: 93–95. Reporting and transfers.",
           "reviewed": "2026-10-02",
-          "scope": "December 2022 amendments in the compilation dated 31 December 2023, operative from 1 January 2024: use IFRS-aligned paragraphs only, not Australian-specific additions. Accessible companion to the IFRS standard; not a substitute for the applicable reporting edition."
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
       ],
       "activities": [
@@ -2531,21 +2531,21 @@
         {
           "title": "EU CRR · Article 34, prudent valuation and CET1",
           "url": "https://eur-lex.europa.eu/eli/reg/2013/575/2025-06-29/eng",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-10-02",
           "scope": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date."
         },
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "EBA Q&A 2016_2658 · AVAs and accounting value",
           "url": "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2016_2658",
-          "section": "CRR Article 34; RTS Articles 1 and 8; purpose and overlap.",
+          "section": "CRR Article 34, and RTS Articles 1 and 8. Purpose and overlap.",
           "reviewed": "2026-10-02",
           "scope": "Explains the distinction between AVAs and accounting value and the treatment of tax in AVA calculation."
         }
@@ -2577,7 +2577,7 @@
           "paragraphs": [
             "Separate uncertainty about the mark from market risk tomorrow.",
             "Several credible sources can disagree even at the same time. That spread of evidence suggests uncertainty about the current mark. Before interpreting it, align instrument, side, size, currency, time and convention, and assess dependence between sources.",
-            "The EU core framework uses a 90% certainty objective for the prudent point in the plausible range: price or better. For a long asset, the adverse direction is lower; for a liability or a short, it reverses. It is not a rule to take the 90th percentile of prices in every case.",
+            "The EU core framework sets the prudent point where the bank is 90% certain it could exit at that price or better. For a long asset, the adverse direction is lower. For a liability or a short, it reverses. It is not a rule to take the 90th percentile of prices in every case.",
             "The uncertainty lab uses an explicitly assumed normal distribution and a one-sided 1.28155 standard-deviation multiplier. It is a mathematical teaching device for direction and spread. A handful of dealer quotes does not establish a valid statistical distribution or regulatory calibration.",
             "Data-poor situations need governed expert judgement rather than false precision. Document why the range is plausible, which positions it represents, how sensitivities translate it into value and what evidence could improve the estimate."
           ]
@@ -2587,12 +2587,12 @@
           "paragraphs": [],
           "example": "Assumed central price       100.00\nAssumed standard deviation    0.20\nToy lower 10th percentile    99.7437\nToy upper 90th percentile   100.2563",
           "exampleFormat": "text",
-          "exampleNote": "Under this invented normal model, 90% of the price distribution lies above the lower point. That illustrates a long-asset adverse direction; it does not prove a real-world 90% exit guarantee."
+          "exampleNote": "Under this made-up normal model, 90% of the price distribution lies above the lower point. That shows the adverse direction for a long asset. It does not prove a real-world 90% exit guarantee."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Market risk usually studies changes over a future horizon. Valuation uncertainty asks what price or input is supportable now. The two can interact in stressed markets, but a VaR/expected-shortfall number is not a substitute for an MPU AVA. Netting valuation exposures requires methodological support; opposing notionals alone do not prove the same uncertain input is hedged."
+            "Market risk usually studies changes over a future horizon. Valuation uncertainty asks what price or input is supportable now. The two can interact in stressed markets, but a VaR or expected-shortfall number does not replace an MPU AVA. Netting valuation exposures needs methodological support. Opposing notionals alone do not prove that the same uncertain input is hedged."
           ]
         },
         {
@@ -2616,8 +2616,8 @@
         {
           "title": "When the ordinary core calculation cannot be performed",
           "paragraphs": [
-            "A missing feed first creates an evidence problem to investigate. It does not by itself prove that Articles 9–17 are impossible to apply: a permitted, documented expert-based method may still be available. Record the failed method, affected instruments and escalation decision.",
-            "If Articles 9–17 cannot be applied to certain positions, Article 7(2)(b) prescribes a fallback: include 100% of net unrealised profit on the related instruments, plus 10% of derivative notional, plus 25% of |fair value − unrealised profit| for non-derivatives. Unrealised profit is the positive fair-value change since inception, using first-in-first-out. The last two terms apply to their respective instrument types. This fallback is distinct from the simplified 0.1% approach."
+            "A missing feed first creates an evidence problem to investigate. It does not by itself prove that Articles 9–17 cannot be applied. A permitted, documented expert-based method may still be available. Record the failed method, the affected instruments and the escalation decision.",
+            "If Articles 9–17 cannot be applied to certain positions, Article 7(2)(b) prescribes a fallback. Include 100% of the net unrealised profit on the related instruments, plus 10% of derivative notional, plus 25% of |fair value − unrealised profit| for non-derivatives. Unrealised profit is the positive fair value change since inception, using first-in-first-out. The last two terms apply to their own instrument types. This fallback is separate from the simplified 0.1% approach."
           ],
           "example": "Synthetic non-derivative, full CET1 impact: inception value €100k; current FV €108k; positive unrealised profit €8k. Fallback = €8k + 25% × |€108k − €8k| = €33k.\nSeparate derivative: €2m notional, €10k qualifying unrealised profit → €10k + 10%×€2m = €210k. Neither example is a routine haircut for an otherwise calculable position.",
           "exampleFormat": "text",
@@ -2632,7 +2632,7 @@
             {
               "label": "EU 2016/101",
               "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-              "paragraph": "7(2)(b); 9(5)(b), 10(6), 11(4)–(6)",
+              "paragraph": "7(2)(b), 9(5)(b), 10(6) and 11(4)–(6)",
               "checked": "2026-09-26",
               "status": "Use the dated EU reference; no claim of a complete September 2026 legal consolidation."
             }
@@ -2653,9 +2653,9 @@
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "RTS Articles 7 and 9; fallback and MPU.",
+          "section": "RTS Articles 7 and 9. Fallback and MPU.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         }
       ],
       "activities": [
@@ -2726,22 +2726,22 @@
           "0.5 price points"
         ],
         "correct": 1,
-        "explanation": "The full spread is 2; the half-spread from mid to bid is 1."
+        "explanation": "The full spread is 2. The half-spread from mid to bid is 1."
       },
       "references": [
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "RTS Articles 10 and 14; close-out and concentration.",
+          "section": "RTS Articles 10 and 14. Close-out and concentration.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "RTS Articles 10 and 14; close-out and concentration.",
+          "section": "RTS Articles 10 and 14. Close-out and concentration.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         }
       ],
       "activities": [
@@ -2794,7 +2794,7 @@
         {
           "title": "Common trap",
           "paragraphs": [
-            "CVA is not the same as unearned-credit-spread AVA. One is a valuation component; the other addresses prudential uncertainty around relevant valuation components."
+            "CVA is not the same as the unearned credit spreads AVA. CVA is a part of the valuation. The AVA covers prudential uncertainty around that part."
           ]
         },
         {
@@ -2836,21 +2836,21 @@
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "RTS Articles 11–17 for each category; Article 19 for model performance review and robustness thresholds.",
+          "section": "RTS Articles 11–17 for each category, and Article 19 for model performance review and robustness thresholds.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "EU 2024/1623 · CRR3 amendments",
           "url": "https://eur-lex.europa.eu/eli/reg/2024/1623/oj/eng",
-          "section": "RTS Articles 11–17; other categories and allocation.",
+          "section": "RTS Articles 11–17. Other categories and allocation.",
           "reviewed": "2026-10-02",
-          "scope": "Operational-risk capital reform removes AMA; relevant when interpreting historical cross-references in the prudent valuation RTS."
+          "scope": "The operational-risk capital reform removes AMA. It matters when you read the old cross-references in the prudent valuation RTS."
         },
         {
           "title": "EBA question 2025_7506 · Operational-risk AVA",
           "url": "https://www.eba.europa.eu/single-rule-book-qa/qna/view/publicId/2025_7506",
-          "section": "RTS Articles 11–17; other categories and allocation.",
+          "section": "RTS Articles 11–17. Other categories and allocation.",
           "reviewed": "2026-10-02",
           "scope": "Rejected question, not a substantive interpretive answer. Included to make the unresolved historical cross-reference explicit."
         }
@@ -2878,10 +2878,10 @@
           "paragraphs": [
             "Understand the regulatory machinery without mistaking it for a toy calculator.",
             "Under the referenced EU RTS, an eligible simplified approach uses 0.1% of the defined aggregate absolute fair-valued asset and liability amount, with a €15bn threshold and specific eligibility/scope rules. It is not 0.1% of derivative notional. Individual and consolidated eligibility both matter.",
-            "The core approach calculates valuation uncertainty by category with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods; do not apply a generic \"halve the total AVA\" instruction to all nine categories.",
+            "The core approach calculates valuation uncertainty by category, with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods. Do not apply a general \"halve the total AVA\" instruction to all nine categories.",
             "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 18 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
-            "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These are method-specific aggregation expressions, not universal trade-level bridge formulas.",
-            "The UK has separate rules; its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions effective from January 2027. Keep publication date, effective date and reporting date distinct."
+            "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These expressions belong to the aggregation methods. They are not general trade-level bridge formulas.",
+            "The UK has separate rules. Its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions in force from January 2027. Keep the publication date, effective date and reporting date apart."
           ]
         },
         {
@@ -2900,7 +2900,7 @@
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Regime, RuleVersion, EffectiveFrom, ReportingDate, ConsolidationScope, CET1ImpactProportion, AggregationMethod and Category need controlled definitions. Aggregate currencies only after an approved translation process; do not sum EUR and USD amounts as if they were the same unit."
+            "Regime, RuleVersion, EffectiveFrom, ReportingDate, ConsolidationScope, CET1ImpactProportion, AggregationMethod and Category need controlled definitions. Aggregate currencies only after an approved translation process. Do not add EUR and USD amounts as if they were the same unit."
           ]
         },
         {
@@ -2918,7 +2918,7 @@
         {
           "title": "Annex aggregation: decode every symbol",
           "paragraphs": [
-            "These formulas concern MPU, close-out and model-risk categories. FV is exposure-level fair value after identifiable same-source accounting adjustments. PV here means prudent value, not present value. EV is the expected value across possible exposure values. Alpha is the aggregation factor; the referenced Annex sets it to 50% after 2020. APVA is the exposure amount after aggregation treatment; sum APVAs within the category to obtain its AVA.",
+            "These formulas cover the MPU, close-out and model risk categories. FV is the exposure-level fair value after accounting adjustments for the same source of uncertainty. PV here means prudent value, not present value. EV is the expected value across possible exposure values. Alpha is the aggregation factor, and the referenced Annex sets it to 50% after 2020. APVA is the exposure amount after aggregation. Add the APVAs within a category to get its AVA.",
             "Method 1: APVA = (1 − alpha) × (FV − PV). Method 2: APVA = max(0, FV − alpha × EV − (1 − alpha) × PV). Keep consistent exposure, currency and uncertainty source. Never subtract the same booked adjustment again."
           ],
           "example": "Synthetic long-asset exposure, €k, same uncertainty source:\nRaw value 1,000; eligible booked deduction 2 → FV 998. Supplied PV 990; EV 996; alpha 0.50.\nMethod 1: 0.50 × (998 − 990) = 4.\nMethod 2: max(0, 998 − 0.50×996 − 0.50×990) = 5.\nThese are alternative calculations, not amounts to add together.",
@@ -2934,7 +2934,7 @@
             {
               "label": "EU 2016/101",
               "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-              "paragraph": "8(3)–(4); 9(6), 10(7), 11(7)",
+              "paragraph": "8(3)–(4), 9(6), 10(7) and 11(7)",
               "checked": "2026-09-26",
               "status": "Consolidated direct page blocked during this check; official indexed text and archival reproduction checked."
             }
@@ -2944,7 +2944,7 @@
           "title": "Keep the aggregation sequence visible",
           "paragraphs": [
             "First define the valuation exposure and calculate its prudent value under the relevant category method. Map only accounting adjustments that address that same uncertainty at the required calculation level. An unrelated reserve cannot reduce this result. Respect the CET1-impact proportion and non-negative AVA requirements.",
-            "Next calculate the eligible exposure amounts, apply that category's prescribed aggregation, and combine category results. Credit-spread and investing/funding uncertainty feed the MPU, close-out and model-risk categories as required; do not add them twice. Categories outside the Annex do not receive an automatic 50% discount. A supplied prudent value or expected value is an assumption in these teaching examples, not something the formula itself estimates."
+            "Next, calculate the eligible exposure amounts, apply each category's prescribed aggregation and combine the category results. Credit spread and investing and funding uncertainty feed the MPU, close-out and model risk categories as required. Do not add them twice. Categories outside the Annex get no automatic 50% discount. In these teaching examples, a supplied prudent value or expected value is an assumption. The formula does not estimate it."
           ],
           "example": "Teaching flow: evidence → exposure/prudent value → eligible same-source booked adjustment → exposure AVA → prescribed category aggregation → category totals → total AVA → CET1 deduction.\nIf two Method-1 exposures produce APVAs of €4k and €3k, their category AVA is €7k. That is still not the bank's all-category total.",
           "exampleFormat": "text",
@@ -2952,7 +2952,7 @@
             {
               "label": "EU 2016/101",
               "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016R0101",
-              "paragraph": "7(1); 8; 12(2); 13(2)",
+              "paragraph": "7(1), 8, 12(2) and 13(2)",
               "checked": "2026-09-26",
               "status": "Original official text checked through indexed extracts; use alongside the 2020 Annex amendment."
             }
@@ -2961,8 +2961,8 @@
         {
           "title": "Simplified approach: eligibility, matching and breach timeline",
           "paragraphs": [
-            "The referenced EU threshold is strictly below €15bn. Exactly €15bn fails the condition. Exclude exactly matching offsetting fair-valued assets and liabilities; include other values only in proportion to how valuation changes affect CET1. This is not permission to net all longs against all shorts.",
-            "Test both the individual institution and consolidated group. A consolidated breach requires the core approach throughout the consolidation. After two consecutive quarters failing the condition, an institution using the simplified approach must immediately notify its competent authority and agree a plan to implement the core approach within the following two quarters."
+            "The referenced EU threshold is strictly below €15bn, so exactly €15bn fails the condition. Exclude exactly matching offsetting fair-valued assets and liabilities. Include other values only in proportion to how their valuation changes affect CET1. This is not permission to net all longs against all shorts.",
+            "Test both the individual institution and the consolidated group. A consolidated breach requires the core approach across the whole consolidation. After two quarters in a row failing the condition, an institution on the simplified approach must notify its competent authority at once. It must agree a plan to move to the core approach within the next two quarters."
           ],
           "example": "Synthetic scope check: €16bn gross absolute values includes an exactly matching €1bn asset/€1bn liability pair. Excluding both leaves €14bn; assume full CET1 impact otherwise and group eligibility. Simplified AVA = 0.001 × €14bn = €14m.\nSeparate timeline: Q1 €15bn and Q2 €15.2bn → notify immediately after Q2 and agree transition within Q3–Q4. Do not wait until Q4 to raise the issue.",
           "exampleFormat": "text",
@@ -2998,35 +2998,35 @@
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "EU CRR · Article 34, prudent valuation and CET1",
           "url": "https://eur-lex.europa.eu/eli/reg/2013/575/2025-06-29/eng",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "Article 34 links AVAs to CET1 deductions. Article 105 covers prudent valuation. Use the legal version effective for your reporting date."
         },
         {
           "title": "PRA · 2021/13 technical standards instrument",
           "url": "https://www.prarulebook.co.uk/-/media/pra/files/legal-instruments/2021/pdf/pra2021-13.pdf",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "UK prudent valuation Article 4 uses a £13bn simplified-approach threshold. Do not substitute the EU €15bn threshold in UK systems."
         },
         {
           "title": "PRA PS3/26 · Restatement of CRR requirements",
           "url": "https://www.bankofengland.co.uk/prudential-regulation/publication/2026/january/restatement-of-crr-requirements-final-policy-statement",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "Published January 2026, with relevant restatement effective 1 January 2027. Future-effective text must not be treated as current in September 2026."
         },
         {
           "title": "EBA · 2024 consultation on prudent valuation amendments",
           "url": "https://eba.europa.eu/publications-and-media/press-releases/eba-consults-targeted-amendments-prudent-valuation-framework",
-          "section": "RTS Articles 4–8 and Annex as amended by 2020/866; eligibility and aggregation.",
+          "section": "RTS Articles 4–8 and the Annex as amended by 2020/866. Eligibility and aggregation.",
           "reviewed": "2026-10-02",
           "scope": "A consultation is a proposal. Do not implement proposed changes merely because they appear in this document."
         }
@@ -3057,11 +3057,11 @@
           "title": "The concept",
           "paragraphs": [
             "Understand why a model gain may not be recognised immediately.",
-            "Suppose the bank pays 100 to acquire an asset its model values at 103. From the bank's perspective, the apparent 3-unit gain invites a question: does observable market evidence support the difference, or is it created by assumptions that cannot be independently substantiated?",
+            "Suppose the bank pays 100 for an asset that its model values at 103. From the bank's side, the apparent gain of 3 raises a question. Does observable market evidence support the difference, or do assumptions that cannot be checked independently create it?",
             "IFRS 9 distinguishes differences evidenced by qualifying quoted prices or a valuation using only observable market data from other differences. In the latter case, the difference is deferred under the prescribed conditions, with later recognition linked to relevant changes including time. This is more specific than \"every Level 3 trade has a day-one reserve\".",
             "For the opposite perspective, a bank issuing a liability with fair value 103 for cash proceeds 100 has an apparent 3-unit loss, not a gain. Issuing a liability with fair value 100 for proceeds 103 gives an apparent gain of 3. Identify the bank's asset or liability and cash direction before applying the recognition or deferral test.",
             "After day one, explain valuation changes through market movements, new trades, maturities, cash flows, FX, model changes and adjustment movements. A value decrease is not necessarily a loss on its own if a coupon or settlement cash flow was paid during the period.",
-            "For systems work, a deferred difference needs a lifecycle: original amount, remaining balance, recognition events and supporting evidence. A fixed amortisation schedule should not be invented merely because it is easy to implement."
+            "For systems work, a deferred difference needs a lifecycle with the original amount, the remaining balance, recognition events and supporting evidence. Do not invent a fixed amortisation schedule because it is easy to build."
           ]
         },
         {
@@ -3074,7 +3074,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A reserve release, a day-one deferral release and an IPV correction can all affect reported movements but have different causes. Keep them separate in attribution. A method change may produce a one-off movement; compare the same population under old and new methods to isolate it from market and trade changes."
+            "A reserve release, a day-one deferral release and an IPV correction can all affect reported movements, but they have different causes. Keep them separate in attribution. A method change can produce a one-off movement. Compare the same population under the old and new methods to separate it from market and trade changes."
           ]
         },
         {
@@ -3099,25 +3099,25 @@
       "quiz": {
         "question": "The bank buys an asset for 100 and models its fair value at 103 using a significant unsupported input. Is the apparent 3-unit gain automatically recognised?",
         "options": [
-          "Yes: every model gain goes straight to profit",
-          "No: apply the IFRS 9 day-one evidence test and prescribed deferral treatment",
-          "No: any Level 2 instrument must always be deferred"
+          "Yes. Every model gain goes straight to profit.",
+          "No. Apply the IFRS 9 day-one evidence test and the prescribed deferral treatment.",
+          "No. Every Level 2 instrument must always be deferred."
         ],
         "correct": 1,
-        "explanation": "The apparent gain is 3 from the bank's asset perspective, but arithmetic does not establish recognition. Apply B5.1.2A; a hierarchy label alone does not replace its evidence test."
+        "explanation": "The apparent gain is 3 from the bank's side as asset holder, but arithmetic does not establish recognition. Apply B5.1.2A. A hierarchy label alone does not replace its evidence test."
       },
       "references": [
         {
           "title": "IFRS 9 · Initial recognition and day-one differences",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-09-26",
           "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
         },
         {
           "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
           "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-10-02",
           "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
         }
@@ -3154,7 +3154,7 @@
             "This lesson explains why the P&L moved, line by line.",
             "Product control explains each day's P&L. The actual P&L comes from revaluing the book at today's and yesterday's prices. The explain splits it into causes: market moves, the passage of time, new and changed trades, and adjustments. Whatever the explain does not cover is the unexplained P&L, also called the residual.",
             "A risk-based explain multiplies each sensitivity by the market move in its input. A PV01 of −25,000 per bp and a 5 bp rise give −125,000. For larger moves or options, a second-order term is added, such as one half times gamma times the move squared. This method is fast and uses the risk the desk already reports, but it is an approximation.",
-            "A revaluation explain reprices the book step by step. It starts from yesterday's value and changes one thing at a time: the date, then each market input, then the trades. Each step's change in value is that cause's P&L. This is more exact, but the order matters when inputs interact, because the cross effect lands in whichever step comes later.",
+            "A revaluation explain reprices the book step by step. It starts from yesterday's value and changes one thing at a time, first the date, then each market input, then the trades. Each step's change in value is that cause's P&L. This is more exact. The order matters when inputs interact, because the cross effect lands in whichever step comes later.",
             "The unexplained is checked against a tolerance, often the larger of a money floor and a percentage of the actual P&L. A large unexplained usually means something is missing or wrong. Common causes are a risk the explain does not cover, a sensitivity in the wrong unit, a stale market input and a new trade booked without risk."
           ]
         },
@@ -3205,14 +3205,14 @@
         {
           "title": "IFRS 9 · Initial recognition and day-one differences",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-09-26",
           "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
         },
         {
           "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
           "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
-          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
           "reviewed": "2026-10-02",
           "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
         }
@@ -3274,7 +3274,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 2 (A trade is an event; a position is what remains) and lesson 6 (Read one trade record with confidence)."
+            "Need the background first? Read lesson 2 (A trade is an event, and a position is what remains) and lesson 6 (Read one trade record with confidence)."
           ]
         }
       ],
@@ -3292,9 +3292,9 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -3325,8 +3325,8 @@
             "Trace a number from market feed to report.",
             "Imagine a user says: \"MPU doubled overnight.\" Start by asking whether the population, inputs, method, offsets, currency conversion or reporting mapping changed. Re-running the latest data does not reproduce yesterday's result if the source snapshots have been overwritten.",
             "Build a chain from trade capture to positions, normalised market data, model valuation, independent comparison, exceptions, accounting adjustments, hierarchy assessment, prudential assessment and reporting. Some steps branch rather than occur strictly in series: FVH classifies the measurement, and model governance supports the whole chain.",
-            "Useful controls include completeness reconciliations, duplicate detection, valid units, stale-data checks, sign checks, source independence, mapping coverage and bridge reconciliation. Technical job success means the program ran; it does not mean the population or the valuation is correct.",
-            "Make reruns idempotent: the same inputs and version should produce the same logical results without duplicate postings. Late data should trigger a controlled revised run, with an explanation of what changed, rather than silently altering a signed-off report."
+            "Useful controls include completeness reconciliations, duplicate detection, valid units, stale-data checks, sign checks, source independence, mapping coverage and bridge reconciliation. A successful job means the program ran. It does not mean that the population or the valuation is correct.",
+            "Make reruns idempotent. The same inputs and version should produce the same logical results without duplicate postings. Late data should trigger a controlled revised run, with an explanation of what changed, rather than silently altering a signed-off report."
           ]
         },
         {
@@ -3339,7 +3339,7 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Use stable business keys plus run identifiers. Many-to-many joins can multiply a position when there are several quotes or classifications per instrument. Reduce each source to the intended as-of record before joining, or explicitly retain the one-to-many evidence relation. Money calculations need controlled decimal precision and documented rounding; the browser's floating-point labs are educational, not ledger engines. A zero aggregate difference can conceal different errors: duplicating a 100-unit position and dropping another 100-unit position preserves both total value and row count. Reconcile identifiers and multiplicity as well as amounts. Change one identifier in a copied synthetic fixture and locate the mismatch before recalculating totals."
+            "Use stable business keys plus run identifiers. Many-to-many joins can multiply a position when an instrument has several quotes or classifications. Reduce each source to the intended as-of record before joining, or keep the one-to-many evidence relation on purpose. Money calculations need controlled decimal precision and documented rounding. The browser labs use floating point for teaching and are not ledger engines. A zero aggregate difference can hide different errors. Duplicating one 100-unit position and dropping another 100-unit position keeps both the total value and the row count. Reconcile identifiers and multiplicity as well as amounts. Change one identifier in a copied made-up fixture, and find the mismatch before recalculating totals."
           ]
         },
         {
@@ -3364,7 +3364,7 @@
           "title": "Make a rule traceable and maintainable",
           "paragraphs": [
             "A source record should identify the issuer, jurisdiction, document title, exact article or paragraph, edition/effective date, checked date, access result and change trigger. A calculation record should reference that rule version. The day a PDF was downloaded is not its effective date.",
-            "For this edition, the detailed IFRS 13 PDF requires sign-in. The stable IFRS standard page remains a useful entry point; the AASB December 2022 compilation supplies accessible IFRS-aligned paragraphs, excluding Australian-specific provisions. EU source checks used official indexed text where direct access was blocked. This records evidence limits without treating a blocked link as a change in law.",
+            "For this edition, the detailed IFRS 13 PDF requires sign-in. The stable IFRS standard page is still a useful entry point. The AASB December 2022 compilation gives accessible IFRS-aligned paragraphs, without the Australian-specific provisions. EU source checks used official indexed text where direct access was blocked. This records the limits of the evidence. A blocked link is not treated as a change in law.",
             "A future amendment, reporting-date change or regulator clarification should trigger a review of affected lessons, formulas and fixtures together. Keep historical reviews immutable and add a new review record. Label proposals separately from enacted requirements."
           ],
           "example": "Example source record:\nissuer: European Commission\nrule: 2016/101, Annex as amended by 2020/866\nclaim: alpha=50% after 31 December 2020\nchecked: 2026-09-26\nevidence: official indexed Annex text\nchange trigger: amended Annex or changed reporting regime\nstatus: dated learning reference; revalidate for a production reporting date",
@@ -3373,7 +3373,7 @@
             {
               "label": "IFRS 13 official standard landing page",
               "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
-              "paragraph": "Standard landing page; detailed PDF paragraphs 16–26 and 93",
+              "paragraph": "Standard landing page, and detailed PDF paragraphs 16–26 and 93",
               "checked": "2026-09-26",
               "status": "Stable entry point; detailed 2022 PDF redirected to sign-in in this check."
             },
@@ -3401,9 +3401,9 @@
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
       ],
       "activities": [
@@ -3438,8 +3438,8 @@
             "Explain a full position without mixing the outputs.",
             "Take the long bond in the month-end case. Its FO clean price is 99.80, the selected independent clean mid is 99.65 and face amount is $20m. The signed IPV difference is −$30k. In the case, an investigation concludes that the FO mark should be corrected. That conclusion is a supplied scenario fact, not something the subtraction alone proves.",
             "After correction, the clean value is $19.93m. An approved $10k bid-offer deduction gives accounting clean fair value of $19.92m. Add $40k fixed accrued interest for the case's accounting dirty value of $19.96m. The case classifies the measurement as Level 2 because the assumed significant inputs are observable and there is no qualifying Level 1 quote.",
-            "A supplied gross prudent close-out requirement of $16k with a $10k same-source booked deduction leaves $6k incremental close-out assessment before aggregation. A separate supplied $8k MPU requirement has no same-source booked offset in this scenario. The diagnostic pre-aggregation total is $14k; it is not a final regulatory AVA.",
-            "Now explain what would change each result: a different position size changes currency impact, a stale quote changes evidence status, a significant unobservable input can change hierarchy, and an eligible booked adjustment can change the incremental prudential amount. Try a changed case before reopening the worked example: halve the face amount to $10m while holding the two per-100 prices fixed, and halve accrued interest to $20k. Recalculate the signed price difference. Do not automatically halve the separate $10k deduction or the supplied prudential amounts; their revised scope and assumptions would need to be stated. This separates a linear price calculation from unrelated supplied adjustments."
+            "A supplied gross prudent close-out requirement of $16k, with a $10k booked deduction for the same source, leaves a $6k extra close-out assessment before aggregation. A separate supplied $8k MPU requirement has no booked offset for the same source in this scenario. The total before aggregation is $14k. It is a diagnostic figure, not a final regulatory AVA.",
+            "Now explain what would change each result. A different position size changes the currency impact. A stale quote changes the evidence status. A significant unobservable input can change the hierarchy level. An eligible booked adjustment can change the extra prudential amount. Try a changed case before you reopen the worked example. Halve the face amount to $10m, keep the two per-100 prices fixed, and halve the accrued interest to $20k. Recalculate the signed price difference. Do not halve the separate $10k deduction or the supplied prudential amounts, because their revised scope and assumptions would need to be stated. This separates a linear price calculation from unrelated supplied adjustments."
           ]
         },
         {
@@ -3458,7 +3458,7 @@
         {
           "title": "Data & systems",
           "paragraphs": [
-            "The supplied CSV includes a clean/dirty convention, price evidence, signed quantity and scenario assumptions. Rows intentionally include a stale source, missing source and short position. Treat missing inputs as missing; do not coerce them to zero."
+            "The supplied CSV includes a clean or dirty convention, price evidence, signed quantity and scenario assumptions. Some rows include a stale source, a missing source and a short position on purpose. Treat missing inputs as missing, and do not turn them into zero."
           ]
         },
         {
@@ -3482,23 +3482,23 @@
         {
           "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
           "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-12-02",
-          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
         },
         {
           "title": "Basel Framework · CAP50 prudent valuation guidance",
           "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-10-02",
-          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         },
         {
           "title": "IFRS 13 · Detailed standard (2022 edition)",
           "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
-          "section": "Conceptual foundations; use the sources for context.",
+          "section": "Conceptual foundations. Use the sources for context.",
           "reviewed": "2026-09-26",
-          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy), 93 (disclosures). This dated edition is a learning reference; check the applicable reporting edition. Access check 26 September 2026: PDF redirected to sign-in. Use the official standard landing page and accessible IFRS-aligned companion."
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
         }
       ],
       "activities": [
