@@ -455,6 +455,7 @@
           "sources-tolerances-and-exceptions",
           "ipv-on-inputs-sensitivities-netting-and-tolerances",
           "volatility-ipv-and-evidence-by-asset-class",
+          "from-exceptions-to-sign-off-the-monthly-ipv-pack",
           "reserves-and-the-accounting-value-bridge",
           "adjustments-in-the-ledger-journals-reversals-and-corrections",
           "bid-offer-liquidity-and-model-uncertainty"
@@ -584,6 +585,18 @@
               "Prefer evidence for the same instrument and seniority.",
               "Treat the senior quote as a cross-check, with an adjustment.",
               "Record the evidence quality and its effect on tolerance and hierarchy."
+            ]
+          },
+          {
+            "id": "control-pack-findings",
+            "type": "scenario",
+            "prompt": "A monthly pack has 9 positions in scope worth USD 495m. Coverage including proxy is 91.9% by value and 77.8% by count. Open exceptions are P07, a −USD 0.4m difference open 10 days; P05, no evidence for 45 days; P10, a +USD 0.9m difference open 35 days; and P08, no evidence for 95 days. Write the three findings you would escalate.",
+            "answer": "First, P08 has had no evidence for 95 days, which is a structural gap that needs an owner and a plan. Second, P10 has the largest open difference and needs a decision. Third, value coverage hides that 2 of 9 positions are unverified, so check the sources for those asset classes.",
+            "reasoning": "Escalation follows age, size and pattern. P07 is new and small, so it stays in normal work. Value coverage alone would make the pack look healthier than the count shows.",
+            "rubric": [
+              "Escalate the oldest evidence gap with an owner.",
+              "Ask for a decision on the largest open difference.",
+              "Compare coverage by count with coverage by value."
             ]
           }
         ]

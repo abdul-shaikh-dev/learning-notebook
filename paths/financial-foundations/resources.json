@@ -90,6 +90,30 @@
       "href": "paths/financial-foundations/practice/adjustment-journals.md",
       "role": "guide",
       "description": "Paper-first journals for three month-ends, expected results and wrong answers"
+    },
+    {
+      "id": "ipv-results-csv",
+      "href": "paths/financial-foundations/practice/ipv-results.csv",
+      "role": "data",
+      "description": "One month of IPV results for ten positions, with statuses, exception ages and differences"
+    },
+    {
+      "id": "ipv_pack-py",
+      "href": "paths/financial-foundations/practice/ipv_pack.py",
+      "role": "reference",
+      "description": "Coverage by count and by value, exception ageing and the largest open difference"
+    },
+    {
+      "id": "test_ipv_pack-py",
+      "href": "paths/financial-foundations/practice/test_ipv_pack.py",
+      "role": "test",
+      "description": "Scope, status shares, both coverage measures, ageing groups and status validation"
+    },
+    {
+      "id": "ipv-pack-md",
+      "href": "paths/financial-foundations/practice/ipv-pack.md",
+      "role": "guide",
+      "description": "Paper-first pack figures, expected results and three findings to escalate"
     }
   ],
   "tasks": [
@@ -234,6 +258,41 @@
         "Paper is enough. The optional Python needs 3.14 or later.",
         "Two accounts and synthetic amounts. This is a teaching model, not a ledger."
       ]
+    },
+    {
+      "id": "ipv-pack",
+      "title": "Read a monthly IPV results pack",
+      "goal": "Build coverage by count and by value and the exception ageing from one month of results, then choose what to escalate.",
+      "fileIds": [
+        "ipv-results-csv",
+        "ipv_pack-py",
+        "test_ipv_pack-py",
+        "ipv-pack-md"
+      ],
+      "steps": [
+        "Remove the excluded position and total the in-scope population.",
+        "Count and value each evidence status, and work out its share of value.",
+        "Work out coverage by count and by value.",
+        "Group the open exceptions by age.",
+        "Write three findings to escalate, with a reason for each."
+      ],
+      "commands": [
+        {
+          "label": "Optional Python reference and checks",
+          "command": "python ipv_pack.py\npython -m unittest -v test_ipv_pack.py",
+          "expected": "Coverage 7 of 9 by count (77.8%) and USD 455m by value (91.9%). Five tests pass."
+        }
+      ],
+      "prerequisites": [
+        {
+          "label": "Sources, tolerances and exceptions",
+          "href": "#topic/financial-foundations/sources-tolerances-and-exceptions"
+        }
+      ],
+      "notes": [
+        "Paper is enough. The optional Python needs 3.14 or later.",
+        "Synthetic positions and values."
+      ]
     }
   ],
   "lessonTasks": {
@@ -258,6 +317,7 @@
     "sources-tolerances-and-exceptions": "practice",
     "ipv-on-inputs-sensitivities-netting-and-tolerances": "practice",
     "volatility-ipv-and-evidence-by-asset-class": "practice",
+    "from-exceptions-to-sign-off-the-monthly-ipv-pack": "ipv-pack",
     "reserves-and-the-accounting-value-bridge": "practice",
     "adjustments-in-the-ledger-journals-reversals-and-corrections": "adjustment-journals",
     "bid-offer-liquidity-and-model-uncertainty": "practice",

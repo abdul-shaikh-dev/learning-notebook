@@ -112,6 +112,10 @@
       "definition": "Whether a usable independent source exists and meets the required quality criteria. Separate from the size of a price difference."
     },
     {
+      "term": "Exception ageing",
+      "definition": "How long an exception has been open. Old exceptions show stuck evidence or investigations, and the policy sets when they are escalated."
+    },
+    {
       "term": "Exit price",
       "definition": "A market-participant perspective on selling an asset or transferring a liability at the measurement date."
     },
@@ -150,6 +154,10 @@
     {
       "term": "IPV",
       "definition": "Independent Price Verification: independent challenge of prices or model inputs and investigation of supporting evidence."
+    },
+    {
+      "term": "IPV coverage",
+      "definition": "The share of in-scope positions with each evidence status, measured by count and by value. The two measures can differ a lot."
     },
     {
       "term": "Journal",
@@ -298,6 +306,10 @@
     {
       "term": "Unrealised P&L",
       "definition": "A change in the value of an open position that has not yet been closed out. Accounting recognition and cash receipt are different questions."
+    },
+    {
+      "term": "Valuation committee",
+      "definition": "A forum that reviews IPV results, open exceptions and adjustments, and records decisions. Names and membership differ by bank."
     },
     {
       "term": "Valuation control",

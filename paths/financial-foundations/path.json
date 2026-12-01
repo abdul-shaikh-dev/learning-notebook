@@ -1641,8 +1641,95 @@
       ]
     },
     {
+      "id": "from-exceptions-to-sign-off-the-monthly-ipv-pack",
+      "title": "22. From exceptions to sign-off: the monthly IPV pack",
+      "stage": "valuation-control",
+      "takeaway": "Report coverage by count and by value, group open exceptions by age, and record a decision for each one. A signed-off pack with old, undecided exceptions is a control failure.",
+      "minutes": 11,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson turns individual IPV results into the monthly pack that management signs off.",
+            "Each month, the IPV results for every position in scope are summarised in a pack. The pack shows coverage, open exceptions, the largest differences and the adjustments raised, usually compared with the previous month. Its readers are the heads of product control or valuation control, and a valuation committee or a similar forum. Names and forums differ by bank.",
+            "Coverage is measured two ways. By count, it is the share of in-scope positions with each evidence status. By value, it is the share of in-scope value. The two can tell different stories. A few large, well-evidenced positions can give high value coverage while many small positions stay unverified. Report verified, proxy-verified, unverified and excluded separately, and give the reason for each exclusion.",
+            "Open exceptions are grouped by age. A new exception is normal work. An exception still open after one or two month-ends shows that the evidence or the investigation is stuck. The policy sets when an exception is escalated, for example after 30 or 90 days or above a money threshold, and to whom.",
+            "An open exception ends in one of these ways: the mark is corrected, the evidence shows the mark was right, an adjustment is booked for the remaining uncertainty, or the item is escalated with an owner and a date. Sign-off records which of these happened to each item."
+          ]
+        },
+        {
+          "title": "Worked example: Strong by value, weaker by count",
+          "paragraphs": [],
+          "example": "10 positions, USD 500m. P09 excluded: matured on the valuation date.\nIn scope: 9 positions, USD 495m.\n\nStatus       Count  Value  Share of value\nVerified       6    415m       83.8%\nProxy          1     40m        8.1%\nUnverified     2     40m        8.1%\n\nCoverage including proxy\nBy count   7 of 9          77.8%\nBy value   455m of 495m    91.9%\n\nOpen exceptions by age\n0 to 30 days    P07   difference −0.4m\n31 to 90 days   P05   no evidence\n                P10   difference +0.9m\nOver 90 days    P08   no evidence",
+          "exampleFormat": "text",
+          "exampleNote": "Figures come from practice/ipv-results.csv and are computed by ipv_pack.py. The excluded position leaves both coverage measures."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "Read the pack as a trend. Coverage that falls for three months in one asset class points to a source that stopped working, or to a new product without evidence. The same position shown as unverified every month is a structural gap, not a series of new exceptions. Track how many positions move from unverified to verified, not only the totals.",
+            "Keep the pack reproducible. Each figure comes from a stored run with its population and evidence snapshots. The committee can then ask how a number was built and get the same answer next month."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Store the pack inputs as rows: RunId, PositionId, Book, AssetClass, ValueInScope, EvidenceStatus, ExclusionReason, ExceptionId, ExceptionOpened, Difference, Owner, Decision and DecisionDate. Calculate the pack from the rows at sign-off, and store the result with the RunId. Coverage by count and coverage by value use the same in-scope population, so an excluded position leaves both."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not report coverage by value alone. In this example value coverage is 91.9%, but 2 of 9 positions have no usable evidence, and one of them has been open for 95 days."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 18 (IPV: an independent challenge) and lesson 19 (Sources, tolerances and exceptions)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A pack shows 98% IPV coverage by value. The same 40 small positions have been unverified for four months. What should the committee conclude?",
+        "options": [
+          "Coverage is high, so no action is needed",
+          "There is a structural evidence gap that needs an owner and a plan",
+          "The 40 positions should be excluded from scope"
+        ],
+        "correct": 1,
+        "explanation": "High value coverage does not explain why the same positions stay unverified. Repeated gaps need an owner and a plan. Excluding positions to raise coverage needs a legitimate reason, and this is not one."
+      },
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+        },
+        {
+          "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: IPV comparison",
+          "href": "course.html#labs/ipv"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Valuation control)",
+          "href": "course.html#practice/valuation-control"
+        }
+      ]
+    },
+    {
       "id": "reserves-and-the-accounting-value-bridge",
-      "title": "22. Reserves and the accounting value bridge",
+      "title": "23. Reserves and the accounting value bridge",
       "stage": "valuation-control",
       "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
       "minutes": 10,
@@ -1730,7 +1817,7 @@
     },
     {
       "id": "adjustments-in-the-ledger-journals-reversals-and-corrections",
-      "title": "23. Adjustments in the ledger: journals, reversals and corrections",
+      "title": "24. Adjustments in the ledger: journals, reversals and corrections",
       "stage": "valuation-control",
       "takeaway": "A posted journal is reversed and rebooked, never edited. Auto-reversing and incremental posting reach the same balance, and the sub-ledger reconciliation catches a missed or duplicated step.",
       "minutes": 12,
@@ -1775,7 +1862,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 22 (Reserves and the accounting value bridge)."
+            "Need the background first? Read lesson 23 (Reserves and the accounting value bridge)."
           ]
         }
       ],
@@ -1818,7 +1905,7 @@
     },
     {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "24. Bid-offer, liquidity and model uncertainty",
+      "title": "25. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -1922,7 +2009,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "25. Level 1, Level 2, Level 3",
+      "title": "26. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -2002,7 +2089,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "26. Observability and significance in practice",
+      "title": "27. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -2088,7 +2175,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "27. FVH classification and reporting exercises",
+      "title": "28. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -2185,7 +2272,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "28. PruVal, AVAs and capital",
+      "title": "29. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2282,7 +2369,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "29. Market price uncertainty",
+      "title": "30. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2386,7 +2473,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "30. Close-out cost and concentration",
+      "title": "31. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2472,7 +2559,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "31. Model risk and the other AVA categories",
+      "title": "32. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2559,7 +2646,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "32. Approaches, aggregation and CET1",
+      "title": "33. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2739,7 +2826,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "33. Day-one P&L and valuation movements",
+      "title": "34. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -2834,7 +2921,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "34. Data lineage, controls and debugging",
+      "title": "35. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -2947,7 +3034,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "35. Put it all together at month-end",
+      "title": "36. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
@@ -3129,6 +3216,10 @@
     "practice/test_valuation_transfer.py",
     "practice/adjustment_journals.py",
     "practice/test_adjustment_journals.py",
-    "practice/adjustment-journals.md"
+    "practice/adjustment-journals.md",
+    "practice/ipv-results.csv",
+    "practice/ipv_pack.py",
+    "practice/test_ipv_pack.py",
+    "practice/ipv-pack.md"
   ]
 }
