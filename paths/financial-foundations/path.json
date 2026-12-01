@@ -2920,8 +2920,95 @@
       ]
     },
     {
+      "id": "explain-the-days-pnl-risk-based-and-revaluation",
+      "title": "35. Explain the day's P&L: risk-based and revaluation",
+      "stage": "working-knowledge",
+      "takeaway": "Split the actual P&L into causes, each on its own line, using sensitivities from yesterday. Test the unexplained against a tolerance and investigate its pattern as well as its size.",
+      "minutes": 12,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson explains why the P&L moved, line by line.",
+            "Product control explains each day's P&L. The actual P&L comes from revaluing the book at today's and yesterday's prices. The explain splits it into causes: market moves, the passage of time, new and changed trades, and adjustments. Whatever the explain does not cover is the unexplained P&L, also called the residual.",
+            "A risk-based explain multiplies each sensitivity by the market move in its input. A PV01 of −25,000 per bp and a 5 bp rise give −125,000. For larger moves or options, a second-order term is added, such as one half times gamma times the move squared. This method is fast and uses the risk the desk already reports, but it is an approximation.",
+            "A revaluation explain reprices the book step by step. It starts from yesterday's value and changes one thing at a time: the date, then each market input, then the trades. Each step's change in value is that cause's P&L. This is more exact, but the order matters when inputs interact, because the cross effect lands in whichever step comes later.",
+            "The unexplained is checked against a tolerance, often the larger of a money floor and a percentage of the actual P&L. A large unexplained usually means something is missing or wrong. Common causes are a risk the explain does not cover, a sensitivity in the wrong unit, a stale market input and a new trade booked without risk."
+          ]
+        },
+        {
+          "title": "Worked example: A swap book on a 5 bp day",
+          "paragraphs": [],
+          "example": "Actual P&L                              −116,800\n\nRates delta   −25,000 per bp × +5 bp   −125,000\nRates gamma   ½ × 40 × 5²                   +500\nCarry                                     +3,000\nNew trade                                 +8,000\nReserve change                            −2,000\nExplained                               −115,500\n\nUnexplained                               −1,300\n1.1% of actual, tolerance 5,840: within",
+          "exampleFormat": "text",
+          "exampleNote": "Sensitivities are from yesterday's close. The illustrative tolerance is the larger of 5,000 and 5% of the actual P&L. practice/pnl_explain.py reproduces these lines."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "Keep each cause on its own line. A reserve change, a day-one deferral release, an IPV correction and a late amendment are all real P&L, but they are not market moves. If they are added to the market line, the market explain looks wrong, or a real error is hidden.",
+            "Watch the pattern as well as the size. A small unexplained with the same sign every day adds up, and it often points to a missing carry term or a wrong day count. A residual that is large only on big market days points to a missing second-order term. A residual many times the size of the book points to a unit or scaling error."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Store RunId, Book, Date and ActualPnL, and one row per explain line with Cause, RiskFactor, Sensitivity, SensitivityUnit, Move, MoveUnit and Amount. Store Unexplained, Tolerance and Status. Sensitivities must come from yesterday's close, because they explain the move from yesterday to today. Using today's sensitivities is a common source of residuals."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not adjust the explain until the unexplained disappears. Forcing the residual to zero, for example by adding it to the carry line, hides the information the control exists to find."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 34 (Day-one P&L and valuation movements)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A book has shown about −2,000 of unexplained P&L every day for a month, always inside its 5,000 tolerance. What should happen?",
+        "options": [
+          "Nothing, because each day is inside tolerance",
+          "Investigate the repeated sign, for example a missing carry or day-count term",
+          "Widen the tolerance so the pattern stops showing"
+        ],
+        "correct": 1,
+        "explanation": "A residual with the same sign every day adds up to about −40,000 in a month. A repeated pattern points to a missing or wrong term, even when each day passes."
+      },
+      "references": [
+        {
+          "title": "IFRS 9 · Initial recognition and day-one differences",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
+          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "reviewed": "2026-09-26",
+          "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
+        },
+        {
+          "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
+          "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
+          "section": "IFRS 9 B5.1.2A; initial difference and subsequent recognition.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Curve IPV",
+          "href": "course.html#labs/curve"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Working knowledge)",
+          "href": "course.html#practice/working-knowledge"
+        }
+      ]
+    },
+    {
       "id": "when-a-trade-changes-amendments-cancellations-and-late-bookings",
-      "title": "35. When a trade changes: amendments, cancellations and late bookings",
+      "title": "36. When a trade changes: amendments, cancellations and late bookings",
       "stage": "working-knowledge",
       "takeaway": "Keep every trade change as a new version with an effective date and a booking time. Report a late change as its own line in the current period, and never delete a cancelled trade.",
       "minutes": 11,
@@ -3005,7 +3092,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "36. Data lineage, controls and debugging",
+      "title": "37. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -3118,7 +3205,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "37. Put it all together at month-end",
+      "title": "38. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
@@ -3304,6 +3391,9 @@
     "practice/ipv-results.csv",
     "practice/ipv_pack.py",
     "practice/test_ipv_pack.py",
-    "practice/ipv-pack.md"
+    "practice/ipv-pack.md",
+    "practice/pnl_explain.py",
+    "practice/test_pnl_explain.py",
+    "practice/pnl-explain.md"
   ]
 }

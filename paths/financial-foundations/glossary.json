@@ -64,6 +64,10 @@
       "definition": "The removal of a trade that should never have existed, such as a duplicate. The trade stays in the history with its reason."
     },
     {
+      "term": "Carry",
+      "definition": "The P&L from time passing with the market unchanged, such as accrued interest and the roll along the curve."
+    },
+    {
       "term": "CET1",
       "definition": "Common Equity Tier 1: a regulatory capital measure after prescribed inclusions and deductions."
     },
@@ -240,6 +244,10 @@
       "definition": "Profit and loss. Valuation movement is only one contributor; cash flows, trades and other effects matter."
     },
     {
+      "term": "P&L explain",
+      "definition": "Splitting the day's actual P&L into causes, such as market moves, carry, new trades and adjustments. Also called P&L attribution."
+    },
+    {
       "term": "Portfolio",
       "definition": "A collection of positions considered together. Its boundary depends on the purpose: a person, book, desk, fund or risk analysis."
     },
@@ -280,8 +288,16 @@
       "definition": "A decrease in a valuation reserve. For a long asset, a release increases value and is a gain in P&L."
     },
     {
+      "term": "Revaluation explain",
+      "definition": "A P&L explain that reprices the book one change at a time. The order of the steps changes how cross effects are attributed."
+    },
+    {
       "term": "Reversal",
       "definition": "A journal that cancels an earlier journal line for line and references it. A posted journal is reversed, not edited or deleted."
+    },
+    {
+      "term": "Risk-based explain",
+      "definition": "A P&L explain that multiplies each sensitivity from the previous close by the move in its input. It is fast but approximate."
     },
     {
       "term": "RWA",
@@ -322,6 +338,10 @@
     {
       "term": "Trade version",
       "definition": "One state of a trade, with its booking time, effective date and the reason it changed. A trade keeps its TradeId across versions."
+    },
+    {
+      "term": "Unexplained P&L",
+      "definition": "The actual P&L minus the explained P&L. It is tested against a tolerance, and its pattern over days matters as well as its size."
     },
     {
       "term": "Unrealised P&L",

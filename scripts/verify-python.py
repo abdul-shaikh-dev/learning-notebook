@@ -52,6 +52,7 @@ SUITES = (
     ("financial-foundations/practice", "test_finance_workbook.py"),
     ("financial-foundations/practice", "test_adjustment_journals.py"),
     ("financial-foundations/practice", "test_ipv_pack.py"),
+    ("financial-foundations/practice", "test_pnl_explain.py"),
     ("python/practice", "test_projects.py"),
     ("ai-agents", "test_workshop.py"),
     ("agent-harnesses/practice", "test_harness_workshop.py"),

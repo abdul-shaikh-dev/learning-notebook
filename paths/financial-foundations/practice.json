@@ -730,6 +730,7 @@
         "title": "Working knowledge",
         "lessonIds": [
           "day-one-pnl-and-valuation-movements",
+          "explain-the-days-pnl-risk-based-and-revaluation",
           "when-a-trade-changes-amendments-cancellations-and-late-bookings",
           "data-lineage-controls-and-debugging",
           "put-it-all-together-at-month-end"
@@ -809,6 +810,32 @@
               "Name a late cancellation as the likely cause.",
               "Separate the effective date from the booking time.",
               "Reproduce the earlier run from the versions it used."
+            ]
+          },
+          {
+            "id": "working-explain-numeric",
+            "type": "numeric",
+            "prompt": "A swap book's actual P&L today is −USD 116,800. Yesterday's PV01 is −25,000 USD per bp, and rates rose 5 bp. Gamma is +40 USD per bp squared. Carry is +3,000, a new trade made +8,000 and the reserve changed by −2,000. Calculate the unexplained P&L in USD.",
+            "numericAnswer": -1300,
+            "tolerance": 0.01,
+            "answer": "−USD 1,300, which is 1.1% of the actual P&L.",
+            "reasoning": "Delta is −25,000 × 5 = −125,000. Gamma is 0.5 × 40 × 25 = +500. Explained is −125,000 + 500 + 3,000 + 8,000 − 2,000 = −115,500. Unexplained is −116,800 − (−115,500) = −1,300.",
+            "rubric": [
+              "Use yesterday's sensitivity and today's move.",
+              "Keep each cause on its own line.",
+              "Subtract explained from actual, keeping the sign."
+            ]
+          },
+          {
+            "id": "working-explain-units",
+            "type": "diagnose",
+            "prompt": "Overnight, a rates book's unexplained P&L jumps from about 1,000 to over 12 million. The market moved 5 bp, and nothing else unusual happened. The risk system was upgraded yesterday. Find the most likely cause.",
+            "answer": "A sensitivity unit changed in the upgrade. For example, PV01 is now reported per 1% move, which is 100 bp, but the explain still treats it as per bp. That makes the delta line 100 times too large.",
+            "reasoning": "A residual far larger than the book could lose on a 5 bp day is not a market effect. A recent system change and a factor of about 100 point to a unit or scaling error.",
+            "rubric": [
+              "Compare the residual with what the book could plausibly make or lose.",
+              "Link the jump to the system change.",
+              "Name the unit or scaling of the sensitivity."
             ]
           }
         ]
