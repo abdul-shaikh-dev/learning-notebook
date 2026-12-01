@@ -1,0 +1,11 @@
+PositionId,AssetClass,ValueUSDm,EvidenceStatus,ExclusionReason,ExceptionDays,DifferenceUSDm
+P01,Rates,120,verified,,,
+P02,Rates,80,verified,,,
+P03,Credit,60,verified,,,
+P04,Credit,40,proxy,,,
+P05,Credit,25,unverified,,45,
+P06,FX,50,verified,,,
+P07,Equity,30,verified,,10,-0.4
+P08,Equity,15,unverified,,95,
+P09,Rates,5,excluded,matured on the valuation date,,
+P10,Credit,75,verified,,35,0.9

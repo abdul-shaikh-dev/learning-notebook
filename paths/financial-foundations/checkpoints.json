@@ -39,6 +39,9 @@
     "volatility-ipv-and-evidence-by-asset-class": [
       {"question": "A 25-delta put has vega of $6,000 per vol point. Consensus volatility is 0.6 points above the FO volatility. What is the approximate value impact?", "options": ["+$3,600", "+$10,000", "−$3,600"], "correct": 0, "explanation": "$6,000 × +0.6 = +$3,600. Both numbers are positive, so the impact is positive. Dividing vega by the gap gives a meaningless number."}
     ],
+    "from-exceptions-to-sign-off-the-monthly-ipv-pack": [
+      {"question": "Nine positions worth USD 495m are in scope. Verified and proxy-verified positions are worth USD 455m. What is IPV coverage by value?", "options": ["91.9%", "77.8%", "92.0%"], "correct": 0, "explanation": "455 / 495 = 91.9%. 77.8% is coverage by count, 7 of 9. Dividing by the whole population of USD 500m would include the excluded position."}
+    ],
     "reserves-and-the-accounting-value-bridge": [
       {"question": "A long-asset reserve deduction falls from $35k to $25k, with nothing else changing. What is the valuation movement?", "options": ["+$10k", "−$25k", "−$10k"], "correct": 0, "explanation": "The balance falls by $10k, so releasing that part of the deduction is a positive $10k movement. The new balance is not booked again."}
     ],
