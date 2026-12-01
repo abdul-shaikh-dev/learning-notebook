@@ -268,7 +268,7 @@ def methods():
 
 
 def objects():
-    return pick(probe()['record_equal'], {True: 'True: records compare by value'})
+    return pick(probe()['record_equal'], {True: 'True, because records compare by value'})
 
 
 def exceptions():
@@ -294,7 +294,7 @@ def contracts_generics():
 def resource_ownership():
     p = probe()
     return pick((p['meter_before_dispose'], p['meter_after_dispose']),
-                {(False, True): 'It is disposed: a MeterListener sees its measurements complete'})
+                {(False, True): 'It is disposed, so a MeterListener sees its measurements complete'})
 
 
 def delegates_patterns():
@@ -384,7 +384,7 @@ def foundation_range():
 
 
 def foundation_extra():
-    return pick(probe()['extra_property']['result'], {'7:5': 'It returns the session; extra properties are allowed'})
+    return pick(probe()['extra_property']['result'], {'7:5': 'It returns the session, because extra properties are allowed'})
 
 
 def foundation_not_json():

@@ -99,7 +99,7 @@
       ],
       "notes": [
         "Install the .NET 10 SDK. Commands below use PowerShell.",
-        "The API reference is unauthenticated, loopback-only and memory-only. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository verification targets .NET 10; the original package-free checks used .NET 9. The guided SQLite/TestHost checks are a separate executable extension.",
+        "The reference API has no authentication, listens only on loopback and keeps data only in memory. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository checks target .NET 10, and the original package-free checks used .NET 9. The guided SQLite and TestHost checks are a separate runnable extension.",
         "Use the supplied code as a reference. Test your own project and report its results separately.",
         "Finish the console notebook here. BoundaryChecks.csproj and http-boundary.md become useful after API contracts and integration-checks in the intermediate stage."
       ]
@@ -125,7 +125,7 @@
         "Read README.md before running the references.",
         "Create the projects once using the commands below. On subsequent runs reuse the directories and skip dotnet new. For API checks, start a fresh server so the in-memory baseline is clean.",
         "Begin with the downloadable API baseline, preserve its request/response contract, and implement SQLite persistence with explicit versions and migration evidence.",
-        "Build the project described in the lesson. Create, page, fetch and complete tasks with validated DTOs. Return 400, 404 and 409 consistently; the POST Location is retrievable. Use scoped DbContext and parameterized queries. Review migration code/SQL and test upgrade from a previous schema. Persist task state across restart and protect competing updates. Make task plus audit creation atomic and test rollback from a new context.",
+        "Build the project described in the lesson. Create, page, fetch and complete tasks with validated DTOs. Return 400, 404 and 409 consistently, and make the POST Location retrievable. Use a scoped DbContext and parameterised queries. Review the migration code and SQL, and test an upgrade from a previous schema. Keep task state across a restart and protect against competing updates. Make creating a task and its audit entry atomic, and test the rollback from a new context.",
         "Check the following results. Run acceptance checks for successful and rejected requests. Check stored data after a restart and through a fresh context. Confirm that a deliberate write failure rolls back all related writes and that a stale token produces a conflict. Explain the storage interface, context lifetime and package versions. Review and test the generated migration operations. Save them with recovery instructions.",
         "Use http-boundary.md to distinguish executable client-adapter checks from actual server and storage integration."
       ],
@@ -133,7 +133,7 @@
         {
           "label": "PowerShell · kit root · SDK 10 · server terminal",
           "command": "dotnet new web -n PracticeApi -f net10.0\nCopy-Item ./task-api.cs ./PracticeApi/Program.cs\ndotnet run --project ./PracticeApi --urls http://127.0.0.1:5086",
-          "expected": "The baseline API listens on loopback port 5086; keep this terminal running."
+          "expected": "The baseline API listens on loopback port 5086. Keep this terminal running."
         },
         {
           "label": "PowerShell · kit root · second terminal",
@@ -159,7 +159,7 @@
       ],
       "notes": [
         "Install the .NET 10 SDK. Commands below use PowerShell.",
-        "The API reference is unauthenticated, loopback-only and memory-only. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository verification targets .NET 10; the original package-free checks used .NET 9. The guided SQLite/TestHost checks are a separate executable extension.",
+        "The reference API has no authentication, listens only on loopback and keeps data only in memory. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository checks target .NET 10, and the original package-free checks used .NET 9. The guided SQLite and TestHost checks are a separate runnable extension.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -192,7 +192,7 @@
         {
           "label": "PowerShell · kit root · SDK 10 · server terminal",
           "command": "dotnet new web -n PracticeApi -f net10.0\nCopy-Item ./task-api.cs ./PracticeApi/Program.cs\ndotnet run --project ./PracticeApi --urls http://127.0.0.1:5086",
-          "expected": "The baseline API listens on loopback port 5086; keep this terminal running."
+          "expected": "The baseline API listens on loopback port 5086. Keep this terminal running."
         },
         {
           "label": "PowerShell · kit root · second terminal",
@@ -218,7 +218,7 @@
       ],
       "notes": [
         "Install the .NET 10 SDK. Commands below use PowerShell.",
-        "The API reference is unauthenticated, loopback-only and memory-only. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository verification targets .NET 10; the original package-free checks used .NET 9. The guided SQLite/TestHost checks are a separate executable extension.",
+        "The reference API has no authentication, listens only on loopback and keeps data only in memory. Persistence, EF migrations, authentication and operational delivery are assessment extensions. Repository checks target .NET 10, and the original package-free checks used .NET 9. The guided SQLite and TestHost checks are a separate runnable extension.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     }
