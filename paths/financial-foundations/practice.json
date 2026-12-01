@@ -454,6 +454,7 @@
           "ipv-an-independent-challenge",
           "sources-tolerances-and-exceptions",
           "ipv-on-inputs-sensitivities-netting-and-tolerances",
+          "volatility-ipv-and-evidence-by-asset-class",
           "reserves-and-the-accounting-value-bridge",
           "adjustments-in-the-ledger-journals-reversals-and-corrections",
           "bid-offer-liquidity-and-model-uncertainty"
@@ -557,6 +558,32 @@
               "Separate the effective date from the posting period.",
               "Record the reason and the approval.",
               "Leave the restatement decision to the accounting policy owner under IAS 8."
+            ]
+          },
+          {
+            "id": "control-vol-numeric",
+            "type": "numeric",
+            "prompt": "A book is long options on one 1-year surface. Vegas in USD per vol point are 3,000 (10-delta put), 6,000 (25-delta put), 10,000 (at-the-money), 6,000 (25-delta call) and 3,000 (10-delta call). Consensus minus FO gaps are +1.5, +0.6, +0.1, −0.2 and −0.8 vol points. Calculate the net impact in USD using the linear approximation.",
+            "numericAnswer": 5500,
+            "tolerance": 0.01,
+            "answer": "Net +USD 5,500. The gross is USD 12,700.",
+            "reasoning": "The impacts are +4,500, +3,600, +1,000, −1,200 and −2,400. They sum to +5,500. The at-the-money point contributes only 1,000. Most of the difference comes from the put wing, where the FO skew is flatter than consensus.",
+            "rubric": [
+              "Multiply each vega by its own gap, keeping signs.",
+              "Sum the signed impacts.",
+              "Name the put wing as the source of the difference."
+            ]
+          },
+          {
+            "id": "control-credit-evidence",
+            "type": "scenario",
+            "prompt": "The bank holds a subordinated bond from a small issuer. It has not traded for three months. A dealer quotes a senior bond of the same issuer, and an evaluated price service has a price for the subordinated bond with a low confidence flag. Choose the evidence you would use for IPV, and say what you would record.",
+            "answer": "Use the evaluated price as the closest match to the instrument, record its low confidence and method, and use the senior bond quote only as a cross-check after adjusting for seniority. Record the evidence as weak. That supports a wider tolerance and can affect the hierarchy level.",
+            "reasoning": "The senior bond is a different instrument, so its quote is not direct evidence. A three-month-old trade is stale. Weak evidence is still evidence, but its quality must be recorded instead of being treated as a verified price.",
+            "rubric": [
+              "Prefer evidence for the same instrument and seniority.",
+              "Treat the senior quote as a cross-check, with an adjustment.",
+              "Record the evidence quality and its effect on tolerance and hierarchy."
             ]
           }
         ]

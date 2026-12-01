@@ -186,6 +186,7 @@ FACTS = {
     'ipv-an-independent-challenge/2': lambda: ipv(10000000, 100.10, 99.95, 10000),
     'sources-tolerances-and-exceptions/2': lambda: ipv(-5000000, 99.80, 99.65, 1e9).split(', ')[0],
     'ipv-on-inputs-sensitivities-netting-and-tolerances/2': lambda: money(calc('Calc.curve([{pv01: -20000, gap: 1.5, tol: 0.5}]).net'), True),
+    'volatility-ipv-and-evidence-by-asset-class/2': lambda: money(calc('Calc.curve([{pv01: 6000, gap: 0.6, tol: 0.5}]).net'), True),
     'reserves-and-the-accounting-value-bridge/2': lambda: f'+${35 - 25}k',
     'adjustments-in-the-ledger-journals-reversals-and-corrections/2': march_release,
     'level-1-level-2-level-3/2': lambda: fvh(False, True),

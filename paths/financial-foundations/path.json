@@ -1538,8 +1538,111 @@
       ]
     },
     {
+      "id": "volatility-ipv-and-evidence-by-asset-class",
+      "title": "21. Volatility IPV and evidence by asset class",
+      "stage": "valuation-control",
+      "takeaway": "Test a volatility surface point by point with vega, and check the wings as well as at-the-money. Choose evidence that fits the asset class, and record extrapolated points as model output.",
+      "minutes": 12,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson applies input IPV to option volatility, then shows how the evidence changes by asset class.",
+            "An option value depends on implied volatility, and the volatility used depends on expiry and strike. The set of volatilities across expiries and strikes is a volatility surface. Strikes are often quoted by delta, for example a 25-delta put or at-the-money. IPV compares each point the front office uses with independent evidence for the same expiry, strike convention and date.",
+            "Convert each gap to money with the vega for that point. Vega is the value change for a 1-point rise in implied volatility. Check the unit first. Some systems store vega per percentage point of volatility and others per 0.01 in decimal, which is a factor of 100.",
+            "The at-the-money point is usually the best observed. The wings, meaning strikes far from the money, have fewer quotes. A surface can match at-the-money and still disagree in the wings, which means its skew or smile is different. Beyond the last observed strike or expiry the surface is extrapolated, and those points come from model assumptions rather than market evidence.",
+            "Evidence differs by asset class. A bond can often be checked against trade reports or evaluated prices. A swap curve is checked against quoted rates and futures. Many option surfaces are checked against consensus services, where banks submit marks and receive the average of the submissions. The table later in this lesson lists typical sources and pitfalls. It describes common practice, not a rule."
+          ]
+        },
+        {
+          "title": "Worked example: The money point agrees, the wing does not",
+          "paragraphs": [],
+          "example": "1-year surface, long options, vega in $ per vol point\n\nStrike         FO    Cons.  Gap    Vega    Impact  Tol.  Check?\n10-delta put   24.0  25.5   +1.5   3,000  +$4,500  1.0   yes\n25-delta put   21.0  21.6   +0.6   6,000  +$3,600  0.5   yes\nAt-the-money   18.0  18.1   +0.1  10,000  +$1,000  0.3   no\n25-delta call  17.2  17.0   −0.2   6,000  −$1,200  0.5   no\n10-delta call  17.0  16.2   −0.8   3,000  −$2,400  1.0   no\n\nNet +$5,500    Gross $12,700",
+          "exampleFormat": "text",
+          "exampleNote": "Cons. is the consensus volatility, Tol. is the tolerance and Check? says whether to investigate. Gap is consensus minus FO, in volatility points. Impact is vega × gap, a linear approximation. The at-the-money point agrees, but the FO put skew is flatter than consensus. The tolerances are illustrative."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "A consensus service returns the average of the contributor submissions and how far apart they are. A wide spread between contributors is evidence that the point is poorly observed. That evidence feeds the tolerance and the fair value hierarchy assessment. Check the submission time and the instrument definition against your own, because a consensus taken at a different time or for a different expiry convention is a different input.",
+            "For an extrapolated point, record that the value comes from the model and not from a quote. IPV can still test the extrapolation method, for example against a later consensus point or a comparable underlying, but the result is weaker evidence. This affects the observability of the input, and it can change the hierarchy level."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Keep these fields on every row: Underlying, Expiry, StrikeConvention, Strike, FOVol, IndependentVol, Source, SubmissionTime, ContributorCount, Dispersion, Vega, VegaUnit, Impact and Extrapolated. A missing contributor count or dispersion shows as missing, not as zero."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not accept a surface because the at-the-money point agrees. In this example the at-the-money gap is 0.1 points, but two put points exceed their tolerances."
+          ]
+        },
+        {
+          "title": "Evidence by asset class",
+          "paragraphs": [
+            "Each asset class has its usual evidence and its usual mistakes. Use the table to choose a source and to know what to check first."
+          ],
+          "example": "Rates\n  Evidence  quoted swap rates, futures, broker screens\n  Pitfall   a curve built on a different index or convention\n\nCredit bonds\n  Evidence  trade reports, evaluated prices, dealer quotes\n  Pitfall   stale trades, or a different issue or seniority\n\nCredit default swaps\n  Evidence  consensus spreads, dealer quotes\n  Pitfall   a recovery assumption that differs from the FO\n\nFX\n  Evidence  spot and forward points from screens,\n            volatility from consensus\n  Pitfall   forward points scaled with the wrong pip factor\n\nEquity\n  Evidence  exchange prices, listed options,\n            consensus for dividends and volatility\n  Pitfall   dividend assumptions left unchecked\n\nCommodities\n  Evidence  exchange futures settlements,\n            consensus for long-dated points\n  Pitfall   a front-month future used for a later delivery\n            month, or seasonality ignored",
+          "exampleFormat": "text",
+          "exampleNote": "Typical practice, not a source ranking. A bank sets its own source hierarchy per product."
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 8 (Swaps and options: payment is not value) and lesson 20 (IPV on inputs: sensitivities, netting and tolerances)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "The at-the-money volatility matches consensus within 0.1 points, but the 10-delta put differs by 1.5 points, which is over its tolerance. What follows?",
+        "options": [
+          "The surface passes because at-the-money agrees",
+          "Investigate the put wing, because the skew differs",
+          "Average the gaps across strikes and test the average"
+        ],
+        "correct": 1,
+        "explanation": "Each point is tested against its own tolerance. Agreement at-the-money does not show that the skew agrees, and an average lets gaps of opposite sign offset."
+      },
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+        },
+        {
+          "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+        },
+        {
+          "title": "IFRS 13 · Fair Value Measurement",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-09-26",
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Curve IPV",
+          "href": "course.html#labs/curve"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Valuation control)",
+          "href": "course.html#practice/valuation-control"
+        }
+      ]
+    },
+    {
       "id": "reserves-and-the-accounting-value-bridge",
-      "title": "21. Reserves and the accounting value bridge",
+      "title": "22. Reserves and the accounting value bridge",
       "stage": "valuation-control",
       "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
       "minutes": 10,
@@ -1627,7 +1730,7 @@
     },
     {
       "id": "adjustments-in-the-ledger-journals-reversals-and-corrections",
-      "title": "22. Adjustments in the ledger: journals, reversals and corrections",
+      "title": "23. Adjustments in the ledger: journals, reversals and corrections",
       "stage": "valuation-control",
       "takeaway": "A posted journal is reversed and rebooked, never edited. Auto-reversing and incremental posting reach the same balance, and the sub-ledger reconciliation catches a missed or duplicated step.",
       "minutes": 12,
@@ -1672,7 +1775,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 21 (Reserves and the accounting value bridge)."
+            "Need the background first? Read lesson 22 (Reserves and the accounting value bridge)."
           ]
         }
       ],
@@ -1715,7 +1818,7 @@
     },
     {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "23. Bid-offer, liquidity and model uncertainty",
+      "title": "24. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -1819,7 +1922,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "24. Level 1, Level 2, Level 3",
+      "title": "25. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -1899,7 +2002,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "25. Observability and significance in practice",
+      "title": "26. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -1985,7 +2088,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "26. FVH classification and reporting exercises",
+      "title": "27. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -2082,7 +2185,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "27. PruVal, AVAs and capital",
+      "title": "28. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2179,7 +2282,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "28. Market price uncertainty",
+      "title": "29. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2283,7 +2386,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "29. Close-out cost and concentration",
+      "title": "30. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2369,7 +2472,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "30. Model risk and the other AVA categories",
+      "title": "31. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2456,7 +2559,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "31. Approaches, aggregation and CET1",
+      "title": "32. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2636,7 +2739,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "32. Day-one P&L and valuation movements",
+      "title": "33. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -2731,7 +2834,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "33. Data lineage, controls and debugging",
+      "title": "34. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -2844,7 +2947,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "34. Put it all together at month-end",
+      "title": "35. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
