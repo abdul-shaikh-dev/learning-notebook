@@ -40,6 +40,10 @@
       "definition": "An internal grouping of positions used to manage and report activity. It is not a physical book or necessarily a separate bank account. The word can have other meanings, so check the local context."
     },
     {
+      "term": "Bucketed sensitivity",
+      "definition": "A sensitivity measured separately for each tenor or input point, such as PV01 by tenor. Each bucket moves one point while the other points stay fixed."
+    },
+    {
       "term": "Calibration",
       "definition": "Selecting model parameters so a model fits chosen observations or objectives."
     },
@@ -122,6 +126,10 @@
     {
       "term": "FVA",
       "definition": "Funding Valuation Adjustment. The term and methodology need context; it is not a universal notional percentage."
+    },
+    {
+      "term": "Gross / net difference",
+      "definition": "The net adds signed impacts, so opposite impacts offset. The gross adds absolute impacts and shows the total disagreement. A small net can come from large gross differences."
     },
     {
       "term": "Idempotency",
@@ -245,7 +253,7 @@
     },
     {
       "term": "Tolerance",
-      "definition": "An investigation or escalation threshold; not proof that values within it are correct."
+      "definition": "An investigation or escalation threshold, often set per input from the bid-offer width or the spread between contributors. A value within tolerance is not proven correct."
     },
     {
       "term": "Trade",
@@ -386,6 +394,11 @@
           "Direct IPV difference",
           "Independent value − FO value",
           "A signed diagnostic, not automatic posting authority."
+        ],
+        [
+          "Input IPV impact",
+          "Bucketed PV01 × (independent − FO input, bp)",
+          "Linear approximation. Reprice for large gaps. Report net and gross."
         ],
         [
           "First-order input impact",

@@ -1442,8 +1442,95 @@
       ]
     },
     {
+      "id": "ipv-on-inputs-sensitivities-netting-and-tolerances",
+      "title": "20. IPV on inputs: sensitivities, netting and tolerances",
+      "stage": "valuation-control",
+      "takeaway": "Compare each input and convert each gap to money with its own sensitivity. Decide investigation per input, because a small net can come from large offsetting gaps.",
+      "minutes": 12,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson moves IPV from one bond price to a whole curve.",
+            "Many positions have no single quoted price to compare. A swap book is valued from interest-rate curves, and an option book is valued from volatility surfaces. For these positions, IPV compares the inputs. Each curve point the front office used is compared with independent evidence for the same tenor, date and quoting convention. The result is a gap in input units, such as basis points, not in money.",
+            "To decide whether a gap matters, convert it to money with the sensitivity at that point. A bucketed PV01 is the value change when one tenor rises by 1 bp and the other tenors stay fixed. The impact of a gap is approximately PV01 × (independent − FO) in bp. This is a linear approximation. For large gaps or strongly nonlinear products, reprice with the independent inputs instead.",
+            "Netting is a policy decision. The sum of signed impacts across the tenors of one curve is the value change the book would see if the whole independent curve were adopted. The sum of absolute impacts is the gross amount of disagreement. A hedged book can show a net close to zero while individual tenors disagree by large amounts. Report both totals, and decide investigation for each input, not from the net.",
+            "A tolerance is the gap size that triggers an investigation. It is usually set per input and tenor from evidence of how precisely the market measures that input, such as the quoted bid-offer width, the spread between consensus contributors or the typical daily move. Less liquid tenors usually get wider tolerances. A separate money floor stops very small positions from creating exceptions."
+          ]
+        },
+        {
+          "title": "Worked example: A hedged book with a tiny net",
+          "paragraphs": [],
+          "example": "Tenor  PV01 $/bp  Gap bp   Impact     Tolerance  Investigate?\n2y        +2,000    +0.5    +$1,000    0.50 bp    no\n5y       −20,000    +1.5   −$30,000    0.50 bp    yes\n10y      +21,000    +1.5   +$31,500    0.75 bp    yes\n30y       −4,000    +0.5    −$2,000    1.50 bp    no\n\nNet (signed)     +$500\nGross (absolute) $64,500",
+          "exampleFormat": "text",
+          "exampleNote": "Gap is independent minus FO input. Impact is PV01 × gap, a linear approximation. The net is small, but the 5y and 10y gaps both exceed their tolerances, so both are investigated. The tolerances are illustrative."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "Netting across the tenors of one curve is the easiest case, because the net is the actual change in value under the independent curve. Netting across different curves, such as a discounting curve and a projection curve, assumes the gaps are related, and they may not be. The same applies across currencies, books and legal entities. A basis between two curves is an input with its own evidence. Write the netting policy down and apply it the same way every month.",
+            "Record the basis of each tolerance, for example half the quoted bid-offer width or a multiple of the standard deviation of contributor submissions. Record when it was calibrated and when it was last reviewed. Monitor how often each tolerance triggers. A tolerance that never triggers is probably wider than the market's own uncertainty. A tolerance that triggers for every position every month stops being read. A gap that stays in the same direction for several months points to a systematic difference, such as a different curve construction or convention, rather than noise."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Keep these fields on every row: CurveId, Tenor, QuoteUnit, FOInput, IndependentInput, Gap, SensitivityId, PV01, SensitivityUnit, Impact, ToleranceBp, ToleranceBasis, ToleranceVersion and Breach. Calculate totals from the rows, and never store only the net. Check that the sensitivity and the gap use the same unit and bump direction. If the PV01 is defined for a 1 bp fall and the gap is measured as a rise, every sign flips."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not decide whether to investigate from the net. In this example a +$500 net comes from two tenor differences of about $30,000 in opposite directions."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 17 (Market data and the model underneath)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A hedged swap book shows a net input-IPV impact of +$500. The 5y and 10y tenors show −$30,000 and +$31,500, and both gaps exceed their tolerances. What follows?",
+        "options": [
+          "Pass: the net is immaterial",
+          "Investigate both tenors; the net does not clear them",
+          "Widen the tolerances until both tenors pass"
+        ],
+        "correct": 1,
+        "explanation": "The net is the value change if the independent curve were adopted. Each tenor gap is a separate disagreement in the evidence, so each breach is assessed on its own."
+      },
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/basel_framework/chapter/CAP/50.htm?inforce=20191215&published=20191215&tldate=20121110",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 systems and controls; CAP50.6 models; CAP50.7–8 independent price verification; CAP50.9–14 valuation adjustments. International framework, implemented through local rules."
+        },
+        {
+          "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "Articles 1–3 scope/frequency/data; 4–6 simplified approach; 7–17 core approach; Annex aggregation. Main EU mechanics reference for this edition."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Curve IPV",
+          "href": "course.html#labs/curve"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Valuation control)",
+          "href": "course.html#practice/valuation-control"
+        }
+      ]
+    },
+    {
       "id": "reserves-and-the-accounting-value-bridge",
-      "title": "20. Reserves and the accounting value bridge",
+      "title": "21. Reserves and the accounting value bridge",
       "stage": "valuation-control",
       "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
       "minutes": 10,
@@ -1531,7 +1618,7 @@
     },
     {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "21. Bid-offer, liquidity and model uncertainty",
+      "title": "22. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -1635,7 +1722,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "22. Level 1, Level 2, Level 3",
+      "title": "23. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -1715,7 +1802,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "23. Observability and significance in practice",
+      "title": "24. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -1801,7 +1888,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "24. FVH classification and reporting exercises",
+      "title": "25. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -1898,7 +1985,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "25. PruVal, AVAs and capital",
+      "title": "26. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -1995,7 +2082,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "26. Market price uncertainty",
+      "title": "27. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2099,7 +2186,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "27. Close-out cost and concentration",
+      "title": "28. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2185,7 +2272,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "28. Model risk and the other AVA categories",
+      "title": "29. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2272,7 +2359,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "29. Approaches, aggregation and CET1",
+      "title": "30. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2452,7 +2539,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "30. Day-one P&L and valuation movements",
+      "title": "31. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -2547,7 +2634,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "31. Data lineage, controls and debugging",
+      "title": "32. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -2660,7 +2747,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "32. Put it all together at month-end",
+      "title": "33. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,

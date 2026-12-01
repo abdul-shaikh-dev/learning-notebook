@@ -13,6 +13,12 @@ near(C.ipv(-10000000,101,100.8,15000).diff,20000);
 assert.equal(C.ipv(5000000,98,97.5,25000).breach,false);checks++;
 assert.equal(C.ipv(20000000,100,100.2,40000).breach,false);checks++;
 assert.equal(C.ipv(5000000,98,97.5,25000,false).status,'Unverified source');checks++;
+// Input IPV (#177): each tenor's gap × its own PV01; net offsets, gross does not, and tolerances apply per tenor.
+const book=C.curve([{pv01:2000,gap:.5,tol:.5},{pv01:-20000,gap:1.5,tol:.5},{pv01:21000,gap:1.5,tol:.75},{pv01:-4000,gap:.5,tol:1.5}]);
+near(book.net,500);near(book.gross,64500);assert.deepEqual(book.rows.map(r=>r.breach),[false,true,true,false]);checks++;
+const parallel=C.curve([2000,-20000,21000,-4000].map((pv01,i)=>({pv01,gap:1.5,tol:[.5,.5,.75,1.5][i]})));
+near(parallel.net,-1500);near(parallel.gross,70500);assert.equal(parallel.breaches,3);checks++;
+assert.equal(C.curve([{pv01:1000,gap:-.75,tol:.75}]).breaches,0,'A gap equal to the tolerance is not a breach');checks++;
 near(C.pv(1000000,5,5),783526.1664684589);
 near(C.pv(1000000,0,50),1000000);
 near(C.pv(1000000,5,0),1000000);
@@ -28,7 +34,9 @@ const cap=C.capital(1000000000,3000000,10000000000);near(cap.afterPct,9.97);near
 // Lessons, sources and glossary live in path.json and glossary.json, like every other course.
 const course=require('../scripts/manifest.cjs').readPaths().find(p=>p.id==='financial-foundations');
 const MAIN=course.lessons.filter(l=>!['start','foundation-explainers'].includes(l.stage)),STARTER=course.lessons.filter(l=>l.stage==='start');
-assert.equal(MAIN.length,18);checks++;
+assert.ok(MAIN.length>=19);checks++;
+// Titles carry their position and lessons cite each other by number; scripts/number-finance-lessons.cjs keeps both in step.
+assert.deepEqual(require('../scripts/number-finance-lessons.cjs').problems(course),[],'Run node scripts/number-finance-lessons.cjs --write');checks++;
 const sourceUrls=new Set(course.sources.map(x=>x.url));
 for(const l of MAIN){const titles=l.sections.map(s=>s.title);for(const t of ['The concept','Go deeper','Data & systems','Common trap'])assert.ok(titles.includes(t),l.id+': '+t);assert.ok(l.sections[0].paragraphs.length>=4,l.id);assert.ok(l.sections.some(s=>s.example),l.id);
  assert.ok(l.quiz.explanation&&l.quiz.correct>=0&&l.quiz.correct<l.quiz.options.length);assert.ok(l.references.length);for(const r of l.references)assert.ok(sourceUrls.has(r.url),l.id+': '+r.url);checks++;}

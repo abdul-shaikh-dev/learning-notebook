@@ -14,12 +14,12 @@ const c=JSON.parse(JSON.stringify(require('./finance-data.cjs').financeData()));
 assert.ok(!fs.existsSync('paths/financial-foundations/content'),'The studio content lives in practice.json');
 for(const f of ['curriculum','starter','foundations','advanced','source-register','diagrams'])assert.ok(!fs.existsSync('paths/financial-foundations/content/'+f+'.js'),'No second copy of the lessons: '+f);
 
-// Lessons: six introductions, eight explainers and eighteen main lessons, in reading order, under the old ids' new names.
+// Lessons: six introductions, eight explainers and the main lessons, in reading order, under the old ids' new names.
 const byId=new Map(p.lessons.map(l=>[l.id,l]));
 assert.equal(p.status,'ready');assert.ok(!p.href,'The shared course page is the reader');
 const STAGES=['foundations','valuation-control','fair-value-hierarchy','prudent-valuation','working-knowledge'],ids=stage=>p.lessons.filter(l=>stage.includes(l.stage)).map(l=>l.id);
 const START=ids(['start']),FOUNDATIONS=ids(['foundation-explainers']);
-assert.deepEqual([START.length,FOUNDATIONS.length,MAIN.length],[6,8,18]);assert.deepEqual(p.lessons.map(l=>l.id),[...START,...FOUNDATIONS,...MAIN]);
+assert.deepEqual([START.length,FOUNDATIONS.length],[6,8]);assert.ok(MAIN.length>=19);assert.deepEqual(p.lessons.map(l=>l.id),[...START,...FOUNDATIONS,...MAIN]);
 assert.deepEqual(p.stages.map(s=>s.id),['start','foundation-explainers',...STAGES]);
 const titles=l=>l.sections.map(s=>s.title);
 START.forEach(id=>{const l=byId.get(id);assert.equal(l.stage,'start');assert.ok(l.takeaway&&l.minutes&&l.quiz,id);assert.deepEqual(titles(l),['The idea','A concrete example','Connect it to work'],id);assert.ok(l.sections[1].example,id);assert.ok(l.references.length,id);});
@@ -42,7 +42,7 @@ const diagrams=p.lessons.filter(l=>l.diagram);assert.ok(diagrams.length>=10);ass
 assert.deepEqual(byId.get(MAIN[3]).diagram.textExampleSections,[1]);assert.deepEqual(byId.get(START[2]).diagram.textExampleSections,[1]);
 // Glossary, formula card, questions, scope notes and plain-language words.
 assert.ok(p.glossary.terms.length>=60);assert.ok(p.glossary.plainTerms.length>=20);
-assert.equal(p.glossary.reference[0].rows.length,9);assert.equal(p.glossary.reference[1].items.length,8);assert.ok(p.glossary.reference[2].items.some(t=>t.startsWith('Publication date is not effective date')));
+assert.ok(p.glossary.reference[0].rows.length>=10);assert.equal(p.glossary.reference[1].items.length,8);assert.ok(p.glossary.reference[2].items.some(t=>t.startsWith('Publication date is not effective date')));
 // Sources keep their notes and every source-register field.
 assert.ok(p.sources.length>=15);for(const s of p.sources)assert.ok(s.title&&s.url&&s.note&&s.edition&&s.checked&&s.access&&s.changeTrigger,s.title);
 // Practice studio: every lab, visual story, journey stage and practice module is linked from a lesson or the course.
@@ -52,7 +52,7 @@ for(const s of c.VISUAL_STORIES)assert.ok(links.includes('course.html#visual/'+s
 for(const s of c.TRADE_JOURNEY)assert.ok(links.includes('course.html#journey/'+s.id),s.id);
 for(const m of c.EXERCISES.modules.filter(m=>m.id!=='integrated-investigations'))assert.ok(links.includes('course.html#practice/'+m.id),m.id);
 for(const href of ['course.html#practice','course.html#practice/revision','course.html#case','course.html#labs','handbook.html'])assert.ok(links.includes(href),href);
-console.log('PASS: finance course data: 32 lessons, '+p.lessons.filter(l=>l.quiz).length+' quizzes, '+evidence.length+' evidence sections, 9 diagrams, glossary, source register and every studio activity; no second copy of the lessons.');
+console.log('PASS: finance course data: '+p.lessons.length+' lessons, '+p.lessons.filter(l=>l.quiz).length+' quizzes, '+evidence.length+' evidence sections, 9 diagrams, glossary, source register and every studio activity; no second copy of the lessons.');
 
 // Shared page: lesson, glossary and printed pack carry the finance features.
 const nodes=new Map(),store=new Map();const node=id=>{if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',value:'',addEventListener(){},querySelectorAll(){return [];}});return nodes.get(id);};
@@ -60,13 +60,13 @@ const replaced=[];const ctx={LEARNING_PATHS:paths,document:{getElementById:node}
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('assets/js/learning-tools.js','utf8')+'\n'+fs.readFileSync('assets/js/catalog.js','utf8'),ctx);
 const show=hash=>{ctx.location.hash=hash;vm.runInContext('renderCatalog()',ctx);return node('main').innerHTML;};
 let html=show('#topic/financial-foundations/'+MAIN[0]);
-for(const want of ['Lesson 15 of 32 · 8 min','The concept','Worked example: One position, four different numbers','Go deeper','Data &amp; systems','Common trap','Related foundations','See this idea in motion: A trade becomes a position','Explore the related lab: Bond value','Follow one trade: Build the position','Apply this module','Words for this lesson','Check your understanding','Sources & version notes for this lesson'])assert.ok(html.includes(want),want);
+for(const want of ['Lesson 15 of '+p.lessons.length+' · 8 min','The concept','Worked example: One position, four different numbers','Go deeper','Data &amp; systems','Common trap','Related foundations','See this idea in motion: A trade becomes a position','Explore the related lab: Bond value','Follow one trade: Build the position','Apply this module','Words for this lesson','Check your understanding','Sources & version notes for this lesson'])assert.ok(html.includes(want),want);
 assert.ok(html.includes('<a href="course.html#labs/bond">'),'Studio links open the studio');
 html=show('#topic/financial-foundations/'+MAIN[1]);assert.ok(html.includes('Evidence for this section')&&html.includes('Choose the market before measuring the price'),'Advanced section with evidence');
 html=show('#topic/financial-foundations/'+MAIN[3]);assert.ok(html.includes('View this flow as a diagram')&&html.includes('id="lesson-diagram"'),'Diagram with its flow text alternative');
 html=show('#glossary/financial-foundations');for(const want of ['Formula card','Questions worth asking at work','Scope and limits','Plain-language words'])assert.ok(html.includes(want),want);
 html=show('#path/financial-foundations');for(const want of ['Practice studio','Follow one trade','Complete printable handbook','Source register: editions, checks and review triggers'])assert.ok(html.includes(want),want);
-html=show('#pack/financial-foundations');assert.equal((html.match(/<article id="pack-(?!glossary)/g)||[]).length,32);for(const want of ['id="pack-glossary"','Evidence for this section','Practice studio','handbook.html'])assert.ok(html.includes(want),want);
+html=show('#pack/financial-foundations');assert.equal((html.match(/<article id="pack-(?!glossary)/g)||[]).length,p.lessons.length);for(const want of ['id="pack-glossary"','Evidence for this section','Practice studio','handbook.html'])assert.ok(html.includes(want),want);
 console.log('PASS: shared course page shows finance lessons with diagrams, evidence, word help and studio links; glossary, overview and printed pack.');
 
 // Studio pages link to lessons by their shared ids; the old numbered reader routes and their link map are gone.

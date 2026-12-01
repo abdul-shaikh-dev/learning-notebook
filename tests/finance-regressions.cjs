@@ -45,7 +45,7 @@ function harness(initial,read){
   const count=navigation.replaced.length;navigation.ctx.location.hash='';navigation.events.hashchange();assert.equal(navigation.replaced.length,count,'No hash opens the studio');assert.match(navigation.node('#main').innerHTML,/Studio/);
   // Reading progress in the studio comes from the shared course page.
   const reading=harness(undefined,[lesson(14),lesson(0),'unknown']);reading.events.hashchange();
-  assert.equal(reading.node('#progress-text').textContent,'2 of 32 lessons read');
+  assert.equal(reading.node('#progress-text').textContent,'2 of '+require('../paths/financial-foundations/path.json').lessons.length+' lessons read');
   const course=read('course.html');assert.match(course,/<details class="finance-extra-navigation"><summary>Practice &amp; reference/);
   assert.match(course,/<a href="#explore">Practice studio<\/a>/);
   assert.match(course,/<a href="index.html#path\/financial-foundations">Course lessons<\/a>/);

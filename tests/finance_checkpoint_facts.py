@@ -177,6 +177,7 @@ FACTS = {
     'market-data-and-the-model-underneath/2': present_value,
     'ipv-an-independent-challenge/2': lambda: ipv(10000000, 100.10, 99.95, 10000),
     'sources-tolerances-and-exceptions/2': lambda: ipv(-5000000, 99.80, 99.65, 1e9).split(', ')[0],
+    'ipv-on-inputs-sensitivities-netting-and-tolerances/2': lambda: money(calc('Calc.curve([{pv01: -20000, gap: 1.5, tol: 0.5}]).net'), True),
     'reserves-and-the-accounting-value-bridge/2': lambda: f'+${35 - 25}k',
     'level-1-level-2-level-3/2': lambda: fvh(False, True),
     'fvh-classification-and-reporting-exercises/2': lambda: str(50 + 10 - 6 + 2 + 4 - 1),
