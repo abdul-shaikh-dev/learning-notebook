@@ -46,5 +46,6 @@ store['learning-notebook:recent-searches:v1']='not json';assert.equal(ctx.notebo
 // An old cached index (a plain list) finds nothing instead of failing.
 vm.runInContext('NOTEBOOK_SEARCH=[{title:"x",text:"rollback"}]',ctx);assert.equal(search('rollback').length,0);
 const raw=fs.statSync('content/search.js').size,gz=require('node:zlib').gzipSync(fs.readFileSync('content/search.js'),{level:9}).length;
-assert.ok(gz<=350*1024,`The search index should stay at or under 350 KB compressed, now ${Math.round(gz/1024)} KB`);
+// The budget grows only with new lessons: 350 KB until the Financial foundations gap lessons (#177 to #186), then 375 KB.
+assert.ok(gz<=375*1024,`The search index should stay at or under 375 KB compressed, now ${Math.round(gz/1024)} KB`);
 console.log(`PASS: ${entries.length} searchable entries in a ${Math.round(raw/1024)} KB index (${Math.round(gz/1024)} KB compressed); ${RECALL.length} recall queries find the same lessons as a full-text scan; filters, ranking, highlighting, grouping and recent searches.`);

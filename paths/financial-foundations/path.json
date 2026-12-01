@@ -161,6 +161,15 @@
       "checked": "2026-10-02",
       "access": "Official adopted full text retrieved; B5.1.2A checked for the qualifying evidence test, deferral and later recognition",
       "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
+    },
+    {
+      "title": "IAS 8 · Basis of Preparation of Financial Statements",
+      "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
+      "note": "Prior-period errors are corrected retrospectively, by restating comparatives, when they are material and correction is practicable. IFRS 18 renamed IAS 8, which was formerly titled Accounting Policies, Changes in Accounting Estimates and Errors.",
+      "edition": "Standard page shows the 2026 issued text under the IFRS 18 title. The former title is used by entities that have not yet applied IFRS 18.",
+      "checked": "2026-12-01",
+      "access": "Landing page and summary retrieved during review; the full text was not checked",
+      "changeTrigger": "New edition, amendment, reporting-date change or supervisory clarification: recheck claims, calculations and exercises together."
     }
   ],
   "sourcesNote": "These are dated teaching references. An access check is not a legal-currentness certification. New technical sections provide their specific paragraph references.",
@@ -1617,8 +1626,96 @@
       ]
     },
     {
+      "id": "adjustments-in-the-ledger-journals-reversals-and-corrections",
+      "title": "22. Adjustments in the ledger: journals, reversals and corrections",
+      "stage": "valuation-control",
+      "takeaway": "A posted journal is reversed and rebooked, never edited. Auto-reversing and incremental posting reach the same balance, and the sub-ledger reconciliation catches a missed or duplicated step.",
+      "minutes": 12,
+      "sections": [
+        {
+          "title": "The concept",
+          "paragraphs": [
+            "This lesson follows a valuation adjustment from the reserve engine into the ledger.",
+            "The general ledger holds balances by account, legal entity, currency and period. It does not hold every position. A valuation sub-ledger or reserve engine keeps the position-level detail and the calculation, and it sends summarised journals to the general ledger. Each period, the sub-ledger balance is reconciled to the general ledger balance, and any difference is investigated.",
+            "A journal is a set of debit and credit lines that balance. For a deduction on a long asset, an increase in the reserve is a debit to a valuation adjustment line in trading P&L and a credit to a reserve account on the balance sheet. The reserve account is a contra-asset, so it reduces the asset's carrying value. A decrease in the reserve is the opposite entry, and it is often called a release. Account names and structures differ by bank.",
+            "Two posting styles are common. In the auto-reversing style, the full required balance is booked at month-end and reversed automatically on the first day of the next period. The new balance is then booked at the next month-end. In the incremental style, only the movement from the previous balance is booked. Both styles give the same closing balance and the same P&L for each period. They give different journal histories, and they fail in different ways.",
+            "An adjustment has a lifecycle. It is proposed, approved and posted, and later it is reversed, released or expired. A posted journal is never edited or deleted. If it is wrong, a reversing journal that references the original cancels it, and a new journal books the correct amount. The history then shows what was booked, when it was booked and why it changed."
+          ]
+        },
+        {
+          "title": "Worked example: One reserve, two posting styles",
+          "paragraphs": [],
+          "example": "Required reserve   Jan 40,000   Feb 55,000   Mar 30,000\n\nAuto-reversing\nJan 31  month-end  Dr P&L      40,000   Cr Reserve  40,000\nFeb 1   reversal   Dr Reserve  40,000   Cr P&L      40,000\nFeb 28  month-end  Dr P&L      55,000   Cr Reserve  55,000\nMar 1   reversal   Dr Reserve  55,000   Cr P&L      55,000\nMar 31  month-end  Dr P&L      30,000   Cr Reserve  30,000\n\nIncremental\nJan 31  movement   Dr P&L      40,000   Cr Reserve  40,000\nFeb 28  movement   Dr P&L      15,000   Cr Reserve  15,000\nMar 31  release    Dr Reserve  25,000   Cr P&L      25,000\n\nBoth styles\nReserve   40,000    55,000    30,000\nP&L      −40,000   −15,000   +25,000",
+          "exampleFormat": "text",
+          "exampleNote": "Dr means debit and Cr means credit. Amounts are USD for a long asset. March P&L is positive because the reserve fell from 55,000 to 30,000, which releases 25,000."
+        },
+        {
+          "title": "Go deeper",
+          "paragraphs": [
+            "Each style has its own failure. If the February 1 reversal does not run, the auto-reversing ledger holds 40,000 + 55,000 = 95,000 at the end of February. If the incremental engine books the full 55,000 instead of the 15,000 movement, the result is the same 95,000. The reconciliation of the sub-ledger to the general ledger catches both, because the sub-ledger still says 55,000.",
+            "A manual adjustment posted next to an auto-reversing reserve must say whether it also reverses. If it does not reverse, it stays in the balance month after month, and the same uncertainty is counted twice.",
+            "A correction that arrives after a period is closed is usually booked in the current open period. Its effective date stays in the period it belongs to, and its posting period is the current one. Whether an error is material enough to restate the comparative figures of a prior period is an accounting decision under IAS 8, taken by the accounting policy owner. The system does not make that decision. It records the effective date, the posting period, the reason and the approval, so either outcome can be traced."
+          ]
+        },
+        {
+          "title": "Data & systems",
+          "paragraphs": [
+            "Keep these fields on each journal: JournalId, AdjustmentId, ReversesJournalId, Status, PostingPeriod, EffectiveDate, ReversalDate, LegalEntity, Account, Currency, Amount, Reason and ApprovalId. Build a stable posting key from the adjustment, the period and the version, so a rerun cannot post the same journal twice. Check that each journal balances before it is sent, and that each reversal matches the journal it names."
+          ]
+        },
+        {
+          "title": "Common trap",
+          "paragraphs": [
+            "Do not delete or edit a posted journal to fix it. The balance may end up right, but the history no longer explains how it got there. Reverse the journal and rebook the correct amount."
+          ]
+        },
+        {
+          "title": "Related foundations",
+          "paragraphs": [
+            "Need the background first? Read lesson 21 (Reserves and the accounting value bridge)."
+          ]
+        }
+      ],
+      "quiz": {
+        "question": "A reserve is posted in the auto-reversing style. The February 1 reversal of January's 40,000 does not run, and February's 55,000 is booked as normal. What does the ledger show at the end of February?",
+        "options": [
+          "55,000",
+          "95,000",
+          "15,000"
+        ],
+        "correct": 1,
+        "explanation": "January's 40,000 is still in the balance because it was not reversed, and February's 55,000 is added to it. The sub-ledger still says 55,000, so the reconciliation shows a 40,000 break."
+      },
+      "references": [
+        {
+          "title": "IAS 8 · Basis of Preparation of Financial Statements",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ias-8-accounting-policies-changes-in-accounting-estimates-and-errors/",
+          "section": "Prior-period errors; use the standard for the full requirements.",
+          "reviewed": "2026-12-01",
+          "scope": "Material prior-period errors are corrected retrospectively by restating comparatives, unless that is impracticable. This lesson describes the system record, not the accounting judgement."
+        },
+        {
+          "title": "IFRS 13 · Fair Value Measurement",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+          "section": "Conceptual foundations; use the sources for context.",
+          "reviewed": "2026-09-26",
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
+        }
+      ],
+      "activities": [
+        {
+          "title": "Explore the related lab: Value bridge",
+          "href": "course.html#labs/bridge"
+        },
+        {
+          "title": "Apply this module: calculate, explain and investigate (Valuation control)",
+          "href": "course.html#practice/valuation-control"
+        }
+      ]
+    },
+    {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "22. Bid-offer, liquidity and model uncertainty",
+      "title": "23. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -1722,7 +1819,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "23. Level 1, Level 2, Level 3",
+      "title": "24. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -1802,7 +1899,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "24. Observability and significance in practice",
+      "title": "25. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -1888,7 +1985,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "25. FVH classification and reporting exercises",
+      "title": "26. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -1985,7 +2082,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "26. PruVal, AVAs and capital",
+      "title": "27. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2082,7 +2179,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "27. Market price uncertainty",
+      "title": "28. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2186,7 +2283,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "28. Close-out cost and concentration",
+      "title": "29. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2272,7 +2369,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "29. Model risk and the other AVA categories",
+      "title": "30. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 12,
@@ -2359,7 +2456,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "30. Approaches, aggregation and CET1",
+      "title": "31. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2539,7 +2636,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "31. Day-one P&L and valuation movements",
+      "title": "32. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -2634,7 +2731,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "32. Data lineage, controls and debugging",
+      "title": "33. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -2747,7 +2844,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "33. Put it all together at month-end",
+      "title": "34. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
@@ -2926,6 +3023,9 @@
     "practice/swap-repricing.md",
     "runtime/diagrams.js",
     "practice/valuation-transfer.md",
-    "practice/test_valuation_transfer.py"
+    "practice/test_valuation_transfer.py",
+    "practice/adjustment_journals.py",
+    "practice/test_adjustment_journals.py",
+    "practice/adjustment-journals.md"
   ]
 }

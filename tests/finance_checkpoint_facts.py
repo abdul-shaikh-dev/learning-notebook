@@ -170,6 +170,14 @@ def curve_contribution():
     return f'Year {year + 1}, {result["contributions"][year]:.2f}'.replace('-', '−')
 
 
+def march_release():
+    book = workbook('adjustment_journals')
+    amount = book.pnl(book.incremental(book.CLOSING), '2026-03')
+    if amount <= 0:
+        raise AssertionError(f'March P&L is {amount}, the question expects a release')
+    return f'Credits P&L {amount:,}, a release'
+
+
 FACTS = {
     'a-trade-is-an-event-a-position-is-what-remains/2': position_value,
     'price-value-cash-and-profit-are-not-the-same/2': unrealised_gain,
@@ -179,6 +187,7 @@ FACTS = {
     'sources-tolerances-and-exceptions/2': lambda: ipv(-5000000, 99.80, 99.65, 1e9).split(', ')[0],
     'ipv-on-inputs-sensitivities-netting-and-tolerances/2': lambda: money(calc('Calc.curve([{pv01: -20000, gap: 1.5, tol: 0.5}]).net'), True),
     'reserves-and-the-accounting-value-bridge/2': lambda: f'+${35 - 25}k',
+    'adjustments-in-the-ledger-journals-reversals-and-corrections/2': march_release,
     'level-1-level-2-level-3/2': lambda: fvh(False, True),
     'fvh-classification-and-reporting-exercises/2': lambda: str(50 + 10 - 6 + 2 + 4 - 1),
     'pruval-avas-and-capital/2': increment,
