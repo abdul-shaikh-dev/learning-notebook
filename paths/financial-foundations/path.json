@@ -560,15 +560,18 @@
         {
           "title": "Explanation",
           "paragraphs": [
-            "A cash flow is money paid or received at a particular time. A plain two-year bond with face value $1,000 and a 5% annual coupon promises $50 after year one and $1,050 after year two: the last coupon plus repayment. These are contractual promises, not guaranteed receipts if the issuer defaults.",
-            "Present value asks how much those future payments are worth today. In this simplified example, discount each payment at the same annual rate, then add the results. A market price can also reflect credit, liquidity and other effects; the flat-rate example isolates timing.",
-            "With the promised payments fixed, a higher discount rate makes each present value smaller. That is the basic reason an ordinary fixed-rate bond price tends to fall when required yields rise. It is not a universal direction rule for every security."
+            "A cash flow is money paid or received at a set time. A plain two-year bond with face value $1,000 and a 5% annual coupon promises $50 after year one and $1,050 after year two. The last payment is the final coupon plus the repayment of the face value. These are contractual promises. If the issuer defaults, they may not be paid.",
+            "Present value asks what those future payments are worth today. In this simple example, discount each payment at the same annual rate, then add the results. A market price can also reflect credit, liquidity and other effects. The flat-rate example isolates timing.",
+            "With the payments fixed, a higher discount rate makes each present value smaller. That is why an ordinary fixed-rate bond price tends to fall when yields rise. It is not a direction rule for every security.",
+            "Between coupon dates, the holder earns interest that has not been paid yet. This is accrued interest. Bond prices are usually quoted clean, which means without accrued interest. The buyer pays the dirty price, which is the clean price plus accrued interest. The seller keeps the interest earned up to the settlement date.",
+            "The day-count convention in the bond's terms decides how the days are counted. ACT/365 divides the actual number of days by 365. ACT/360 divides the actual days by 360, and it is common for money market rates. 30/360 treats every month as 30 days. The same dates give a different amount under each convention. Two systems with different conventions disagree even when every price is right.",
+            "The trade date is when the deal is agreed. The settlement date is when the bond and the cash change hands, often two business days later. Weekends and holidays do not count as business days. Most risk and P&L systems change the position on the trade date. Cash moves on the settlement date, and accrued interest is counted up to the settlement date. A system that counts accrued interest to the trade date shows a small, steady break."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [],
-          "example": "Time:       Today          Year 1         Year 2\nCash flow:  Buy the bond    Receive $50    Receive $1,050\nAt 5%: 50 / 1.05 + 1,050 / 1.05² = $1,000.00\nAt 6%: 50 / 1.06 + 1,050 / 1.06² = $981.67\nAt 0%: 50 + 1,050 = $1,100.00",
+          "example": "Time:       Today          Year 1         Year 2\nCash flow:  Buy the bond    Receive $50    Receive $1,050\nAt 5%: 50 / 1.05 + 1,050 / 1.05² = $1,000.00\nAt 6%: 50 / 1.06 + 1,050 / 1.06² = $981.67\nAt 0%: 50 + 1,050 = $1,100.00\n\nAccrued interest on $1m face, 5% annual coupon ($50,000)\nLast coupon Thu 15 Jan 2026\nTrade Thu 12 Mar 2026, settlement Mon 16 Mar 2026\nACT/365  60 days / 365 × $50,000 = $8,219.18\nACT/360  60 days / 360 × $50,000 = $8,333.33\n30/360   61 days / 360 × $50,000 = $8,472.22\n\nClean price 99.50: clean value $995,000.00\nUnder 30/360 the buyer pays $995,000.00 + $8,472.22\n  = $1,003,472.22\nAccrued to the trade date instead (57 days): $7,916.67\nBreak: $555.56, four calendar days of interest",
           "exampleFormat": "text"
         }
       ],
@@ -675,16 +678,19 @@
         {
           "title": "Explanation",
           "paragraphs": [
-            "A sensitivity answers a local \"what if\" question. Here +$12,000 per basis point means that increasing the specified rate input by 1bp increases value by approximately $12,000. A move of −2bp therefore suggests −$24,000. Other systems use different signs or bump definitions.",
-            "Vega measures response to a volatility change. If vega is $5,000 per volatility percentage point, a move from 20% to 21% suggests +$5,000 for positive vega. The change is one volatility point, not a 100% or 1.00-decimal change.",
-            "Correlation concerns how variables move together. It can matter for a payoff linked to two shares. It is neither the volatility of one share nor a guarantee of future co-movement. Changing an uncertain correlation and repricing helps investigate significance.",
-            "These are local approximations. Large moves, option curvature and interactions can break a simple sensitivity-times-move estimate. Hold other inputs fixed when isolating an effect, then compare with full repricing."
+            "A sensitivity answers a local \"what if\" question. Here +$12,000 per basis point means that a 1bp rise in the rate input raises value by about $12,000. A move of −2bp therefore suggests −$24,000.",
+            "Sign conventions differ between systems. Some report PV01 as the value change for a 1bp rise in rates. Others report DV01 as the value change for a 1bp fall. A long bond then shows a negative PV01 and a positive DV01 for the same risk. Before you compare two reports, find out which direction each one bumps.",
+            "Bump size and units differ too. A system may bump by 1bp, or bump by 10bp and divide by 10, or report the change per 1%. A figure per 1% is 100 times the same figure per 1bp. If a P&L explain multiplies a per-1% figure by a move in basis points, the result is 100 times too large. A result that size usually means a units error, not a market event.",
+            "Rates are quoted in different units as well. A rate of 4.25% can be stored as 4.25, as 0.0425 or as 425bp. A feed that sends 4.25 to a model that expects 0.0425 prices with a rate of 425%. Check the unit of each input as well as each output.",
+            "Vega measures the response to a volatility change. If vega is $5,000 per volatility point, a move from 20% to 21% suggests +$5,000 for a position with positive vega. The change is one volatility point, not a 100% change.",
+            "Correlation describes how two variables move together. It can matter for a payoff linked to two shares. It is not the volatility of either share, and it does not guarantee future co-movement. To test whether an uncertain correlation matters, change it and reprice.",
+            "These are local approximations. Large moves, option curvature and interactions between inputs can break a simple sensitivity-times-move estimate. Hold the other inputs fixed when you isolate one effect, then compare the estimate with a full repricing."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [],
-          "example": "Rate move: 5.00% → 4.98% = −2bp\nSigned sensitivity: +$12,000/bp → approximate change −$24,000\nVolatility move: 20% → 21% = +1 vol point\nVega: +$5,000/vol point → approximate change +$5,000",
+          "example": "Rate move: 5.00% → 4.98% = −2bp\nSensitivity: +$12,000 per bp → change −$24,000\n\nThe same risk reported per 1%: +$1,200,000\nUsed by mistake as if per bp: 1,200,000 × −2 = −$2,400,000\nThat is 100 times the right answer.\n\nVolatility move: 20% → 21% = +1 vol point\nVega: +$5,000 per vol point → change +$5,000",
           "exampleFormat": "text"
         }
       ],
@@ -951,16 +957,18 @@
         {
           "title": "Explanation",
           "paragraphs": [
-            "A fixed two-payment instrument pays EUR 50 in year one and EUR 1,050 in year two. FO discount factors are 0.95 and 0.90; independent factors are 0.94 and 0.88. Multiply each payment by its factor and sum.",
-            "FO value is 992.50; independent value 971.00. The −21.50 difference decomposes into −0.50 for year one and −21.00 for year two. This exact input bridge is linear in discount factors. It is not a full swap pricer because the cash flows are fixed.",
-            "In a separate flat annual-rate example, changing 5% to 6% gives an exact value change of −18.333927. A derivative-based first-order estimate gives −18.594104: the 0.260178 residual reflects curvature. Rates and discount factors are different input coordinates.",
-            "Before selecting a curve, check valuation date, currency, collateral/discounting basis, contractual conventions and source independence. Matching arithmetic is not evidence that the chosen curve is suitable."
+            "A fixed two-payment instrument pays EUR 50 in year one and EUR 1,050 in year two. The FO discount factors are 0.95 and 0.90. The independent factors are 0.94 and 0.88. Multiply each payment by its factor and add the results.",
+            "The FO value is 992.50 and the independent value is 971.00. The −21.50 difference splits into −0.50 for year one and −21.00 for year two. This bridge is exact because value is linear in the discount factors. It is not a full swap pricer, because the cash flows are fixed.",
+            "In a separate flat annual-rate example, a move from 5% to 6% changes value by exactly −18.333927. A first-order estimate from the derivative gives −18.594104. The 0.260178 residual is curvature. Rates and discount factors are different inputs, and a bridge in one does not reconcile exactly in the other.",
+            "Conventions alone can move value when the curve is the same. Take EUR 1,000,000 due in 182 days, discounted at a simple rate of 4%. Under ACT/360 the value is 980,178.61. Under ACT/365 it is 980,444.83. The difference of −266.22 comes only from the day count. The rate, the amount and the payment date are the same in both lines.",
+            "Holiday calendars have the same effect. If the payment date falls on a holiday and rolls forward two days to day 184, the ACT/365 value falls to 980,234.18. That is −210.64 against day 182. A roll rule, such as following or modified following, decides which way the date moves. Two systems that roll dates on different calendars disagree by that amount with identical rates.",
+            "Before you compare two systems, check the conventions in the checklist below. Each item can produce a difference that looks like a pricing error. Find the item that explains a break before you change a price or a curve. Matching arithmetic is not evidence that the chosen curve is suitable."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [],
-          "example": "FO: 50×0.95 +1,050×0.90 =992.50\nIndependent: 50×0.94 +1,050×0.88 =971.00\nDifference:−21.50 =50×(−0.01)+1,050×(−0.02)",
+          "example": "FO: 50×0.95 +1,050×0.90 = 992.50\nIndependent: 50×0.94 +1,050×0.88 = 971.00\nDifference: −21.50 = 50×(−0.01) + 1,050×(−0.02)\n\nEUR 1,000,000 in 182 days at a 4% simple rate\nACT/360: 1,000,000 / (1 + 0.04 × 182/360) = 980,178.61\nACT/365: 1,000,000 / (1 + 0.04 × 182/365) = 980,444.83\nRolled to day 184, ACT/365:                = 980,234.18\n\nConventions checklist for two systems\n- Valuation date, time of day and currency\n- Curve and collateral or discounting basis\n- Day count, holiday calendar and date roll rule\n- Settlement lag: trade date or settlement date\n- Rate units: percent, decimal or basis points\n- Risk sign convention and bump size\n- Independence of each source",
           "exampleFormat": "text"
         }
       ],
