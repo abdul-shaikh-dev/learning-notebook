@@ -81,7 +81,7 @@
       },
       {
         "title": "Replace or preserve",
-        "explanation": "A successful replacement installs the new report. A failure preserves the old destination and cleans the temporary file; power-loss durability remains outside this lab.",
+        "explanation": "A successful replacement installs the new report. A failure keeps the old destination and cleans up the temporary file. Durability through power loss stays outside this lab.",
         "activeNodes": [
           "temp",
           "replace",

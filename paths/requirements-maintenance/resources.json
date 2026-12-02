@@ -65,13 +65,13 @@
       "steps": [
         "Read CONTRACT.md and the relevant brief in projects.md.",
         "Attempt the change in a copy, then compare against the reference.",
-        "Use the supplied tests to study the contract; point your own tests at your attempt."
+        "Use the supplied tests to study the contract, and point your own tests at your attempt."
       ],
       "commands": [
         {
           "label": "Run reference acceptance checks",
           "command": "python -m unittest -v test_report",
-          "expected": "All reference tests pass; the legacy comparison demonstrates the known defect."
+          "expected": "All reference tests pass, and the legacy comparison shows the known defect."
         },
         {
           "label": "Run the open-ticket report",
@@ -101,13 +101,13 @@
       "steps": [
         "Read CONTRACT.md and the relevant brief in projects.md.",
         "Attempt the change in a copy, then compare against the reference.",
-        "Use the supplied tests to study the contract; point your own tests at your attempt."
+        "Use the supplied tests to study the contract, and point your own tests at your attempt."
       ],
       "commands": [
         {
           "label": "Run reference acceptance checks",
           "command": "python -m unittest -v test_report",
-          "expected": "All reference tests pass; the legacy comparison demonstrates the known defect."
+          "expected": "All reference tests pass, and the legacy comparison shows the known defect."
         },
         {
           "label": "Run the open-ticket report",
@@ -137,13 +137,13 @@
       "steps": [
         "Read CONTRACT.md and the relevant brief in projects.md.",
         "Attempt the change in a copy, then compare against the reference.",
-        "Use the supplied tests to study the contract; point your own tests at your attempt."
+        "Use the supplied tests to study the contract, and point your own tests at your attempt."
       ],
       "commands": [
         {
           "label": "Run reference acceptance checks",
           "command": "python -m unittest -v test_report",
-          "expected": "All reference tests pass; the legacy comparison demonstrates the known defect."
+          "expected": "All reference tests pass, and the legacy comparison shows the known defect."
         },
         {
           "label": "Run the open-ticket report",
