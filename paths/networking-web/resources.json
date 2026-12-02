@@ -5,13 +5,13 @@
       "id": "network_foundation-py",
       "href": "paths/networking-web/practice/network_foundation.py",
       "role": "reference",
-      "description": "URL-origin policy and offline DNS TTL/retry models"
+      "description": "URL origin policy, and offline models of DNS TTL and retries"
     },
     {
       "id": "network_http-py",
       "href": "paths/networking-web/practice/network_http.py",
       "role": "reference",
-      "description": "Loopback server/client for status, redirects, cookies and timeout experiments"
+      "description": "Loopback server and client for experiments with status, redirects, cookies and timeouts"
     },
     {
       "id": "network_resilience-py",
@@ -81,7 +81,7 @@
       ],
       "steps": [
         "Extract the kit and read README.md.",
-        "Parse scheme/host/default port and reject credentials, fragments and unsupported schemes.",
+        "Parse the scheme, host and default port, and reject credentials, fragments and unsupported schemes.",
         "Store an offline address with TTL and test just before and at expiry using injected time.",
         "Distinguish a resolved name, an available listener, an HTTP response and readable body bytes. Certificate identity checks follow in the intermediate stage.",
         "Try one changed case before comparing the reference explanation."
@@ -107,13 +107,13 @@
       "notes": [
         "All files are flat at the root of the downloadable practice folder.",
         "The supplied tests check the reference implementation. Add tests for your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and limits on what it verifies. See mechanism-lab.md."
       ]
     },
     {
       "id": "intermediate",
       "title": "Loopback HTTP diagnostic client",
-      "goal": "Run a complete ephemeral local server/client exercise and classify transport, HTTP and body outcomes.",
+      "goal": "Run a complete local server and client exercise on a temporary port, and classify the transport, HTTP and body outcomes.",
       "fileIds": [
         "network_foundation-py",
         "network_http-py",
@@ -126,10 +126,10 @@
       ],
       "steps": [
         "Extract the kit and read README.md.",
-        "Use the supplied local_server context manager for its loopback port and cleanup; focus on client observations before changing server internals.",
-        "Check GET, HEAD, ETag/304 and a missing route; save redirect policy for the advanced stage.",
-        "Observe synthetic cookie issuance/private denial without claiming real authentication.",
-        "Compare malformed 200 JSON with a 503 status; save the full schema decoder for body-contracts in the advanced stage.",
+        "Use the supplied local_server context manager for its loopback port and cleanup. Focus on what the client observes before you change the server's internals.",
+        "Check GET, HEAD, ETag with 304, and a missing route. Leave redirect policy for the advanced stage.",
+        "Observe the made-up cookie being issued and the private route being denied, without claiming real authentication.",
+        "Compare malformed JSON in a 200 with a 503 status. Leave the full schema decoder for body-contracts in the advanced stage.",
         "Permit retries only for the explicit safe-read policy with attempts and time left.",
         "Try one changed case before comparing the reference explanation."
       ],
@@ -169,11 +169,11 @@
       ],
       "steps": [
         "Extract the kit and read README.md.",
-        "Bound body size and require media type plus exact lesson/version schema.",
+        "Limit the body size, and require the media type and the exact schema with lesson and version.",
         "Reject private cache insertion and test exact freshness expiry with an injected clock.",
         "Stop new GET attempts after the attempt budget or overall deadline.",
-        "Record only status/attempt metadata and classify final failure.",
-        "Explain real-TLS, browser/CORS, real-DNS and proxy drills still needed.",
+        "Record only the status and attempt metadata, and classify the final failure.",
+        "Explain which drills are still needed for real TLS, browser CORS, real DNS and proxies.",
         "Use the supplied /stall fixture to observe a client timeout, and inspect a 307 before deciding whether to follow it.",
         "Try one changed case before comparing the reference explanation."
       ],
@@ -196,12 +196,12 @@
         {
           "label": "Run meaningful regression suite",
           "command": "python -m unittest -v test_network_labs.py",
-          "expected": "All 15 local regression tests pass; this is not a production or external-service certification."
+          "expected": "All 15 local regression tests pass. This does not certify production use or any external service."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
           "command": "python tcp_framing.py",
-          "expected": "PASS covers valid split/coalesced UTF-8 frames, empty EOF, truncated EOF and the 64-byte frame limit."
+          "expected": "PASS covers valid UTF-8 frames that are split or combined, an empty EOF, a truncated EOF and the 64-byte frame limit."
         }
       ],
       "prerequisites": [
@@ -213,7 +213,7 @@
       "notes": [
         "All files are flat at the root of the downloadable practice folder.",
         "The supplied tests check the reference implementation. Add tests for your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and limits on what it verifies. See mechanism-lab.md."
       ]
     }
   ],
