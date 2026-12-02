@@ -1,7 +1,7 @@
 {
   "kernel-and-user-space": {
     "title": "Opening a CSV crosses a controlled boundary",
-    "summary": "An application requests I/O; the kernel mediates access to the filesystem. This relationship is not a literal performance trace.",
+    "summary": "An application asks for I/O, and the kernel controls access to the filesystem. This relationship is not a literal performance trace.",
     "nodes": [
       {
         "id": "app",
