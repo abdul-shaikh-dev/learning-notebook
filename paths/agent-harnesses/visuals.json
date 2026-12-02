@@ -2,7 +2,7 @@
  "idempotent-effects": {
   "title": "Retry a save with its operation ID",
   "intro": "The reply to save_note is lost after the fake store commits. Retry once with the same operation ID, then once with a new one.",
-  "scope": "The workshop's FakeStore: save(key, fingerprint, …) writes a note and its receipt in one method, returns the stored receipt for a known key and raises IntentConflict for the same key with a different fingerprint. The harness itself reconciles with lookup() instead of resending; both read the same receipt. One process, no durability: a real tool must honour the key itself.",
+  "scope": "The workshop's FakeStore has save(key, fingerprint, …), which writes a note and its receipt in one method. It returns the stored receipt for a key it knows, and raises IntentConflict for the same key with a different fingerprint. The harness itself reconciles with lookup() instead of sending again, and both read the same receipt. It is one process with no durability, so a real tool must honour the key itself.",
   "scenarios": [
    {
     "id": "same-id",
@@ -31,7 +31,7 @@
        {
         "id": "harness",
         "label": "Harness status",
-        "detail": "uncertain: outcome unknown",
+        "detail": "Uncertain, so the outcome is unknown",
         "tone": "warning",
         "x": 530,
         "y": 40
@@ -97,7 +97,7 @@
        {
         "id": "store",
         "label": "Store reply",
-        "detail": "Receipt C2 → N1, no new write",
+        "detail": "Receipt C2 gives N1, with no new write",
         "tone": "success",
         "x": 280,
         "y": 40
@@ -159,7 +159,7 @@
        "store",
        "harness"
       ],
-      "explanation": "A retry that reuses C2 with changed text has a different fingerprint. The store raises IntentConflict and writes nothing; one ID means one intent.",
+      "explanation": "A retry that reuses C2 with changed text has a different fingerprint. The store raises IntentConflict and writes nothing. One ID means one intent.",
       "nodes": [
        {
         "id": "call",
@@ -231,7 +231,7 @@
    },
    {
     "id": "new-id",
-    "label": "New ID on retry: duplicate note",
+    "label": "A new ID on retry gives a duplicate note",
     "steps": [
      {
       "title": "Save, then lose the reply",
@@ -256,7 +256,7 @@
        {
         "id": "harness",
         "label": "Harness status",
-        "detail": "uncertain: outcome unknown",
+        "detail": "Uncertain, so the outcome is unknown",
         "tone": "warning",
         "x": 530,
         "y": 40
@@ -325,7 +325,7 @@
        {
         "id": "store",
         "label": "Store reply",
-        "detail": "New receipt C3 → N2",
+        "detail": "New receipt C3 gives N2",
         "tone": "warning",
         "x": 280,
         "y": 40
@@ -393,7 +393,7 @@
       "focus": [
        "count"
       ],
-      "explanation": "The learner asked for one note and now has two with the same text. Nothing in the store links C3 to C2; a new call ID is not evidence of a new intent.",
+      "explanation": "The learner asked for one note, and now has two with the same text. Nothing in the store links C3 to C2. A new call ID is not evidence of a new intent.",
       "nodes": [
        {
         "id": "call",

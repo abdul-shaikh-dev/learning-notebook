@@ -1,50 +1,50 @@
 # Harness operations runbook and incident exercise
 
-Visual companions in the notebook: [Lost-response and duplicate-effect handling](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/agent-harnesses/idempotent-effects) · [Operational recovery sequence](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/agent-harnesses/operations). The original text traces below remain available for offline use.
+Visual companions in the notebook: [Lost-response and duplicate-effect handling](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/agent-harnesses/idempotent-effects) and [Operational recovery sequence](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/agent-harnesses/operations). The text traces below stay available for offline use.
 
 
-This is a design exercise for a future service. The downloadable workshop runs locally with synthetic state; it does not deploy monitoring, authentication or durable storage.
+This is a design exercise for a future service. The downloadable workshop runs locally with made-up state. It does not deploy monitoring, authentication or durable storage.
 
 ## State triage
 
 | State | Meaning | First action |
 |---|---|---|
-| ready | May request the next proposal | Check task scope and remaining limits |
-| waiting | Exact action awaits a host decision | Show the reviewed operation; never auto-approve to clear a backlog |
-| uncertain | A write may have committed without a usable response | Preserve identity and reconcile the original operation |
-| limited | Normal dispatch stopped by a budget | Report confirmed partial outcomes and the reason |
-| denied/rejected | Policy or contract prevented dispatch | Explain the applicable boundary; do not broaden it automatically |
-| cancelled | Host stopped further work | Preserve receipts and any unresolved effect evidence |
-| done | Script reached a final step | Display confirmed receipts separately from model text |
-| failed | A known runtime/read failure stopped the run | Inspect safe category and retry ownership |
+| ready | It may ask for the next proposal | Check the task scope and the remaining limits |
+| waiting | An exact action waits for a host decision | Show the reviewed operation, and never approve automatically to clear a backlog |
+| uncertain | A write may have committed without a usable response | Keep its identity and reconcile the original operation |
+| limited | A budget stopped normal dispatch | Report the confirmed partial outcomes and the reason |
+| denied or rejected | Policy or the contract prevented dispatch | Explain the boundary that applies, and do not widen it automatically |
+| cancelled | The host stopped further work | Keep the receipts and any evidence of unresolved effects |
+| done | The script reached a final step | Show confirmed receipts separately from the model's text |
+| failed | A known runtime or read failure stopped the run | Inspect the safe category, and who owns retries |
 
-An uncertain effect does not become a known failure because a deadline expires or the user cancels. The reference keeps it uncertain until a matching receipt resolves it, then applies the requested stop to future execution. A real service may model execution-stop and effect-status as separate fields.
+An uncertain effect does not become a known failure because a deadline expires or the user cancels. The reference keeps it uncertain until a matching receipt settles it. It then applies the requested stop to future execution. A real service may model whether execution has stopped and the status of the effect as separate fields.
 
 ## Uncertain save procedure
 
-1. Prevent new effects for the run. Do not submit a fresh save with a new operation ID.
-2. Collect run ID, subject, call ID, tool/schema/policy versions and intent fingerprint. Avoid displaying note text unless needed and authorized.
-3. Query the authoritative receipt source through a separately authorized and bounded recovery path.
-4. If a matching receipt exists, attach it and report the actual effect. An expired deadline or cancellation still prevents further ordinary dispatch.
-5. If the receipt is absent, conflicting or inaccessible, keep the uncertainty visible. Absence may reflect replication lag or incomplete evidence in a real system.
-6. Assign an owner and escalation deadline. Only the documented recovery policy can authorize retry, compensation or manual reconciliation.
-7. Record the decision and evidence reference, then add a regression case if behavior differed from expectations.
+1. Stop new effects for the run. Do not send a fresh save with a new operation ID.
+2. Collect the run ID, the subject, the call ID, the tool, schema and policy versions, and the intent fingerprint. Do not show the note text unless it is needed and authorized.
+3. Query the source that holds the true receipts, through a recovery path that has its own authorization and limits.
+4. If a matching receipt exists, attach it and report the real effect. An expired deadline or a cancellation still stops further ordinary dispatch.
+5. If the receipt is missing, conflicting or unreachable, keep the uncertainty visible. In a real system, a missing receipt may come from replication lag or incomplete evidence.
+6. Assign an owner and a deadline for escalation. Only the documented recovery policy can authorize a retry, compensation or manual reconciliation.
+7. Record the decision and a reference to the evidence. If the behaviour was not what you expected, add a regression case.
 
 ## Approval review
 
-Display subject, run, tool, resource, destination and meaningful arguments. Match the reviewed intent at execution time. Recheck current entitlement. Define reviewer authentication, expiry, revocation and replay protection in the real approval service; the workshop digest supplies none of these by itself.
+Show the subject, run, tool, resource, destination and the arguments that matter. Match the reviewed intent at execution time, and check the current entitlement again. The real approval service must define reviewer authentication, expiry, revocation and protection against replay. The workshop digest gives none of these on its own.
 
-If arguments change, ask for a decision on the new intent through the product's authorized flow. If the action is denied by resource policy, approval does not override it. If a checkpoint is restored, the workshop intentionally requires fresh approval.
+If the arguments change, ask for a decision on the new intent through the product's authorized flow. If resource policy denies the action, approval does not override it. If a checkpoint is restored, the workshop requires a fresh approval on purpose.
 
 ## Operational signals
 
-Track completed tasks, user-visible success, denied actions, validation failures, uncertain effects, approval age, step exhaustion and elapsed-budget stops separately. A rising rejection rate can mean attempted misuse or a broken prompt/schema, so inspect context before changing policy.
+Track these separately: completed tasks, success the user can see, denied actions, validation failures, uncertain effects, the age of approvals, running out of steps, and stops caused by the time budget. A rising rate of rejections can mean attempted misuse or a broken prompt or schema, so look at the context before you change policy.
 
-Use bounded labels such as tool and outcome categories for aggregate metrics. Keep run/call IDs in restricted traces or event records, not unbounded metric labels. Avoid raw note text, access tokens and full exception payloads in general telemetry. Specify retention and access roles for events, checkpoints and business state independently.
+Use bounded labels, such as tool and outcome categories, for aggregate metrics. Keep run and call IDs in restricted traces or event records, not in unbounded metric labels. Keep raw note text, access tokens and full exception payloads out of general telemetry. Set retention and access roles for events, checkpoints and business state separately.
 
 ## Incident exercise: two notes after one user intention
 
-Timeline to investigate:
+The timeline to investigate:
 
 ```text
 10:00 user approves note intent I1
@@ -55,16 +55,23 @@ Timeline to investigate:
 10:03 service commits note N2
 ```
 
-Questions: Which component changed the operation identity? Which retry layers ran? Was approval bound to the same intent? Did the external service support idempotency or receipt lookup? Were policy and adapter versions recorded? Was the UI claiming failure without evidence?
+Questions to answer:
 
-Reference reasoning: preserve C2 and its intent, enter uncertainty and reconcile before allowing another effect. New call ID C3 is not proof of a new user intention. Handle an actual duplicate through an authorized business process; deleting logs or checkpoints cannot repair it. Add tests for lost response, duplicate delivery, changed payload and stale approval.
+- Which component changed the operation's identity?
+- Which retry layers ran?
+- Was the approval tied to the same intent?
+- Did the external service support idempotency or receipt lookup?
+- Were the policy and adapter versions recorded?
+- Did the UI claim a failure without evidence?
+
+Reference reasoning: keep C2 and its intent, enter the uncertain state and reconcile before you allow another effect. The new call ID C3 does not prove a new user intention. Handle a real duplicate through an authorized business process. Deleting logs or checkpoints cannot fix it. Add tests for a lost response, duplicate delivery, a changed payload and a stale approval.
 
 ## Release and rollback exercise
 
-Record a bundle identifier covering runtime, tool contracts, policy, prompt and model configuration. Run deterministic policy tests, then a separate representative real-model evaluation when one exists. Mark unexecuted tests as planned.
+Record a bundle identifier that covers the runtime, tool contracts, policy, prompt and model configuration. Run the fixed policy tests, then a separate representative evaluation with a real model when one exists. Mark tests that have not run as planned.
 
-Use a limited controlled rollout with thresholds agreed by the product/operations owners. Monitor outcome quality as well as error rates. A rollback must preserve in-flight checkpoint compatibility and revoked permissions. It does not undo committed notes. Write a plan for already-executed effects and pending uncertainty before enabling a new adapter.
+Use a limited, controlled rollout, with thresholds that the product and operations owners agree. Watch the quality of outcomes as well as error rates. A rollback must keep checkpoints in flight compatible, and keep permissions revoked. It does not undo committed notes. Before you turn on a new adapter, write a plan for effects that already ran and for pending uncertainty.
 
 ## Evidence ledger
 
-For each claim, record the mechanism, test input, expected and observed results, version and limitation. A mock adapter test is not evidence of real network behavior; a single-worker unit test is not evidence of fencing; a metadata allowlist is not a completed privacy review.
+For each claim, record the mechanism, the test input, the expected and observed results, the version and the limitation. A test with a mock adapter is not evidence of real network behaviour. A unit test with a single worker is not evidence of fencing. A metadata allowlist is not a finished privacy review.

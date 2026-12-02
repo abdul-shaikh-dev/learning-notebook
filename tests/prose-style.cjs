@@ -22,6 +22,7 @@ const CLEAN = [
   'weekly-planning-journey',
   'delivery-operations',
   'design-patterns',
+  'agent-harnesses',
 ];
 
 const FILES = [

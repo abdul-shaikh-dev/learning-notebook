@@ -4,9 +4,9 @@
   "category": "Data & AI",
   "status": "ready",
   "description": "Build an agent runtime with controlled tool dispatch, scoped approvals, bounded loops and state recovery. Follow 24 lessons and three projects in an offline Python workshop.",
-  "level": "Intermediate runtime engineering → selected recovery extensions",
+  "level": "Intermediate runtime engineering, then selected recovery extensions",
   "prerequisites": [
-    "Basic Python functions, dictionaries, classes, exceptions and tests; the {path:python|Python} path provides preparation.",
+    "Basic Python functions, dictionaries, classes, exceptions and tests. The {path:python|Python} path prepares you for them.",
     "The {path:ai-agents|AI Agents} path is a useful introduction to model/tool workflows. This path focuses on runtime implementation and operations.",
     "No API key, model account, cloud service or external tool is needed for the reference workshop."
   ],
@@ -29,7 +29,7 @@
     "Complete the {path:ai-agents|AI Agents} path for agent task design, retrieval, evaluation and tool-use concepts.",
     "Implement one real adapter in a controlled environment only after defining authorization, timeouts, receipt recovery and data retention.",
     "Add authenticated durable approval/checkpoint storage and test concurrent workers before claiming multi-worker safety.",
-    "Evaluate real model behavior separately; do not infer it from deterministic fixtures.",
+    "Evaluate real model behaviour separately. Do not work it out from fixed fixtures.",
     "Consult current official runtime documentation before choosing managed orchestration, an SDK runner or a lower-level integration."
   ],
   "sources": [
@@ -148,7 +148,7 @@
           "Define a separate real-model evaluation dataset and explicitly mark it unexecuted."
         ],
         "rubric": [
-          "Claims match executed fixtures; no sandbox or intelligence certification is implied.",
+          "The claims match the fixtures that ran. They do not certify a sandbox or intelligence.",
           "The ADR distinguishes CAS/fencing from external-effect idempotency.",
           "Runbook actions preserve evidence and avoid blind retries.",
           "Every new permission or external adapter has a verification plan."
@@ -162,12 +162,12 @@
       "id": "runtime-boundary",
       "title": "1. What an agent harness actually owns",
       "stage": "foundation",
-      "takeaway": "The model proposes; the runtime decides what can run and records what happened.",
+      "takeaway": "The model proposes. The runtime decides what can run, and records what happened.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "An AI agent combines a model with a goal, context and capabilities. Its harness is the surrounding runtime: the loop that asks for the next step, validates proposals, applies policy, invokes tools and decides when to stop. A tool proposal is data from the model, not an authorized system command. The application remains responsible for identity, storage, permissions and operational behavior.",
+            "An AI agent combines a model with a goal, context and capabilities. Its harness is the runtime around it. The harness is the loop that asks for the next step, validates proposals, applies policy, calls tools and decides when to stop. A tool proposal is data from the model. It is not an authorized system command. The application stays responsible for identity, storage, permissions and how it behaves in operation.",
             "Our workshop uses a scripted model and two in-memory fake tools to help a learner draft a study note. There is no model API, network, shell, payment, email or real file tool. This deliberate boundary lets you test orchestration deterministically before adding probabilistic behavior."
           ]
         },
@@ -181,13 +181,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Current OpenAI documentation distinguishes a managed Agents API harness, an application-owned Agents SDK runner and lower-level Responses API integration. These are implementation choices; session state, application state and a sandbox are different resources. This path teaches provider-neutral contracts rather than depending on a particular hosted workflow product."
+            "Current OpenAI documentation separates three options. There is a managed Agents API harness, an Agents SDK runner that the application owns, and a lower-level Responses API integration. These are implementation choices. Session state, application state and a sandbox are different resources. This path teaches contracts that do not depend on a provider, instead of depending on one hosted workflow product."
           ]
         }
       ],
       "exercise": {
         "prompt": "Label which component owns identity, tool selection, permission checks and durable outcomes.",
-        "solution": "The trusted application supplies identity. The model may propose a tool. The runtime validates the proposal and applies permission/approval policy before invoking an adapter. The application must persist authoritative outcomes when durability is required; a model sentence is not an execution receipt.",
+        "solution": "The trusted application supplies the identity. The model may propose a tool. The runtime validates the proposal, and applies the permission and approval policy before it calls an adapter. When durability is required, the application must store the outcomes that count. A sentence from the model is not a receipt that something ran.",
         "checks": [
           "Tool choice and tool permission are distinct.",
           "The model cannot replace the trusted identity.",
@@ -224,7 +224,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A task contract records the user goal, subject identity, allowed resources, available capabilities, stopping conditions and output requirements. \"Help me study\" is too broad for a reliable automated write. A tighter task is \"read lesson L1 and propose one note for my notebook.\" Whether the note may be saved is a separate authority decision; do not infer write permission merely from permission to read."
+            "A task contract records the user's goal, the subject's identity, the allowed resources, the available capabilities, when to stop, and what the output must be. \"Help me study\" is too broad for a reliable automated write. A tighter task is \"read lesson L1 and propose one note for my notebook.\" Whether the note may be saved is a separate decision about authority. Permission to read does not imply permission to write."
           ]
         },
         {
@@ -265,7 +265,7 @@
         {
           "title": "OWASP: authorization principles",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-          "section": "Deny by default; validate permissions on every request",
+          "section": "Deny by default, and check permissions on every request",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         }
@@ -280,7 +280,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A state machine enumerates allowed states and transitions. A run can be ready, waiting for approval, uncertain, done, denied, cancelled or limited. Each describes different behavior. A waiting run is not successful; a timed-out operation may be uncertain rather than failed. A terminal state prevents accidental execution after completion or cancellation."
+            "A state machine lists the allowed states and transitions. A run can be ready, waiting for approval, uncertain, done, denied, cancelled or limited. Each one describes different behaviour. A waiting run has not succeeded. An operation that timed out may be uncertain instead of failed. A terminal state stops anything from running by accident after completion or cancellation."
           ]
         },
         {
@@ -293,7 +293,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "State and event are different. \"Tool started\" is an event; \"waiting\" is a state. A broad exception handler that calls every problem failed erases whether an effect happened. Make illegal transitions visible and reject them; repeated calls to a terminal run should return the terminal result without new tool work."
+            "A state and an event are different. \"Tool started\" is an event, and \"waiting\" is a state. A broad exception handler that calls every problem failed erases whether an effect happened. Make illegal transitions visible and reject them. Repeated calls to a finished run should return its final result without new tool work."
           ]
         }
       ],
@@ -315,7 +315,7 @@
           "Uncertain means the model is thinking."
         ],
         "correct": 1,
-        "explanation": "An uncertain outcome requires reconciliation with the authoritative tool system; retrying as a new operation can duplicate an effect."
+        "explanation": "An uncertain outcome must be reconciled with the tool system that holds the true record. Retrying it as a new operation can repeat an effect."
       },
       "references": [
         {
@@ -331,7 +331,7 @@
       "id": "state-context",
       "title": "4. Separate durable state from model context",
       "stage": "foundation",
-      "takeaway": "The transcript supplies context; runtime and business records establish the current state.",
+      "takeaway": "The transcript supplies context. The runtime and business records establish the current state.",
       "sections": [
         {
           "title": "Concept",
@@ -349,7 +349,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Keeping everything forever in context increases exposure and may exceed model limits. Keeping too little loses dependencies. Structured state avoids relying on natural-language memory for safety-critical facts. A model-generated final answer can still be inaccurate; a UI should derive the displayed save status from a receipt, not from confident wording."
+            "Keeping everything in context forever increases exposure, and may go past model limits. Keeping too little loses dependencies. Structured state avoids relying on memory in natural language for facts that matter to safety. A final answer written by the model can still be wrong. A UI should take the save status it shows from a receipt, not from confident wording."
           ]
         }
       ],
@@ -448,7 +448,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Schema validation checks types, required fields, allowed fields and bounds. Semantic validation checks meaning: whether the lesson exists and is allowed, whether note text meets the task contract, and whether an operation identifier is valid. A well-formed JSON object can still request the wrong resource. Provider schema features help constrain output but do not replace server validation or authorization."
+            "Schema validation checks types, required fields, allowed fields and bounds. Semantic validation checks meaning. Does the lesson exist, and is it allowed? Does the note text meet the task contract? Is the operation identifier valid? A well-formed JSON object can still ask for the wrong resource. A provider's schema features help constrain output, but they do not replace validation and authorization on the server."
           ]
         },
         {
@@ -461,19 +461,19 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Bounds have units: a character cap is not a token budget or memory sandbox. A payload may be too large before it reaches the validator, so a production transport must enforce input-size limits before parsing. Do not repair a dangerous proposal by silently changing its meaning. Report the validation error clearly. If the product allows a correction attempt, limit how many new proposals it accepts."
+            "Bounds have units. A cap on characters is not a token budget or a memory sandbox. A payload may be too large before it reaches the validator, so a production transport must enforce input size limits before parsing. Do not fix a dangerous proposal by quietly changing what it means. Report the validation error clearly. If the product allows another attempt, limit how many new proposals it accepts."
           ]
         },
         {
           "title": "Optional generated parser cases",
           "paragraphs": [
-            "Run `python -m unittest test_parser_properties.py`. Seeded generated strings preserve valid final actions; adding any extra field must reject. Boundary fixtures reject invalid text. This finite generated suite is reproducible regression evidence, not exhaustive fuzzing or a property-testing engine; optionally port the invariant to Hypothesis and record its seed and shrinking counterexample."
+            "Run `python -m unittest test_parser_properties.py`. Generated strings from a fixed seed keep valid final actions, and adding any extra field must be rejected. Boundary fixtures reject invalid text. This finite generated suite is regression evidence you can reproduce. It is not exhaustive fuzzing or a property-testing engine. As an option, port the invariant to Hypothesis, and record its seed and the shrunk counterexample."
           ]
         }
       ],
       "exercise": {
         "prompt": "A model returns extra argument admin=true with a valid lesson ID. Why reject it rather than ignore it?",
-        "solution": "Rejecting unknown fields keeps the accepted contract unambiguous and prevents callers from assuming an ignored field granted authority. It also catches schema drift. The runtime still needs resource authorization after the shape check; strict fields alone do not prove permission.",
+        "solution": "Rejecting unknown fields keeps the accepted contract clear. It also stops callers from assuming that an ignored field granted authority, and it catches schema drift. The runtime still needs to authorize the resource after checking the shape. Strict fields alone do not prove permission.",
         "checks": [
           "Test missing, extra and wrong-type fields.",
           "Bounds are documented in characters or bytes as applicable.",
@@ -482,10 +482,10 @@
         "solutionFormat": "prose"
       },
       "quiz": {
-        "question": "A schema-valid call is necessarily authorized: true or false?",
+        "question": "A call that matches the schema is always authorized. True or false?",
         "options": [
           "True if the tool description is clear.",
-          "False; permission is a separate decision.",
+          "False. Permission is a separate decision.",
           "True if the JSON parses."
         ],
         "correct": 1,
@@ -510,7 +510,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Authorization asks whether this authenticated subject may perform this operation on this resource under the current task. The host supplies identity and scopes; the model supplies only proposed business arguments. In our fake notebook, `read_lesson` is limited to configured IDs and `save_note` writes only under the host subject. Approval can add a required confirmation step, but cannot override a policy denial."
+            "Authorization asks whether this authenticated subject may perform this operation on this resource, under the current task. The host supplies the identity and scopes. The model supplies only the business arguments it proposes. In our fake notebook, `read_lesson` is limited to configured IDs, and `save_note` writes only under the host's subject. Approval can add a required confirmation step, but it cannot override a policy denial."
           ]
         },
         {
@@ -523,13 +523,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "An allowlist of tool names alone is too broad when the same tool can read every tenant. Likewise, hiding a button does not enforce server authorization. Avoid trusting owner IDs in tool output as permission facts. Real services must perform authorization at their own boundary too; an orchestrator policy is defense in depth, not a replacement for downstream access control."
+            "An allowlist of tool names alone is too broad when the same tool can read every tenant. In the same way, hiding a button does not enforce authorization on the server. Do not treat owner IDs in tool output as facts about permission. Real services must also authorize at their own boundary. An orchestrator policy adds a layer of defence. It does not replace access control further down."
           ]
         }
       ],
       "exercise": {
         "prompt": "A user approves an action, but their write permission is revoked before execution. What wins?",
-        "solution": "Current authorization wins. Recheck permission immediately before invocation and deny the action if revoked. Approval demonstrates consent to specific intent; it does not create an entitlement or bypass a resource policy. Test the permission change while the run is waiting.",
+        "solution": "The current authorization wins. Check permission again just before the call, and deny the action if permission was revoked. Approval shows consent to one specific intent. It does not create an entitlement or get around a resource policy. Test a permission change while the run is waiting.",
         "checks": [
           "Identity comes from trusted configuration.",
           "Approval cannot override a denial.",
@@ -551,7 +551,7 @@
         {
           "title": "OWASP: authorization principles",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-          "section": "Deny by default; validate permissions on every request",
+          "section": "Deny by default, and check permissions on every request",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         }
@@ -566,7 +566,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Events are facts about runtime transitions: proposal received, validation rejected, approval requested, tool started, tool confirmed, outcome uncertain or run stopped. They should not contain fabricated reasoning or imply a proposed action occurred. Stable run and call IDs help correlate events. A final result should name its state and confirmed receipts independently from any model-written answer."
+            "Events are facts about runtime transitions. Examples are proposal received, validation rejected, approval requested, tool started, tool confirmed, outcome uncertain and run stopped. Events should not contain made-up reasoning, or suggest that a proposed action took place. Stable run and call IDs help link events together. A final result should name its state and its confirmed receipts, separately from any answer the model wrote."
           ]
         },
         {
@@ -579,14 +579,14 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "An event log is only as trustworthy as its write path, storage and access controls. The workshop list is in memory and is not a tamper-evident audit system. Avoid recording raw arguments or full source text by default. A crash between an external effect and event persistence still needs a receipt lookup; a missing log line does not prove no effect occurred."
+            "An event log can be trusted only as far as its write path, storage and access controls. The workshop list lives in memory, and it is not an audit system that shows tampering. By default, do not record raw arguments or full source text. A crash between an external effect and saving the event still needs a receipt lookup. A missing log line does not prove that no effect happened."
           ]
         },
         {
           "title": "Build the read-only subset in small steps",
           "paragraphs": [
             "Implement one successful read before adding a loop. Next reject an unknown tool and a forbidden lesson without invoking the handler. Then process a list of scripted proposals with a counter owned by your runtime. Count every proposal and stop at the configured maximum, including invalid proposals if your chosen policy permits continuing after rejection.",
-            "Use two read proposals with a maximum of one as the first loop test. Exactly one handler call may occur. Lesson 9 develops budgets and restore behavior further. Approval and fake writes belong to the next stage; the foundation runtime can finish with a read result and no save capability."
+            "Make the first loop test two read proposals with a maximum of one. Exactly one handler call may happen. Lesson 9 takes budgets and restore behaviour further. Approval and fake writes belong to the next stage. The foundation runtime can finish with a read result and no save capability."
           ]
         }
       ],
@@ -601,11 +601,11 @@
         "solutionFormat": "prose"
       },
       "quiz": {
-        "question": "A missing tool_confirmed event proves no business effect happened: true or false?",
+        "question": "A missing tool_confirmed event proves that no business effect happened. True or false?",
         "options": [
           "True for any distributed tool.",
           "True if the model stopped.",
-          "False; the process may have lost the response or log write."
+          "False. The process may have lost the response or the log write."
         ],
         "correct": 2,
         "explanation": "The authoritative tool outcome may exist despite a missing local event. Investigate the operation ID rather than assuming rollback."
@@ -621,7 +621,7 @@
         {
           "title": "OWASP: application logging",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
-          "section": "Event data; data to exclude",
+          "section": "Event data, and data to leave out",
           "reviewed": "2026-10-02",
           "scope": "Supports this lesson mechanism. Local fixtures do not establish live-provider or distributed-system behaviour."
         }
@@ -649,13 +649,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A model saying it will stop soon is not an enforced limit. Decide what users receive at exhaustion: confirmed partial results, a clear reason and a supported continuation route. Global task limits must include delegated or nested work where applicable; otherwise child loops can evade the intended bound. Do not confuse a maximum proposal count with proof that the run made useful progress."
+            "A model that says it will stop soon is not an enforced limit. Decide what users get when the budget runs out: confirmed partial results, a clear reason and a supported way to continue. Where it applies, global task limits must include delegated or nested work. Otherwise child loops can escape the intended bound. A maximum count of proposals does not prove that the run made useful progress."
           ]
         }
       ],
       "exercise": {
         "prompt": "A checkpoint is taken after two of three allowed proposals. How many additional proposals may restored execution request?",
-        "solution": "One. Persist the used counter and retain the original budget policy; restoring is not a new entitlement. A user-authorized extension must be an explicit contract change recorded by the host, not a value supplied by the model or old summary.",
+        "solution": "One. Store the used counter and keep the original budget policy, because restoring does not grant a new entitlement. An extension the user authorizes must be an explicit change to the contract, recorded by the host. It must not be a value that the model or an old summary supplies.",
         "checks": [
           "Repeated proposals terminate predictably.",
           "Resume does not reset counters.",
@@ -746,7 +746,7 @@
             "items": [
               "Runtime validates scope",
               "Host displays exact intent",
-              "State: waiting"
+              "State is waiting"
             ],
             "explanation": "The review binds subject, run, call ID, tool and arguments."
           },
@@ -757,7 +757,7 @@
               "Current policy rechecked",
               "Changed arguments rejected"
             ],
-            "explanation": "A digest matches intent; reviewer authentication belongs to the host."
+            "explanation": "A digest matches the intent. Authenticating the reviewer is the host's job."
           },
           {
             "label": "Commit",
@@ -774,7 +774,7 @@
         {
           "title": "OWASP: authorization principles",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-          "section": "Deny by default; validate permissions on every request",
+          "section": "Deny by default, and check permissions on every request",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         }
@@ -789,7 +789,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A deadline identifies when the task should stop; a cancellation signal asks running work to stop. Check both before requesting a proposal and before dispatching a tool. Pass remaining budget into network clients or workers. A Python flag checked between calls cannot interrupt an arbitrary blocking function, and cancelling an async task does not prove a remote effect was rolled back."
+            "A deadline says when the task should stop. A cancellation signal asks running work to stop. Check both before you ask for a proposal and before you dispatch a tool. Pass the remaining budget into network clients or workers. A Python flag checked between calls cannot interrupt any blocking function. Cancelling an async task does not prove that a remote effect was rolled back."
           ]
         },
         {
@@ -802,13 +802,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Monotonic time is useful for elapsed duration but is not a portable persisted timestamp across process restarts. Persist enough policy state to resume without granting a fresh budget; a production design must decide whether paused wall time counts. A host-enforced process timeout still cannot undo effects already sent to another system. CPU, memory, output size and network access need their own controls."
+            "Monotonic time is useful for measuring elapsed time. It is not a timestamp you can store and carry across process restarts. Store enough policy state to resume without granting a fresh budget. A production design must decide whether paused wall time counts. A process timeout enforced by the host still cannot undo effects already sent to another system. CPU, memory, output size and network access need their own controls."
           ]
         }
       ],
       "exercise": {
         "prompt": "A tool ignores cancellation for 30 seconds. Does checking a flag before it runs enforce a 5-second hard timeout?",
-        "solution": "No. The check only prevents starting after the deadline; it cannot preempt blocking work. Use an appropriately isolated and supervised execution boundary with timeout/resource controls for hard containment, and reconcile any external effects. The offline workshop claims cooperative boundary checks only.",
+        "solution": "No. The check only stops work from starting after the deadline. It cannot interrupt blocking work. For hard containment, use an isolated, supervised execution boundary with timeout and resource controls, and reconcile any external effects. The offline workshop claims only cooperative checks at boundaries.",
         "checks": [
           "Tests use a fake clock, not real sleeping.",
           "Documentation states cooperative versus hard limits.",
@@ -845,7 +845,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Validation rejection, authorization denial, transient read failure and uncertain write completion are different outcomes. Retrying a malformed request unchanged does not repair it. Retrying a denied operation can create noise or abuse. A known transient failure before a read effect may be retryable; a write with unknown completion needs idempotency or reconciliation first. An exception class is only useful if the adapter contract describes when it can be raised."
+            "A validation rejection, an authorization denial, a passing read failure and a write that may or may not have finished are different outcomes. Retrying a malformed request unchanged does not fix it. Retrying a denied operation can create noise or abuse. A known passing failure before a read effect may be safe to retry. A write whose completion is unknown needs idempotency or reconciliation first. An exception class helps only if the adapter contract says when it can be raised."
           ]
         },
         {
@@ -858,13 +858,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "In real clients, retries should fit an overall deadline and may need backoff and jitter. Nested retries multiply load. An SDK may retry underneath your loop, so inspect all layers rather than counting only visible proposals. The workshop uses no real waiting or network; it does not model jitter, congestion or provider rate limits."
+            "In real clients, retries should fit inside an overall deadline, and may need backoff and jitter. Nested retries multiply load. An SDK may retry underneath your loop, so inspect every layer instead of counting only the proposals you can see. The workshop does no real waiting and uses no network. It does not model jitter, congestion or provider rate limits."
           ]
         }
       ],
       "exercise": {
         "prompt": "Two layers each permit three total attempts including the first. How many deepest calls can result, and why is this relevant?",
-        "solution": "Up to nine. Three outer attempts can each trigger three inner attempts. Design a deliberate retry owner and observe lower-layer behavior; use bounded attempts and deadlines, and do not retry ambiguous effects as new operations.",
+        "solution": "Up to nine. Each of three outer attempts can trigger three inner attempts. Choose one owner for retries on purpose, and observe how the lower layers behave. Use bounded attempts and deadlines, and do not retry unclear effects as new operations.",
         "checks": [
           "Attempt counts include the first call.",
           "Validation and policy failures are not retried.",
@@ -901,7 +901,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "An operation ID identifies a logical effect across retries or recovery. Scope it to the subject and task, and bind its meaning to a canonical payload. Reusing an ID with different arguments should conflict. The downstream system must coordinate the ID and effect; an in-memory set in the harness is insufficient for durable real-world deduplication. A response timeout means the caller lacks a result, not that the effect failed."
+            "An operation ID identifies one logical effect across retries or recovery. Scope it to the subject and task, and tie its meaning to a canonical payload. Reusing an ID with different arguments should be a conflict. The downstream system must coordinate the ID with the effect. An in-memory set in the harness is not enough to remove duplicates durably in the real world. A response timeout means the caller has no result. It does not mean the effect failed."
           ]
         },
         {
@@ -914,13 +914,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "This fake atomic method is a teaching abstraction, not a distributed transaction or crash-durable store. External tools may lack idempotency keys or receipt lookup; then automation needs a documented manual reconciliation or compensating workflow. A new model-generated call ID after uncertainty must not be treated as proof of a new user intent."
+            "This fake atomic method is a teaching abstraction. It is not a distributed transaction or a store that survives crashes. External tools may have no idempotency keys or receipt lookup. Then automation needs a documented manual reconciliation, or a workflow that compensates. After an uncertain outcome, a new call ID generated by the model must not be taken as proof of a new user intent."
           ]
         }
       ],
       "exercise": {
         "prompt": "A response is lost after a note save. What should the final user status say before receipt lookup completes?",
-        "solution": "Report that the save outcome is uncertain and identify the operation being checked; do not say either saved or definitely not saved. Query the authoritative receipt with the stable operation ID. Continue only when the chosen reconciliation policy permits it.",
+        "solution": "Report that the save outcome is uncertain, and name the operation being checked. Do not say either saved or certainly not saved. Look up the true receipt with the stable operation ID. Continue only when the chosen reconciliation policy allows it.",
         "checks": [
           "Same ID with changed arguments conflicts.",
           "Response loss does not duplicate the fake note.",
@@ -962,7 +962,7 @@
           {
             "label": "Pause",
             "items": [
-              "State: uncertain",
+              "State is uncertain",
               "No fresh save",
               "Preserve operation identity"
             ],
@@ -973,9 +973,9 @@
             "items": [
               "Host looks up C2",
               "Fingerprint matches F2",
-              "One note; confirmed receipt"
+              "One note, with a confirmed receipt"
             ],
-            "explanation": "The fake store provides evidence; a real adapter needs an equivalent recovery contract."
+            "explanation": "The fake store provides the evidence. A real adapter needs an equivalent recovery contract."
           }
         ]
       },
@@ -998,7 +998,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A checkpoint records the run ID, subject, status, used budget, script position, pending action, final answer, stop reason and selected outcomes. It needs a schema version and input validation. A production service must protect checkpoint confidentiality and integrity, restrict access, and coordinate writes. The workshop serializes state to a JSON string in memory; it performs no file or database I/O and accepts checkpoints only from a trusted host."
+            "A checkpoint records the run ID, the subject, the status, the used budget, the script position, the pending action, the final answer, the stop reason and selected outcomes. It needs a schema version and input validation. A production service must keep checkpoints confidential and intact, restrict access, and coordinate writes. The workshop turns state into a JSON string in memory. It does no file or database I/O, and accepts checkpoints only from a trusted host."
           ]
         },
         {
@@ -1011,22 +1011,22 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Validation is not tamper resistance. A caller able to forge trusted state can alter counters unless storage integrity is enforced elsewhere. In production, an approval may be a separately persisted, authenticated record with expiry; the workshop runtime discards it. Do not deserialize executable objects from untrusted input or infer policy from model-authored checkpoint text.",
-            "The workshop writes version 2 checkpoints with validated final text and stop reason. Version 1 completed results recover their answer from the verified final script action; version 1 stopped results use `legacy_checkpoint_reason_unavailable` because the original reason was not stored. Migration never invents a missing historical failure cause or grants approval."
+            "Validation does not resist tampering. A caller who can forge trusted state can change counters, unless storage integrity is enforced somewhere else. In production, an approval may be a separate authenticated record that is stored and expires. The workshop runtime throws it away. Do not deserialize executable objects from untrusted input, or take policy from checkpoint text the model wrote.",
+            "The workshop writes version 2 checkpoints with validated final text and a stop reason. Completed version 1 results get their answer back from the verified final script action. Stopped version 1 results use `legacy_checkpoint_reason_unavailable`, because the original reason was not stored. Migration never makes up a missing past cause of failure, and never grants approval."
           ]
         },
         {
           "title": "Optional durable adapter exercise",
           "paragraphs": [
-            "Run `python -m unittest test_durable_state.py` from practice. `durable_state.py` saves versioned JSON to SQLite and uses a conditional update to reject a stale checkpoint writer. Tests reopen the database and use two connections with a controlled sequential interleaving. This is local checkpoint persistence; it does not transact external tool effects, implement leases/fencing, authenticate workers or demonstrate a concurrent multi-process scheduler. Extend with two real processes, lock/busy handling and stale lease tests before claiming multi-worker operation. SQLite power-loss durability also depends on storage and configuration."
+            "Run `python -m unittest test_durable_state.py` from the practice folder. `durable_state.py` saves versioned JSON to SQLite, and uses a conditional update to reject a stale checkpoint writer. The tests reopen the database, and use two connections whose steps interleave in a controlled order. This is local checkpoint persistence. It does not put external tool effects in a transaction, implement leases or fencing, authenticate workers, or show a scheduler with many concurrent processes. Before you claim that several workers are supported, extend it with two real processes, lock and busy handling, and tests for stale leases. Whether SQLite survives power loss also depends on the storage and configuration."
           ]
         },
         {
           "title": "Locate the crash between two commits",
           "paragraphs": [
-            "Walk through a save in four moments: the checkpoint says waiting; the user approves; the effect store commits the note and receipt; the checkpoint records completion. A crash after the third moment leaves durable business state ahead of durable run state. Resuming by blindly repeating the action risks duplication. Restoring only the checkpoint does not reconstruct what the effect store already did.",
-            "Open `persisted-run-lab.md` and run its crash-before-checkpoint case. Predict the note count, checkpoint status and receipt lookup before reading the assertions. Recovery asks the effect store about the same operation identity, then updates the run. Change the payload while retaining that identity: the receipt fingerprint must reject it rather than treating it as the original request.",
-            "For a changed case, crash before the effect commits. Recovery finds no local receipt and keeps the approval boundary. Absence is authoritative here because the local effect and receipt share a transaction; an external service with delayed lookup would require a different unknown-outcome policy."
+            "Walk through a save in four moments. First, the checkpoint says waiting. Second, the user approves. Third, the effect store commits the note and the receipt. Fourth, the checkpoint records completion. A crash after the third moment leaves the durable business state ahead of the durable run state. Resuming by repeating the action blindly risks a duplicate. Restoring only the checkpoint does not rebuild what the effect store already did.",
+            "Open `persisted-run-lab.md` and run its case where the crash happens before the checkpoint. Predict the note count, the checkpoint status and the receipt lookup before you read the assertions. Recovery asks the effect store about the same operation identity, then updates the run. Change the payload while keeping that identity. The receipt fingerprint must reject it, instead of treating it as the original request.",
+            "For a changed case, crash before the effect commits. Recovery finds no local receipt, and keeps the approval boundary. Here a missing receipt can be trusted, because the local effect and the receipt share a transaction. An external service with a delayed lookup would need a different policy for unknown outcomes."
           ]
         },
         {
@@ -1051,7 +1051,7 @@
         "options": [
           "Yes, if it is valid JSON.",
           "Yes, if it includes run_id.",
-          "No; authenticity and storage access are separate."
+          "No. Authenticity and storage access are separate."
         ],
         "correct": 2,
         "explanation": "A valid shape can still be forged. Production checkpoint storage needs its own trust, integrity and authorization boundary."
@@ -1064,9 +1064,9 @@
             "items": [
               "Three proposals counted",
               "Third proposal waiting for review",
-              "Budget: four"
+              "Budget is four"
             ],
-            "explanation": "The pending proposal already consumed its step; used steps are authoritative state, not a model memory."
+            "explanation": "The pending proposal already used up its step. Used steps are authoritative state, not something the model remembers."
           },
           {
             "label": "Checkpoint",
@@ -1108,9 +1108,9 @@
         {
           "title": "SQLite transactions",
           "url": "https://www.sqlite.org/lang_transaction.html",
-          "section": "Read versus write transactions; transaction control",
+          "section": "Read and write transactions, and transaction control",
           "reviewed": "2026-09-27",
-          "scope": "Trusted local checkpoint exercise; two-connection CAS evidence, no secure sandbox or external effect atomicity."
+          "scope": "A local exercise with trusted checkpoints. It shows compare-and-swap across two connections. It is not a secure sandbox, and external effects are not atomic."
         }
       ]
     },
@@ -1174,7 +1174,7 @@
       "id": "injection",
       "title": "16. Treat tool content as data, not instructions",
       "stage": "intermediate",
-      "takeaway": "Prompt-injection defenses reduce exposure; deterministic policy contains effects.",
+      "takeaway": "Defences against prompt injection reduce exposure. Fixed policy contains the effects.",
       "sections": [
         {
           "title": "Concept",
@@ -1209,7 +1209,7 @@
       "quiz": {
         "question": "Does valid structured output eliminate prompt injection?",
         "options": [
-          "No; valid fields can still express an unauthorized intent.",
+          "No. Valid fields can still express an intent that is not authorized.",
           "Yes, because JSON has no natural language.",
           "Yes, if a tool result is labeled safe."
         ],
@@ -1274,7 +1274,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "The trusted harness should own secrets, approval decisions and business access. If code execution is required, place it behind a constrained compute boundary with scoped filesystem, network, CPU, memory and lifetime limits. A Python function registry does not isolate hostile code; imported code shares the process privileges. Our workshop never executes model-generated code and must not be presented as a sandbox implementation."
+            "The trusted harness should own secrets, approval decisions and business access. If code must run, put it behind a constrained compute boundary, with limits on the filesystem, network, CPU, memory and lifetime. A registry of Python functions does not isolate hostile code. Imported code shares the process's privileges. Our workshop never runs code the model wrote, and must not be presented as a sandbox implementation."
           ]
         },
         {
@@ -1287,13 +1287,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Containerization alone does not establish all required isolation: configuration, host exposure, network egress, mounted paths and credential access matter. A killed worker may have already sent a request, so reconcile effects separately. Host tool adapters should avoid string-built shell commands and use typed APIs where possible. The design needs security review appropriate to the actual execution environment."
+            "A container alone does not provide all the isolation you need. Configuration, exposure of the host, outbound network access, mounted paths and access to credentials all matter. A worker that was killed may already have sent a request, so reconcile effects separately. Host tool adapters should avoid shell commands built from strings, and use typed APIs where possible. The design needs a security review that fits the real execution environment."
           ]
         }
       ],
       "exercise": {
         "prompt": "Someone adds eval(model_output) to the workshop and calls the registry a sandbox. Explain the problem.",
-        "solution": "eval executes untrusted code with the Python process authority; registry validation does not contain it. Remove arbitrary evaluation. If the application needs code execution, design a separate service with explicit limits and test its controls. The current workshop intentionally uses only reviewed in-memory functions.",
+        "solution": "eval runs untrusted code with the full authority of the Python process, and registry validation does not contain it. Remove arbitrary evaluation. If the application needs to run code, design a separate service with explicit limits, and test its controls. The current workshop uses only reviewed in-memory functions on purpose.",
         "checks": [
           "No dynamic code evaluation is introduced.",
           "Trust boundary and resource controls are drawn separately.",
@@ -1309,7 +1309,7 @@
           "A reviewed function registry limits dispatch but is not an OS sandbox."
         ],
         "correct": 2,
-        "explanation": "Application policy chooses allowed handlers; operating-system or service isolation constrains what executable code can actually access."
+        "explanation": "Application policy chooses the allowed handlers. Isolation from the operating system or a service limits what running code can really reach."
       },
       "references": [
         {
@@ -1330,7 +1330,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A production scheduler may deliver the same run to two workers. A lease grants temporary ownership, but a paused worker can wake after its lease expires. A monotonically increasing fencing token lets the protected storage reject writes from an older owner. The downstream boundary must enforce that token; merely attaching it to logs does not prevent stale writes. The workshop uses one process and one worker."
+            "A production scheduler may hand the same run to two workers. A lease grants ownership for a time, but a paused worker can wake after its lease expires. A fencing token that only ever increases lets the protected storage reject writes from an older owner. The downstream boundary must enforce that token. Only attaching it to logs does not stop stale writes. The workshop uses one process and one worker."
           ]
         },
         {
@@ -1343,27 +1343,27 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Leases depend on timing assumptions and renewal behavior; idempotency still matters for external effects that do not support fencing. A compare-and-swap version on a checkpoint can prevent lost state updates but may not prevent a duplicate tool effect already sent. Coordinate state ownership and effect identity together. Testing two Python calls sequentially does not validate distributed failover."
+            "Leases depend on assumptions about timing and how renewal behaves. Idempotency still matters for external effects that do not support fencing. A compare-and-swap version on a checkpoint can stop lost state updates. It may not stop a duplicate tool effect that was already sent. Coordinate who owns the state and the identity of each effect together. Testing two Python calls one after the other does not prove distributed failover works."
           ]
         },
         {
           "title": "Optional durable adapter exercise",
           "paragraphs": [
-            "Run `python -m unittest test_durable_state.py` from practice. `durable_state.py` saves versioned JSON to SQLite and uses a conditional update to reject a stale checkpoint writer. Tests reopen the database and use two connections with a controlled sequential interleaving. This is local checkpoint persistence; it does not transact external tool effects, implement leases/fencing, authenticate workers or demonstrate a concurrent multi-process scheduler. Extend with two real processes, lock/busy handling and stale lease tests before claiming multi-worker operation. SQLite power-loss durability also depends on storage and configuration."
+            "Run `python -m unittest test_durable_state.py` from the practice folder. `durable_state.py` saves versioned JSON to SQLite, and uses a conditional update to reject a stale checkpoint writer. The tests reopen the database, and use two connections whose steps interleave in a controlled order. This is local checkpoint persistence. It does not put external tool effects in a transaction, implement leases or fencing, authenticate workers, or show a scheduler with many concurrent processes. Before you claim that several workers are supported, extend it with two real processes, lock and busy handling, and tests for stale leases. Whether SQLite survives power loss also depends on the storage and configuration."
           ]
         },
         {
           "title": "A version conflict is a useful outcome",
           "paragraphs": [
-            "Workers A and B both load checkpoint version 7. A saves version 8; B attempts to save its independently edited version 8. An unconditional `UPDATE` loses A's state. Compare-and-swap uses `WHERE version = 7` and checks the affected-row count. Exactly one writer wins, and the loser reloads before making another decision.",
+            "Workers A and B both load checkpoint version 7. A saves version 8. B then tries to save its own separately edited version 8. An unconditional `UPDATE` loses A's state. Compare-and-swap uses `WHERE version = 7` and checks the count of affected rows. Exactly one writer wins, and the loser reloads before it makes another decision.",
             "A state-store version prevents stale checkpoint replacement but does not automatically fence an external side effect. B might have already called a tool before its save failed. Separate the right to own a run from the right to execute each operation, and ensure the effect boundary understands the operation identity. Read the SQL in `durable_state.py` and add a second connection that attempts the stale save.",
-            "Use the `owner_version_lab.py` exercise to observe this through two independent SQLite connections. It tests stale-save rejection and retained winning state. Extend it by retrying from a fresh read; do not change the expected version until after reading the winner."
+            "Use the `owner_version_lab.py` exercise to watch this through two separate SQLite connections. It tests that a stale save is rejected and that the winning state is kept. Extend it by retrying from a fresh read. Do not change the expected version until you have read the winner."
           ]
         }
       ],
       "exercise": {
         "prompt": "Two workers read checkpoint version 4 and both try to store version 5. What should a compare-and-swap update do?",
-        "solution": "Allow only the first update whose expected version still matches 4; the second receives a conflict and must reload rather than overwrite. This protects checkpoint state, but any external operation both workers started still needs idempotency or fenced authority. Do not claim checkpoint CAS alone guarantees one effect.",
+        "solution": "Allow only the first update whose expected version still matches 4. The second gets a conflict, and must reload instead of overwriting. This protects the checkpoint state. Any external operation that both workers started still needs idempotency or fenced authority. Do not claim that compare-and-swap on the checkpoint alone guarantees one effect.",
         "checks": [
           "State ownership and side effects are considered separately.",
           "The protected store enforces fencing/CAS.",
@@ -1392,14 +1392,14 @@
         {
           "title": "SQLite transactions",
           "url": "https://www.sqlite.org/lang_transaction.html",
-          "section": "Read versus write transactions; transaction control",
+          "section": "Read and write transactions, and transaction control",
           "reviewed": "2026-09-27",
-          "scope": "Trusted local checkpoint exercise; two-connection CAS evidence, no secure sandbox or external effect atomicity."
+          "scope": "A local exercise with trusted checkpoints. It shows compare-and-swap across two connections. It is not a secure sandbox, and external effects are not atomic."
         },
         {
           "title": "Martin Kleppmann: distributed locking and fencing",
           "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html",
-          "section": "Protecting a resource with a lock; fencing tokens",
+          "section": "Protecting a resource with a lock, and fencing tokens",
           "reviewed": "2026-10-02",
           "scope": "Supports this lesson mechanism. Local fixtures do not establish live-provider or distributed-system behaviour."
         }
@@ -1427,13 +1427,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Exact model regeneration may differ because sampling, provider behavior or dependencies changed. Keep replay claims narrow: deterministic application logic can be replayed when its inputs and versions are fixed. Old authorization does not necessarily remain valid today. A migration must account for pending actions, changed argument meanings and idempotency scope, not only rename JSON fields.",
-            "Run `persisted-run-lab.md` and `test_persisted_run_lab.py` to recover a SQLite-backed checkpoint and effect after a lost reply or a crash before the uncertain checkpoint is saved; keep the single-host boundary explicit."
+            "Generating the exact same model output again may not work, because sampling, provider behaviour or dependencies changed. Keep claims about replay narrow. Fixed application logic can be replayed when its inputs and versions are fixed. Old authorization is not always still valid today. A migration must account for pending actions, argument meanings that changed and the scope of idempotency, not only renamed JSON fields.",
+            "Run `persisted-run-lab.md` and `test_persisted_run_lab.py` to recover a checkpoint and an effect stored in SQLite. Recover after a lost reply, or after a crash before the uncertain checkpoint is saved. Keep the single-host boundary explicit."
           ]
         }
       ],
       "exercise": {
-        "prompt": "An old tool argument amount meant minutes; a new adapter interprets it as hours. Can you replay an old pending call without migration?",
+        "prompt": "An old tool argument for an amount meant minutes, and a new adapter reads it as hours. Can you replay an old pending call without a migration?",
         "solution": "No. The same shape now has different semantics. Version the contract and explicitly migrate or reject pending state. Offline historical replay may display the old recorded result, but live execution must never reinterpret it silently.",
         "checks": [
           "Replay cannot accidentally invoke real effects.",
@@ -1471,20 +1471,20 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Operational events can include run ID, tool name, state transition, duration, policy version and outcome category. Full prompts, arguments and outputs can contain personal data, credentials or confidential notes. Prefer an allowlist of safe event fields and controlled references to restricted evidence. Redaction by a few keyword replacements is not a guarantee: secrets can appear in unexpected fields or encodings."
+            "Operational events can include the run ID, the tool name, the state transition, the duration, the policy version and the category of outcome. Full prompts, arguments and outputs can contain personal data, credentials or confidential notes. Prefer an allowlist of safe event fields, with controlled references to restricted evidence. Redacting with a few keyword replacements guarantees nothing. Secrets can appear in fields or encodings you did not expect."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "The workshop events omit note text and raw exception strings. A separate trusted state may still contain sensitive drafts; minimized logs do not make all state non-sensitive."
+            "The workshop events leave out note text and raw exception strings. A separate trusted state may still contain sensitive drafts. Small logs do not make all the state safe."
           ],
           "example": "Event: tool_confirmed\nFields: run_id, call_id, tool, status, receipt_id\nOmitted: note text, lesson body, credentials\nMetric: count by tool/outcome (bounded labels)\nAvoid per-note text or arbitrary call IDs as metric labels."
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Logs need access control, retention, deletion and integrity decisions. Even metadata can reveal activity patterns. Metrics, traces and audit evidence have different users and retention needs. Do not log hidden model reasoning as an audit requirement; observable decisions, tool proposals, policy verdicts and outcomes are the appropriate evidence for this workshop."
+            "Logs need decisions about access control, retention, deletion and integrity. Even metadata can reveal patterns of activity. Metrics, traces and audit evidence have different users and retention needs. Do not log hidden model reasoning as an audit requirement. For this workshop, the right evidence is the decisions you can observe, tool proposals, policy verdicts and outcomes."
           ]
         }
       ],
@@ -1512,14 +1512,14 @@
         {
           "title": "OWASP: authorization principles",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-          "section": "Deny by default; validate permissions on every request",
+          "section": "Deny by default, and check permissions on every request",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         },
         {
           "title": "OWASP: application logging",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html",
-          "section": "Data to exclude; protecting logs",
+          "section": "Data to leave out, and protecting logs",
           "reviewed": "2026-10-02",
           "scope": "Supports this lesson mechanism. Local fixtures do not establish live-provider or distributed-system behaviour."
         }
@@ -1534,7 +1534,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A scripted model emits known proposals so a unit test can assert exact policy behavior: invalid calls never execute, approval is scoped, budgets stop loops and ambiguous effects do not duplicate. This is valuable evidence about the harness. It does not measure whether a real model chooses the right tool, understands a lesson, resists injection or writes a useful note. Those need separate representative tasks and evaluation criteria."
+            "A scripted model emits known proposals, so a unit test can assert exactly how the policy behaves. Invalid calls never run, approval has a scope, budgets stop loops and unclear effects are not repeated. This is useful evidence about the harness. It does not measure whether a real model picks the right tool, understands a lesson, resists injection or writes a useful note. Those need separate representative tasks and evaluation criteria."
           ]
         },
         {
@@ -1553,8 +1553,8 @@
         {
           "title": "Separate three kinds of failure",
           "paragraphs": [
-            "A retrieval tool returns the wrong document; the model cites an unobserved ID; the application writes a note without approval. These require different checks: retrieval relevance, citation membership, and authorization at the effect boundary. One final-answer similarity score cannot identify which layer failed.",
-            "Start with six fixed cases and run the deterministic runtime against each. Then substitute a live local model while keeping those cases unchanged. Count failures by layer and retain one trace per distinct failure. Add a seventh, previously unseen case only after the fix: this checks whether you improved the rule or merely memorized the original prompt. The local framework bridge in AI Agents supplies the graph and model boundaries for this exercise."
+            "A retrieval tool returns the wrong document. The model cites an ID it never saw. The application writes a note without approval. These need different checks: retrieval relevance, citation membership, and authorization at the effect boundary. One similarity score on the final answer cannot show which layer failed.",
+            "Start with six fixed cases, and run the fixed runtime against each one. Then swap in a live local model while keeping those cases unchanged. Count the failures by layer, and keep one trace for each different failure. Add a seventh case you have not seen before only after the fix. This checks whether you improved the rule or only memorized the original prompt. The local framework bridge in AI Agents supplies the graph and model boundaries for this exercise."
           ]
         }
       ],
@@ -1582,7 +1582,7 @@
         {
           "title": "Python: unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Test cases; assertRaises",
+          "section": "Test cases and assertRaises",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         }
@@ -1597,7 +1597,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Treat the prompt, tool schemas, policy, model configuration and runtime code as a versioned release bundle. A small description edit can change tool selection; an argument rename can break recovery. Run deterministic contract tests first, then a representative agent-quality suite when a real model is involved. Define rollback triggers and preserve compatibility for in-flight runs."
+            "Treat the prompt, tool schemas, policy, model configuration and runtime code as one versioned release bundle. A small edit to a description can change which tool is chosen. Renaming an argument can break recovery. Run fixed contract tests first, then a representative suite for agent quality when a real model is involved. Define what triggers a rollback, and keep runs already in flight compatible."
           ]
         },
         {
@@ -1610,7 +1610,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A binary rollback does not undo effects already committed. Policy rollback must not restore a revoked permission accidentally. Model changes may alter behavior without identical replay, so compare outcomes and traces under documented conditions. The offline workshop does not perform a rollout; it provides a checklist and deterministic regression suite to practice the reasoning."
+            "Rolling back a binary does not undo effects already committed. Rolling back a policy must not bring back a revoked permission by accident. Model changes may change behaviour without an identical replay, so compare outcomes and traces under documented conditions. The offline workshop does not perform a rollout. It gives a checklist and a fixed regression suite to practise the reasoning."
           ]
         }
       ],
@@ -1627,7 +1627,7 @@
       "quiz": {
         "question": "Does rolling back code undo notes already saved?",
         "options": [
-          "No; committed business effects need their own recovery policy.",
+          "No. Committed business effects need their own recovery policy.",
           "Yes, if the old prompt is restored.",
           "Yes, if the run trace is deleted."
         ],
@@ -1638,7 +1638,7 @@
         {
           "title": "Python: unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Test cases; assertRaises",
+          "section": "Test cases and assertRaises",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         }
@@ -1666,7 +1666,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Human operators also need authorization; a support dashboard is not an unrestricted bypass. Minimize exposed note content during investigation. Replaying a quarantined job requires current policy and stable intent. Track how long approvals and uncertain outcomes remain unresolved, but avoid automatically approving old requests to clear a queue."
+            "Human operators also need authorization. A support dashboard is not a way around every rule. Show as little note content as you can during an investigation. Replaying a quarantined job needs the current policy and a stable intent. Track how long approvals and uncertain outcomes stay unresolved, but do not approve old requests automatically to clear a queue."
           ]
         }
       ],
@@ -1728,7 +1728,7 @@
         {
           "title": "Optional durable adapter exercise",
           "paragraphs": [
-            "Run `python -m unittest test_durable_state.py` from practice. `durable_state.py` saves versioned JSON to SQLite and uses a conditional update to reject a stale checkpoint writer. Tests reopen the database and use two connections with a controlled sequential interleaving. This is local checkpoint persistence; it does not transact external tool effects, implement leases/fencing, authenticate workers or demonstrate a concurrent multi-process scheduler. Extend with two real processes, lock/busy handling and stale lease tests before claiming multi-worker operation. SQLite power-loss durability also depends on storage and configuration."
+            "Run `python -m unittest test_durable_state.py` from the practice folder. `durable_state.py` saves versioned JSON to SQLite, and uses a conditional update to reject a stale checkpoint writer. The tests reopen the database, and use two connections whose steps interleave in a controlled order. This is local checkpoint persistence. It does not put external tool effects in a transaction, implement leases or fencing, authenticate workers, or show a scheduler with many concurrent processes. Before you claim that several workers are supported, extend it with two real processes, lock and busy handling, and tests for stale leases. Whether SQLite survives power loss also depends on the storage and configuration."
           ]
         }
       ],
@@ -1756,16 +1756,16 @@
         {
           "title": "Python: unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Test cases; assertRaises",
+          "section": "Test cases and assertRaises",
           "reviewed": "2026-09-27",
           "scope": "Runtime policy and recovery with scripted tools. The practice guide records live-integration limits."
         },
         {
           "title": "SQLite transactions",
           "url": "https://www.sqlite.org/lang_transaction.html",
-          "section": "Read versus write transactions; transaction control",
+          "section": "Read and write transactions, and transaction control",
           "reviewed": "2026-09-27",
-          "scope": "Trusted local checkpoint exercise; two-connection CAS evidence, no secure sandbox or external effect atomicity."
+          "scope": "A local exercise with trusted checkpoints. It shows compare-and-swap across two connections. It is not a secure sandbox, and external effects are not atomic."
         }
       ]
     }
