@@ -147,7 +147,7 @@
       tone(snap) +
       '"' +
       motion('state', snap) +
-      '><span class="scene-apps-eyebrow">Handler’s render snapshot</span><strong>count = ' +
+      '><span class="scene-apps-eyebrow">Handler\'s render snapshot</span><strong>count = ' +
       (i === 2 ? shown : '0') +
       '</strong>' +
       detail(snap) +

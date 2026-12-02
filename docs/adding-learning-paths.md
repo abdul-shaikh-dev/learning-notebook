@@ -1,14 +1,14 @@
 # Adding and maintaining learning paths
 
 1. Run `node scripts/new-path.cjs topic-id "Topic title"` from the repository. IDs must be unique lowercase hyphenated words. A new path is planned and its lesson payload is excluded from the public catalog.
-2. Edit `paths/topic-id/path.json`. Standard paths omit `href` and use `lessons` as an array. Each lesson has a stable id, title, takeaway, sections with title/paragraphs/optional example, and an optional quiz with question/options/zero-based correct/explanation. The scaffold supplies a complete draft example. `scripts/manifest.cjs` rejects any field it does not know, at every level, naming the file, lesson and field; add a new field to its `KEYS` list together with the code that reads it.
-3. Add original explanations, explicit assumptions, worked examples, useful wrong-answer reasoning and source references where needed. Review calculations and source versions before marking status ready. The shared reader escapes lesson strings; it does not accept HTML markup.
+2. Edit `paths/topic-id/path.json`. Standard paths omit `href` and use `lessons` as an array. Each lesson has a stable id, title, takeaway, sections with title/paragraphs/optional example, and an optional quiz with question/options/zero-based correct/explanation. The scaffold supplies a complete draft example. `scripts/manifest.cjs` rejects any field it does not know, at every level, naming the file, lesson and field. Add a new field to its `KEYS` list together with the code that reads it.
+3. Add original explanations, explicit assumptions, worked examples, useful wrong-answer reasoning and source references where needed. Review calculations and source versions before marking status ready. The shared reader escapes lesson strings. It does not accept HTML markup.
 4. Run `node scripts/sync-catalog.cjs` to regenerate the course chunks, the search index and the README course table. Open index.html to review locally. Generic routes are `#path/topic-id` and `#topic/topic-id/lesson-id`.
-5. Run `node verify.cjs` and `node scripts/build-pages.cjs`, then test the built site under its project prefix on desktop and phone. Commit source and generated catalog together. Every push to `main` runs CI and, when it passes, publishes to GitHub Pages (`.github/workflows/pages.yml`); a manual workflow dispatch only republishes `main`.
+5. Run `node verify.cjs` and `node scripts/build-pages.cjs`, then test the built site under its project prefix on desktop and phone. Commit source and generated catalog together. Every push to `main` runs CI and, when it passes, publishes to GitHub Pages (`.github/workflows/pages.yml`). A manual workflow dispatch only republishes `main`.
 
 ## Checklist for a new lesson
 
-Everything a lesson can carry, where it lives, and what fails when it is wrong. Only the lesson itself is required; add the rest where it teaches something. `node verify.cjs` runs the `scripts/manifest.cjs` validation and every `tests/*.cjs` in the last column except `tests/browser-python.cjs`, which needs a real Python runtime and runs as its own CI step. CI runs all of them on each pull request.
+Everything a lesson can carry, where it lives, and what fails when it is wrong. Only the lesson itself is required. Add the rest where it teaches something. `node verify.cjs` runs the `scripts/manifest.cjs` validation and every `tests/*.cjs` in the last column except `tests/browser-python.cjs`, which needs a real Python runtime and runs as its own CI step. CI runs all of them on each pull request.
 
 | Artifact | Where | Details | Enforced by |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Everything a lesson can carry, where it lives, and what fails when it is wrong. 
 
 ## Specialized courses
 
-A course needing its own simulations can set `href` to its HTML entry point and declare its course-owned assets in `publicFiles`, relative to its own path directory. The build reads these manifests; adding a course does not require adding finance-specific switches to the shared catalog. A specialized HTML entry inside its directory must reference shared assets using appropriate relative paths. Add the HTML itself to publicFiles.
+A course needing its own simulations can set `href` to its HTML entry point and declare its course-owned assets in `publicFiles`, relative to its own path directory. The build reads these manifests. Adding a course does not require adding finance-specific switches to the shared catalog. A specialized HTML entry inside its directory must reference shared assets using appropriate relative paths. Add the HTML itself to publicFiles.
 
 Financial foundations reads on the shared course page like any standard path. Its root `course.html` is the
 practice studio (calculators and lab worksheets, the month-end case, the trade journey, visual stories and module
@@ -37,7 +37,7 @@ practice), and `handbook.html` prints the complete study pack. The studio conten
 `lesson`) exists, and reads `population.csv` and `population.key` into the practice rows and answer key. Studio
 pages link to lessons at `index.html#topic/financial-foundations/<id>`.
 
-Use a unique local-storage key and documented backup schema. Generic reader keys are `learning-notebook:path:<id>:v1`. The financial practice studio keeps only its `study` object (practised/checked flags by module) under `valuation-lab-v1`; this is an internal key, not website branding. Reading progress uses the generic key.
+Use a unique local-storage key and documented backup schema. Generic reader keys are `learning-notebook:path:<id>:v1`. The financial practice studio keeps only its `study` object (practised/checked flags by module) under `valuation-lab-v1`. This is an internal key, not website branding. Reading progress uses the generic key.
 
 ## Linking other courses
 
@@ -45,7 +45,7 @@ When a path's `prerequisites` or `nextSteps` name another course, write the name
 
 ## Content ownership
 
-Keep a path's lessons, quizzes, sources, labs and practice material inside its own directory. Share design/reader utilities only when they are truly subject-independent. Preserve historical review documents; publish a new response/verification record rather than rewriting them.
+Keep a path's lessons, quizzes, sources, labs and practice material inside its own directory. Share design/reader utilities only when they are truly subject-independent. Keep historical review documents. Publish a new response or verification record rather than rewriting them.
 
 Edit the finance lessons, sources, glossary and diagrams in `path.json`, `glossary.json` and `diagrams.json`, as
 for any other course. The practice studio and the handbook read them from the generated course data
@@ -61,7 +61,7 @@ from the title it names. `tests/financial-foundations.cjs` fails when a title or
 entry in `labs` in `practice.json`, with its fields. Its calculation is in `runtime/calculations.js`, and its result
 panel is in `updateLab` in `runtime/app.js`.
 
-The finance printable pack and interactive app read the same practice population, built from the canonical CSV and answer key under the finance practice directory. After editing them, run `node scripts/sync-catalog.cjs` to rebuild the course data and `node scripts/sync-finance.cjs` to refresh the old download aliases in the site root. The sample CSV is unquoted; the build fails clearly if quoted fields are introduced, requiring a real CSV parser.
+The finance printable pack and interactive app read the same practice population, built from the canonical CSV and answer key under the finance practice directory. After editing them, run `node scripts/sync-catalog.cjs` to rebuild the course data and `node scripts/sync-finance.cjs` to refresh the old download aliases in the site root. The sample CSV is unquoted. The build fails clearly if quoted fields are introduced, because they would need a real CSV parser.
 
 ## Source review
 
@@ -69,12 +69,12 @@ A source record needs issuer/jurisdiction, edition or effective period, exact pa
 
 ## Publication boundaries
 
-Manifests have an explicit publicFiles allowlist. Planned lesson payloads and nonlisted files are not bundled. This protects the website build from accidental extras; it does not make files secret in a public GitHub repository. Keep private material out of the repository entirely.
+Manifests have an explicit publicFiles allowlist. Planned lesson payloads and nonlisted files are not bundled. This protects the website build from accidental extras. It does not make files secret in a public GitHub repository. Keep private material out of the repository entirely.
 ## Staged programming curricula
 
-Standard paths can supply `stages`, ordered as foundation, intermediate and advanced. Each stage contains `id`, `title`, `description`, `exitCriteria` (strings) and `project` with `title`, `brief`, `requirements`, `rubric` and `solution`. Assign every lesson a matching `stage` ID; preserve existing lesson IDs. Keep lessons in reading order as well as stage order.
+Standard paths can supply `stages`, ordered as foundation, intermediate and advanced. Each stage contains `id`, `title`, `description`, `exitCriteria` (strings) and `project` with `title`, `brief`, `requirements`, `rubric` and `solution`. Assign every lesson a matching `stage` ID, and keep existing lesson IDs. Keep lessons in reading order as well as stage order.
 
-The shared reader groups lessons, shows project self-check controls, and includes reference approaches in the printable pack. Reading uses the existing v1 key; project self-assessment uses `learning-notebook:path:<id>:assessments:v1`. Neither is a certification. Paths without stages retain the basic reader.
+The shared reader groups lessons, shows project self-check controls, and includes reference approaches in the printable pack. Reading uses the existing v1 key, and project self-assessment uses `learning-notebook:path:<id>:assessments:v1`. Neither is a certification. Paths without stages retain the basic reader.
 
 For downloadable exercises, list files in `publicFiles` relative to the path directory and supply `downloads` entries with a `title` and repo-relative `href`. Document runtime requirements and distinguish executable reference code from illustrative fragments and learner extensions.
 
@@ -83,13 +83,13 @@ For downloadable exercises, list files in `publicFiles` relative to the path dir
 Every ready standard lesson requires a `references` array. Each entry contains
 `title`, an HTTPS `url`, a specific `section`, `reviewed` in YYYY-MM-DD format,
 and `scope` explaining the version, applicability and limits. These appear beside
-the lesson and in its printable pack. A review date records an editorial check;
-it does not establish continued regulatory or API validity. Prefer primary sources.
+the lesson and in its printable pack. A review date records an editorial check.
+It does not show continued regulatory or API validity. Prefer primary sources.
 
 A section may also carry `evidence`: notes naming the exact paragraph it relies on, each with
 `label`, an HTTPS `url` and optional `paragraph`, `checked` (YYYY-MM-DD) and `status`. They appear
 under the section and in the printable pack. Course `sources` may add `note`, `edition`, `checked`,
-`access` and `changeTrigger`; sources with edition or check details form a source register on the
+`access` and `changeTrigger`. Sources with edition or check details form a source register on the
 course overview, introduced by the optional path-level `sourcesNote`.
 
 A section with an `example` may add `exampleNote`, a paragraph shown after the example. A lesson may give its
@@ -99,19 +99,19 @@ after the lesson exercise or on the course overview, and in the printable pack, 
 `activitiesTitle` (default "Practice activities").
 
 Calculation exercises add `numericAnswer` and optional `tolerance` (absolute, default 0.01) and `unit`.
-The lesson offers a number check before the worked answer; `rubric` lists self-check criteria shown
+The lesson offers a number check before the worked answer, and `rubric` lists self-check criteria shown
 with the worked answer and in the printable pack.
 
 Quiz answers retain their original zero-based `correct` index. The reader places
-options in a stable, balanced display order; do not change source answer indices
+options in a stable, balanced display order. Do not change source answer indices
 to match the screen. Quizzes should test plausible misconceptions, with explanations.
 
 Register practice files in both `publicFiles` and `resources.json`, attach their
 task to relevant lesson IDs, and include runnable commands and expected results.
 Regenerate with `node scripts/sync-catalog.cjs` and
-`python scripts/build-bundles.py`; verify with `node verify.cjs` and
+`python scripts/build-bundles.py`, then verify with `node verify.cjs` and
 `python tests/resource-bundles.py`. Add executable Python suites to
-`scripts/verify-python.py`; framework suites live in `validation/react` and
+`scripts/verify-python.py`. Framework suites live in `validation/react` and
 `scripts/verify-dotnet.py`. Clearly distinguish locally verified tests, CI checks,
 opt-in external services and learner extensions.
 
@@ -141,21 +141,21 @@ running a real container, cluster or identity provider.
 ## Keep the reading flow clear
 
 Teach the mechanism in the lesson, then show one concrete example and an exercise.
-Give each paragraph a distinct job. Replace repeated instructions such as “trace the
-example and explain the boundary” with an explanation of what the example does.
+Give each paragraph a distinct job. Replace repeated instructions such as "trace the
+example and explain the boundary" with an explanation of what the example does.
 Keep takeaways short and write quiz feedback that explains the decision.
 
 Most lessons need more than a definition: a mental model, one worked example traced
 step by step, and the common misconception it prevents. `node scripts/depth-report.cjs`
 reports words of explanation per lesson (median and percentiles), the shortest lessons,
 and with `--missing` every lesson without a worked example (a section `example` or a
-`trace`); `--floor 150` sets the word count it reports against.
+`trace`). `--floor 150` sets the word count it reports against.
 
 Wrap inline code in lesson paragraphs in backticks: function and variable names,
 calls, file names, commands with their flags, settings and SQL keywords, for example
 ``Run `python -m unittest test_lab.py`, then inspect `parse_record` ``. Mark a whole
 expression as one span (`` `df.loc[mask, "column"]` ``) rather than its pieces. The
-reader renders each span as `<code>`; search indexes the text without the backticks.
+reader renders each span as `<code>`, and search indexes the text without the backticks.
 `node tests/inline-code.cjs` flags likely unmarked code. Maths notation and names that
 only look like code belong in `tests/inline-code-allow.json`, optionally limited to one
 course as `"course-id: entry"`.
@@ -163,11 +163,11 @@ course as `"course-id: entry"`.
 The reader keeps lesson explanations and complete diagram walkthroughs visible.
 Motion, quiz answers and reference solutions remain optional. Course overviews show
 one stage navigation and keep project assessment details out of the main reading
-list. Practice bundles and relevant guides are linked beside the exercise; complete
+list. Practice bundles and relevant guides are linked beside the exercise. Complete
 file inventories and run instructions live at the task route. Preserve these routes
 and source detail when simplifying copy.
 
-“Read & continue” explicitly records reading and opens the next lesson in one action.
+"Read & continue" explicitly records reading and opens the next lesson in one action.
 The separate next-lesson link navigates without recording completion. Opening a page
 never counts as completing it. Keep reading, quiz and project assessment independent.
 
@@ -195,7 +195,7 @@ follows its step number. `scripts/manifest.cjs` rejects unknown kinds and fields
 
 `paths/python-problem-solving/challenges.json` owns the original problems,
 examples, visible cases, optional hints and worked reasoning. Run
-`python scripts/sync-problem-solving.py` after edits; use `--check` to detect
+`python scripts/sync-problem-solving.py` after edits, and use `--check` to detect
 stale generated reader metadata, starters, reference code and cases. Do not edit
 that path's generated `path.json`, `resources.json`, `solutions.py`, `reference.py`,
 `cases.json` or practice README directly. Run attempts in an extracted learner folder.

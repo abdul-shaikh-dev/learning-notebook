@@ -14,7 +14,7 @@ Against a local SQL Server with Windows authentication:
 python -B tests/sql-conflicts.py --server .\SQLEXPRESS
 ```
 
-Against the same container image as CI, on a machine with Docker and `sqlcmd` (the password is an example; choose your own and keep it out of the command line where you can):
+Against the same container image as CI, on a machine with Docker and `sqlcmd` (the password is an example, so choose your own and keep it out of the command line where you can):
 
 ```
 docker run -d --name sql -p 1433:1433 -e ACCEPT_EULA=Y -e MSSQL_PID=Developer -e MSSQL_SA_PASSWORD=<password> mcr.microsoft.com/mssql/server:2022-latest
@@ -23,4 +23,4 @@ python -B tests/sql-conflicts.py --server localhost --user sa --trust-server-cer
 docker rm -f sql
 ```
 
-`--user` reads the password only from `SQLCMDPASSWORD` and stops with an error if it is missing. `--trust-server-certificate` accepts the container's self-signed certificate. On Windows the script asks `sqlcmd` to read the file as UTF-8 (`-f 65001`); Linux `sqlcmd` reads UTF-8 by default.
+`--user` reads the password only from `SQLCMDPASSWORD` and stops with an error if it is missing. `--trust-server-certificate` accepts the container's self-signed certificate. On Windows the script asks `sqlcmd` to read the file as UTF-8 (`-f 65001`). Linux `sqlcmd` reads UTF-8 by default.
