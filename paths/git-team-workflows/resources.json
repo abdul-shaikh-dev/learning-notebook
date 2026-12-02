@@ -81,13 +81,13 @@
         "review_roleplay-py"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit directly at its root.",
         "Read README.md and foundation-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run the complete foundation fixture in the new directory it creates and keeps for inspection.",
         "Predict the ordinary and cached diffs after writing one, staging two and then editing the file to three.",
         "Verify committed contents independently with git show.",
-        "Show that an untracked synthetic config file is ignored without claiming history erasure.",
+        "Show that an untracked, made-up config file is ignored, without claiming that history was erased.",
         "In the reported foundation repository, independently try staged four and unstaged five from the three-states lesson. Verify both diffs before comparing the explanation.",
         "Check your result: The two diff baselines and committed snapshot are correct. No existing repository or global config is changed. Ignore evidence uses check-ignore and ls-files. Report separates mechanical checks from release verification."
       ],
@@ -95,7 +95,7 @@
         {
           "label": "Run foundation snapshot fixture",
           "command": "python -B sandbox.py --stage foundation --workspace-parent .",
-          "expected": "JSON reports staged_snapshot two and ignored_untracked true; fresh owned child retained for inspection; JSON gives its absolute path."
+          "expected": "The JSON reports staged_snapshot two and ignored_untracked true. A new child repository it owns is kept for you to inspect, and the JSON gives its absolute path."
         }
       ],
       "prerequisites": [
@@ -107,13 +107,13 @@
       "notes": [
         "Python 3.14+ standard library. Git 2.28+ on PATH is also required.",
         "Build the extension in a copy. Report which integration checks you ran and which remain untested.",
-        "Learner commands retain a fresh owned child and evidence.json; inspect reported repository paths and command/output transcript. Omit --workspace-parent for the temporary automated verifier. No existing directory is adopted or deleted."
+        "The learner commands keep a new child repository they own, and evidence.json. Inspect the repository paths it reports, and the transcript of commands and outputs. Leave out --workspace-parent for the temporary automated check. No existing directory is taken over or deleted."
       ]
     },
     {
       "id": "intermediate",
       "title": "Two-developer integration review",
-      "goal": "Resolve a synthetic conflict and update a local reviewer clone without contacting a server.",
+      "goal": "Resolve a made-up conflict and update a local reviewer clone without contacting a server.",
       "fileIds": [
         "sandbox-py",
         "test_sandbox-py",
@@ -128,11 +128,11 @@
         "depth-semantic-merge-md"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit directly at its root.",
         "Read README.md and intermediate-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run the intermediate fixture's deliberate conflict, abort and resolution.",
-        "Explain base/ours/theirs and preserve both fixture intents.",
+        "Explain base, ours and theirs, and keep both of the fixture's intents.",
         "Verify a two-parent merge.",
         "Observe fetch updating origin/main while HEAD stays unchanged, then integrate with --ff-only.",
         "Explain whether the merged result preserves both changes. You can keep a short offline review note if useful.",
@@ -143,12 +143,12 @@
         {
           "label": "Run local two-developer fixture",
           "command": "python -B sandbox.py --stage intermediate --workspace-parent .",
-          "expected": "JSON reports conflict_resolved and fetch_preserved_local_head true; no network or push."
+          "expected": "The JSON reports conflict_resolved and fetch_preserved_local_head as true. There is no network access and no push."
         },
         {
           "label": "Run the focused depth lab from the extracted bundle root",
           "command": "python -m unittest -v test_semantic_merge.py",
-          "expected": "One multi-step local collaboration test passes; it detects the intentionally invalid clean merge before repair."
+          "expected": "One local collaboration test with several steps passes. It catches the clean merge that is invalid on purpose, before the repair."
         }
       ],
       "prerequisites": [
@@ -160,7 +160,7 @@
       "notes": [
         "Python 3.14+ standard library. Git 2.28+ on PATH is also required.",
         "Build the extension in a copy. Report which integration checks you ran and which remain untested.",
-        "Learner commands retain a fresh owned child and evidence.json; inspect reported repository paths and command/output transcript. Omit --workspace-parent for the temporary automated verifier. No existing directory is adopted or deleted."
+        "The learner commands keep a new child repository they own, and evidence.json. Inspect the repository paths it reports, and the transcript of commands and outputs. Leave out --workspace-parent for the temporary automated check. No existing directory is taken over or deleted."
       ]
     },
     {
@@ -181,11 +181,11 @@
         "depth-semantic-merge-md"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit directly at its root.",
         "Read README.md and advanced-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run the advanced fixture and verify the first bad commit with its predicate.",
-        "Compare targeted revert with the private reset/reflog recovery.",
+        "Compare a targeted revert with the private recovery through reset and the reflog.",
         "Explain the cherry-picked change and rebased topic's changed identity.",
         "Verify the annotated tag object.",
         "Explain which commit you would release and which checks support that choice. Use release-review.md for an optional longer note.",
@@ -207,7 +207,7 @@
         {
           "label": "Run the focused depth lab from the extracted bundle root",
           "command": "python -m unittest -v test_semantic_merge.py",
-          "expected": "One multi-step local collaboration test passes; it detects the intentionally invalid clean merge before repair."
+          "expected": "One local collaboration test with several steps passes. It catches the clean merge that is invalid on purpose, before the repair."
         }
       ],
       "prerequisites": [
@@ -219,7 +219,7 @@
       "notes": [
         "Python 3.14+ standard library. Git 2.28+ on PATH is also required.",
         "Build the extension in a copy. Report which integration checks you ran and which remain untested.",
-        "Learner commands retain a fresh owned child and evidence.json; inspect reported repository paths and command/output transcript. Omit --workspace-parent for the temporary automated verifier. No existing directory is adopted or deleted."
+        "The learner commands keep a new child repository they own, and evidence.json. Inspect the repository paths it reports, and the transcript of commands and outputs. Leave out --workspace-parent for the temporary automated check. No existing directory is taken over or deleted."
       ]
     }
   ],

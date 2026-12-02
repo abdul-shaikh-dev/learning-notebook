@@ -1,7 +1,7 @@
 {
   "three-states": {
     "title": "The staged snapshot is distinct from the editor buffer",
-    "summary": "Trace the foundation fixture: committed one, staged two, edited three. A normal commit takes the index; the later working edit remains.",
+    "summary": "Trace the foundation fixture: committed one, staged two, edited three. A normal commit takes the index, and the later working edit stays.",
     "nodes": [
       {
         "id": "head",
@@ -10,12 +10,12 @@
       },
       {
         "id": "index",
-        "label": "Index: two",
+        "label": "Index, two",
         "description": "git add copied the then-current contents."
       },
       {
         "id": "work",
-        "label": "Working: three",
+        "label": "Working, three",
         "description": "Later edit has not been staged."
       },
       {
@@ -28,12 +28,12 @@
       {
         "from": "head",
         "to": "index",
-        "label": "cached diff: one -> two"
+        "label": "cached diff, one to two"
       },
       {
         "from": "index",
         "to": "work",
-        "label": "ordinary diff: two -> three"
+        "label": "ordinary diff, two to three"
       },
       {
         "from": "index",
@@ -44,7 +44,7 @@
     "steps": [
       {
         "title": "Inspect the three states",
-        "explanation": "HEAD, index and working tree each name a different version; none is automatically the other.",
+        "explanation": "HEAD, the index and the working tree each name a different version. None of them is automatically the same as another.",
         "activeNodes": [
           "head",
           "index",
@@ -82,7 +82,7 @@
   },
   "history-refs": {
     "title": "Read parent relationships separately from branch labels",
-    "summary": "The divergent fixture has a common base and a two-parent merge. Branch names move; timestamps do not prove ancestry.",
+    "summary": "The fixture whose branches split has a common base and a merge with two parents. Branch names move. Timestamps do not prove ancestry.",
     "nodes": [
       {
         "id": "n0",
@@ -107,7 +107,7 @@
       {
         "id": "n4",
         "label": "Branch and HEAD references",
-        "description": "Names identify current tips; commits retain their parent relationships."
+        "description": "Names identify the current tips. Commits keep their parent relationships."
       }
     ],
     "edges": [
@@ -162,7 +162,7 @@
           2,
           3
         ],
-        "explanation": "The merge snapshot combines changes; its two parents preserve both lines of history."
+        "explanation": "The merge snapshot combines the changes. Its two parents keep both lines of history."
       },
       {
         "title": "Distinguish names from objects",
@@ -251,7 +251,7 @@
           0,
           1
         ],
-        "explanation": "Deleting markers alone is not a design decision; read each change and its purpose."
+        "explanation": "Deleting markers alone is not a design decision. Read each change and its purpose."
       },
       {
         "title": "Complete a reviewed resolution",
@@ -275,7 +275,7 @@
         "activeEdges": [
           4
         ],
-        "explanation": "The fixture verifies restoration after abort; clean preconditions make recovery more predictable."
+        "explanation": "The fixture checks that everything is restored after an abort. Clean starting conditions make recovery more predictable."
       }
     ]
   },
@@ -473,7 +473,7 @@
           2,
           3
         ],
-        "explanation": "A flaky predicate or unrelated build failure can misdirect the search; skip unevaluable candidates."
+        "explanation": "A flaky test or an unrelated build failure can send the search the wrong way. Skip candidates that cannot be tested."
       },
       {
         "title": "Confirm the boundary",
@@ -486,7 +486,7 @@
           4,
           5
         ],
-        "explanation": "Reproduce the candidate and its parent before concluding causation; leave bisect mode afterward."
+        "explanation": "Reproduce the candidate and its parent before you conclude what caused the bug. Leave bisect mode afterward."
       }
     ]
   },
@@ -512,7 +512,7 @@
       {
         "id": "n3",
         "label": "Replayed topic commit",
-        "description": "Reapply selected change after main; identity changes."
+        "description": "Apply the chosen change again after main. Its identity changes."
       },
       {
         "id": "n4",
@@ -559,7 +559,7 @@
           0,
           1
         ],
-        "explanation": "A private replay begins from known ownership and base; shared users may depend on old identities."
+        "explanation": "A private replay starts from a known owner and base. Shared users may depend on the old identities."
       },
       {
         "title": "Change the parent context",
