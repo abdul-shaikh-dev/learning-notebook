@@ -2,7 +2,7 @@
  "conflicts": {
   "title": "Expected versions stop a stale save",
   "intro": "Two tabs read the same task at version 1 and both save. Compare an update that names the version it read with one that does not.",
-  "scope": "The reference API's rule: PUT /api/tasks/{id} sends the version it read; the store updates only when that version is current, increments it, and otherwise answers 409. SQL does the comparison in UPDATE … WHERE Id=@id AND Version=@version, so no check-then-write race remains. acceptance.py races the same two saves and expects one 200 and one 409.",
+  "scope": "The reference API's rule: PUT /api/tasks/{id} sends the version it read. The store updates only when that version is current, and increases it. Otherwise it answers 409. SQL does the comparison in UPDATE … WHERE Id=@id AND Version=@version, so there is no race between a check and a write. acceptance.py races the same two saves, and expects one 200 and one 409.",
   "scenarios": [
    {
     "id": "checked",
@@ -75,7 +75,7 @@
        {
         "id": "tabs",
         "label": "Tabs",
-        "detail": "A now shows version 2; B still shows 1",
+        "detail": "A now shows version 2, and B still shows 1",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -429,7 +429,7 @@
        {
         "id": "tabs",
         "label": "Tabs",
-        "detail": "200 for both saves; one decision vanished",
+        "detail": "200 for both saves, and one decision is lost",
         "tone": "warning",
         "x": 30,
         "y": 40

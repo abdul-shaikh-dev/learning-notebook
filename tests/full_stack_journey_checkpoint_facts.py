@@ -93,7 +93,7 @@ def guard(base):
 
 def scope():
     line = next(x for x in MILESTONES.splitlines() if x.startswith('Create and list sessions'))
-    return pick(line, {'Create and list sessions; validate 0, 1440, -1, 1441, blank title and boolean minutes.':
+    return pick(line, {'Create and list sessions. Validate 0, 1440, -1, 1441, a blank title and boolean minutes.':
                        'Minutes of 0, 1440, -1 and 1441, a blank title and boolean minutes'})
 
 
@@ -145,7 +145,7 @@ def effects():
 def sql_setup():
     return pick(("IF OBJECT_ID(N'dbo.StudyTasks',N'U') IS NULL" in SCHEMA, 'DROP' in SCHEMA.upper(),
                  'CREATE DATABASE' in SCHEMA.upper()),
-                {(True, False, False): 'Nothing changes: the table is created only if it does not exist'})
+                {(True, False, False): 'Nothing changes, because the table is created only if it does not exist'})
 
 
 def parameters():
@@ -163,13 +163,13 @@ def conflicts():
 
 def retries():
     return pick(('The baseline does not implement idempotent create.' in MILESTONES, 'idempotency' in PROGRAM.lower()),
-                {(True, False): 'No: the workbook asks you to add idempotent create as an extension'})
+                {(True, False): 'No. The workbook asks you to add idempotent create as an extension'})
 
 
 def identity():
     loopback = '!System.Net.IPAddress.IsLoopback(ctx.Connection.RemoteIpAddress)' in PROGRAM
     return pick((loopback, 'ctx.Response.StatusCode = 403' in PROGRAM, 'Authentication' in PROGRAM),
-                {(True, True, False): 'Any caller on a loopback address; others get 403'})
+                {(True, True, False): 'Any caller on a loopback address, and others get 403'})
 
 
 def browser_boundaries():
@@ -191,7 +191,7 @@ def observability():
 
 
 def recovery():
-    return pick('Practice backup/restore into a NEW database and verify task counts/versions after recovery.' in MILESTONES,
+    return pick('Practise backing up and restoring into a NEW database, and check task counts and versions after recovery.' in MILESTONES,
                 {True: 'Into a new database, then verify task counts and versions'})
 
 

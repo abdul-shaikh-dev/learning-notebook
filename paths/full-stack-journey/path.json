@@ -4,15 +4,15 @@
   "category": "Software engineering",
   "status": "ready",
   "description": "Build one study planner through 20 connected milestones: React UI, .NET API, SQL Server persistence, conflict handling, verification, identity design and release/recovery decisions. Includes a working local reference and complete task files.",
-  "level": "Intermediate full-stack project → deployment extensions",
+  "level": "An intermediate full-stack project, then deployment extensions",
   "prerequisites": [
-    "Complete or consult the {path:react|React}, {path:dotnet|C# & .NET} and {path:sql-server|SQL Server} paths; this journey connects those skills rather than teaching each language from zero.",
-    "Install .NET 10 SDK, Node 24/npm and Python 3.14+; SQL Server/SSMS is required for the persistence milestone."
+    "Complete or consult the {path:react|React}, {path:dotnet|C# & .NET} and {path:sql-server|SQL Server} paths. This journey connects those skills, instead of teaching each language from zero.",
+    "Install the .NET 10 SDK, Node 24 with npm, and Python 3.14 or later. The persistence milestone needs SQL Server and SSMS."
   ],
   "setup": [
-    "Open the complete task bundle beside any lesson; extract into a new directory and keep all files together.",
+    "Open the complete task bundle beside any lesson. Extract it into a new folder, and keep all the files together.",
     "Follow README.md for separate API/frontend terminals and the optional owned SQL database.",
-    "Use synthetic data on loopback; the baseline has no authentication and is not a public hosting artifact."
+    "Use made-up data on loopback. The baseline has no authentication, and is not something to host publicly."
   ],
   "outcomes": [
     "Create an accessible form, HTTP contract and complete memory-backed feature.",
@@ -90,7 +90,7 @@
           "Demonstrate a valid add and completion through React and .NET.",
           "Reject malformed data while preserving the draft.",
           "Explain refresh versus process restart.",
-          "Use the milestone workbook as an optional guide; verify the behavior in your own application before comparing the reference.",
+          "Use the milestone workbook as an optional guide. Check the behaviour in your own application before you compare it with the reference.",
           "Implement the Open minutes extension from first-slice and verify the 25-to-0 success and unchanged-25 conflict cases."
         ],
         "rubric": [
@@ -118,7 +118,7 @@
           "Show persisted IDs after API restart.",
           "Prove one winner and one stale conflict.",
           "Specify atomic idempotent creation and ownership boundaries.",
-          "Use the milestone workbook as an optional guide; verify the behavior in your own application before comparing the reference."
+          "Use the milestone workbook as an optional guide. Check the behaviour in your own application before you compare it with the reference."
         ],
         "rubric": [
           "Show persisted IDs after API restart.",
@@ -126,7 +126,7 @@
           "Specify atomic idempotent creation and ownership boundaries.",
           "Explain each remaining boundary and identify the exact task files."
         ],
-        "solution": "Run schema.sql in an owned database; configure PlannerConnection and verify sql-server mode. Exercise two competing expected-version writes, read back version 2 and prove restart persistence. Implement idempotency as a separate atomic transaction with new tests."
+        "solution": "Run schema.sql in a database you own. Configure PlannerConnection, and check that the mode is sql-server. Try two competing writes with the same expected version, read back version 2, and prove the data survives a restart. Implement idempotency as a separate atomic transaction, with new tests."
       }
     },
     {
@@ -145,7 +145,7 @@
           "Separate browser, HTTP and SQL evidence.",
           "Explain which authentication and deployment features still need implementation and testing.",
           "Explain the recovery plan. Include measured results from any recovery drills you ran.",
-          "Use the milestone workbook as an optional guide; verify the behavior in your own application before comparing the reference."
+          "Use the milestone workbook as an optional guide. Check the behaviour in your own application before you compare it with the reference."
         ],
         "rubric": [
           "Separate browser, HTTP and SQL evidence.",
@@ -153,7 +153,7 @@
           "Explain the recovery plan. Include measured results from any recovery drills you ran.",
           "Explain each remaining boundary and identify the exact task files."
         ],
-        "solution": "Run decoder and real HTTP checks, record manual keyboard/browser results and optional SQL restore evidence. Add verified identity/owner predicates before public exposure; package a reproducible release and state unexecuted provider/deployment checks."
+        "solution": "Run the decoder checks and the real HTTP checks. Record the manual keyboard and browser results, and the optional SQL restore evidence. Add verified identity and owner checks before any public exposure. Package a release that can be reproduced, and state which provider and deployment checks did not run."
       }
     }
   ],
@@ -180,7 +180,7 @@
       "exercise": {
         "prompt": "Write three acceptance statements for adding and completing a session. Include a rejected input and state what the local reference does not promise.",
         "checks": [
-          "Creating SQL study with 25 minutes returns 201 and the same record appears in the list; completing it returns version 2.",
+          "Creating an SQL study session of 25 minutes returns 201, and the same record appears in the list. Completing it returns version 2.",
           "A blank title returns 400 without adding a record. The acceptance statements exclude login, public deployment and multi-user isolation."
         ],
         "solution": "Given SQL study and 25 minutes, create returns 201 and the list shows the same record. Blank title returns 400 and adds nothing. Completion returns version 2. Login, public deployment and multi-user isolation remain later extensions.",
@@ -201,7 +201,7 @@
           "title": "ASP.NET Core Minimal APIs",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0",
           "section": "Route handlers, parameter binding and responses",
-          "scope": "ASP.NET Core 10; reference targets net10.0, local compatibility checks may use an installed SDK override.",
+          "scope": "ASP.NET Core 10. The reference targets net10.0. Local compatibility checks may override it with an installed SDK.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -221,14 +221,14 @@
         {
           "title": "Local runtimes and commands",
           "paragraphs": [
-            "Use .NET 10, Node 24/npm and Python 3.14+. Run the API on 127.0.0.1:5087 and Vite on 127.0.0.1:5173 in separate terminals. The loopback address 127.0.0.1 points to your own computer. `npm ci` installs the pinned graph; `npm run build` checks types and bundles the UI. Record versions and commands so another attempt can reproduce the result."
+            "Use .NET 10, Node 24 with npm, and Python 3.14 or later. Run the API on 127.0.0.1:5087 and Vite on 127.0.0.1:5173, in separate terminals. The loopback address 127.0.0.1 points to your own computer. `npm ci` installs the pinned dependency graph. `npm run build` checks types and bundles the UI. Record versions and commands, so another attempt can reproduce the result."
           ]
         }
       ],
       "exercise": {
         "prompt": "Create a setup note that distinguishes the notebook host, UI development server and API process.",
         "checks": [
-          "The note identifies three separate processes: the static notebook host, Vite for the UI and /api proxy, and Kestrel for the API.",
+          "The note names three separate processes: the static notebook host, Vite for the UI and the /api proxy, and Kestrel for the API.",
           "The note includes the SDK/Node versions, npm ci and the start commands, and identifies SQL Server as optional for the foundation stage."
         ],
         "solution": "The notebook is static learning content. Vite serves the React UI and proxies /api. Kestrel runs .NET. SQL Server is optional at foundation stage. Record dotnet --info, node --version, npm ci and the three terminal commands in README.md.",
@@ -249,7 +249,7 @@
           "title": "Google SRE: release engineering",
           "url": "https://sre.google/sre-book/release-engineering/",
           "section": "Reproducible builds and release process",
-          "scope": "Operational guidance; supplied local exercises do not prove a cloud release.",
+          "scope": "Operational guidance. The supplied local exercises do not prove a cloud release.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -263,7 +263,7 @@
         {
           "title": "From form submission to storage",
           "paragraphs": [
-            "Clicking Add session runs the form handler. It validates the draft, serializes JSON and sends POST /api/tasks. Vite forwards the request to .NET; the route binds a `CreateTask`, checks allowed values and asks the store to create a record. The API returns 201 with the server-generated ID and version."
+            "Clicking Add session runs the form handler. It validates the draft, turns it into JSON and sends POST /api/tasks. Vite forwards the request to .NET. The route binds a `CreateTask`, checks the allowed values and asks the store to create a record. The API returns 201, with the ID and version that the server generated."
           ]
         },
         {
@@ -285,19 +285,19 @@
       "quiz": {
         "question": "Should React connect directly to SQL Server?",
         "options": [
-          "No; an API owns the data and authorization boundary.",
-          "Yes; the browser can keep the database password private.",
+          "No. An API owns the data and the authorization boundary.",
+          "Yes. The browser can keep the database password private.",
           "Only when the title field is validated."
         ],
         "correct": 0,
-        "explanation": "Browser code and configuration are visible to the user. Keep database credentials on the server; the API validates requests and enforces authorization before accessing SQL."
+        "explanation": "Users can see browser code and configuration. Keep database credentials on the server. The API validates requests and enforces authorization before it touches SQL."
       },
       "references": [
         {
           "title": "ASP.NET Core Minimal APIs",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0",
           "section": "Route handlers, parameter binding and responses",
-          "scope": "ASP.NET Core 10; reference targets net10.0, local compatibility checks may use an installed SDK override.",
+          "scope": "ASP.NET Core 10. The reference targets net10.0. Local compatibility checks may override it with an installed SDK.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -311,7 +311,7 @@
         {
           "title": "Request fields and invariants",
           "paragraphs": [
-            "POST accepts `title` and `minutes`. `title` is trimmed and must contain 1–120 characters; `minutes` is an integer from 0 through 1440. Server-generated id, `done=false` and `version=1` appear in the result. Unknown request fields are rejected. PUT requires `title`, `minutes`, `done` and expected version; missing `done` is not silently interpreted as `false`."
+            "POST accepts `title` and `minutes`. `title` is trimmed, and must contain 1 to 120 characters. `minutes` is an integer from 0 through 1440. The result includes the id the server generated, `done=false` and `version=1`. Unknown request fields are rejected. PUT requires `title`, `minutes`, `done` and the expected version. A missing `done` is not quietly read as `false`."
           ]
         },
         {
@@ -324,8 +324,8 @@
       "exercise": {
         "prompt": "Predict the result of minutes=0, minutes=true, missing minutes and done=false on a valid PUT.",
         "checks": [
-          "With all other required fields valid, minutes=0 is accepted; minutes=true and omitted minutes return 400.",
-          "A valid PUT with done=false sets the task to incomplete; false is not treated as a missing value."
+          "With all the other required fields valid, minutes=0 is accepted. minutes=true, and leaving minutes out, both return 400.",
+          "A valid PUT with done=false marks the task as not complete. false is not treated as a missing value."
         ],
         "solution": "Zero is valid. A JSON boolean cannot bind to nullable int, so it returns 400. Omitted minutes is null and fails validation. done=false is a real update value when version and other fields are valid. Acceptance checks must distinguish these cases.",
         "solutionFormat": "prose"
@@ -345,7 +345,7 @@
           "title": "ASP.NET Core Minimal APIs",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis?view=aspnetcore-10.0",
           "section": "Route handlers, parameter binding and responses",
-          "scope": "ASP.NET Core 10; reference targets net10.0, local compatibility checks may use an installed SDK override.",
+          "scope": "ASP.NET Core 10. The reference targets net10.0. Local compatibility checks may override it with an installed SDK.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -359,13 +359,13 @@
         {
           "title": "StudyTasks types and version",
           "paragraphs": [
-            "`StudyTasks` uses a `uniqueidentifier` primary key, `nvarchar(120)` `title`, bounded `int` `minutes`, `bit` `done` and positive `int` `Version`. Planned minutes is duration, not a timestamp. A record with zero minutes can be intentional. Version counts accepted updates; it is not wall-clock time and is not SQL Server `rowversion`."
+            "`StudyTasks` uses a `uniqueidentifier` primary key, an `nvarchar(120)` `title`, a bounded `int` `minutes`, a `bit` `done` and a positive `int` `Version`. Planned minutes is a duration, not a timestamp. A record with zero minutes can be intentional. Version counts accepted updates. It is not wall-clock time, and it is not SQL Server's `rowversion`."
           ]
         },
         {
           "title": "Constraints and schema compatibility",
           "paragraphs": [
-            "`schema.sql` creates the table only if absent in an owned learning database. It never creates or selects a database automatically. `CHECK` constraints defend basic invariants even when an importer bypasses HTTP. Existing incompatible schemas need an explicit migration; silently skipping creation is not proof of compatibility."
+            "`schema.sql` creates the table only if it is missing, in a learning database you own. It never creates or selects a database automatically. `CHECK` constraints defend basic invariants, even when an importer goes around HTTP. Existing schemas that do not match need an explicit migration. Quietly skipping creation does not prove they are compatible."
           ]
         }
       ],
@@ -375,7 +375,7 @@
           "The explanation identifies a direct HTTP client or import as a way to bypass React validation.",
           "The SQL CHECK constraint accepts Minutes=0 and Minutes=1440, and rejects -1 and 1441."
         ],
-        "solution": "HTTP clients and imports can bypass React. .NET validates before writing and SQL CHECK(Minutes BETWEEN 0 AND 1440) protects all table writers. SQL cannot decide every product rule; retain service validation and use constraints for invariants it can express.",
+        "solution": "HTTP clients and imports can go around React. .NET validates before writing, and SQL's CHECK(Minutes BETWEEN 0 AND 1440) protects every writer to the table. SQL cannot decide every product rule. Keep validation in the service, and use constraints for the invariants they can express.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -386,14 +386,14 @@
           "A database login identifier."
         ],
         "correct": 0,
-        "explanation": "Version is incremented by the application after a successful update. Matching the expected version in the write predicate detects a stale update; it is not a clock or login identifier."
+        "explanation": "The application increases Version after a successful update. Matching the expected version in the write condition catches a stale update. It is not a clock, or a login identifier."
       },
       "references": [
         {
           "title": "Microsoft.Data.SqlClient",
           "url": "https://learn.microsoft.com/en-us/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace?view=sql-server-ver17",
           "section": "Provider namespace and compatibility",
-          "scope": "ADO.NET SQL Server adapter; pinned package version is recorded in Planner.csproj.",
+          "scope": "The ADO.NET SQL Server adapter. The pinned package version is recorded in Planner.csproj.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -407,7 +407,7 @@
         {
           "title": "Form state and accessible feedback",
           "paragraphs": [
-            "`App.tsx` owns the title, minutes text, task list, busy flag and status message. Keep minutes as text while typing; convert and validate at submission. Native labels bind to input IDs, required/min/max/step help the browser, and `role=status` announces asynchronous outcomes without moving focus."
+            "`App.tsx` owns the title, the minutes text, the task list, a busy flag and a status message. Keep minutes as text while the user types, then convert and validate it on submit. Native labels bind to input IDs. required, min, max and step help the browser. `role=status` announces the results of async work without moving focus."
           ]
         },
         {
@@ -421,9 +421,9 @@
         "prompt": "Stop the API, submit a valid draft, then inspect what remains in the form.",
         "checks": [
           "After the failed submission, the title and minutes still match the draft and the status reports a recoverable problem.",
-          "Once the API restarts, a deliberate retry can create the record; an uncertain earlier commit is checked before retrying."
+          "Once the API restarts, a deliberate retry can create the record. Check whether the earlier commit happened before you retry."
         ],
-        "solution": "The request fails, the status reports a recoverable problem and the title/minutes remain. Restart the API and intentionally retry. If the original POST may have committed, resolve that uncertainty before retrying; idempotent creation is a later extension.",
+        "solution": "The request fails. The status reports a problem you can recover from, and the title and minutes stay. Restart the API and retry on purpose. If the original POST may have committed, settle that question before retrying. Idempotent creation is a later extension.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -441,7 +441,7 @@
           "title": "WAI: form instructions",
           "url": "https://www.w3.org/WAI/tutorials/forms/instructions/",
           "section": "Labels and instructions",
-          "scope": "Reference form uses native labels and controls; manual keyboard/screen-reader tests still matter.",
+          "scope": "The reference form uses native labels and controls. Manual tests with a keyboard and a screen reader still matter.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -467,8 +467,8 @@
         {
           "title": "Change one behavior independently",
           "paragraphs": [
-            "After the baseline works, add an Open minutes summary above the list. Derive it from tasks whose done field is false; do not add an API field or store a second mutable total. With open sessions of 25 and 0 minutes plus a completed 10-minute session, the summary is 25.",
-            "Complete the 25-minute session using the API result: the summary becomes 0. Make the update return 409 instead: the existing row and summary must remain 25, with a visible conflict. Empty tasks also gives 0. Add a component assertion for success and rejection so copying the existing reference cannot satisfy this extension."
+            "Once the baseline works, add an Open minutes summary above the list. Work it out from the tasks whose done field is false. Do not add an API field, or store a second total that can change. With open sessions of 25 and 0 minutes, plus a completed 10-minute session, the summary is 25.",
+            "Complete the 25-minute session using the API result, and the summary becomes 0. Make the update return 409 instead, and the existing row and summary must stay at 25, with a visible conflict. An empty task list also gives 0. Add a component assertion for success and for rejection, so that copying the existing reference cannot pass this extension."
           ]
         }
       ],
@@ -484,8 +484,8 @@
       "quiz": {
         "question": "Does a surviving browser refresh prove SQL persistence?",
         "options": [
-          "No; process memory can survive a page refresh.",
-          "Yes; browsers only load database-backed values.",
+          "No. Process memory can survive a page refresh.",
+          "Yes. Browsers only load values backed by a database.",
           "Yes, if the response status is 200."
         ],
         "correct": 0,
@@ -496,7 +496,7 @@
           "title": "ASP.NET Core integration tests",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
           "section": "Test host and integration-test boundary",
-          "scope": "Reference acceptance.py uses real loopback HTTP; TestServer is an optional alternative.",
+          "scope": "The reference acceptance.py uses real HTTP over loopback. TestServer is an optional alternative.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -510,7 +510,7 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "Treat data from the network like text typed by a stranger: it has a shape only after you check it. TypeScript types describe your program, not the server, and they disappear when the code runs. A decoder is the gate where `unknown` becomes a typed value; everything past the gate can rely on the type."
+            "Treat data from the network like text typed by a stranger. It has a shape only after you check it. TypeScript types describe your program, not the server, and they disappear when the code runs. A decoder is the gate where `unknown` becomes a typed value. Everything past the gate can rely on the type."
           ]
         },
         {
@@ -535,7 +535,7 @@
         {
           "title": "Common misconception",
           "paragraphs": [
-            "Checking `Array.isArray(data)` or `typeof data === 'object'` is not validation. It confirms the outer shape and leaves every field unchecked, which is exactly where the bugs are: a missing version, a boolean where a number belongs, or a fractional minute count."
+            "Checking `Array.isArray(data)` or `typeof data === 'object'` is not validation. It confirms the outer shape, and leaves every field unchecked. That is exactly where the bugs are: a missing version, a boolean where a number belongs, or a fractional count of minutes."
           ]
         }
       ],
@@ -545,7 +545,7 @@
           "Two otherwise valid task payloads with minutes=true and version=0 are rejected by the decoder.",
           "The explanation identifies that a TypeScript assertion performs no runtime validation."
         ],
-        "solution": "The assertion disappears at runtime. minutes=true and version=0 could reach rendering and update logic despite the declared type. Decode unknown fields and test independent expected outcomes; type checking still helps after validation establishes a trusted shape.",
+        "solution": "The assertion disappears at runtime. minutes=true and version=0 could reach the rendering and update logic, despite the declared type. Decode unknown fields, and test against expected outcomes you worked out separately. Type checking still helps once validation has established a shape you can trust.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -563,7 +563,7 @@
           "title": "React: managing state",
           "url": "https://react.dev/learn/managing-state",
           "section": "State structure, controlled inputs and reducers",
-          "scope": "React 19 reference UI; state ownership principles apply independently of the build tool.",
+          "scope": "The React 19 reference UI. The principles of who owns state apply whatever the build tool.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -590,7 +590,7 @@
       "exercise": {
         "prompt": "Explain why POST should not run merely because a component mounted.",
         "checks": [
-          "Mounting or remounting the component does not issue a create POST; submitting the form does.",
+          "Mounting or remounting the component does not send a create POST. Submitting the form does.",
           "The design prevents another submit while one is pending and cancels or disregards reads whose component has unmounted."
         ],
         "solution": "Mount/cleanup cycles may repeat and duplicate side effects. Run create from the submit handler, with a pending guard and later an idempotency contract. Use effects to synchronize observed state, and cancel or disregard obsolete reads when their owner disappears.",
@@ -599,7 +599,7 @@
       "quiz": {
         "question": "What does aborting a mutation guarantee?",
         "options": [
-          "The client stops awaiting it; server effects may already exist.",
+          "The client stops waiting for it. The server's effects may already exist.",
           "The SQL transaction is rolled back.",
           "The record can never have been created."
         ],
@@ -611,7 +611,7 @@
           "title": "React: synchronizing with Effects",
           "url": "https://react.dev/learn/synchronizing-with-effects",
           "section": "Fetching data and cleanup",
-          "scope": "Cleanup prevents obsolete observations being published; cancellation cannot guarantee a server mutation was undone.",
+          "scope": "Cleanup stops stale results from being published. Cancelling cannot guarantee that a change on the server was undone.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -625,13 +625,13 @@
         {
           "title": "Selecting SQL storage",
           "paragraphs": [
-            "Create `NotebookPlannerLab` as a new dedicated database in SSMS and run `schema.sql` there. Set `PlannerConnection` only in the API shell, then restart. `/health` must report `sql-server`. A missing connection uses memory; a configured but unreachable SQL endpoint must fail rather than silently falling back and losing durability."
+            "Create `NotebookPlannerLab` as a new database for this work in SSMS, and run `schema.sql` there. Set `PlannerConnection` only in the API's shell, then restart. `/health` must report `sql-server`. With no connection, the API uses memory. A configured SQL endpoint that cannot be reached must fail, instead of quietly falling back and losing durability."
           ]
         },
         {
           "title": "Local trust and deployed credentials",
           "paragraphs": [
-            "Windows integrated authentication works with the local SQLEXPRESS instance when permissions allow. The local `TrustServerCertificate` option accepts a self-signed certificate for this sandbox; deployed connections need certificate verification and a least-privilege principal. Never put connection secrets in React or the repository."
+            "Windows integrated authentication works with the local SQLEXPRESS instance, when permissions allow. The local `TrustServerCertificate` option accepts a self-signed certificate for this sandbox. Deployed connections need certificate verification, and a principal with the least privilege it needs. Never put connection secrets in React or the repository."
           ]
         }
       ],
@@ -659,7 +659,7 @@
           "title": "Microsoft.Data.SqlClient",
           "url": "https://learn.microsoft.com/en-us/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace?view=sql-server-ver17",
           "section": "Provider namespace and compatibility",
-          "scope": "ADO.NET SQL Server adapter; pinned package version is recorded in Planner.csproj.",
+          "scope": "The ADO.NET SQL Server adapter. The pinned package version is recorded in Planner.csproj.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -673,32 +673,32 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "With parameters the database receives two separate things: statement text with placeholders, which it parses as SQL, and a list of typed values, which it never parses. Concatenation merges them into one string before the database sees it, so the database can no longer tell your SQL from the learner's text."
+            "With parameters, the database receives two separate things. One is the statement text with placeholders, which it parses as SQL. The other is a list of typed values, which it never parses. Joining strings merges them into one string before the database sees it, so the database can no longer tell your SQL apart from the learner's text."
           ]
         },
         {
           "title": "Typed SQL parameters",
           "paragraphs": [
-            "`SqlPlanner` uses fixed SQL statements and explicitly typed parameters. `@title` is `nvarchar(120)`, `@minutes` is `int` and `@id` is `uniqueidentifier`. A title containing an apostrophe is stored as a title; it cannot append a second statement because input never becomes SQL syntax."
+            "`SqlPlanner` uses fixed SQL statements and explicitly typed parameters. `@title` is `nvarchar(120)`, `@minutes` is `int` and `@id` is `uniqueidentifier`. A title with an apostrophe in it is stored as a title. It cannot add a second statement, because input never becomes SQL syntax."
           ]
         },
         {
           "title": "Sort keys and authorization",
           "paragraphs": [
-            "Parameterization protects values, not arbitrary identifier choices. If learners add selectable sort columns, map the requested sort key to a small fixed allowlist instead of interpolating it. Connection access and authorization are independent controls; a parameterized query can still expose another user's records."
+            "Parameters protect values. They do not protect any identifier you choose to insert. If learners add sort columns they can choose, map the requested sort key to a small fixed allowlist instead of inserting it into the text. Connection access and authorization are separate controls. A parameterized query can still expose another user's records."
           ]
         },
         {
           "title": "Worked example: the same title, two ways",
           "paragraphs": [
-            "Take the title `x'); DROP TABLE dbo.StudyTasks; --`. Concatenated into the statement, the apostrophe closes the string early, the rest becomes a second statement, and `--` comments out the leftover quote. Sent as a parameter, the same characters are stored as an ordinary title and nothing else runs."
+            "Take the title `x'); DROP TABLE dbo.StudyTasks; --`. Joined into the statement, the apostrophe closes the string early, the rest becomes a second statement, and `--` comments out the leftover quote. Sent as a parameter, the same characters are stored as an ordinary title, and nothing else runs."
           ],
           "example": "// Unsafe: the value becomes part of the SQL text\nvar sql = \"INSERT dbo.StudyTasks(Title) VALUES('\" + title + \"')\";\n// sends: INSERT dbo.StudyTasks(Title) VALUES('x'); DROP TABLE dbo.StudyTasks; --')\n\n// Safe: fixed text, typed value sent separately\nawait using var cmd = new SqlCommand(\"INSERT dbo.StudyTasks(Title) VALUES(@title)\", db);\ncmd.Parameters.Add(\"@title\", SqlDbType.NVarChar, 120).Value = title;"
         },
         {
           "title": "Common misconception",
           "paragraphs": [
-            "Escaping by hand, such as doubling each apostrophe, is not equivalent. It depends on the database's quoting rules and settings, and one forgotten code path reopens the hole. Parameters also help the plan cache: the statement text is identical for every title, so SQL Server can reuse one plan."
+            "Escaping by hand, such as doubling each apostrophe, is not the same. It depends on the database's quoting rules and settings, and one forgotten code path opens the hole again. Parameters also help the plan cache. The statement text is the same for every title, so SQL Server can reuse one plan."
           ]
         }
       ],
@@ -706,7 +706,7 @@
         "prompt": "Store a title containing an apostrophe and explain why concatenating it into SQL would be risky.",
         "checks": [
           "A title such as O'Brien is stored and returned with its apostrophe intact.",
-          "The command uses @title with a separately bound value; the title is not concatenated into SQL text."
+          "The command uses @title with a value bound separately. The title is not joined into the SQL text."
         ],
         "solution": "Bind the complete title with @title. The SQL parser sees one parameter placeholder and the provider sends the value separately. A concatenated string changes parsing when quote boundaries are broken. Do not implement dynamic table/column names from untrusted values.",
         "solutionFormat": "prose"
@@ -714,19 +714,19 @@
       "quiz": {
         "question": "Does parameterization enforce record ownership?",
         "options": [
-          "No; authorization needs its own trusted principal and predicate.",
-          "Yes; the provider knows the current browser user.",
+          "No. Authorization needs its own trusted principal and condition.",
+          "Yes. The provider knows the current browser user.",
           "Only for uniqueidentifier IDs."
         ],
         "correct": 0,
-        "explanation": "Parameters keep values separate from SQL syntax. They do not establish who owns a record; the API must derive identity from trusted authentication and enforce ownership in its access rules."
+        "explanation": "Parameters keep values apart from SQL syntax. They do not establish who owns a record. The API must take identity from trusted authentication, and enforce ownership in its access rules."
       },
       "references": [
         {
           "title": "Microsoft.Data.SqlClient",
           "url": "https://learn.microsoft.com/en-us/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace?view=sql-server-ver17",
           "section": "Provider namespace and compatibility",
-          "scope": "ADO.NET SQL Server adapter; pinned package version is recorded in Planner.csproj.",
+          "scope": "The ADO.NET SQL Server adapter. The pinned package version is recorded in Planner.csproj.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -740,21 +740,21 @@
         {
           "title": "Atomic expected-version updates",
           "paragraphs": [
-            "Both tabs read version 1. Tab A completes the session and receives version 2. Tab B submits version 1; `UPDATE ... WHERE Id=@id AND Version=@version` affects no row and the API returns 409. Checking a version before an unconditional update would leave a race between the check and the write."
+            "Both tabs read version 1. Tab A completes the session and gets version 2. Tab B submits version 1. `UPDATE ... WHERE Id=@id AND Version=@version` affects no row, and the API returns 409. Checking the version before an unconditional update would leave a race between the check and the write."
           ]
         },
         {
           "title": "Conflict recovery in the UI",
           "paragraphs": [
-            "The in-memory adapter locks compare-and-replace; SQL performs the comparison in the update predicate. The UI retains the displayed row and explains Reload and compare. It does not automatically retry with version 2 because that would overwrite another decision without the learner reviewing it."
+            "The in-memory adapter locks around compare-and-replace. SQL does the comparison in the update's condition. The UI keeps the row it showed, and explains Reload and compare. It does not retry automatically with version 2, because that would overwrite another decision without the learner reviewing it."
           ]
         },
         {
-          "title": "Extension: preserve an edit draft after a stale update",
+          "title": "Extension: keep an edit draft after a stale update",
           "paragraphs": [
-            "The reference UI creates sessions and toggles completion; it does not yet edit an existing title or minutes. After adding an editor, try this case: two tabs read version 4. A changes the title and receives version 5. B submits version 4 with a minutes edit. The API must return a conflict and retain A's row. Keep B's unsaved minutes visible while offering deliberate reload or reconciliation. Automatically resending with version 5 would silently overwrite another decision.",
-            "In the existing reference, run two independent clients with the same initial version and check that only one update succeeds. Read the winning row through a third request. In the UI, enter a new-session draft before a completion toggle receives an injected 409; verify that draft and the displayed row survive and the conflict message appears.",
-            "After implementing the existing-session editor, extend `planner-ui.test.tsx` with controllable responses: load version 4, return conflict on save, then return version 5 on explicit refresh. Check that the edit draft survives until the learner chooses how to reconcile. Editing different fields still needs a stated field-level merge policy."
+            "The reference UI creates sessions and toggles completion. It cannot yet edit an existing title or minutes. After adding an editor, try this case. Two tabs read version 4. A changes the title and gets version 5. B submits version 4 with an edit to minutes. The API must return a conflict, and keep A's row. Keep B's unsaved minutes visible, while offering a deliberate reload or reconciliation. Resending automatically with version 5 would quietly overwrite another decision.",
+            "In the existing reference, run two independent clients with the same starting version, and check that only one update succeeds. Read the winning row through a third request. In the UI, type a draft for a new session before a completion toggle gets an injected 409. Check that the draft and the row shown both survive, and that the conflict message appears.",
+            "After you implement the editor for existing sessions, extend `planner-ui.test.tsx` with responses you control. Load version 4, return a conflict on save, then return version 5 on an explicit refresh. Check that the edit draft survives until the learner chooses how to reconcile. Editing different fields still needs a stated policy for merging fields."
           ]
         }
       ],
@@ -764,7 +764,7 @@
           "The two writers using version 1 produce exactly one 200 and one 409.",
           "Reading the task afterward returns version 2, not version 3."
         ],
-        "solution": "Both send expected version 1 for the same ID. One atomic update increments to 2; the other no longer matches. Read back version 2, not 3. If both succeed, the adapter failed its concurrency contract. Missing IDs return 404 in this reference, which has no delete operation.",
+        "solution": "Both send expected version 1 for the same ID. One atomic update increases it to 2, and the other no longer matches. Read back version 2, not 3. If both succeed, the adapter broke its concurrency contract. Missing IDs return 404 in this reference, which has no delete operation.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -782,7 +782,7 @@
           "title": "EF Core: concurrency conflicts",
           "url": "https://learn.microsoft.com/en-us/ef/core/saving/concurrency",
           "section": "Optimistic concurrency and SQL predicates",
-          "scope": "Explains expected-version comparison; this lab uses explicit SQL, not EF Core or a SQL rowversion column.",
+          "scope": "Explains comparing expected versions. This lab uses explicit SQL, not EF Core or a SQL rowversion column.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -796,7 +796,7 @@
         {
           "title": "Related writes and invariants",
           "paragraphs": [
-            "Creating one session is one SQL `INSERT`, so the reference uses a single atomic statement. Adding an audit row, deduplication record or outbox event changes the invariant: the task and its corresponding evidence must commit together or not at all. Two independent successful calls do not create an atomic operation."
+            "Creating one session is one SQL `INSERT`, so the reference uses a single atomic statement. Adding an audit row, a deduplication record or an outbox event changes the invariant. The task and its matching evidence must commit together, or not at all. Two separate successful calls do not make an atomic operation."
           ]
         },
         {
@@ -812,14 +812,14 @@
           "The design commits the task and its outbox row together, so a failed transaction leaves neither row.",
           "The crash scenarios retain an unpublished event after commit and prevent duplicate consumer effects after publication is retried."
         ],
-        "solution": "Insert StudyTasks and Outbox in one transaction. Commit before publishing. A worker retries publication and marks evidence durably; consumers deduplicate stable event IDs. Test crash after commit before publish, and after publish before acknowledgment.",
+        "solution": "Insert into StudyTasks and Outbox in one transaction. Commit before publishing. A worker retries publication and records the evidence durably. Consumers remove duplicates using stable event IDs. Test a crash after the commit but before publishing, and after publishing but before the acknowledgement.",
         "solutionFormat": "prose"
       },
       "quiz": {
         "question": "Can SQL rollback undo an already sent email?",
         "options": [
-          "No; coordinate external effects through durable workflow design.",
-          "Yes; all application effects belong to the connection.",
+          "No. Coordinate external effects through a durable workflow design.",
+          "Yes. All application effects belong to the connection.",
           "Only when XACT_ABORT is enabled."
         ],
         "correct": 0,
@@ -830,7 +830,7 @@
           "title": "Microsoft.Data.SqlClient",
           "url": "https://learn.microsoft.com/en-us/sql/connect/ado-net/introduction-microsoft-data-sqlclient-namespace?view=sql-server-ver17",
           "section": "Provider namespace and compatibility",
-          "scope": "ADO.NET SQL Server adapter; pinned package version is recorded in Planner.csproj.",
+          "scope": "The ADO.NET SQL Server adapter. The pinned package version is recorded in Planner.csproj.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -850,15 +850,15 @@
         {
           "title": "An idempotent creation extension",
           "paragraphs": [
-            "For the practice extension, accept a stable operation key scoped to a verified user, store a canonical payload fingerprint and final result atomically with creation, and replay the same result for the same key/payload. A reused key with different data must conflict. Define retention and maximum key/payload sizes."
+            "For the practice extension, accept a stable operation key scoped to a verified user. Store a fingerprint of the canonical payload and the final result, atomically with the creation. Replay the same result for the same key and payload. A reused key with different data must be a conflict. Define the retention, and the maximum sizes for keys and payloads."
           ]
         },
         {
           "title": "Recover an unknown create without guessing",
           "paragraphs": [
-            "The server commits a new session, but its response is lost. The UI sees a timeout. A second POST with a new identity can create two sessions. A disabled button only prevents a second click while the page remains alive; it does not identify the operation after a reload.",
-            "An extension can persist one client operation key for one intended create, send it on retries, and bind the server's receipt to that key plus the request fingerprint. Same key and same content returns the original result; same key and different content conflicts. Persist the receipt with the created row so a crash cannot separate them. The current reference does not implement this extension.",
-            "Reproduce the ambiguity with a proxy or test adapter that allows the first server commit but drops only its response. Query the database independently. Implement receipt replay, then repeat the fault: there should be one session and the same returned identity. Do not mark this complete merely because a mocked fetch was called once."
+            "The server commits a new session, but its response is lost, and the UI sees a timeout. A second POST with a new identity can create two sessions. A disabled button only stops a second click while the page stays alive. It does not identify the operation after a reload.",
+            "An extension can store one client operation key for one intended create, and send it on retries. The server's receipt is then tied to that key plus a fingerprint of the request. The same key with the same content returns the original result. The same key with different content is a conflict. Store the receipt with the created row, so a crash cannot split them. The current reference does not implement this extension.",
+            "Reproduce the uncertainty with a proxy or test adapter that lets the first server commit through, but drops only its response. Query the database separately. Implement receipt replay, then repeat the fault. There should be one session, and the same identity returned. Do not mark this done only because a mocked fetch was called once."
           ]
         },
         {
@@ -886,14 +886,14 @@
           "Retry must produce exactly one task without extra design."
         ],
         "correct": 0,
-        "explanation": "A timeout does not establish whether the server committed. Reconcile a durable operation identity; an idempotency key and matching payload can make a retry safe only when the server implements that contract."
+        "explanation": "A timeout does not show whether the server committed. Reconcile using a durable operation identity. An idempotency key with a matching payload can make a retry safe, but only when the server implements that contract."
       },
       "references": [
         {
           "title": "ASP.NET Core integration tests",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
           "section": "Test host and integration-test boundary",
-          "scope": "Reference acceptance.py uses real loopback HTTP; TestServer is an optional alternative.",
+          "scope": "The reference acceptance.py uses real HTTP over loopback. TestServer is an optional alternative.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -920,7 +920,7 @@
       "exercise": {
         "prompt": "Describe the negative test that a happy-path login demo misses.",
         "checks": [
-          "User B cannot update user A's task: the request is denied and A's row and version remain unchanged.",
+          "User B cannot update user A's task. The request is denied, and A's row and version stay unchanged.",
           "User B's list excludes A's task, and requests with missing or expired credentials are denied."
         ],
         "solution": "Create a task as user A. Authenticate as user B and request an update of A's ID. The request must be denied and A's row/version must remain unchanged. Repeat list checks and test missing/expired credentials. Do not use forged browser-supplied owner labels as test identity.",
@@ -929,19 +929,19 @@
       "quiz": {
         "question": "May the API trust OwnerId from the request body?",
         "options": [
-          "No; derive ownership from verified identity.",
-          "Yes; React hides that field.",
-          "Yes; GUIDs are hard to guess."
+          "No. Take ownership from verified identity.",
+          "Yes. React hides that field.",
+          "Yes. GUIDs are hard to guess."
         ],
         "correct": 0,
-        "explanation": "A caller can alter request fields. Derive the owner from verified identity and enforce that owner on reads and writes; a hidden field or hard-to-guess ID is not authorization."
+        "explanation": "A caller can change request fields. Take the owner from verified identity, and enforce that owner on reads and writes. A hidden field or an ID that is hard to guess is not authorization."
       },
       "references": [
         {
           "title": "ASP.NET Core: protect user data",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/security/authorization/secure-data?view=aspnetcore-10.0",
           "section": "Authorization based on ownership",
-          "scope": "Identity/ownership is an assessed extension; anonymous loopback baseline has no authentication.",
+          "scope": "Identity and ownership are an assessed extension. The anonymous loopback baseline has no authentication.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -969,7 +969,7 @@
         "prompt": "Explain why acceptance.py cannot prove the frontend CORS policy works.",
         "checks": [
           "The explanation states that Python requests do not enforce browser same-origin or CORS rules.",
-          "The proposed browser check uses the intended UI origin and observes the preflight/request result; a passing acceptance.py run is not treated as CORS evidence."
+          "The proposed browser check uses the intended UI origin, and watches the result of the preflight and the request. A passing acceptance.py run does not count as evidence about CORS."
         ],
         "solution": "Python is not constrained by browser same-origin enforcement. Use a real browser from the intended UI origin and inspect preflight/request outcomes. Passing the API contract tests says nothing about browser cookie or cross-origin policy.",
         "solutionFormat": "prose"
@@ -977,8 +977,8 @@
       "quiz": {
         "question": "Does an allowed CORS origin authenticate a caller?",
         "options": [
-          "No; origin access and caller identity are separate.",
-          "Yes; origins identify users.",
+          "No. Access by origin and the caller's identity are separate.",
+          "Yes. Origins identify users.",
           "Yes, when the request is JSON."
         ],
         "correct": 0,
@@ -989,7 +989,7 @@
           "title": "ASP.NET Core CORS",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/security/cors?view=aspnetcore-10.0",
           "section": "Same-origin policy and middleware",
-          "scope": "Vite proxy baseline is browser same-origin; allowed direct origins are narrow and do not authenticate callers.",
+          "scope": "The Vite proxy baseline is same-origin for the browser. The allowed direct origins are narrow, and do not authenticate callers.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1019,7 +1019,7 @@
           "The matrix maps malformed payloads to decoder tests, HTTP behavior to acceptance.py, SQL durability to a restart plus row query, and keyboard/status access to browser and screen-reader checks.",
           "Each result names the runtime and storage mode, and distinguishes executed checks from checks still unexecuted."
         ],
-        "solution": "Decoder: node tests with malformed fixtures. HTTP: acceptance.py against temporary loopback host. SQL: same acceptance plus observed restart and row query. Keyboard: Tab through controls, submit and hear status with a screen reader. Record runtime/mode and unexecuted checks separately.",
+        "solution": "Decoder: node tests with malformed fixtures. HTTP: acceptance.py against a temporary loopback host. SQL: the same acceptance test, plus an observed restart and a query of the rows. Keyboard: Tab through the controls, submit, and hear the status with a screen reader. Record the runtime and mode, and list the checks that did not run separately.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -1037,7 +1037,7 @@
           "title": "ASP.NET Core integration tests",
           "url": "https://learn.microsoft.com/en-us/aspnet/core/test/integration-tests?view=aspnetcore-10.0",
           "section": "Test host and integration-test boundary",
-          "scope": "Reference acceptance.py uses real loopback HTTP; TestServer is an optional alternative.",
+          "scope": "The reference acceptance.py uses real HTTP over loopback. TestServer is an optional alternative.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1051,7 +1051,7 @@
         {
           "title": "Bounded request logs",
           "paragraphs": [
-            "The API logs method, path, status, elapsed milliseconds and a request trace identifier. It deliberately avoids request bodies and connection strings. These local logs help identify an error boundary; they are not a distributed trace because browser/proxy/database spans are not yet correlated."
+            "The API logs the method, path, status, elapsed milliseconds and a request trace identifier. It leaves out request bodies and connection strings on purpose. These local logs help find where an error happened. They are not a distributed trace, because the browser, proxy and database spans are not yet linked."
           ]
         },
         {
@@ -1085,7 +1085,7 @@
           "title": "OpenTelemetry signals",
           "url": "https://opentelemetry.io/docs/concepts/signals/",
           "section": "Logs, metrics and traces",
-          "scope": "Baseline logs metadata; distributed tracing and exporters are assessed extensions.",
+          "scope": "The baseline logs metadata. Distributed tracing and exporters are assessed extensions.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1099,7 +1099,7 @@
         {
           "title": "Tested artifact promotion",
           "paragraphs": [
-            "Build the React assets and publish the .NET application once in CI. Record commit and artifact checksum, run tests against those outputs and promote the same bytes. Rebuilding separately for production breaks the connection between test evidence and deployed behavior. Supply server configuration and secrets at runtime. Vite normally replaces `import.meta.env` values during the frontend build; changing those values requires a rebuild unless you design a separate public runtime-configuration mechanism. Never expose secrets through frontend configuration."
+            "Build the React assets and publish the .NET application once, in CI. Record the commit and the artifact checksum, run tests against those outputs, and promote the same bytes. Rebuilding separately for production breaks the link between the test evidence and what is deployed. Supply server configuration and secrets at runtime. Vite normally replaces `import.meta.env` values during the frontend build. Changing those values needs a rebuild, unless you design a separate way to supply public configuration at runtime. Never expose secrets through frontend configuration."
           ]
         },
         {
@@ -1115,7 +1115,7 @@
           "The checklist identifies the tested artifact, configuration, migration order, health checks and rollback owner.",
           "It explicitly checks whether the previous API version can use the migrated schema before claiming rollback is available."
         ],
-        "solution": "Identify artifact hashes and test evidence, runtime configuration, SQL migration order, health checks and rollback owner. Ask whether the old API still understands the new schema; use additive expand/contract changes if rolling versions coexist. Never promise rollback solely because old binaries are retained.",
+        "solution": "Identify the artifact hashes and test evidence, the runtime configuration, the order of SQL migrations, the health checks and who owns the rollback. Ask whether the old API still understands the new schema. If versions overlap during a rollout, use additive expand-and-contract changes. Never promise a rollback only because the old binaries were kept.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -1126,14 +1126,14 @@
           "It makes database migrations reversible automatically."
         ],
         "correct": 0,
-        "explanation": "Promoting the same artifact preserves which bytes were tested. Rebuilding can produce different bytes; configuration, migration compatibility and rollback still require their own checks."
+        "explanation": "Promoting the same artifact keeps track of which bytes were tested. Rebuilding can produce different bytes. Configuration, migration compatibility and rollback still need their own checks."
       },
       "references": [
         {
           "title": "Google SRE: release engineering",
           "url": "https://sre.google/sre-book/release-engineering/",
           "section": "Reproducible builds and release process",
-          "scope": "Operational guidance; supplied local exercises do not prove a cloud release.",
+          "scope": "Operational guidance. The supplied local exercises do not prove a cloud release.",
           "reviewed": "2026-09-30"
         },
         {
@@ -1141,7 +1141,7 @@
           "url": "https://vite.dev/guide/env-and-mode",
           "section": "Build-time replacement of import.meta.env",
           "reviewed": "2026-10-02",
-          "scope": "Primary documentation checked for frontend build-time configuration; no deployment execution claim."
+          "scope": "Primary documentation was checked for frontend configuration at build time. No claim is made that anything was deployed."
         }
       ]
     },
@@ -1154,7 +1154,7 @@
         {
           "title": "Restart and isolated restore",
           "paragraphs": [
-            "In SQL mode, stop/restart persistence is the first durability demonstration. A recovery drill goes further: back up the dedicated database, restore into a new learning database and verify IDs, titles, counts and versions. Measure actual elapsed recovery time and compare with a stated recovery objective."
+            "In SQL mode, data surviving a stop and restart is the first demonstration of durability. A recovery drill goes further. Back up the database used for this work, restore it into a new learning database, and check the IDs, titles, counts and versions. Measure how long recovery really took, and compare it with a stated recovery objective."
           ]
         },
         {
@@ -1166,7 +1166,7 @@
         {
           "title": "Prove a restore has useful application state",
           "paragraphs": [
-            "A backup file exists and the restore command succeeds. That still does not prove the planner works. Before the backup, create two known sessions and record their IDs and versions. After backup, make a third change. Restore into a separate owned database and point a separate local app instance at it. The first two rows must match the backup; the later change should be absent under this scenario.",
+            "A backup file exists, and the restore command succeeds. That still does not prove the planner works. Before the backup, create two known sessions, and record their IDs and versions. After the backup, make a third change. Restore into a separate database you own, and point a separate local app instance at it. The first two rows must match the backup, and in this scenario the later change should be missing.",
             "Exercise a read and a versioned update through the restored API. A schema mismatch may leave rows inspectable in SQL while the application cannot use them. Keep the original database intact throughout the drill. Recovery evidence consists of observed rows and application behaviour, with the backup time explaining which changes were intentionally not recovered."
           ]
         }
@@ -1175,7 +1175,7 @@
         "prompt": "What evidence would support a ten-minute recovery objective?",
         "checks": [
           "A timed restore drill into an isolated database meets ten minutes under representative conditions and independently verifies the restored content.",
-          "The evidence records tolerated data loss and any untested infrastructure or identity dependencies; a scheduled backup alone is not counted as proof."
+          "The evidence records how much data loss is tolerated, and any infrastructure or identity dependencies that were not tested. A scheduled backup on its own does not count as proof."
         ],
         "solution": "An observed restore drill into an isolated database, with timing under representative conditions and independent content verification. A configured backup job alone is insufficient. Record tolerated data loss and which infrastructure or identity recovery dependencies remain untested.",
         "solutionFormat": "prose"
@@ -1195,7 +1195,7 @@
           "title": "SQL Server backup and restore",
           "url": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/back-up-and-restore-of-sql-server-databases?view=sql-server-ver17",
           "section": "Backup, restore and recovery",
-          "scope": "Owned dedicated learning database only; recovery must be demonstrated by a restore drill.",
+          "scope": "Only a learning database you own and keep for this work. Recovery must be shown by a restore drill.",
           "reviewed": "2026-09-30"
         }
       ]

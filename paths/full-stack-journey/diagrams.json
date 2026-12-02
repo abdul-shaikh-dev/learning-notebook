@@ -143,7 +143,7 @@
       {
         "id": "conflict",
         "label": "409: reload and compare",
-        "description": "Second write cannot match version 1; it does not overwrite version 2."
+        "description": "The second write cannot match version 1, so it does not overwrite version 2."
       }
     ],
     "edges": [
@@ -211,7 +211,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Second write cannot match version 1; it does not overwrite version 2."
+        "explanation": "The second write cannot match version 1, so it does not overwrite version 2."
       }
     ]
   },
@@ -333,7 +333,7 @@
   },
   "identity": {
     "title": "Identity and ownership checks",
-    "summary": "This is a later extension; the local reference has no login.",
+    "summary": "This is a later extension. The local reference has no login.",
     "nodes": [
       {
         "id": "identity",

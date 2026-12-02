@@ -134,13 +134,13 @@
         "Demonstrate a valid add and completion through React and .NET.",
         "Reject malformed data while preserving the draft.",
         "Explain refresh versus process restart.",
-        "Build the Open minutes extension from first-slice. Check 25 for two open sessions of 25 and 0 minutes, then 0 after successful completion; a rejected update must keep 25."
+        "Build the Open minutes extension from the first slice. Check for 25 with two open sessions of 25 and 0 minutes, then 0 after a successful completion. A rejected update must keep 25."
       ],
       "commands": [
         {
           "label": "Start owned API in terminal A",
           "command": "dotnet run --project Planner.csproj --urls http://127.0.0.1:5087",
-          "expected": "Kestrel listens on loopback; /health reports memory or configured sql-server."
+          "expected": "Kestrel listens on loopback. /health reports memory, or sql-server when configured."
         },
         {
           "label": "Install frontend dependencies",
@@ -150,12 +150,12 @@
         {
           "label": "Validate and build frontend",
           "command": "npm test && npm run build",
-          "expected": "Decoder checks pass and Vite creates dist; use separate commands if your shell does not support &&."
+          "expected": "The decoder checks pass, and Vite creates dist. Use separate commands if your shell does not support &&."
         },
         {
           "label": "Start UI in terminal B",
           "command": "npm run dev",
-          "expected": "Open http://127.0.0.1:5173; add and complete a study session."
+          "expected": "Open http://127.0.0.1:5173, then add and complete a study session."
         },
         {
           "label": "Run real HTTP checks in terminal C",
@@ -179,7 +179,7 @@
       ],
       "notes": [
         "Files are flat in the extracted folder. SQL setup and cleanup are explicit in README.md.",
-        "Reference code implements the local vertical slice; login, idempotent POST, public deployment and recovery are practice extensions."
+        "The reference code implements the local vertical slice. Login, idempotent POST, public deployment and recovery are practice extensions."
       ]
     },
     {
@@ -216,7 +216,7 @@
         {
           "label": "Start owned API in terminal A",
           "command": "dotnet run --project Planner.csproj --urls http://127.0.0.1:5087",
-          "expected": "Kestrel listens on loopback; /health reports memory or configured sql-server."
+          "expected": "Kestrel listens on loopback. /health reports memory, or sql-server when configured."
         },
         {
           "label": "Install frontend dependencies",
@@ -226,12 +226,12 @@
         {
           "label": "Validate and build frontend",
           "command": "npm test && npm run build",
-          "expected": "Decoder checks pass and Vite creates dist; use separate commands if your shell does not support &&."
+          "expected": "The decoder checks pass, and Vite creates dist. Use separate commands if your shell does not support &&."
         },
         {
           "label": "Start UI in terminal B",
           "command": "npm run dev",
-          "expected": "Open http://127.0.0.1:5173; add and complete a study session."
+          "expected": "Open http://127.0.0.1:5173, then add and complete a study session."
         },
         {
           "label": "Run real HTTP checks in terminal C",
@@ -255,7 +255,7 @@
       ],
       "notes": [
         "Files are flat in the extracted folder. SQL setup and cleanup are explicit in README.md.",
-        "Reference code implements the local vertical slice; login, idempotent POST, public deployment and recovery are practice extensions."
+        "The reference code implements the local vertical slice. Login, idempotent POST, public deployment and recovery are practice extensions."
       ]
     },
     {
@@ -292,7 +292,7 @@
         {
           "label": "Start owned API in terminal A",
           "command": "dotnet run --project Planner.csproj --urls http://127.0.0.1:5087",
-          "expected": "Kestrel listens on loopback; /health reports memory or configured sql-server."
+          "expected": "Kestrel listens on loopback. /health reports memory, or sql-server when configured."
         },
         {
           "label": "Install frontend dependencies",
@@ -302,12 +302,12 @@
         {
           "label": "Validate and build frontend",
           "command": "npm test && npm run build",
-          "expected": "Decoder checks pass and Vite creates dist; use separate commands if your shell does not support &&."
+          "expected": "The decoder checks pass, and Vite creates dist. Use separate commands if your shell does not support &&."
         },
         {
           "label": "Start UI in terminal B",
           "command": "npm run dev",
-          "expected": "Open http://127.0.0.1:5173; add and complete a study session."
+          "expected": "Open http://127.0.0.1:5173, then add and complete a study session."
         },
         {
           "label": "Run real HTTP checks in terminal C",
@@ -331,7 +331,7 @@
       ],
       "notes": [
         "Files are flat in the extracted folder. SQL setup and cleanup are explicit in README.md.",
-        "Reference code implements the local vertical slice; login, idempotent POST, public deployment and recovery are practice extensions."
+        "The reference code implements the local vertical slice. Login, idempotent POST, public deployment and recovery are practice extensions."
       ]
     }
   ],
