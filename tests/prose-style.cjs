@@ -20,6 +20,7 @@ const CLEAN = [
   'networking-web',
   'git-team-workflows',
   'weekly-planning-journey',
+  'delivery-operations',
 ];
 
 const FILES = [

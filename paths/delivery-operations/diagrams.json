@@ -20,7 +20,7 @@
       },
       {
         "id": "recover",
-        "label": "Gate removed; smoke succeeds",
+        "label": "Gate removed, and the smoke check succeeds",
         "description": "Eligibility returns after recovery and user checks."
       }
     ],
@@ -177,12 +177,12 @@
   },
   "web-topology": {
     "title": "Separate browser, API and database responsibilities",
-    "summary": "Integration runbook topology; the bundled Python runtime does not implement this complete stack.",
+    "summary": "The topology from the integration runbook. The bundled Python runtime does not implement this full stack.",
     "nodes": [
       {
         "id": "n0",
         "label": "Browser HTTPS",
-        "description": "Frontend configuration is public; database credentials stay server-side."
+        "description": "Frontend configuration is public. Database credentials stay on the server."
       },
       {
         "id": "n1",
@@ -282,7 +282,7 @@
   },
   "schema-evolution": {
     "title": "Keep old and new readers compatible",
-    "summary": "The stand-in schema never changes between v1 and v2; its rollback test covers that unchanged-schema case only.",
+    "summary": "The stand-in schema never changes between v1 and v2. Its rollback test covers only that case, where the schema stays the same.",
     "nodes": [
       {
         "id": "n0",
@@ -374,7 +374,7 @@
   },
   "artifact-promotion": {
     "title": "Promote the bytes tied to test evidence",
-    "summary": "Checksums detect byte changes; provenance/signing require their own verification policy.",
+    "summary": "Checksums detect changed bytes. Provenance and signing need their own verification policy.",
     "nodes": [
       {
         "id": "n0",
@@ -463,12 +463,12 @@
   },
   "restore-drill": {
     "title": "Restore known data before switching traffic",
-    "summary": "Synthetic SQLite snapshot A predates B; SQL Server recovery needs its own supported backup chain.",
+    "summary": "The made-up SQLite snapshot A comes before B. SQL Server recovery needs its own supported backup chain.",
     "nodes": [
       {
         "id": "n0",
         "label": "Snapshot contains note A",
-        "description": "Record snapshot identity and time; use supported database backup."
+        "description": "Record the snapshot's identity and time. Use the supported database backup."
       },
       {
         "id": "n1",
@@ -483,7 +483,7 @@
       {
         "id": "n3",
         "label": "Verify A and expected missing B",
-        "description": "Check integrity, schema, known record values and compatible app; measure recovery time and loss interval."
+        "description": "Check integrity, the schema, known record values and a compatible app. Measure the recovery time and the interval of lost data."
       },
       {
         "id": "n4",
@@ -516,7 +516,7 @@
     "steps": [
       {
         "title": "Establish the input",
-        "explanation": "Record snapshot identity and time; use supported database backup.",
+        "explanation": "Record the snapshot's identity and time. Use the supported database backup.",
         "activeNodes": [
           "n0"
         ],
@@ -524,7 +524,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Post-snapshot writes are not in the snapshot. Do not replace a live database under running writers. Check integrity, schema, known record values and compatible app; measure recovery time and loss interval.",
+        "explanation": "Writes after the snapshot are not in it. Do not replace a live database while writers are running. Check integrity, the schema, known record values and a compatible app. Measure the recovery time and the interval of lost data.",
         "activeNodes": [
           "n0",
           "n1",
@@ -580,7 +580,7 @@
       {
         "id": "n4",
         "label": "Privileged promotion job",
-        "description": "Only this reviewed job receives required least-privilege credentials; production action pins must be verified."
+        "description": "Only this reviewed job receives the credentials it needs, with the least privilege. Pinned actions for production must be checked."
       }
     ],
     "edges": [
@@ -631,7 +631,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "Only this reviewed job receives required least-privilege credentials; production action pins must be verified.",
+        "explanation": "Only this reviewed job receives the credentials it needs, with the least privilege. Pinned actions for production must be checked.",
         "activeNodes": [
           "n3",
           "n4"
@@ -667,7 +667,7 @@
       {
         "id": "n3",
         "label": "Read the original note again",
-        "description": "This verifies unchanged-schema retention; dropped columns or irreversible external effects need forward repair or separately tested recovery."
+        "description": "This checks that data is kept when the schema stays the same. Dropped columns or external effects that cannot be undone need a fix forward or a recovery that is tested separately."
       }
     ],
     "edges": [
@@ -711,7 +711,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "This verifies unchanged-schema retention; dropped columns or irreversible external effects need forward repair or separately tested recovery.",
+        "explanation": "This checks that data is kept when the schema stays the same. Dropped columns or external effects that cannot be undone need a fix forward or a recovery that is tested separately.",
         "activeNodes": [
           "n2",
           "n3"
@@ -741,7 +741,7 @@
       },
       {
         "id": "n2",
-        "label": "12:04 stop promotion; assign lead",
+        "label": "12:04 stop promotion and assign a lead",
         "description": "Bound changes and separate incident operations from diagnosis."
       },
       {

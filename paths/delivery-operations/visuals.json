@@ -2,14 +2,14 @@
  "schema-evolution": {
   "title": "Expand, backfill, then contract",
   "intro": "Rename notes.title to label while old and new releases run together. Contract after the old writers stop, or contract during the rollout.",
-  "scope": "The steps follow schema_coexistence.py against SQLite: add a nullable label, read COALESCE(label, title) in new code, backfill, let a late old write arrive, then drop title. The lab runs in one process; a deployment needs evidence that no old instance can still write before contracting.",
+  "scope": "The steps follow schema_coexistence.py against SQLite. Add a nullable label, read COALESCE(label, title) in the new code, backfill, let a late write from the old code arrive, then drop title. The lab runs in one process. A deployment needs evidence that no old instance can still write before the contract step.",
   "scenarios": [
    {
     "id": "evidence",
     "label": "Contract after the old writers stop",
     "steps": [
      {
-      "title": "Expand: add a nullable label",
+      "title": "Expand, adding a nullable label",
       "explanation": "ALTER TABLE adds label without touching title. The old reader still selects title and the new reader falls back to it, so both read first.",
       "nodes": [
        {
@@ -126,7 +126,7 @@
        {
         "id": "plan",
         "label": "Migration",
-        "detail": "No NULL labels; no old writers",
+        "detail": "No NULL labels and no old writers",
         "tone": "success",
         "x": 30,
         "y": 40
@@ -179,7 +179,7 @@
       ]
      },
      {
-      "title": "Contract: drop title",
+      "title": "Contract, dropping title",
       "focus": [
        "old-reader",
        "new-reader"
@@ -297,7 +297,7 @@
       "focus": [
        "row-2"
       ],
-      "explanation": "web-1 inserts a row with only title. Its label is NULL; the new reader still reads it through COALESCE.",
+      "explanation": "web-1 inserts a row with only a title. Its label is NULL, and the new reader still reads it through COALESCE.",
       "nodes": [
        {
         "id": "plan",

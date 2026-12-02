@@ -1,10 +1,10 @@
 # Delivery and operations lab
 
-Start with the existing JavaScript/TypeScript/React (`react`), C#/.NET (`dotnet`) and SQL Server (`sql-server`) paths as appropriate. This kit supplies an independent Python/SQLite stand-in plus a concrete integration runbook for those three technologies. It does not supply a completed persistent/authenticated .NET API or a production hosting system.
+Start with the existing JavaScript, TypeScript and React (`react`), C# and .NET (`dotnet`) and SQL Server (`sql-server`) paths, as they suit you. This kit supplies an independent Python and SQLite stand-in, plus a concrete integration runbook for those three technologies. It does not supply a finished .NET API with persistence and authentication, or a production hosting system.
 
-## Executed local boundary
+## What runs locally
 
-Python 3.14 or newer, standard library only. Extract all files together into a fresh practice folder:
+You need Python 3.14 or newer, and only the standard library. Extract all the files together into a new practice folder:
 
 ```powershell
 python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py
@@ -13,7 +13,7 @@ python release_tools.py digest release_app.py
 python release_app.py --port 8080 --db notes.db --version v1 --ready-file not-ready
 ```
 
-Tests create random loopback ports and temporary databases and remove them afterward. Manual server execution creates notes.db in this folder and preserves it. In a second terminal:
+The tests pick random loopback ports, create temporary databases and remove them afterward. Running the server by hand creates notes.db in this folder and keeps it. In a second terminal:
 
 ```powershell
 Invoke-RestMethod http://127.0.0.1:8080/version
@@ -24,13 +24,24 @@ python release_tools.py load http://127.0.0.1:8080/version --count 50
 python release_tools.py backup notes.db snapshot-1.db
 ```
 
-Create the file `not-ready` in this practice folder to make /ready return 503; /live continues returning 200. Remove that exact file to recover. Stop the server with Ctrl+C before replacing its database or release. Service tests cover health distinction, validation/parameterization, simulated release-label restart/rollback with unchanged code/schema, independent backup records, safe payload omission in logs/metrics and missing routes. Helper tests cover budget inputs/math, hashes, redirect refusal and nearest-rank sample percentile. The test suite does not build different binary versions.
+Create the file `not-ready` in this practice folder to make /ready return 503, while /live keeps returning 200. Remove that exact file to recover. Stop the server with Ctrl+C before you replace its database or release.
 
-Run `python distinct_artifact_drill.py` for a guided separate-source-artifact exercise without Docker. It makes a reviewed one-line v2 change in a temporary copy of `release_app.py`, records different SHA-256 hashes, runs v1/v2/v1 as separate processes against the same SQLite file, holds v2 at readiness 503 before admitting user traffic, and checks the retained note after rollback. The JSON reports a note-read SLI whose denominator includes only the three admitted `/notes` reads. Inspect the script and output before claiming completion; it does not measure production traffic or schema rollback.
+The service tests cover:
+
+- telling health states apart
+- validation and parameterised queries
+- a simulated restart and rollback of the release label, with the code and schema unchanged
+- independent backup records
+- keeping payloads out of logs and metrics
+- missing routes
+
+The helper tests cover the budget inputs and arithmetic, hashes, refusing redirects, and the nearest-rank sample percentile. The test suite does not build different binary versions.
+
+Run `python distinct_artifact_drill.py` for a guided exercise with separate source artifacts, without Docker. It makes a reviewed one-line v2 change in a temporary copy of `release_app.py` and records the two different SHA-256 hashes. It runs v1, then v2, then v1 as separate processes against the same SQLite file. It holds v2 at readiness 503 before letting user traffic in, and it checks the note that was kept after the rollback. The JSON reports an SLI for note reads, whose denominator counts only the three `/notes` reads let in. Inspect the script and the output before you claim it is done. It does not measure production traffic or a schema rollback.
 
 ## Optional Docker exercise
 
-Docker Engine with Linux containers and image download access is required. No daemon was started by this path's verification. From this extracted folder:
+You need Docker Engine with Linux containers and access to download images. This path's checks did not start a daemon. From this extracted folder:
 
 ```powershell
 docker build -t notebook-release:v1 .
@@ -42,18 +53,18 @@ Invoke-RestMethod http://127.0.0.1:8080/version
 docker stop notebook-release-lab
 ```
 
-Expect user 10001:10001; readiness must become healthy after startup. Docker tests execute in a build stage; the runtime copies only the app. The /tmp database is disposable with this run command. Add a separately reviewed writable volume and prove its permissions/replacement behavior before claiming persistence. Resolve/pin a verified base-image digest as an assessment extension; the readable python:3.14-slim tag is mutable.
+Expect user 10001:10001. The health status must become healthy after startup. The Docker tests run in a build stage, and the runtime copies only the app. With this run command, the /tmp database is thrown away. Add a writable volume, reviewed separately, and prove its permissions and how it behaves on replacement before you claim persistence. As an assessed extension, look up and pin a checked digest for the base image, because the readable python:3.14-slim tag can change.
 
-For a container rollout, build each reviewed source tree into its own image, record immutable image IDs/digests, run health and user smoke gates, then roll back to the retained v1 image against compatible data. Keep container evidence distinct from the Python process drill.
+For a container rollout, build each reviewed source tree into its own image and record the fixed image IDs or digests. Run the health and user smoke gates, then roll back to the v1 image you kept, against compatible data. Keep the container evidence apart from the Python process drill.
 
-## Evidence and limitations
+## Evidence and limits
 
-The Python server is unauthenticated and uses http.server, which is not a production web server. Keep it on loopback or the dedicated local cluster. /metrics is JSON counters including health/metrics traffic, not a production exporter or eligible-user SLI. The load helper disables proxies/redirects, rejects credentials/fragments and limits each response read to 64 KiB; its focused test proves a redirect target is not visited. It is bounded sequential closed-loop timing, not a capacity benchmark. Backup restores are synthetic SQLite checks, not SQL Server recovery or off-host disaster recovery. Real TLS, secrets, identity, collectors, proxies and deploy/rollback tooling remain integration work.
+The Python server has no authentication, and it uses http.server, which is not a production web server. Keep it on loopback or the local cluster kept for it. /metrics is JSON counters that include health and metrics traffic. It is not a production exporter or an SLI of eligible users. The load helper turns off proxies and redirects, rejects credentials and fragments, and reads at most 64 KiB of each response. Its focused test proves that a redirect target is not visited. It times requests one after another, within a limit, so it is not a capacity benchmark. The backup restores are SQLite checks with made-up data. They are not SQL Server recovery or disaster recovery on another host. Real TLS, secrets, identity, collectors, proxies, and tooling for deploying and rolling back are still integration work.
 
-ci-example.yaml is an opt-in learning workflow template for a new repository with these files at root. It checks and uploads source files only, has no deployment credentials and was not installed or run by opening this kit. Its current official action tags are readable; production use pins independently verified commit SHAs, applies upgrades and checks runner compatibility. Consult the linked official action repositories when enabling it.
+ci-example.yaml is an opt-in workflow template for learning, for a new repository with these files at its root. It checks and uploads source files only, and it has no deployment credentials. Opening this kit neither installs it nor runs it. Its current official action tags are readable. For production, pin commit SHAs you have checked yourself, apply upgrades and check runner compatibility. Consult the linked official action repositories when you turn it on.
 
 ## Optional mechanism extension
 
-See [mechanism-lab.md](mechanism-lab.md) for `schema_coexistence.py`: PASS confirms coexistence, late old write, dual-write/backfill and expected old-reader failure after DROP.
+See [mechanism-lab.md](mechanism-lab.md) for `schema_coexistence.py`. Its PASS confirms that the old and new code coexist, that a late write from the old code arrives, that dual writes and the backfill work, and that the old reader fails as expected after DROP.
 
-Requirements: Python 3.14+ with SQLite 3.35+; standard library only.
+You need Python 3.14 or later with SQLite 3.35 or later, and only the standard library.
