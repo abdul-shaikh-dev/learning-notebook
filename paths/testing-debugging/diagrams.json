@@ -1,7 +1,7 @@
 {
   "concurrency": {
     "title": "One stale writer commits, the other conflicts",
-    "summary": "Both local threads read version zero; a barrier ensures the race precondition. The winning thread is unspecified.",
+    "summary": "Both local threads read version zero, and a barrier ensures the condition for the race. Which thread wins is unspecified.",
     "nodes": [
       {
         "id": "read",
@@ -84,7 +84,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Assert one success, one conflict and version one; do not require a particular thread to win."
+        "explanation": "Assert one success, one conflict and version one. Do not require a particular thread to win."
       }
     ],
     "textExampleSections": [
@@ -93,7 +93,7 @@
   },
   "integration-files": {
     "title": "Validate before replacing the report",
-    "summary": "A complete batch is checked before any replacement; a failure must preserve old output.",
+    "summary": "A complete batch is checked before any replacement. A failure must keep the old output.",
     "nodes": [
       {
         "id": "input",
@@ -184,7 +184,7 @@
           2,
           4
         ],
-        "explanation": "Real replacement is tested separately from an injected failure; this is not multi-writer coordination."
+        "explanation": "Real replacement is tested separately from an injected failure. This is not coordination between several writers."
       }
     ]
   },
@@ -286,7 +286,7 @@
         "activeEdges": [
           4
         ],
-        "explanation": "The final note preserves the two-row failure, command and runtime; it does not keep the nonfailing reduction as the reproducer."
+        "explanation": "The final note keeps the two-row failure, the command and the runtime. It does not keep the reduction that stopped failing as the reproducer."
       }
     ],
     "textExampleSections": [
@@ -300,7 +300,7 @@
       {
         "id": "n0",
         "label": "Contract and input",
-        "description": "Sum indexes zero through stop; expected 12."
+        "description": "Sum the indexes from zero through stop. The expected value is 12."
       },
       {
         "id": "n1",
@@ -379,13 +379,13 @@
         "activeEdges": [
           3
         ],
-        "explanation": "The regression distinguishes the mutant from the fix; changing only the printed message does not repair the function."
+        "explanation": "The regression test tells the mutant apart from the fix. Changing only the printed message does not repair the function."
       }
     ]
   },
   "async-debugging": {
     "title": "Cancel after acquisition and observe cleanup",
-    "summary": "The guided kit uses an event to establish readiness. The timeout is a hang guard; it does not order the tasks.",
+    "summary": "The guided kit uses an event to establish readiness. The timeout guards against hangs. It does not order the tasks.",
     "nodes": [
       {
         "id": "n0",
@@ -425,7 +425,7 @@
       {
         "id": "n7",
         "label": "Caller observes success",
-        "description": "Await finishes normally; assert both committed and released markers."
+        "description": "Await finishes normally. Assert both the committed and released markers."
       }
     ],
     "edges": [
@@ -519,7 +519,7 @@
       {
         "id": "n0",
         "label": "Duration contract",
-        "description": "1440 is valid; 1441 is invalid."
+        "description": "1440 is valid, and 1441 is invalid."
       },
       {
         "id": "n1",
@@ -539,7 +539,7 @@
       {
         "id": "n4",
         "label": "Observed evidence",
-        "description": "Record which assertion fails; coverage alone reports execution."
+        "description": "Record which assertion fails. Coverage alone reports what ran."
       }
     ],
     "edges": [
@@ -592,7 +592,7 @@
           1,
           2
         ],
-        "explanation": "30 reaches the comparison but misses the changed endpoint; 1440 exposes it."
+        "explanation": "30 reaches the comparison but misses the changed endpoint. 1440 exposes it."
       },
       {
         "title": "Interpret evidence narrowly",
@@ -615,7 +615,7 @@
     "nodes": [
       {
         "id": "n0",
-        "label": "Risk: corrupt report",
+        "label": "The risk is a corrupt report",
         "description": "Invalid rows must not replace the saved report."
       },
       {
@@ -706,7 +706,7 @@
           1,
           5
         ],
-        "explanation": "File readback checks storage effects; mocks need separate real-boundary checks."
+        "explanation": "Reading the file back checks storage effects. Mocks need separate checks at the real boundary."
       },
       {
         "title": "Exercise the actual route",

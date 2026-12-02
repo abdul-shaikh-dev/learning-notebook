@@ -10,31 +10,31 @@
       {"question": "Which of the minutes values -1, 0, 1440 and 1441 does parse_record accept?", "options": ["0 and 1440", "0 only", "-1, 0 and 1440"], "correct": 0, "explanation": "Both ends of 0..1440 are inclusive. The values just outside each edge are the ones that catch an off-by-one."}
     ],
     "failures": [
-      {"question": "import_batch receives one valid line and one invalid line, with a fresh destination path. What happens to the destination?", "options": ["Nothing: it is never created", "It holds the valid record", "It is created empty"], "correct": 0, "explanation": "Every line is parsed before any file work starts, so a rejected batch leaves no partial output. The test should assert the absent effect as well as the error."}
+      {"question": "import_batch receives one valid line and one invalid line, with a fresh destination path. What happens to the destination?", "options": ["Nothing, because it is never created", "It holds the valid record", "It is created empty"], "correct": 0, "explanation": "Every line is parsed before any file work starts, so a rejected batch leaves no partial output. The test should assert the absent effect as well as the error."}
     ],
     "fixtures": [
       {"question": "Setup creates a temporary directory, then a later setup step fails. When should cleanup for the directory be registered?", "options": ["Immediately after the directory is created", "At the end of setup, once everything succeeded", "In the next test's setup"], "correct": 0, "explanation": "Registering cleanup as soon as a resource exists means a later setup failure cannot leak it into other tests."}
     ],
     "test-driven-development": [
-      {"question": "A first test calls a function that only raises NotImplementedError. How does unittest report it?", "options": ["As an error (E), because an exception other than an assertion failure was raised", "As a failure (F)", "As a skipped test"], "correct": 0, "explanation": "unittest counts AssertionError as a failure and any other exception as an error; both make the run fail."}
+      {"question": "A first test calls a function that only raises NotImplementedError. How does unittest report it?", "options": ["As an error (E), because an exception other than an assertion failure was raised", "As a failure (F)", "As a skipped test"], "correct": 0, "explanation": "unittest counts AssertionError as a failure and any other exception as an error. Both make the run fail."}
     ],
     "tracebacks": [
-      {"question": "parse_record('{bad') raises ValueError: invalid JSON. What is its __cause__?", "options": ["A json.JSONDecodeError", "None", "A TypeError"], "correct": 0, "explanation": "raise ... from error keeps the original decoder exception, so the traceback shows both the contract error and where parsing failed."}
+      {"question": "parse_record('{bad') raises `ValueError: invalid JSON`. What is its __cause__?", "options": ["A json.JSONDecodeError", "None", "A TypeError"], "correct": 0, "explanation": "raise ... from error keeps the original decoder exception, so the traceback shows both the contract error and where parsing failed."}
     ],
     "reproduce": [
       {"question": "The minimal case is values [4, 8, 16] with stop 1, and the contract includes index stop. What does inclusive_total_mutant return?", "options": ["4", "12", "28"], "correct": 0, "explanation": "The slice values[:stop] excludes index 1, so only 4 is summed. The expected inclusive total is 12."}
     ],
     "hypotheses": [
-      {"question": "Hypothesis: buggy_minutes admits booleans. What does buggy_minutes(True) return?", "options": ["True, without raising", "ValueError: minutes required", "1"], "correct": 0, "explanation": "bool is a subclass of int, so isinstance accepts True. One call falsifies or confirms the hypothesis before any code changes."}
+      {"question": "The hypothesis is that buggy_minutes accepts booleans. What does buggy_minutes(True) return?", "options": ["True, without raising", "ValueError: minutes required", "1"], "correct": 0, "explanation": "bool is a subclass of int, so isinstance accepts True. One call falsifies or confirms the hypothesis before any code changes."}
     ],
     "debugger": [
-      {"question": "In pdb, what is the difference between next and step on a line that calls a function?", "options": ["They are identical", "next runs the call and stops at the following line; step stops at the first line inside the called function", "step skips the call entirely"], "correct": 1, "explanation": "Use step to enter a call you suspect, and next to stay at the current level."}
+      {"question": "In pdb, what is the difference between next and step on a line that calls a function?", "options": ["They are identical", "next runs the call and stops at the following line. step stops at the first line inside the called function", "step skips the call entirely"], "correct": 1, "explanation": "Use step to enter a call you suspect, and next to stay at the current level."}
     ],
     "strategy": [
       {"question": "Which test would catch the importer's command returning the wrong exit status?", "options": ["A test that runs the command as a real subprocess", "Parser unit tests", "A filesystem integration test"], "correct": 0, "explanation": "Exit status and argument parsing live at the command boundary. Parser and file tests never cross it."}
     ],
     "mocks": [
-      {"question": "import_batch is given a replace double that raises OSError. What is left in the destination folder?", "options": ["Nothing: the temporary file is removed", "A study-*.tmp file", "The destination file"], "correct": 0, "explanation": "The double forces the failure path, and the finally block deletes the temporary file. The test can check that absent effect without breaking a real filesystem."}
+      {"question": "import_batch is given a replace double that raises OSError. What is left in the destination folder?", "options": ["Nothing, because the temporary file is removed", "A study-*.tmp file", "The destination file"], "correct": 0, "explanation": "The double forces the failure path, and the finally block deletes the temporary file. The test can check that absent effect without breaking a real filesystem."}
     ],
     "contracts-adapters": [
       {"question": "What does parse_record('{\"id\":\"a\",\"minutes\":5.0}') do?", "options": ["Raises ValueError: minutes must be an integer from 0 to 1440", "Returns minutes 5", "Returns minutes 5.0"], "correct": 0, "explanation": "5.0 is valid JSON and numerically equal to 5, but the contract requires an integer type."}
@@ -43,7 +43,7 @@
       {"question": "import_batch writes records with 7 and 5 minutes to a real temporary file. What does the file's JSON hold?", "options": ["total 12, with schema_version 1", "total 12, with no schema_version", "Only the records"], "correct": 0, "explanation": "Reading the file back checks serialization and replacement together, which an in-memory result cannot show."}
     ],
     "properties": [
-      {"question": "The reference page() walks 17 rows in reverse order with page sizes 1, 2, 3, 5 and 100. Does every walk match the sorted oracle?", "options": ["Yes, for every size", "Only for size 100", "No: ties are skipped"], "correct": 0, "explanation": "The invariant is that batch size never changes the reconstructed sequence. One property covers many concrete cases."}
+      {"question": "The reference page() walks 17 rows in reverse order with page sizes 1, 2, 3, 5 and 100. Does every walk match the sorted oracle?", "options": ["Yes, for every size", "Only for size 100", "No, because ties are skipped"], "correct": 0, "explanation": "The invariant is that batch size never changes the reconstructed sequence. One property covers many concrete cases."}
     ],
     "regressions": [
       {"question": "test_no_skipped_ties_across_pages is run against cursor_candidate and against cursor_reference. What happens?", "options": ["It fails on the candidate and passes on the reference", "It passes on both", "It fails on both"], "correct": 0, "explanation": "A regression test earns its place by failing on the broken code and passing on the fix."}
@@ -58,7 +58,7 @@
       {"question": "Two threads pass a Barrier, then both call VersionStore.update(0, ...). What happens?", "options": ["One gets version 1, the other gets Conflict: stale version", "Both get version 1", "Both get Conflict"], "correct": 0, "explanation": "The lock makes the version check and update one step. The barrier makes the race happen every run, without sleep."}
     ],
     "flaky-tests": [
-      {"question": "In the concurrency test, what does the join timeout do?", "options": ["Lets the test detect an unfinished worker; it does not stop the thread", "Terminates a thread that runs too long", "Orders the workers"], "correct": 0, "explanation": "The barrier orders the workers. A join timeout only bounds the wait, after which is_alive() reports a stuck worker."}
+      {"question": "In the concurrency test, what does the join timeout do?", "options": ["Lets the test detect an unfinished worker, but does not stop the thread", "Terminates a thread that runs too long", "Orders the workers"], "correct": 0, "explanation": "The barrier orders the workers. A join timeout only bounds the wait, after which is_alive() reports a stuck worker."}
     ],
     "end-to-end-tests": [
       {"question": "An end-to-end test passes on retry after failing. What should the team do with that result?", "options": ["Count it as a pass and move on", "Report the retried pass as flaky, investigate with the failure trace and fix or quarantine with an owner", "Delete the test"], "correct": 1, "explanation": "A retried pass hides a real timing or isolation problem. Visible flake tracking keeps the suite trustworthy."}
@@ -67,7 +67,7 @@
       {"question": "collect_once is cancelled after it signals started. What does events hold?", "options": ["['acquired', 'released']", "['acquired']", "['acquired', 'committed', 'released']"], "correct": 0, "explanation": "The finally block runs on cancellation, so the resource is released. Nothing was committed."}
     ],
     "observability": [
-      {"question": "What does diagnostic_event('case-3', 'timeout', 5) do?", "options": ["Raises ValueError: invalid diagnostic event", "Returns the event", "Returns the event with outcome rejected"], "correct": 0, "explanation": "Outcomes are a bounded set: ok, rejected and conflict. An unexpected label is refused rather than logged."}
+      {"question": "What does diagnostic_event('case-3', 'timeout', 5) do?", "options": ["Raises ValueError: invalid diagnostic event", "Returns the event", "Returns the event with outcome rejected"], "correct": 0, "explanation": "Outcomes come from a fixed set, ok, rejected and conflict. An unexpected label is refused rather than logged."}
     ],
     "performance": [
       {"question": "indexed_lookup is replaced with a version that returns wrong results. What does benchmark() do?", "options": ["Raises AssertionError before timing it", "Times it and reports a faster median", "Skips it"], "correct": 0, "explanation": "Both implementations must match the expected results before any sample is recorded. A fast wrong answer is not a measurement."}
@@ -90,13 +90,13 @@
     ],
     "intermediate": [
       {"question": "import_batch receives two valid lines with the same id. What happens?", "options": ["ValueError: duplicate record id, and no file is written", "The second record replaces the first", "Both records are written"], "correct": 0, "explanation": "Batch-level rules run after every line parses and before file work, so the batch is rejected whole."},
-      {"question": "Rows a, b and c share time 5, and d has time 6. Using cursor_candidate, which IDs do the first two pages of size 2 return?", "options": ["a, b, d: c is skipped", "a, b, c, d", "a, b, b, c"], "correct": 0, "explanation": "The candidate filters on time alone, so rows that tie with the cursor's time are dropped from the next page."},
+      {"question": "Rows a, b and c share time 5, and d has time 6. Using cursor_candidate, which IDs do the first two pages of size 2 return?", "options": ["a, b, d, with c skipped", "a, b, c, d", "a, b, b, c"], "correct": 0, "explanation": "The candidate filters on time alone, so rows that tie with the cursor's time are dropped from the next page."},
       {"question": "import_batch receives 1,001 valid lines. What happens?", "options": ["ValueError: batch exceeds 1000 rows", "The first 1,000 are written", "All 1,001 are written"], "correct": 0, "explanation": "The batch is bounded, and an oversized one is rejected rather than truncated."}
     ],
     "advanced": [
       {"question": "A fresh VersionStore runs update(0, 8), then update(1, 9). What does read() return?", "options": ["(2, 9)", "(1, 9)", "Conflict: stale version"], "correct": 0, "explanation": "Each update names the version it read, so sequential updates succeed and the version advances to 2."},
       {"question": "collect_once is released normally. What does it return, and what does events hold?", "options": ["7, with ['acquired', 'committed', 'released']", "7, with ['acquired', 'released']", "None, with ['acquired', 'committed']"], "correct": 0, "explanation": "On the success path the work commits and the finally block still releases the resource."},
-      {"question": "A caller edits a row returned by page(). Does the source row change, for the reference and for the candidate?", "options": ["Not for the reference; yes for the candidate", "No for both", "Yes for both"], "correct": 0, "explanation": "The reference returns copies. The candidate returns the original dictionaries, so a caller's edit leaks into the source."}
+      {"question": "A caller edits a row returned by page(). Does the source row change, for the reference and for the candidate?", "options": ["Not for the reference, but yes for the candidate", "No for both", "Yes for both"], "correct": 0, "explanation": "The reference returns copies. The candidate returns the original dictionaries, so a caller's edit leaks into the source."}
     ]
   }
 }

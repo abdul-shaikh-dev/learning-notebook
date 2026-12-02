@@ -2,11 +2,11 @@
  "flaky-tests": {
   "title": "Inject the clock a test depends on",
   "intro": "A test issues a 30-second token, does some work and asserts the token is still valid. Run it against the wall clock, then against a clock the test controls.",
-  "scope": "A teaching token that is valid while now < issued + ttl, with times in seconds on a monotonic clock. The course kit has no clock code of its own; the rule is the same strict comparison as Networking's DNS cache lab. A rerun is diagnostic evidence, not a repair (this lesson).",
+  "scope": "A teaching token that is valid while now < issued + ttl, with times in seconds on a monotonic clock. The course kit has no clock code of its own. The rule is the same strict comparison as in the DNS cache lab from Networking. A rerun is evidence for diagnosis, not a repair (this lesson).",
   "scenarios": [
    {
     "id": "wall",
-    "label": "Wall clock: passes, then fails",
+    "label": "Wall clock passes, then fails",
     "steps": [
      {
       "title": "Run on a laptop",
@@ -109,7 +109,7 @@
       ]
      },
      {
-      "title": "Rerun: green again",
+      "title": "Rerun is green again",
       "focus": [
        "checked",
        "test"
@@ -164,7 +164,7 @@
    },
    {
     "id": "injected",
-    "label": "Injected clock: same result every run",
+    "label": "Injected clock gives the same result every run",
     "steps": [
      {
       "title": "Advance a FakeClock by 29 seconds",

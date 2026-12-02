@@ -106,7 +106,7 @@
         "project-workbook-md"
       ],
       "steps": [
-        "Read README.md, then run the foundation tests below. The other modules are included because the shared test file imports them; later stages use them.",
+        "Read README.md, then run the foundation tests below. The other modules are included because the shared test file imports them. Later stages use them.",
         "Attempt the stage brief before inspecting its reference solution.",
         "Require exact id/minutes fields, nonblank bounded IDs and integer duration 0 through 1440.",
         "Reject duplicate JSON keys, booleans, invalid JSON and oversized text.",
@@ -135,7 +135,7 @@
     {
       "id": "intermediate",
       "title": "Failure-safe report importer",
-      "goal": "Combine the parser with real temporary files and one deliberate replacement; preserve the old report on any rejected batch.",
+      "goal": "Combine the parser with real temporary files and one deliberate replacement. Keep the old report whenever a batch is rejected.",
       "fileIds": [
         "testing_foundation-py",
         "testing_integration-py",
@@ -152,7 +152,7 @@
         "Read README.md and run the supplied references.",
         "Attempt the stage brief before inspecting its reference solution.",
         "Validate at most 1000 rows and unique IDs before writing.",
-        "Serialize schema_version, records and total; read stored JSON back.",
+        "Serialize schema_version, records and total, then read the stored JSON back.",
         "Use an injected replacement failure and assert old bytes remain.",
         "Assert rejected input does not invoke replacement and temporary files are removed.",
         "Compare your evidence with the stage rubric and document extensions separately.",
@@ -167,7 +167,7 @@
         {
           "label": "Run testing_integration.py",
           "command": "python testing_integration.py",
-          "expected": "Prints 7; creates and cleans a temporary report directory."
+          "expected": "Prints 7, and creates and cleans up a temporary report directory."
         },
         {
           "label": "Run testing_concurrency.py",
@@ -177,7 +177,7 @@
         {
           "label": "Run meaningful regression suite",
           "command": "python -m unittest -v test_testing_labs.py",
-          "expected": "All 10 local regression tests pass; this is not a production or external-service certification."
+          "expected": "All 10 local regression tests pass. This is not a certification for production or external services."
         },
         {
           "label": "Run the focused depth lab from the extracted bundle root",
@@ -212,7 +212,7 @@
         "Read README.md and run the supplied references.",
         "Attempt the stage brief before inspecting its reference solution.",
         "Use a Barrier so both threads read the same version before updating.",
-        "Allow exactly one compare-and-update commit; reject the stale proposal.",
+        "Allow exactly one compare-and-update commit, and reject the stale proposal.",
         "Join workers with bounds and assert final version and allowed winner.",
         "Add seeded metamorphic totals and an allowlisted diagnostic event.",
         "Write a release evidence table that separates thread/file tests from separately tested async cleanup and untested browser/distributed scopes.",
@@ -227,7 +227,7 @@
         {
           "label": "Run testing_integration.py",
           "command": "python testing_integration.py",
-          "expected": "Prints 7; creates and cleans a temporary report directory."
+          "expected": "Prints 7, and creates and cleans up a temporary report directory."
         },
         {
           "label": "Run testing_concurrency.py",
@@ -237,7 +237,7 @@
         {
           "label": "Run meaningful regression suite",
           "command": "python -m unittest -v test_testing_labs.py",
-          "expected": "All 10 local regression tests pass; this is not a production or external-service certification."
+          "expected": "All 10 local regression tests pass. This is not a certification for production or external services."
         }
       ],
       "prerequisites": [
@@ -254,7 +254,7 @@
     {
       "id": "guided-diagnosis",
       "title": "See a bug, cancellation and a missing branch",
-      "goal": "Use debugger observations and runnable failure tests; measure a bounded optimization without confusing speed with correctness.",
+      "goal": "Use debugger observations and runnable failure tests. Measure a bounded optimization without confusing speed with correctness.",
       "fileIds": [
         "diagnosis_lab-py",
         "test_diagnosis_lab-py",
@@ -268,27 +268,27 @@
       ],
       "steps": [
         "Read diagnosis-workbook.md and predict each result before inspecting its solution.",
-        "Step through the deliberately wrong slice in pdb; record the missing element and caller.",
-        "Run successful and cancelled cleanup cases; explain the readiness event and absence of a commit.",
+        "Step through the deliberately wrong slice in pdb. Record the missing element and the caller.",
+        "Run the successful and cancelled cleanup cases. Explain the readiness event and why there is no commit.",
         "Optionally measure the untested branch using coverage in a disposable environment.",
-        "Compare scan and index timing with setup included; record inputs, runtime and sample distributions.",
+        "Compare scan and index timing with setup included. Record the inputs, runtime and sample distributions.",
         "Debug the unfamiliar pagination report using cursor-investigation.md and run the same checks against your repaired module."
       ],
       "commands": [
         {
           "label": "Local diagnosis and cancellation tests",
           "command": "python -m unittest -v test_diagnosis_lab.py test_branch_lab.py",
-          "expected": "Eight tests pass; readiness orders cancellation without a sleep race."
+          "expected": "Eight tests pass. Readiness orders the cancellation without a sleep race."
         },
         {
           "label": "Observe deliberate defect",
           "command": "python diagnosis_lab.py",
-          "expected": "Expected inclusive total 12; observed 4. This is the intentional debugger example."
+          "expected": "The expected inclusive total is 12, and 4 was observed. This is the deliberate debugger example."
         },
         {
           "label": "Bounded benchmark",
           "command": "python diagnosis_lab.py --benchmark",
-          "expected": "Two sample distributions and medians; no fixed performance threshold."
+          "expected": "Two sample distributions and medians, with no fixed performance threshold."
         },
         {
           "label": "Run the focused depth lab from the extracted bundle root",
@@ -303,7 +303,7 @@
         }
       ],
       "notes": [
-        "Python 3.14+ for the required local exercises. Coverage installation is optional; see the workbook.",
+        "Python 3.14+ for the required local exercises. Installing coverage is optional, and the workbook explains it.",
         "A synthetic cleanup test does not demonstrate recovery after process termination."
       ]
     }

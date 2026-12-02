@@ -42,6 +42,7 @@ const CLEAN = [
   'self-awareness-communication',
   'system-design',
   'task-project-management',
+  'testing-debugging',
 ];
 
 const FILES = [

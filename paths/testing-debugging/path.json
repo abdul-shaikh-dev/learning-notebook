@@ -4,14 +4,14 @@
   "category": "Software engineering",
   "status": "ready",
   "description": "Write tests and diagnose failures in 27 lessons and three runnable projects. Test strict parsing, file replacement and competing stale writes.",
-  "level": "Foundations → intermediate → selected advanced topics",
+  "level": "Foundations, then intermediate, then selected advanced topics",
   "prerequisites": [
-    "Basic Python functions, lists and exceptions; vocabulary is introduced before deeper diagnosis.",
-    "Python 3.14+ and a terminal for runnable labs; no third-party package, account or external service required."
+    "Basic Python functions, lists and exceptions. The vocabulary is introduced before deeper diagnosis.",
+    "Python 3.14+ and a terminal for the runnable labs. No third-party package, account or external service is needed."
   ],
   "outcomes": [
     "Build a pure parser and independently demonstrate allowed values, type boundaries and malformed records.",
-    "Combine the parser with real temporary files and one deliberate replacement; preserve the old report on any rejected batch.",
+    "Combine the parser with real temporary files and one deliberate replacement. Keep the old report whenever a batch is rejected.",
     "Prove the local version invariant under two competing stale edits and produce a bounded diagnostic report.",
     "Explain the difference between supplied test evidence and unexecuted deployment extensions."
   ],
@@ -102,10 +102,10 @@
       ],
       "project": {
         "title": "Failure-safe report importer",
-        "brief": "Combine the parser with real temporary files and one deliberate replacement; preserve the old report on any rejected batch.",
+        "brief": "Combine the parser with real temporary files and one deliberate replacement. Keep the old report whenever a batch is rejected.",
         "requirements": [
           "Validate at most 1000 rows and unique IDs before writing.",
-          "Serialize schema_version, records and total; read stored JSON back.",
+          "Serialize schema_version, records and total, then read the stored JSON back.",
           "Use an injected replacement failure and assert old bytes remain.",
           "Assert rejected input does not invoke replacement and temporary files are removed."
         ],
@@ -132,7 +132,7 @@
         "brief": "Prove the local version invariant under two competing stale edits and produce a bounded diagnostic report.",
         "requirements": [
           "Use a Barrier so both threads read the same version before updating.",
-          "Allow exactly one compare-and-update commit; reject the stale proposal.",
+          "Allow exactly one compare-and-update commit, and reject the stale proposal.",
           "Join workers with bounds and assert final version and allowed winner.",
           "Add seeded metamorphic totals and an allowlisted diagnostic event.",
           "Write a release evidence table that separates thread/file tests from separately tested async cleanup and untested browser/distributed scopes."
@@ -143,7 +143,7 @@
           "Invalid input causes no update and traces exclude payloads/secrets.",
           "A diagnosis links reproduction, cause, fix, evidence and limits."
         ],
-        "solution": "testing_concurrency.py locks comparison and write together. ConcurrencyTests proves one success plus one conflict after a shared barrier and checks no effect on invalid update. FoundationTests adds seeded finite metamorphic checks. State is volatile and limited to threads in one process; no distributed claim follows."
+        "solution": "testing_concurrency.py locks the comparison and the write together. ConcurrencyTests proves one success plus one conflict after a shared barrier, and checks that an invalid update has no effect. FoundationTests adds seeded, finite metamorphic checks. The state is volatile and limited to threads in one process, so it supports no claim about distributed systems."
       }
     }
   ],
@@ -157,7 +157,7 @@
         {
           "title": "Expectations and defects",
           "paragraphs": [
-            "A test compares an observation with a stated expectation. A defect is a mismatch with an agreed behavior, while a failure is an observed event. Start with a small study-log importer: an integer duration from 0 to 1440 is valid, an invalid row must not replace the saved report. This gives tests a reason beyond making lines run."
+            "A test compares an observation with a stated expectation. A defect is a mismatch with an agreed behaviour, while a failure is an event you observe. Start with a small study-log importer. An integer duration from 0 to 1440 is valid, and an invalid row must not replace the saved report. This gives tests a reason beyond making lines run."
           ]
         },
         {
@@ -191,9 +191,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods",
+          "section": "Basic example, and assert methods",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -206,7 +206,7 @@
         {
           "title": "Arrange, act and assert",
           "paragraphs": [
-            "A fixture prepares the situation, the action invokes the subject, and assertions compare results with the contract. `unittest` collects independent methods on `TestCase`; each test should fail with a useful message when one important behavior is wrong. Name the behavior, not the author's sequence number."
+            "A fixture sets up the situation, the action calls the subject, and assertions compare the results with the contract. `unittest` collects independent methods on `TestCase`. Each test should fail with a useful message when one important behaviour is wrong. Name the behaviour, not the author's sequence number."
           ]
         },
         {
@@ -219,7 +219,7 @@
         {
           "title": "Run one complete test",
           "paragraphs": [
-            "Save this as `test_my_total.py` beside `testing_foundation.py` in the extracted kit. `TestCase` supplies `assertEqual`; the runner discovers methods whose names start with `test_`. Run `python -m unittest -v test_my_total.py`. It should report one passing test. Then write the empty-list test requested below."
+            "Save this as `test_my_total.py` beside `testing_foundation.py` in the extracted kit. `TestCase` supplies `assertEqual`, and the runner finds methods whose names start with `test_`. Run `python -m unittest -v test_my_total.py`. It should report one passing test. Then write the empty-list test asked for below."
           ],
           "example": "import unittest\nfrom testing_foundation import total_minutes\n\nclass TotalTests(unittest.TestCase):\n    def test_two_records(self):\n        rows = [{\"id\": \"a\", \"minutes\": 7}, {\"id\": \"b\", \"minutes\": 2}]\n        self.assertEqual(total_minutes(rows), 9)"
         }
@@ -249,7 +249,7 @@
           "url": "https://docs.python.org/3/library/unittest.html",
           "section": "Basic example",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -262,7 +262,7 @@
         {
           "title": "Input classes and endpoints",
           "paragraphs": [
-            "Input space is usually too large to enumerate. Partition it by behavior: valid durations, negative numbers, excess duration, wrong types and missing fields. Boundary values expose comparison errors cheaply. Our duration contract includes both zero and 1440, while 1441 is invalid."
+            "The input space is usually too large to list. Split it by behaviour into valid durations, negative numbers, durations that are too long, wrong types and missing fields. Boundary values expose comparison errors cheaply. Our duration contract includes both zero and 1440, while 1441 is invalid."
           ]
         },
         {
@@ -298,7 +298,7 @@
           "url": "https://docs.python.org/3/library/unittest.html",
           "section": "Distinguishing test iterations using subtests",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -311,7 +311,7 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "A failing call has two outputs: the error it raises and the world it leaves behind. A negative test checks both. The error shows that the boundary noticed the problem; the unchanged state shows that it noticed before doing any damage."
+            "A failing call has two outputs, the error it raises and the world it leaves behind. A negative test checks both. The error shows that the boundary noticed the problem. The unchanged state shows that it noticed before doing any damage."
           ]
         },
         {
@@ -328,16 +328,16 @@
           "example": "with assertRaises(ValueError): parse_record('[]')\nAfter failed import: target still contains 'old'; replacement callback has zero calls"
         },
         {
-          "title": "Worked example: a rejected batch leaves the file alone",
+          "title": "Worked example of a rejected batch leaving the file alone",
           "paragraphs": [
-            "This test, for a hypothetical `import_batch`, expects a `ValueError` for a record without minutes, checks that the message names the field rather than matching it word for word, and then checks that the target file still holds its old content."
+            "This test, for a made-up `import_batch`, expects a `ValueError` for a record without minutes. It checks that the message names the field, without matching it word for word. Then it checks that the target file still holds its old content."
           ],
           "example": "def test_rejects_bad_batch_without_writing(self):\n    with TemporaryDirectory() as root:\n        target = Path(root) / 'log.json'\n        target.write_text('old')\n        with self.assertRaises(ValueError) as caught:\n            import_batch(target, '[{\"id\": \"a\"}]')   # minutes missing\n        self.assertIn('minutes', str(caught.exception))\n        self.assertEqual(target.read_text(), 'old')"
         },
         {
           "title": "Common misconception",
           "paragraphs": [
-            "Assertions placed inside the `assertRaises` block, after the call that raises, never run: the exception leaves the block at that call. A test written that way passes while checking nothing. Put postconditions after the block, as in the example."
+            "Assertions placed inside the `assertRaises` block, after the call that raises, never run, because the exception leaves the block at that call. A test written that way passes while checking nothing. Put postconditions after the block, as in the example."
           ]
         }
       ],
@@ -364,9 +364,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "assertRaises; assertRaisesRegex",
+          "section": "assertRaises and assertRaisesRegex",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -396,7 +396,7 @@
           "example": "with TemporaryDirectory() as root:\n    target = Path(root) / 'report.json'\n    target.write_text('old')\nAfter context exit: root removed"
         },
         {
-          "title": "Worked example: setUp with addCleanup",
+          "title": "Worked example of setUp with addCleanup",
           "paragraphs": [
             "Register cleanup as soon as you acquire a resource. If writing the starting file raised, `tearDown` would not run, because it runs only after `setUp` succeeds, but callbacks registered with `addCleanup` still run. Each test gets its own directory, so tests can run alone or in any order."
           ],
@@ -411,7 +411,7 @@
       ],
       "exercise": {
         "prompt": "Explain why two tests should not reuse report.json in the source folder.",
-        "solution": "Their order would determine initial content; a crash could leave data behind. Give each test a fresh temporary directory and assert its own starting state.",
+        "solution": "Their order would decide the starting content, and a crash could leave data behind. Give each test a fresh temporary directory, and assert its own starting state.",
         "solutionFormat": "prose",
         "checks": [
           "Demonstrate the cases in both execution orders.",
@@ -432,9 +432,9 @@
         {
           "title": "Python tempfile",
           "url": "https://docs.python.org/3/library/tempfile.html",
-          "section": "TemporaryDirectory; context-managed cleanup",
+          "section": "TemporaryDirectory, and cleanup managed by a context",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -442,20 +442,20 @@
       "id": "test-driven-development",
       "title": "6. Drive a change with a failing test",
       "stage": "foundation",
-      "takeaway": "Red, green, refactor: write one failing test for the next behaviour, make it pass simply, then improve the design with the tests as a safety net.",
+      "takeaway": "Red, green, refactor. Write one failing test for the next behaviour, make it pass simply, then improve the design with the tests as a safety net.",
       "sections": [
         {
           "title": "Red, green, refactor",
           "paragraphs": [
-            "Test-driven development (TDD) repeats a short cycle. Red: write a test for one small piece of behaviour you have not built and watch it fail, which proves the test can detect its absence. Green: write the simplest code that passes. Refactor: improve names, structure and duplication while every test stays green. Then pick the next behaviour.",
-            "Writing the test first forces the contract from lesson 1 to be concrete: the function's name, inputs, outputs and errors are decided from the caller's side. Each step is small, so when a test fails you know which change caused it.",
+            "Test-driven development (TDD) repeats a short cycle. In the red step, write a test for one small piece of behaviour you have not built, and watch it fail. That proves the test can detect its absence. In the green step, write the simplest code that passes. In the refactor step, improve names, structure and duplication while every test stays green. Then pick the next behaviour.",
+            "Writing the test first makes the contract from lesson 1 concrete. The function's name, inputs, outputs and errors are decided from the caller's side. Each step is small, so when a test fails you know which change caused it.",
             "A test that passes the first time it runs has not shown it can fail. If you add tests after the code, break the code briefly to see the test go red, or check the failing case another way."
           ]
         },
         {
           "title": "Building parse_minutes step by step",
           "paragraphs": [
-            "The first test asks for `parse_minutes(\"1h30m\") == 90` while the function only raises `NotImplementedError`, so unittest reports an error. The simplest passing version splits on `h`. Two new tests, minutes only and an unknown unit, fail against it. A refactor to a regular expression with explicit validation passes all three. Each step was run; the comments show the final line of unittest's output.",
+            "The first test asks for `parse_minutes(\"1h30m\") == 90` while the function only raises `NotImplementedError`, so unittest reports an error. The simplest passing version splits on `h`. Two new tests, for minutes only and for an unknown unit, fail against it. A refactor to a regular expression with explicit validation passes all three. Each step was run, and the comments show the final line of unittest's output.",
             "The refactor was safe to attempt because the earlier behaviour was pinned by a test. Without that, rewriting the parser would have risked breaking `1h30m` unnoticed."
           ],
           "example": "# test_durations.py (step 1)\nimport unittest\nfrom durations import parse_minutes\n\nclass ParseMinutes(unittest.TestCase):\n    def test_hours_and_minutes(self):\n        self.assertEqual(parse_minutes(\"1h30m\"), 90)\n\n# durations.py: def parse_minutes(text): raise NotImplementedError\n# python -m unittest -q  ->  FAILED (errors=1)                     red\n\ndef parse_minutes(text):                                           # green: simplest pass\n    hours, minutes = text.removesuffix(\"m\").split(\"h\")\n    return int(hours) * 60 + int(minutes)\n# python -m unittest -q  ->  OK\n\n#   add test_minutes_only (\"45m\" -> 45) and test_rejects_unknown_unit (\"2d\" -> ValueError)\n# python -m unittest -q  ->  FAILED (errors=1)                     red again\n\nimport re                                                          # refactor with tests green\nPATTERN = re.compile(r\"(?:(\\d+)h)?(?:(\\d+)m)?\")\n\ndef parse_minutes(text):\n    match = PATTERN.fullmatch(text)\n    if not text or not match:\n        raise ValueError(f\"unrecognised duration: {text!r}\")\n    hours, minutes = (int(part or 0) for part in match.groups())\n    return hours * 60 + minutes\n# python -m unittest -q  ->  OK"
@@ -463,14 +463,14 @@
         {
           "title": "When it helps",
           "paragraphs": [
-            "TDD works well for logic with clear inputs and outputs: parsers, calculations, validation, state machines and bug fixes, where the first step is a test that reproduces the bug (lesson 16). It is harder for exploratory work, user-interface layout or code whose shape is still unknown; a short throwaway spike, then TDD for the real version, is a common compromise.",
+            "TDD works well for logic with clear inputs and outputs. That includes parsers, calculations, validation, state machines and bug fixes, where the first step is a test that reproduces the bug (lesson 16). It is harder for exploratory work, user-interface layout, or code whose shape is still unknown. A common compromise is a short throwaway spike, then TDD for the real version.",
             "TDD does not guarantee good tests. Tests can still share the author's misunderstanding, so review cases against the contract and boundaries (lesson 3)."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Using TDD, list the first three tests you would write, in order, for a function `slugify(title)` that lowercases, replaces runs of non-alphanumeric characters with a single hyphen and trims hyphens from the ends. For each, say what minimal code makes it pass.",
-        "solution": "1. slugify('Hello') == 'hello': return title.lower().\n2. slugify('Hello World') == 'hello-world': replace spaces with hyphens; with test 1 green, refactor to re.sub(r'[^a-z0-9]+', '-', title.lower()).\n3. slugify('  Hello, World!  ') == 'hello-world': add .strip('-') after the substitution.\nEach test is run red first, then green, and the code is tidied only while all tests pass.",
+        "prompt": "Using TDD, list the first three tests you would write, in order, for a function `slugify(title)`. It lowercases, replaces runs of non-alphanumeric characters with a single hyphen and trims hyphens from the ends. For each test, say what minimal code makes it pass.",
+        "solution": "1. slugify('Hello') == 'hello'. Return title.lower().\n2. slugify('Hello World') == 'hello-world'. Replace spaces with hyphens. With test 1 green, refactor to re.sub(r'[^a-z0-9]+', '-', title.lower()).\n3. slugify('  Hello, World!  ') == 'hello-world'. Add .strip('-') after the substitution.\nEach test is run red first, then green, and the code is tidied only while all tests pass.",
         "solutionFormat": "prose",
         "checks": [
           "Starts with the simplest behaviour and adds one behaviour per test.",
@@ -494,14 +494,14 @@
           "url": "https://docs.python.org/3/library/unittest.html",
           "section": "Basic example and assertRaises",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         },
         {
           "title": "Martin Fowler: Test Driven Development",
           "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html",
           "section": "The red-green-refactor cycle",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -548,9 +548,9 @@
         {
           "title": "Python traceback",
           "url": "https://docs.python.org/3/library/traceback.html",
-          "section": "TracebackException; exception chaining output",
+          "section": "TracebackException, and the output of exception chaining",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -569,14 +569,14 @@
         {
           "title": "Keeping the triggering condition",
           "paragraphs": [
-            "Reduction must preserve the condition that triggers the bug. Deleting a duplicate row may make a duplicate-ID failure disappear, which teaches that duplication is material. A reproduction that needs today's remote data is unstable; capture a small permitted fixture with a fixed version instead."
+            "Reducing a case must keep the condition that triggers the bug. Deleting a duplicate row may make a duplicate-ID failure disappear, which teaches that the duplication matters. A reproduction that needs today's remote data is unstable. Capture a small fixture you are allowed to keep, with a fixed version, instead."
           ],
           "example": "1000 input rows fail\nReduce to two rows with ID a\nRemove one row -> failure disappears\nHypothesis: uniqueness boundary, not file size"
         },
         {
           "title": "Reduce an unfamiliar missing-row report",
           "paragraphs": [
-            "A user reports that a timeline loses entries when loading page two. Start with four rows: a, b and c at timestamp 5, and d at timestamp 6. With a page size of 2, the first page returns a and b, and the second returns d. Row c disappears. Network retries, authentication and thousands of production records are unnecessary to reproduce this particular symptom.",
+            "A user reports that a timeline loses entries when loading page two. Start with four rows, with a, b and c at timestamp 5, and d at timestamp 6. With a page size of 2, the first page returns a and b, and the second returns d. Row c disappears. You do not need network retries, authentication or thousands of production records to reproduce this particular symptom.",
             "The new `cursor_candidate.py` is small enough to inspect after reproducing. Run `python cursor_checks.py cursor_candidate` to see expected failures, then repair a copy. The first test records the missing user-visible row rather than asserting how many internal sorting calls occur."
           ]
         },
@@ -612,9 +612,9 @@
         {
           "title": "Python pdb",
           "url": "https://docs.python.org/3/library/pdb.html",
-          "section": "Debugger commands; run",
+          "section": "Debugger commands, and run",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -622,12 +622,12 @@
       "id": "hypotheses",
       "title": "9. Debug by falsifying one hypothesis",
       "stage": "foundation",
-      "takeaway": "Debugging is an experiment: make a specific prediction, choose an observation that could disprove it, and change one relevant condition.",
+      "takeaway": "Debugging is an experiment. Make a specific prediction, choose an observation that could disprove it, and change one relevant condition.",
       "sections": [
         {
           "title": "Predictions and observations",
           "paragraphs": [
-            "Debugging is an experiment: make a specific prediction, choose an observation that could disprove it, and change one relevant condition. The supplied `buggy_minutes` has an intentional defect: it accepts booleans. A green ordinary-integer test does not distinguish this mutant from the stricter implementation."
+            "Debugging is an experiment. Make a specific prediction, choose an observation that could disprove it, and change one relevant condition. The supplied `buggy_minutes` has a deliberate defect, because it accepts booleans. A green test with an ordinary integer does not tell this mutant apart from the stricter implementation."
           ]
         },
         {
@@ -640,13 +640,13 @@
         {
           "title": "Watch the value, not the guess",
           "paragraphs": [
-            "Open the guided diagnosis task. The contract sums through index 1, so [4, 8, 16] must give 12. In pdb, inspect values[:stop]: it is [4], not [4, 8]. The missing item is evidence for an exclusive slice boundary. A regression with an independent expected value distinguishes the fix; editing the printed message would not."
+            "Open the guided diagnosis task. The contract sums through index 1, so [4, 8, 16] must give 12. In pdb, inspect values[:stop]. It is [4], not [4, 8]. The missing item is evidence of an exclusive slice boundary. A regression test with an independent expected value tells the fix apart. Editing the printed message would not."
           ]
         },
         {
           "title": "Choose an experiment that separates explanations",
           "paragraphs": [
-            "Two hypotheses explain a missing c: the first page changed the source, or the cursor excluded records sharing its timestamp. Print or assert source IDs after the first call to distinguish them. Then keep all rows fixed and change the page size from 2 to 3. If c returns at size 3, the page boundary becomes a strong clue.",
+            "Two hypotheses explain a missing c. Either the first page changed the source, or the cursor left out records that share its timestamp. Print or assert the source IDs after the first call to tell them apart. Then keep all the rows fixed and change the page size from 2 to 3. If c comes back at size 3, the page boundary becomes a strong clue.",
             "A separate test mutates a returned row and inspects the original input. That uncovers an ownership bug even after pagination is repaired. Do not assume that fixing the first failing assertion explains every reported symptom. Keep the two minimal reproductions distinct."
           ]
         }
@@ -674,9 +674,9 @@
         {
           "title": "Python pdb",
           "url": "https://docs.python.org/3/library/pdb.html",
-          "section": "break; p; next; step; continue",
+          "section": "break, p, next, step and continue",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -684,35 +684,35 @@
       "id": "debugger",
       "title": "10. Step through code with a debugger",
       "stage": "foundation",
-      "takeaway": "A debugger lets you pause at a chosen line, inspect real values and step forward; conditional breakpoints and post-mortem inspection find the case print statements miss.",
+      "takeaway": "A debugger lets you pause at a chosen line, inspect real values and step forward. Conditional breakpoints and post-mortem inspection find the case that print statements miss.",
       "sections": [
         {
           "title": "Breakpoints, stepping and inspection",
           "paragraphs": [
-            "A debugger pauses a running program so you can read its state. Python's built-in debugger is `pdb`; IDEs such as VS Code and PyCharm provide the same operations with a graphical interface. Call `breakpoint()` in the code, start a script with `python -m pdb script.py`, or click in the editor margin.",
-            "While paused: `p expr` prints a value, `next` (n) runs the current line and stops at the next one in the same function, `step` (s) enters a called function, `return` (r) runs to the end of the current function, `continue` (c) runs to the next breakpoint, `where` (w) shows the call stack and `up`/`down` move between its frames. `display expr` re-prints an expression whenever it changes, like a watch window.",
-            "A conditional breakpoint stops only when an expression is true: `break 4, d is None` pauses on line 4 for the one bad item instead of every iteration. After an uncaught exception, post-mortem debugging opens the frame where it happened, with all local variables intact: `python -m pdb` does this automatically, and `pdb.pm()` does it in an interactive session."
+            "A debugger pauses a running program so you can read its state. Python's built-in debugger is `pdb`. IDEs such as VS Code and PyCharm offer the same operations with a graphical interface. Call `breakpoint()` in the code, start a script with `python -m pdb script.py`, or click in the editor margin.",
+            "While paused, `p expr` prints a value. `next` (n) runs the current line and stops at the next one in the same function. `step` (s) enters a called function. `return` (r) runs to the end of the current function. `continue` (c) runs to the next breakpoint. `where` (w) shows the call stack, and `up` and `down` move between its frames. `display expr` prints an expression again whenever it changes, like a watch window.",
+            "A conditional breakpoint stops only when an expression is true. `break 4, d is None` pauses on line 4 for the one bad item instead of every iteration. After an uncaught exception, post-mortem debugging opens the frame where it happened, with all the local variables intact. `python -m pdb` does this automatically, and `pdb.pm()` does it in an interactive session."
           ]
         },
         {
           "title": "Finding the None in a report",
           "paragraphs": [
             "`report.py` averages durations and crashes with `TypeError` because one sample is `None`. Running it under `pdb` and continuing drops into the failing frame: `d` is `None` and `total` is 75. A second run uses a conditional breakpoint to stop exactly when `d is None` and asks where it sits in the input. The transcripts were captured from Python 3.14 with paths shortened.",
-            "The debugger answers what happened; lesson 9's hypotheses explain why. Here the next question is which producer writes `None` into the samples, and whether the contract allows missing durations."
+            "The debugger answers what happened. The hypotheses from lesson 9 explain why. Here the next question is which producer writes `None` into the samples, and whether the contract allows missing durations."
           ],
           "example": "def average_minutes(durations):\n    total = 0\n    for d in durations:\n        total += d                       # line 4\n    return total / len(durations)\n\nsamples = [30, 45, None, 20]\nprint(average_minutes(samples))\n\n$ python -m pdb report.py\n(Pdb) continue\nUncaught exception. Entering post mortem debugging\n> report.py(4)average_minutes()\n-> total += d\n(Pdb) p d, total\n(None, 75)\n\n$ python -m pdb report.py\n(Pdb) break 4, d is None\nBreakpoint 1 at report.py:4\n(Pdb) continue\n> report.py(4)average_minutes()\n-> total += d\n(Pdb) p samples.index(d)\n2"
         },
         {
           "title": "Debugging beyond one process",
           "paragraphs": [
-            "A debugger pauses everything, which changes timing; races (lesson 19) may vanish under it, so use logging or recorded events there. In production, attach debuggers only under an agreed procedure, because a paused process stops serving and its memory may hold personal data.",
+            "A debugger pauses everything, which changes timing. Races (lesson 19) may vanish under it, so use logging or recorded events there. In production, attach debuggers only under an agreed procedure, because a paused process stops serving and its memory may hold personal data.",
             "When a bug is a regression, let Git find the commit: `git bisect run python -m unittest test_report` tests each candidate and marks it good or bad by exit status. Then debug only the change that introduced the failure."
           ]
         }
       ],
       "exercise": {
         "prompt": "A loop over 10,000 orders produces one wrong total. Describe how you would use a debugger to find the order involved without stepping through every iteration, and what you would inspect once paused.",
-        "solution": "Set a conditional breakpoint inside the loop on the condition that identifies the anomaly, for example `break 42, order.total < 0` or a check that the running total jumped by more than expected. Continue to it, then inspect the current order's fields, the running total and the previous order (up the stack or with a display expression). If the program crashes instead, use post-mortem debugging to open the failing frame directly. Turn the found input into a regression test before fixing.",
+        "solution": "Set a conditional breakpoint inside the loop on the condition that identifies the anomaly. For example, use `break 42, order.total < 0`, or a check that the running total jumped by more than expected. Continue to it, then inspect the current order's fields, the running total and the previous order (up the stack, or with a display expression). If the program crashes instead, use post-mortem debugging to open the failing frame directly. Turn the input you found into a regression test before fixing.",
         "solutionFormat": "prose",
         "checks": [
           "Uses a conditional breakpoint rather than stepping every iteration.",
@@ -728,7 +728,7 @@
           "The continue command"
         ],
         "correct": 1,
-        "explanation": "step enters the called function; next runs the call to completion and stops at the following line."
+        "explanation": "step enters the called function. next runs the call to completion and stops at the following line."
       },
       "references": [
         {
@@ -736,21 +736,21 @@
           "url": "https://docs.python.org/3/library/pdb.html",
           "section": "Debugger commands and post-mortem debugging",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         },
         {
           "title": "VS Code: Debugging",
           "url": "https://code.visualstudio.com/docs/debugtest/debugging",
           "section": "Breakpoints, conditional breakpoints and logpoints",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         },
         {
           "title": "Git reference: git-bisect",
           "url": "https://git-scm.com/docs/git-bisect",
           "section": "Bisect run",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -763,7 +763,7 @@
         {
           "title": "Unit, integration and end-to-end scope",
           "paragraphs": [
-            "A unit test exercises a small behavior with dependencies controlled. An integration test combines real collaborators such as parser, filesystem and replacement. An end-to-end test follows a complete user route through its deployed boundaries. These labels describe scope; test value comes from the failure the test can reveal."
+            "A unit test exercises a small behaviour with its dependencies controlled. An integration test combines real collaborators, such as the parser, the filesystem and replacement. An end-to-end test follows a complete user route through its deployed boundaries. These labels describe scope. A test's value comes from the failure it can reveal."
           ]
         },
         {
@@ -797,9 +797,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Organizing test code; test fixtures",
+          "section": "Organizing test code, and test fixtures",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -818,7 +818,7 @@
         {
           "title": "What a double cannot prove",
           "paragraphs": [
-            "A mock can verify that a forbidden operation was never attempted. It cannot prove the real dependency behaves like the double. Patch where a name is looked up when using patch; injection is simpler here. Avoid asserting incidental call order unless that order protects a stated invariant."
+            "A mock can check that a forbidden operation was never attempted. It cannot prove that the real dependency behaves like the double. When using patch, patch where a name is looked up. Injection is simpler here. Avoid asserting incidental call order, unless that order protects a stated invariant."
           ],
           "example": "replace = Mock(side_effect=OSError('injected'))\nimport_batch(valid_rows, target, replace=replace)\nExpected: OSError, old file, zero .tmp leftovers"
         }
@@ -840,15 +840,15 @@
           "All implementations are correct"
         ],
         "correct": 0,
-        "explanation": "A call assertion observes this injected dependency in this case; it does not validate real storage."
+        "explanation": "A call assertion observes this injected dependency in this case. It does not validate real storage."
       },
       "references": [
         {
           "title": "Python unittest.mock",
           "url": "https://docs.python.org/3/library/unittest.mock.html",
-          "section": "Mock.side_effect; assert_not_called; where to patch",
+          "section": "Mock.side_effect, assert_not_called, and where to patch",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -861,39 +861,39 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "A contract is a promise in both directions: which inputs the adapter accepts, what it returns for them, and how it refuses everything else. Tests should cover each side of the promise, so a table of accepted and rejected inputs is often clearer than one long test."
+            "A contract is a promise in both directions. It covers which inputs the adapter accepts, what it returns for them, and how it refuses everything else. Tests should cover each side of the promise, so a table of accepted and rejected inputs is often clearer than one long test."
           ]
         },
         {
           "title": "Accepted shapes and effects",
           "paragraphs": [
-            "A boundary contract includes accepted shape, meaning, failures and effects. The study-log parser requires exactly id and minutes, not merely any JSON object. Adapter tests should cover malformed observations too: valid transport is not the same as valid application data."
+            "A boundary contract includes the accepted shape, meaning, failures and effects. The study-log parser needs exactly id and minutes, not just any JSON object. Adapter tests should cover malformed observations too. Valid transport is not the same as valid application data."
           ]
         },
         {
           "title": "Strict parser compatibility",
           "paragraphs": [
-            "Unknown fields can indicate a caller-version mismatch or hidden ambiguity. Decide whether to reject or tolerate them before testing. The supplied strict parser rejects extra fields and duplicate JSON keys; that is a teaching policy, not a requirement for every API. Version contracts when policy changes."
+            "Unknown fields can point to a mismatch in caller versions, or to hidden ambiguity. Decide whether to reject or tolerate them before testing. The supplied strict parser rejects extra fields and duplicate JSON keys. That is a teaching policy, not a requirement for every API. Version contracts when the policy changes."
           ],
           "example": "{\"id\":\"a\",\"minutes\":5,\"admin\":true} -> reject\n{\"id\":\"a\",\"minutes\":5,\"minutes\":9} -> reject\n{\"id\":\"a\",\"minutes\":5} -> accept"
         },
         {
-          "title": "Worked example: a table of cases",
+          "title": "Worked example with a table of cases",
           "paragraphs": [
-            "This test runs `parse_record` over a small table. `subTest` reports each failing row separately, so one bad case does not hide the others. Note the row that is valid JSON but the wrong shape: the transport succeeded, and the contract still says no."
+            "This test runs `parse_record` over a small table. `subTest` reports each failing row separately, so one bad case does not hide the others. Note the row that is valid JSON but the wrong shape. The transport succeeded, and the contract still says no."
           ],
           "example": "def test_record_contract(self):\n    cases = [\n        ('{\"id\": \"a\", \"minutes\": 5}', {'id': 'a', 'minutes': 5}),\n        ('{\"id\": \"a\", \"minutes\": 5, \"admin\": true}', ValueError),  # unknown field\n        ('{\"id\": \"a\"}', ValueError),                                  # missing field\n        ('{\"id\": \"a\", \"minutes\": 1441}', ValueError),                 # out of range\n        ('[1, 2]', ValueError),                                        # valid JSON, wrong shape\n    ]\n    for text, expected in cases:\n        with self.subTest(text=text):\n            if expected is ValueError:\n                self.assertRaises(ValueError, parse_record, text)\n            else:\n                self.assertEqual(parse_record(text), expected)"
         },
         {
           "title": "Common misconception",
           "paragraphs": [
-            "Python's `json.loads` does not reject duplicate keys; it keeps the last value, so `{\"minutes\": 5, \"minutes\": 9}` quietly becomes 9 minutes. Rejecting duplicates needs an `object_pairs_hook`, which is what the supplied parser uses."
+            "Python's `json.loads` does not reject duplicate keys. It keeps the last value, so `{\"minutes\": 5, \"minutes\": 9}` quietly becomes 9 minutes. Rejecting duplicates needs an `object_pairs_hook`, which is what the supplied parser uses."
           ]
         }
       ],
       "exercise": {
         "prompt": "Design a migration test if notes becomes an optional field.",
-        "solution": "Run old and new fixtures against both schema versions; specify whether old readers reject or ignore notes. Do not silently change an exact-field assertion while claiming compatibility.",
+        "solution": "Run old and new fixtures against both schema versions. Say whether old readers reject or ignore notes. Do not quietly change an exact-field assertion while claiming compatibility.",
         "solutionFormat": "prose",
         "checks": [
           "Provide a reader/writer compatibility table for both schema versions.",
@@ -914,9 +914,9 @@
         {
           "title": "Python unittest.mock",
           "url": "https://docs.python.org/3/library/unittest.mock.html",
-          "section": "Autospeccing; specification of doubles",
+          "section": "Autospeccing, and the specification of doubles",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -935,7 +935,7 @@
         {
           "title": "Atomic replacement limits",
           "paragraphs": [
-            "The filesystem is real but the environment is local and trusted. Atomic replacement protects readers from an in-progress target write; it does not make concurrent writers safe or prove power-loss durability. Missing parent directories and permission failures remain explicit errors rather than invented successful imports."
+            "The filesystem is real, but the environment is local and trusted. Atomic replacement protects readers from a write to the target that is still in progress. It does not make concurrent writers safe, or prove the data survives power loss. Missing parent directories and permission failures stay explicit errors, rather than made-up successful imports."
           ],
           "example": "Input a:7, b:2\nStored JSON: schema_version 1, records [a,b], total 9\nRe-read with json.loads and compare to returned object"
         }
@@ -963,9 +963,9 @@
         {
           "title": "Python tempfile",
           "url": "https://docs.python.org/3/library/tempfile.html",
-          "section": "NamedTemporaryFile; temporary-file lifecycle",
+          "section": "NamedTemporaryFile, and the lifecycle of temporary files",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -973,18 +973,18 @@
       "id": "properties",
       "title": "15. Use invariant and metamorphic tests",
       "stage": "intermediate",
-      "takeaway": "A property describes behavior across many inputs; a metamorphic relation links results after a controlled transformation.",
+      "takeaway": "A property describes behaviour across many inputs. A metamorphic relation links results after a controlled transformation.",
       "sections": [
         {
           "title": "Properties and transformations",
           "paragraphs": [
-            "A property describes behavior across many inputs; a metamorphic relation links results after a controlled transformation. Adding a zero-minute row must preserve the total, and reordering rows must preserve a sum. These relations catch some errors without calculating a separate expected result for every generated list."
+            "A property describes behaviour across many inputs. A metamorphic relation links results after a controlled transformation. Adding a zero-minute row must keep the total the same, and reordering rows must keep a sum the same. These relations catch some errors without working out a separate expected result for every generated list."
           ]
         },
         {
           "title": "Reproducible generated cases",
           "paragraphs": [
-            "Our suite uses a fixed seed and finite generated cases, so it is reproducible rather than exhaustive. A property-testing engine such as Hypothesis can generate and shrink counterexamples, but it is an optional dependency. A weak property can still pass a constant-zero implementation; retain concrete nonzero examples."
+            "Our suite uses a fixed seed and a finite set of generated cases, so it can be repeated but is not exhaustive. A property-testing engine such as Hypothesis can generate and shrink counterexamples, but it is an optional dependency. A weak property can still pass an implementation that always returns zero. Keep concrete nonzero examples."
           ],
           "example": "total([a:7,b:2]) == total([b:2,a:7])\ntotal(rows + [zero:0]) == total(rows)\nAlso require total([a:7]) == 7"
         },
@@ -992,7 +992,7 @@
           "title": "Combine a full-walk property with concrete expectations",
           "paragraphs": [
             "For an unchanged finite dataset, concatenating pages should equal the complete sorted sequence exactly once. The focused test repeats the walk at page sizes 1, 2, 3, 5 and 100. This crosses boundaries inside equal-time groups and at the end, exposing cursor logic that passes only the demonstration size.",
-            "Limit the number of iterations in the test so a cursor that never advances fails instead of hanging. Keep the concrete a,b,c,d assertion too: an oracle sharing a mistaken sort rule could otherwise confirm the same error in both sides. Changing records during the walk is outside this local contract and would require a snapshot or an explicit consistency policy."
+            "Limit the number of iterations in the test, so a cursor that never moves forward fails instead of hanging. Keep the concrete a,b,c,d assertion too. Otherwise an oracle that shares a mistaken sort rule could confirm the same error on both sides. Changing records during the walk is outside this local contract, and would need a snapshot or an explicit consistency policy."
           ]
         }
       ],
@@ -1013,15 +1013,15 @@
           "Examples replace all contracts"
         ],
         "correct": 0,
-        "explanation": "An invariant can be satisfied by a wrong constant implementation; concrete nonzero examples distinguish it."
+        "explanation": "A wrong implementation that returns a constant can satisfy an invariant. Concrete nonzero examples tell it apart."
       },
       "references": [
         {
           "title": "Hypothesis author documentation",
           "url": "https://hypothesis.readthedocs.io/en/latest/quickstart.html",
-          "section": "An example; falsifying and shrinking",
+          "section": "An example, and falsifying and shrinking",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1075,9 +1075,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "TestCase; assert methods",
+          "section": "TestCase, and assert methods",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1085,12 +1085,12 @@
       "id": "coverage",
       "title": "17. Interpret coverage and mutation carefully",
       "stage": "intermediate",
-      "takeaway": "Coverage reports which code ran; it does not measure how well expected behavior was checked.",
+      "takeaway": "Coverage reports which code ran. It does not measure how well the expected behaviour was checked.",
       "sections": [
         {
           "title": "Execution and assertion strength",
           "paragraphs": [
-            "Coverage reports which code ran; it does not measure how well expected behavior was checked. A test can execute every line without observing any result. Mutation experiments change behavior and check whether a test fails. A surviving mutant may indicate a weak assertion or a change that leaves behavior unchanged."
+            "Coverage reports which code ran. It does not measure how well the expected behaviour was checked. A test can run every line without observing any result. Mutation experiments change the behaviour and check whether a test fails. A surviving mutant may point to a weak assertion, or to a change that leaves the behaviour unchanged."
           ]
         },
         {
@@ -1103,7 +1103,7 @@
         {
           "title": "Run the missing branch",
           "paragraphs": [
-            "The optional branch workbook gives `PositiveOnly` and `BothDirections` test classes. The positive case executes every statement of label, but never takes the false direction. Adding zero covers it. Even both branches need meaningful expected-value assertions; execution is not correctness."
+            "The optional branch workbook gives the `PositiveOnly` and `BothDirections` test classes. The positive case runs every statement of label, but never takes the false direction. Adding zero covers it. Even both branches need meaningful assertions on expected values. Running code is not the same as correctness."
           ]
         }
       ],
@@ -1130,9 +1130,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "assertEqual; test discovery",
+          "section": "assertEqual, and test discovery",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1179,9 +1179,9 @@
         {
           "title": "Python tempfile",
           "url": "https://docs.python.org/3/library/tempfile.html",
-          "section": "TemporaryDirectory; cleanup",
+          "section": "TemporaryDirectory, and cleanup",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1194,27 +1194,27 @@
         {
           "title": "Competing reads and writes",
           "paragraphs": [
-            "A race appears when competing actions depend on an ordering the implementation does not enforce. The `VersionStore` test uses a Barrier so two threads read version zero before either updates. A lock protects the comparison and write as one local critical section; exactly one stale proposal can commit."
+            "A race appears when competing actions depend on an order the implementation does not enforce. The `VersionStore` test uses a Barrier, so two threads read version zero before either updates. A lock protects the comparison and the write as one local critical section. Exactly one stale proposal can commit."
           ]
         },
         {
           "title": "One winner, one conflict",
           "paragraphs": [
-            "The winning thread is intentionally unspecified. Assert one success and one conflict, then inspect version one and either allowed value. Sleeping to encourage an ordering is fragile. This is a single-process thread test; it cannot establish distributed database or multi-process coordination."
+            "Which thread wins is left unspecified on purpose. Assert one success and one conflict, then inspect version one and either allowed value. Sleeping to encourage an order is fragile. This is a thread test in a single process. It cannot show coordination across a distributed database or several processes."
           ],
           "example": "Both read version 0\nBarrier releases both\nWriter A commits -> version 1\nWriter B's expected 0 conflicts (or roles reverse)"
         },
         {
           "title": "Know what each synchronization primitive contributes",
           "paragraphs": [
-            "A `Thread` runs a worker function. A `Barrier` waits until both workers have reached the same point, so both read the old version before either attempts the update. A `Lock` allows only one worker at a time through comparison and mutation. `join` waits for a worker to finish; its timeout bounds that wait but does not stop the worker. Check `is_alive()` afterward. This fixture also bounds the barrier wait; arbitrary blocking worker code needs its own cancellation or process-level timeout.",
-            "First read `VersionStore` and test it sequentially: read version 0, update with expected 0, then try expected 0 again. Expect success then conflict. Next introduce the two threads and barrier. This keeps the version rule separate from the machinery needed to expose simultaneous stale proposals."
+            "A `Thread` runs a worker function. A `Barrier` waits until both workers have reached the same point, so both read the old version before either tries the update. A `Lock` lets only one worker at a time through the comparison and the change. `join` waits for a worker to finish. Its timeout limits that wait, but does not stop the worker. Check `is_alive()` afterwards. This fixture also limits the barrier wait. Arbitrary blocking worker code needs its own cancellation or a timeout at the process level.",
+            "First read `VersionStore` and test it in sequence. Read version 0, update with expected 0, then try expected 0 again. Expect success, then a conflict. Next add the two threads and the barrier. This keeps the version rule apart from the machinery needed to expose stale proposals made at the same time."
           ]
         }
       ],
       "exercise": {
         "prompt": "Why should the test avoid requiring A to win?",
-        "solution": "Scheduling is outside the contract. The invariant is one commit and one conflict; either allowed winner demonstrates it without making timing a test oracle.",
+        "solution": "Scheduling is outside the contract. The invariant is one commit and one conflict. Either allowed winner shows it, without making timing a test oracle.",
         "solutionFormat": "prose",
         "checks": [
           "State the permitted outcomes without depending on a chosen thread identity.",
@@ -1229,15 +1229,15 @@
           "Both must sleep equally"
         ],
         "correct": 1,
-        "explanation": "Either thread may win; exactly one commit is the contract."
+        "explanation": "Either thread may win. Exactly one commit is the contract."
       },
       "references": [
         {
           "title": "Python threading",
           "url": "https://docs.python.org/3/library/threading.html",
-          "section": "Barrier; Lock objects",
+          "section": "Barrier, and Lock objects",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1284,9 +1284,9 @@
         {
           "title": "Python threading",
           "url": "https://docs.python.org/3/library/threading.html",
-          "section": "Event objects; Thread.join",
+          "section": "Event objects, and Thread.join",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1299,7 +1299,7 @@
         {
           "title": "What end-to-end tests are for",
           "paragraphs": [
-            "An end-to-end test drives the running application as a user would: a real browser, real HTTP and a real (test) database. It catches what unit and integration tests cannot, such as a broken route, a missing script or a form that never submits. It is also the slowest, most expensive test to run and to diagnose, so lesson 11's risk-based choice applies: cover the critical journeys, such as sign-in, checkout or import, and leave detailed cases to faster tests.",
+            "An end-to-end test drives the running application as a user would, with a real browser, real HTTP and a real (test) database. It catches what unit and integration tests cannot, such as a broken route, a missing script or a form that never submits. It is also the slowest and most expensive test to run and to diagnose. So the risk-based choice from lesson 11 applies. Cover the critical journeys, such as sign-in, checkout or import, and leave detailed cases to faster tests.",
             "Tools such as Playwright and Cypress control browsers through code. Playwright's locators find elements by role, label or text, which matches what users see and survives styling changes better than CSS paths. Its assertions retry until a condition holds or a timeout passes, so tests wait for the page instead of sleeping."
           ],
           "example": "# Playwright for Python (pytest-playwright). Not executed in this notebook.\nfrom playwright.sync_api import Page, expect\n\ndef test_import_shows_summary(page: Page, tmp_path):\n    csv = tmp_path / \"orders.csv\"\n    csv.write_text(\"id,amount\\n1,10\\n2,20\\n\")\n    page.goto(\"http://127.0.0.1:8000/import\")\n    page.get_by_label(\"Orders file\").set_input_files(csv)\n    page.get_by_role(\"button\", name=\"Import\").click()\n    expect(page.get_by_role(\"status\")).to_have_text(\"Imported 2 orders\")   # retries until true or timeout"
@@ -1307,8 +1307,8 @@
         {
           "title": "Keeping them reliable",
           "paragraphs": [
-            "Flakiness comes from shared state, timing assumptions and environment. Give each test its own data and browser context, never depend on test order, wait for observable conditions (a status message, a network response) instead of fixed sleeps, and pin browser and application versions. Record traces, screenshots or video on failure so a rare failure can be diagnosed from one run.",
-            "Track flaky tests explicitly. Retrying hides the problem (lesson 20); if a retry policy exists, report every retried pass, quarantine a test that keeps flaking with an owner and a deadline, and fix the cause. A suite people no longer trust stops protecting anything."
+            "Flakiness comes from shared state, timing assumptions and the environment. Give each test its own data and browser context, and never depend on test order. Wait for conditions you can observe (a status message, a network response) instead of fixed sleeps. Pin the browser and application versions. Record traces, screenshots or video on failure, so a rare failure can be diagnosed from one run.",
+            "Track flaky tests explicitly. Retrying hides the problem (lesson 20). If a retry policy exists, report every pass that needed a retry. Quarantine a test that keeps flaking, with an owner and a deadline, and fix the cause. A suite people no longer trust stops protecting anything."
           ]
         },
         {
@@ -1321,7 +1321,7 @@
       ],
       "exercise": {
         "prompt": "An end-to-end checkout test fails about once in thirty runs with 'element not found: Pay'. A teammate proposes adding `time.sleep(3)` before the click. Explain why that is a poor fix and propose a better diagnosis and fix.",
-        "solution": "A fixed sleep slows every run and still fails when the page takes longer than three seconds; it guesses at timing instead of waiting for a condition. Collect a trace or screenshot on failure to see the page state: perhaps the Pay button renders only after the basket total loads, or a cookie banner covers it. Then wait for the real condition, for example expect(page.get_by_role('button', name='Pay')).to_be_enabled() after the total appears, or close the banner deterministically in setup. Check isolation too: shared basket data from another test could leave the page in a different state.",
+        "solution": "A fixed sleep slows every run, and still fails when the page takes longer than three seconds. It guesses at timing instead of waiting for a condition. Collect a trace or screenshot on failure to see the page state. Perhaps the Pay button appears only after the basket total loads, or a cookie banner covers it. Then wait for the real condition. For example, use expect(page.get_by_role('button', name='Pay')).to_be_enabled() after the total appears, or close the banner the same way every time in setup. Check isolation too. Shared basket data from another test could leave the page in a different state.",
         "solutionFormat": "prose",
         "checks": [
           "Rejects fixed sleeps as timing guesses.",
@@ -1345,21 +1345,21 @@
           "url": "https://playwright.dev/python/docs/locators",
           "section": "Locate by role",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         },
         {
           "title": "Playwright for Python: Auto-waiting",
           "url": "https://playwright.dev/python/docs/actionability",
           "section": "Actionability checks",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         },
         {
           "title": "Pact documentation",
           "url": "https://docs.pact.io/",
           "section": "Introduction to consumer-driven contract testing",
           "reviewed": "2026-11-08",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1378,14 +1378,14 @@
         {
           "title": "Event-ordered cleanup",
           "paragraphs": [
-            "`IsolatedAsyncioTestCase` supplies an isolated event loop. Use events to order tasks and a short external bound to detect hangs. The guided diagnosis kit covers cancellation after acquisition and successful cleanup; the Python `TaskGroup` lab extends this to sibling-failure behavior."
+            "`IsolatedAsyncioTestCase` supplies an isolated event loop. Use events to order tasks, and a short outside limit to detect hangs. The guided diagnosis kit covers cancelling after acquisition, and successful cleanup. The Python `TaskGroup` lab extends this to how sibling tasks behave when one fails."
           ],
           "example": "Child acquires resource -> readiness event\nParent cancels task -> child's finally runs\nAwait raises CancelledError -> assert cleanup marker"
         },
         {
           "title": "Observe cancellation after acquisition",
           "paragraphs": [
-            "The guided diagnosis kit includes `IsolatedAsyncioTestCase` tests. A started event proves acquisition before cancellation. The cancelled task must propagate `CancelledError`, omit committed, and append released exactly once. A separate successful test requires both committed and released. Timeouts detect hangs; they do not order the tasks."
+            "The guided diagnosis kit includes `IsolatedAsyncioTestCase` tests. A started event proves acquisition happened before cancellation. The cancelled task must pass on `CancelledError`, leave out committed, and append released exactly once. A separate successful test needs both committed and released. Timeouts detect hangs. They do not order the tasks."
           ]
         }
       ],
@@ -1412,9 +1412,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "IsolatedAsyncioTestCase; asyncSetUp and asyncTearDown",
+          "section": "IsolatedAsyncioTestCase, and asyncSetUp and asyncTearDown",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1422,25 +1422,25 @@
       "id": "observability",
       "title": "23. Use diagnostics to explain a failure",
       "stage": "advanced",
-      "takeaway": "Assertions say whether a contract held; diagnostics help explain why.",
+      "takeaway": "Assertions say whether a contract held. Diagnostics help explain why.",
       "sections": [
         {
           "title": "Assertions and diagnostics",
           "paragraphs": [
-            "Assertions say whether a contract held; diagnostics help explain why. A synthetic case ID connects a test, event and failure note without logging the learner's full text. The supplied event helper accepts known outcomes and elapsed milliseconds, then returns only an allowlisted metadata shape."
+            "Assertions say whether a contract held. Diagnostics help explain why. A synthetic case ID connects a test, an event and a failure note without logging the learner's full text. The supplied event helper accepts known outcomes and elapsed milliseconds. It then returns only a metadata shape from an allowlist."
           ]
         },
         {
           "title": "Bounded diagnostic metadata",
           "paragraphs": [
-            "Useful diagnostics describe a bounded action and its outcome. Logging every input creates privacy and volume problems. Metrics summarize populations while traces describe a particular route; neither replaces an assertion. State what was measured and avoid interpreting a local test's duration as a production latency guarantee."
+            "Useful diagnostics describe a bounded action and its outcome. Logging every input creates problems of privacy and volume. Metrics summarize populations, while traces describe one particular route. Neither replaces an assertion. State what was measured, and do not read a local test's duration as a guarantee about production latency."
           ],
           "example": "{\"case_id\":\"synthetic-1\",\"outcome\":\"conflict\",\"elapsed_ms\":2}\nNo raw payload, cookie, token or learner name in event"
         }
       ],
       "exercise": {
         "prompt": "Choose fields for diagnosing a replacement failure.",
-        "solution": "Use synthetic case ID, operation stage, error category and elapsed duration. Keep raw content and credentials out; attach sanitized reproducible input separately when permitted.",
+        "solution": "Use a synthetic case ID, the operation stage, an error category and the elapsed time. Keep raw content and credentials out. Attach cleaned, reproducible input separately when allowed.",
         "solutionFormat": "prose",
         "checks": [
           "Propose diagnostic fields and show a sample failure event.",
@@ -1461,9 +1461,9 @@
         {
           "title": "Python logging",
           "url": "https://docs.python.org/3/library/logging.html",
-          "section": "LogRecord attributes; logging levels",
+          "section": "LogRecord attributes, and logging levels",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1489,7 +1489,7 @@
         {
           "title": "Measure the entire operation",
           "paragraphs": [
-            "The guided diagnosis benchmark compares repeated scans with an index over unique keys. Index construction stays inside each timed call, and both implementations first match an independently calculated answer. Try 200 queries and then one query: setup may outweigh lookup savings. Record medians and all samples, never a universal speed claim."
+            "The guided diagnosis benchmark compares repeated scans with an index over unique keys. Building the index stays inside each timed call. Both implementations must first match an answer worked out independently. Try 200 queries, then one query. The setup may cost more than the lookup saves. Record the medians and all the samples, and never make a universal claim about speed."
           ]
         }
       ],
@@ -1516,9 +1516,9 @@
         {
           "title": "Google SRE monitoring",
           "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
-          "section": "Latency; traffic; saturation",
+          "section": "Latency, traffic and saturation",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1531,7 +1531,7 @@
         {
           "title": "Release risks and test scope",
           "paragraphs": [
-            "A release decision combines targeted evidence and known limits. List changed contracts, relevant test scopes, actual results and unresolved environments. The lab suite proves local parser, file and thread behaviors; it does not certify a deployed API, GUI or adversarial service."
+            "A release decision combines targeted evidence and known limits. List the changed contracts, the relevant test scopes, the actual results and the environments not yet covered. The lab suite proves local parser, file and thread behaviour. It does not certify a deployed API, GUI or a service under attack."
           ]
         },
         {
@@ -1565,9 +1565,9 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Command-Line Interface; Test Discovery",
+          "section": "Command-Line Interface, and Test Discovery",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1597,9 +1597,9 @@
           "example": "Symptom: lost minutes under two stale edits\nCause: compare and write separated\nFix: locked compare/write\nEvidence: barrier test has one winner\nLimit: volatile one-process state"
         },
         {
-          "title": "Worked example: a missing Sunday",
+          "title": "Worked example of a missing Sunday",
           "paragraphs": [
-            "Here is a complete diagnosis for a different bug: a weekly total that leaves out Sunday. Notice that the evidence includes a test that failed before the fix, and that the limits name concrete cases rather than saying \"more testing needed\"."
+            "Here is a complete diagnosis for a different bug, a weekly total that leaves out Sunday. Notice that the evidence includes a test that failed before the fix. The limits name concrete cases, rather than saying \"more testing needed\"."
           ],
           "example": "Symptom:    weekly total omits Sunday sessions (expected 145 minutes, got 120)\nReproduce:  python -m unittest test_week.WeekTotals.test_includes_sunday\nCause:      the range check used `< sunday`, so Sunday itself was excluded\nFix:        compare with the start of the next Monday, an end that is exclusive on purpose\nEvidence:   the new test fails before the fix and passes after; full suite passes\nNot tested: sessions that cross midnight; time zones other than UTC",
           "exampleFormat": "text"
@@ -1628,15 +1628,15 @@
           "The network probably caused it"
         ],
         "correct": 0,
-        "explanation": "Recorded outcomes are observations; universal claims and guessed causes go beyond them."
+        "explanation": "Recorded outcomes are observations. Universal claims and guessed causes go beyond them."
       },
       "references": [
         {
           "title": "Python pdb",
           "url": "https://docs.python.org/3/library/pdb.html",
-          "section": "Debugger commands; post-mortem debugging",
+          "section": "Debugger commands, and post-mortem debugging",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     },
@@ -1649,13 +1649,13 @@
         {
           "title": "Subprocess test boundaries",
           "paragraphs": [
-            "An end-to-end boundary is defined by the product route, not a framework label. Running a reference as a subprocess checks import resolution, process startup, printed output and exit status together. This is a complete local command route; it is not a deployed browser or authenticated service test."
+            "An end-to-end boundary is defined by the product route, not by a framework label. Running a reference as a subprocess checks import resolution, process startup, printed output and exit status together. This is a complete local command route. It is not a test of a deployed browser or an authenticated service."
           ]
         },
         {
           "title": "Exit status, output and cleanup",
           "paragraphs": [
-            "Keep the command and working directory explicit and bound the process with a timeout. Check return code and output separately; a script that prints a plausible total before crashing must fail. Use an owned temporary directory when the command writes data, and never point an incident reproducer at a user's live files."
+            "Keep the command and working directory explicit, and limit the process with a timeout. Check the return code and the output separately. A script that prints a plausible total before crashing must fail. Use a temporary directory you own when the command writes data. Never point an incident reproducer at a user's live files."
           ],
           "example": "python testing_foundation.py -> exit 0 and output 5\npython testing_integration.py -> exit 0 and output 7\nBoth run their complete local entry points"
         }
@@ -1677,15 +1677,15 @@
           "Every authentication boundary"
         ],
         "correct": 0,
-        "explanation": "A subprocess observes the actual main entry point, output and exit code; it is not a browser journey."
+        "explanation": "A subprocess observes the actual main entry point, output and exit code. It is not a browser journey."
       },
       "references": [
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Command-Line Interface; test suites",
+          "section": "Command-Line Interface, and test suites",
           "reviewed": "2026-09-27",
-          "scope": "Primary reference for the named mechanism; scenarios and lab policies are original teaching examples. Python labs require 3.14+; local execution evidence is recorded separately from internet, browser or deployment behavior."
+          "scope": "The primary reference for the named mechanism. The scenarios and lab policies are original teaching examples. The Python labs need 3.14+. Evidence from running them locally is recorded separately from behaviour on the internet, in browsers or in deployment."
         }
       ]
     }
