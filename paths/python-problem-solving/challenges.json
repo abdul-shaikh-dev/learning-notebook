@@ -7,7 +7,7 @@
     "function": "sum_approved",
     "signature": "minutes: list[int], minimum: int",
     "returns": "int",
-    "statement": "Return the sum of entries that are at least `minimum`. Each entry is one session duration. An empty list contributes zero; a value equal to the threshold qualifies.",
+    "statement": "Return the sum of the entries that are at least `minimum`. Each entry is one session duration. An empty list adds zero, and a value equal to the threshold counts.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "Durations and `minimum` are integers from 0 to 10,000."
@@ -107,14 +107,14 @@
       "Counting sessions instead of summing durations.",
       "Using > and losing the threshold boundary."
     ],
-    "transfer": "Return [qualifying_count, total] instead. For [5, 20, 15] with minimum 15 expect [2, 35]; for [] expect [0, 0]. Add tests for this new function separately from the original runner.",
+    "transfer": "Return [qualifying_count, total] instead. For [5, 20, 15] with minimum 15, expect [2, 35]. For [], expect [0, 0]. Add tests for this new function separately from the original runner.",
     "references": [
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Numeric types: integer comparisons and addition",
+        "section": "Numeric types, with integer comparisons and addition",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -259,9 +259,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Numeric comparisons; mutable sequence append",
+        "section": "Numeric comparisons, and mutable sequence append",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -362,7 +362,7 @@
     "hints": [
       "The first qualifying label settles the answer.",
       "Use enumerate to keep each label paired with its index.",
-      "Return immediately for len(label) >= minimum; return -1 after the loop."
+      "Return straight away when `len(label) >= minimum`, and return -1 after the loop."
     ],
     "approach": [
       "Visit labels in their existing order. When a label qualifies, every earlier one has already failed, so its index is the first valid answer.",
@@ -379,9 +379,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Common sequence operations: len and indexing",
+        "section": "Common sequence operations, len and indexing",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -497,9 +497,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Numeric types: integer comparisons and addition",
+        "section": "Numeric types, with integer comparisons and addition",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -588,9 +588,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String methods: lower, split with an explicit separator, and join",
+        "section": "String methods, including lower, split with an explicit separator, and join",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -699,11 +699,11 @@
     "hints": [
       "An output entry needs two neighboring inputs.",
       "Start the index at 1, not 0.",
-      "At index i append readings[i] - readings[i - 1]."
+      "At index i, append `readings[i] - readings[i - 1]`."
     ],
     "approach": [
       "Each difference belongs to the edge between two readings, so n readings have at most n-1 differences. Starting at index one makes the predecessor available.",
-      "Subtract in chronological order. A falling reading produces a negative change; absolute differences would discard that information."
+      "Subtract in date order. A falling reading gives a negative change. Absolute differences would throw that information away."
     ],
     "solution": "def reading_changes(readings: list[int]) -> list[int]:\n    changes = []\n    for index in range(1, len(readings)):\n        changes.append(readings[index] - readings[index - 1])\n    return changes\n",
     "complexity": "O(n) time and O(n) output space, with O(1) auxiliary space.",
@@ -711,14 +711,14 @@
       "Subtracting in the opposite order.",
       "Comparing every reading with the first rather than the previous reading."
     ],
-    "transfer": "Reconstruct readings from their first value and changes. Starting at 8 with [4, -5] should return [8, 12, 7]; no changes should return [8]. Your new function still needs to return the initial reading.",
+    "transfer": "Rebuild the readings from their first value and the changes. Starting at 8 with [4, -5] should return [8, 12, 7], and no changes should return [8]. Your new function still needs to return the first reading.",
     "references": [
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Common sequence operations: indexing; integer subtraction",
+        "section": "Common sequence operations, indexing and integer subtraction",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -846,9 +846,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Set types: membership and add; mutable sequence append",
+        "section": "Set types, membership and add, and mutable sequence append",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -863,7 +863,7 @@
     "statement": "Each delivery is `[item, quantity]`. Return a dictionary of total quantity per item. Keep items whose total is zero. Negative quantities represent returns.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
-      "Each row has exactly two entries: a nonempty ASCII item name and an integer quantity from -1,000 to 1,000."
+      "Each row has exactly two entries, a nonempty ASCII item name and an integer quantity from -1,000 to 1,000."
     ],
     "examples": [
       {
@@ -1011,9 +1011,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Mapping types: dict.get and assignment",
+        "section": "Mapping types, dict.get and assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1168,9 +1168,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Mutable sequence operations: indexing, append and assignment",
+        "section": "Mutable sequence operations, including indexing, append and assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1182,7 +1182,7 @@
     "function": "robot_position",
     "signature": "moves: str, width: int, height: int",
     "returns": "list[int]",
-    "statement": "A cleaning robot starts at column 0, row 0 of a grid that is `width` columns wide and `height` rows tall. Each character of `moves` is `R` (column + 1), `L` (column - 1), `D` (row + 1) or `U` (row - 1). A move that would leave the grid is ignored and the robot stays where it is. Return the final position as `[column, row]`.",
+    "statement": "A cleaning robot starts at column 0, row 0 of a grid that is `width` columns wide and `height` rows tall. Each character of `moves` is `R` (`column + 1`), `L` (`column - 1`), `D` (`row + 1`) or `U` (`row - 1`). A move that would leave the grid is ignored, and the robot stays where it is. Return the final position as `[column, row]`.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "`width` and `height` are between 1 and 100. `moves` contains only the characters R, L, U and D and may be empty."
@@ -1296,14 +1296,14 @@
       "A position is inside the grid when 0 <= column < width and 0 <= row < height."
     ],
     "approach": [
-      "This is a simulation: the state is the current position and each move is one step. Computing the candidate position and checking it before assigning keeps the rule \"ignore a move that leaves the grid\" in one place.",
+      "This is a simulation. The state is the current position, and each move is one step. Working out the candidate position and checking it before assigning keeps the rule \"ignore a move that leaves the grid\" in one place.",
       "A dictionary from move letter to a (column change, row change) pair avoids four nearly identical branches and makes the direction convention easy to check."
     ],
     "solution": "def robot_position(moves: str, width: int, height: int) -> list[int]:\n    steps = {\"R\": (1, 0), \"L\": (-1, 0), \"D\": (0, 1), \"U\": (0, -1)}\n    column = row = 0\n    for move in moves:\n        dx, dy = steps[move]\n        new_column, new_row = column + dx, row + dy\n        if 0 <= new_column < width and 0 <= new_row < height:\n            column, row = new_column, new_row\n    return [column, row]\n",
     "complexity": "O(m) time for m moves and O(1) extra space.",
     "pitfalls": [
-      "Clamping each coordinate separately after the move can be fine here, but it hides the rule that the whole move is ignored; keep the check explicit.",
-      "Mixing up which letter changes the row: in screen coordinates D increases the row."
+      "Clamping each coordinate separately after the move can work here, but it hides the rule that the whole move is ignored. Keep the check explicit.",
+      "Mixing up which letter changes the row. In screen coordinates, D increases the row."
     ],
     "transfer": "Add obstacle cells that also block a move, and return how many moves were ignored as well as the final position.",
     "references": [
@@ -1312,7 +1312,7 @@
         "url": "https://docs.python.org/3/tutorial/datastructures.html#dictionaries",
         "section": "Dictionaries and looping",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1327,7 +1327,7 @@
     "statement": "An office plan is a grid of desks where 1 means occupied and 0 means free. Return a new grid of the same shape in which each cell holds how many of its up to eight neighbouring desks (horizontally, vertically and diagonally adjacent) are occupied. A desk does not count itself. Cells on the edge have fewer neighbours.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
-      "The grid has 0 to 50 rows; every row has the same length, between 1 and 50. Every value is 0 or 1."
+      "The grid has 0 to 50 rows. Every row has the same length, between 1 and 50. Every value is 0 or 1."
     ],
     "examples": [
       {
@@ -1530,7 +1530,7 @@
       }
     ],
     "hints": [
-      "Build the result row by row as a new list; do not write counts into the input.",
+      "Build the result row by row as a new list. Do not write counts into the input.",
       "For each cell, look at row offsets -1, 0, 1 and column offsets -1, 0, 1, skipping (0, 0).",
       "Check that a neighbour's row and column are inside the grid before reading it."
     ],
@@ -1539,10 +1539,10 @@
       "Looping over the eight offsets with a bounds check handles corners, edges and single-row or single-column grids with the same code, instead of special cases."
     ],
     "solution": "def occupied_neighbours(grid: list[list[int]]) -> list[list[int]]:\n    rows = len(grid)\n    result = []\n    for r in range(rows):\n        cols = len(grid[r])\n        line = []\n        for c in range(cols):\n            count = 0\n            for dr in (-1, 0, 1):\n                for dc in (-1, 0, 1):\n                    if (dr or dc) and 0 <= r + dr < rows and 0 <= c + dc < cols:\n                        count += grid[r + dr][c + dc]\n            line.append(count)\n        result.append(line)\n    return result\n",
-    "complexity": "O(r × c) time for r rows and c columns, because each cell checks at most eight neighbours; O(r × c) space for the result.",
+    "complexity": "O(r × c) time for r rows and c columns, because each cell checks at most eight neighbours. O(r × c) space for the result.",
     "pitfalls": [
       "Counting the cell itself by not skipping the (0, 0) offset.",
-      "Negative indexes: grid[-1] silently reads the last row instead of failing, so the bounds check must reject r + dr < 0."
+      "Negative indexes. `grid[-1]` quietly reads the last row instead of failing, so the bounds check must reject `r + dr < 0`."
     ],
     "transfer": "Use the counts to compute the next generation of Conway's Game of Life, returning a new grid each step.",
     "references": [
@@ -1551,7 +1551,7 @@
         "url": "https://docs.python.org/3/tutorial/datastructures.html#nested-list-comprehensions",
         "section": "Nested lists",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1698,9 +1698,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String indexing; mapping membership and assignment; list append",
+        "section": "String indexing, mapping membership and assignment, and list append",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1715,7 +1715,7 @@
     "statement": "Return the most frequent label. Break a frequency tie by the label that first appeared. Return `None` for no labels. An empty string counts as a label.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
-      "ASCII labels; exact case-sensitive matching."
+      "ASCII labels, with exact case-sensitive matching."
     ],
     "examples": [
       {
@@ -1802,22 +1802,22 @@
     ],
     "approach": [
       "A label that leads halfway through the input may lose later, so first build complete counts. Then scan the original labels to select the winner.",
-      "The strict greater-than comparison preserves an earlier winner when counts tie. Empty input leaves the initial None result intact; using an empty string as a sentinel would confuse a valid label with absence."
+      "The strict greater-than comparison keeps an earlier winner when counts tie. Empty input leaves the starting result of None in place. Using an empty string as a sentinel would confuse a valid label with a missing one."
     ],
     "solution": "def most_requested(labels: list[str]) -> str | None:\n    counts = {}\n    for label in labels:\n        counts[label] = counts.get(label, 0) + 1\n    winner = None\n    best = 0\n    for label in labels:\n        if counts[label] > best:\n            winner = label\n            best = counts[label]\n    return winner\n",
-    "complexity": "Expected O(n + c) time for n labels and c total characters; O(u) auxiliary entries for distinct labels. Assumes expected hash-table operations.",
+    "complexity": "Expected O(n + c) time for n labels and c total characters. O(u) extra entries for the distinct labels. This assumes expected hash-table operations.",
     "pitfalls": [
       "Using >= makes the last tied label win.",
       "Selecting from partial counts can produce the wrong tie order."
     ],
-    "transfer": "Return all labels tied for first, once each in first-occurrence order. For [\"b\", \"a\", \"a\", \"b\", \"c\"], expect [\"b\", \"a\"]; for [] expect []. Add your own tests because the original runner expects a single label.",
+    "transfer": "Return every label tied for first, once each, in the order each first appears. For [\"b\", \"a\", \"a\", \"b\", \"c\"], expect [\"b\", \"a\"]. For [], expect []. Add your own tests, because the original runner expects a single label.",
     "references": [
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Mapping types: dict.get, indexing and assignment",
+        "section": "Mapping types, including dict.get, indexing and assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -1932,7 +1932,7 @@
     "hints": [
       "Begin with the smallest and largest available sizes.",
       "If their sum is too small, changing the larger endpoint downward cannot help.",
-      "Move left rightward for a small sum, right leftward for a large sum; stop when left >= right."
+      "Move left rightward for a small sum, and right leftward for a large sum. Stop when `left >= right`."
     ],
     "approach": [
       "With sorted input, the endpoint sum tells you which candidates can be ruled out. If the sum is too small, the current smallest value cannot pair successfully with any remaining value, so discard it.",
@@ -1951,7 +1951,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence indexing and numeric comparisons",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2093,7 +2093,7 @@
       "When current values differ, discard only the smaller one. The other list has already reached a larger value and will never return to that smaller value."
     ],
     "solution": "def shared_readings(left: list[int], right: list[int]) -> list[int]:\n    i = 0\n    j = 0\n    result = []\n    while i < len(left) and j < len(right):\n        if left[i] == right[j]:\n            result.append(left[i])\n            i += 1\n            j += 1\n        elif left[i] < right[j]:\n            i += 1\n        else:\n            j += 1\n    return result\n",
-    "complexity": "O(n + m) time and O(min(n, m)) output space in the worst case; O(1) auxiliary space.",
+    "complexity": "O(n + m) time and O(min(n, m)) output space in the worst case. O(1) extra space.",
     "pitfalls": [
       "Using sets loses repeated matches.",
       "Advancing both pointers on unequal values can miss a match."
@@ -2105,7 +2105,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence indexing and mutable sequence append",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2238,7 +2238,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence indexing and integer arithmetic",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2355,7 +2355,7 @@
     "hints": [
       "Expand a stretch one entry at a time and track its sum.",
       "If the sum exceeds budget, remove entries from the left until it fits.",
-      "Nonnegative costs make shrinking safe; record right - left + 1 after restoring the budget."
+      "Nonnegative costs make shrinking safe. Record `right - left + 1` after the budget is restored."
     ],
     "approach": [
       "After adding a new right endpoint, discard leftmost entries until the sum is affordable. Because costs are nonnegative, adding later entries cannot rescue an over-budget earlier start.",
@@ -2367,14 +2367,14 @@
       "Using this method with negative costs invalidates the elimination argument.",
       "Forgetting that zero-cost entries can extend a zero-budget stretch."
     ],
-    "transfer": "Allow negative credits. With [6, -2] and budget 4 the whole length 2 fits, but the current shrinking rule discards 6 too early. First write a simple all-stretches oracle that returns 2; compare another approach with it on small inputs.",
+    "transfer": "Allow negative credits. With [6, -2] and budget 4 the whole length 2 fits, but the current shrinking rule drops 6 too early. First write a simple oracle that checks every stretch and returns 2. Compare another approach with it on small inputs.",
     "references": [
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence indexing and integer arithmetic",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2557,7 +2557,7 @@
     "hints": [
       "Many queries repeat work if you sum each slice.",
       "Store the total before every position, beginning with zero.",
-      "A range total equals prefix[stop] - prefix[start]."
+      "A range total equals `prefix[stop] - prefix[start]`."
     ],
     "approach": [
       "A prefix table stores the sum of the first k entries at position k. This includes an initial zero, which lets ranges beginning at index zero use the same formula as other ranges.",
@@ -2574,9 +2574,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "List indexing including negative indices; mutable sequence append",
+        "section": "List indexing, including negative indices, and mutable sequence append",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2591,7 +2591,7 @@
     "statement": "Return the earliest index whose entries strictly before it sum to the same amount as entries strictly after it. The value at the index is excluded from both sums. Return -1 if none exists.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
-      "Integer values from -10,000 to 10,000; negative values are allowed."
+      "Integer values from -10,000 to 10,000. Negative values are allowed."
     ],
     "examples": [
       {
@@ -2670,12 +2670,12 @@
     ],
     "hints": [
       "At an index, the right total can be derived from the whole total.",
-      "right_total = total - left_total - current_value.",
+      "`right_total = total - left_total - current_value`.",
       "Compare before adding the current value to the left total."
     ],
     "approach": [
       "Keep the sum strictly to the left as you scan. The whole sum minus that left sum and the current entry gives the sum strictly to the right.",
-      "Checking before updating left preserves the exclusion rule. The first successful index is the requested earliest marker; a single-entry list succeeds because both sides are empty."
+      "Checking before updating left keeps the exclusion rule. The first index that succeeds is the earliest marker requested. A list with one entry succeeds, because both sides are empty."
     ],
     "solution": "def balance_marker(values: list[int]) -> int:\n    total = sum(values)\n    left = 0\n    for index, value in enumerate(values):\n        if left == total - left - value:\n            return index\n        left += value\n    return -1\n",
     "complexity": "O(n) time for two passes and O(1) extra space.",
@@ -2688,9 +2688,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Numeric types: integer addition, subtraction and equality",
+        "section": "Numeric types, with integer addition, subtraction and equality",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2794,7 +2794,7 @@
     "hints": [
       "The qualifying positions, if any, form a suffix.",
       "Maintain a half-open search interval [low, high).",
-      "If the middle value is too small use low = middle + 1; otherwise use high = middle."
+      "If the middle value is too small, use `low = middle + 1`. Otherwise use `high = middle`."
     ],
     "approach": [
       "The answer is a boundary between values that are too small and values that qualify. Using len(capacities) as a possible answer naturally represents the boundary after the last entry.",
@@ -2811,16 +2811,16 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Sequence indexing; numeric comparisons and floor division",
+        "section": "Sequence indexing, numeric comparisons and floor division",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       },
       {
         "title": "Python documentation: bisect",
         "url": "https://docs.python.org/3/library/bisect.html",
         "section": "bisect_left insertion-point partition and performance notes",
         "reviewed": "2026-10-02",
-        "scope": "Corroborates the lower-bound partition; the challenge implements the search explicitly."
+        "scope": "Supports the lower-bound partition. The challenge writes the search out explicitly."
       }
     ]
   },
@@ -2902,7 +2902,7 @@
     ],
     "approach": [
       "Nested groups close in the reverse order they opened. A stack preserves exactly that order while allowing unrelated text to pass through.",
-      "A mismatched or unexpected closing bracket fails immediately. At the end, the stack must also be empty; otherwise some opening groups never closed."
+      "A mismatched or unexpected closing bracket fails straight away. At the end, the stack must also be empty. Otherwise some opening groups never closed."
     ],
     "solution": "def balanced_groups(text: str) -> bool:\n    stack = []\n    openers = \"([{\"\n    pairs = {\")\": \"(\", \"]\": \"[\", \"}\": \"{\"}\n    for char in text:\n        if char in openers:\n            stack.append(char)\n        elif char in pairs:\n            if not stack or stack.pop() != pairs[char]:\n                return False\n    return not stack\n",
     "complexity": "O(n) time and O(d) extra space for maximum unmatched nesting depth d, at most n.",
@@ -2915,9 +2915,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "List append and pop; string and dictionary membership",
+        "section": "List append and pop, and string and dictionary membership",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -2929,7 +2929,7 @@
     "function": "rooms_needed",
     "signature": "meetings: list[list[int]]",
     "returns": "int",
-    "statement": "Each meeting is `[start, end]` in minutes and occupies a room from `start` up to, but not including, `end`; a meeting ending at 10 and another starting at 10 can share a room. Return the smallest number of rooms that can hold every meeting. An empty list needs 0 rooms.",
+    "statement": "Each meeting is `[start, end]` in minutes, and occupies a room from `start` up to, but not including, `end`. A meeting ending at 10 and another starting at 10 can share a room. Return the smallest number of rooms that can hold every meeting. An empty list needs 0 rooms.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "Every meeting has 0 <= start < end <= 1,440. The list may be in any order."
@@ -3086,14 +3086,14 @@
     "hints": [
       "Process meetings in order of start time.",
       "Keep the end times of meetings that are currently running. Which one frees a room first?",
-      "A min-heap from `heapq` gives the earliest end time in O(log n); pop it when that meeting has ended by the new start."
+      "A min-heap from `heapq` gives the earliest end time in O(log n). Pop it when that meeting has ended by the new start."
     ],
     "approach": [
       "Sort by start. For each meeting, rooms whose meeting ended at or before this start become free. A min-heap of end times exposes the earliest ending meeting, so you can release every finished room before allocating one for the new meeting.",
       "The heap holds exactly the meetings in progress, and its largest size during the scan is the answer. Sorting a copy keeps the input unchanged."
     ],
     "solution": "import heapq\n\ndef rooms_needed(meetings: list[list[int]]) -> int:\n    ends = []\n    most = 0\n    for start, end in sorted(meetings):\n        while ends and ends[0] <= start:\n            heapq.heappop(ends)\n        heapq.heappush(ends, end)\n        most = max(most, len(ends))\n    return most\n",
-    "complexity": "O(n log n) time for sorting and heap operations; O(n) space for the sorted copy and the heap.",
+    "complexity": "O(n log n) time for sorting and heap operations. O(n) space for the sorted copy and the heap.",
     "pitfalls": [
       "Using `<` instead of `<=` when releasing rooms, so back-to-back meetings need two rooms.",
       "Sorting the input list in place, which changes the caller's data."
@@ -3105,7 +3105,7 @@
         "url": "https://docs.python.org/3/library/heapq.html",
         "section": "heappush and heappop",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -3311,11 +3311,11 @@
       "Returning (total, count) from the helper avoids a variable shared across calls."
     ],
     "approach": [
-      "The folders form a tree, and the natural traversal is recursive: the total of a folder is its files plus the totals returned by recursive calls on its subfolders. Visiting children before deciding about the parent is a post-order traversal.",
+      "The folders form a tree, and the natural way to walk it is recursive. The total of a folder is its files plus the totals returned by recursive calls on its subfolders. Visiting the children before deciding about the parent is a post-order traversal.",
       "Computing totals bottom-up means every folder is visited once. Calling a separate `total` function from every folder would re-add the same deep folders many times."
     ],
     "solution": "def count_large_folders(folder: dict, limit: int) -> int:\n    def visit(current: dict) -> tuple[int, int]:\n        total, count = sum(current[\"files\"]), 0\n        for sub in current[\"folders\"]:\n            sub_total, sub_count = visit(sub)\n            total += sub_total\n            count += sub_count\n        return total, count + (total >= limit)\n    return visit(folder)[1]\n",
-    "complexity": "O(n + f) time for n folders and f file sizes; O(d) call-stack space for nesting depth d.",
+    "complexity": "O(n + f) time for n folders and f file sizes. O(d) call-stack space for nesting depth d.",
     "pitfalls": [
       "Counting only the files directly in a folder and forgetting nested subfolders.",
       "Recomputing every subtree total from scratch for each ancestor, which makes deep trees quadratic."
@@ -3327,7 +3327,7 @@
         "url": "https://docs.python.org/3/tutorial/controlflow.html#defining-functions",
         "section": "Defining functions",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -3339,7 +3339,7 @@
     "function": "undo_notes",
     "signature": "commands: list[str]",
     "returns": "list[str]",
-    "statement": "Each command is either `\"add:\"` followed by a note, or exactly `\"undo\"`. Add appends the note; undo removes the most recently retained note. Undo on an empty notebook does nothing. Return retained notes in order. Empty notes are allowed.",
+    "statement": "Each command is either `\"add:\"` followed by a note, or exactly `\"undo\"`. Add appends the note. Undo removes the most recent note still kept. Undo on an empty notebook does nothing. Return the kept notes in order. Empty notes are allowed.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "All commands follow this grammar and use ASCII characters only. Notes may contain additional colons or the word `undo`."
@@ -3431,11 +3431,11 @@
     "hints": [
       "The retained notes already have the order needed for undo.",
       "A list supports append and removing its final item.",
-      "Slice after the first four characters for add commands; pop only when notes is nonempty."
+      "Slice after the first four characters for add commands. Pop only when notes is not empty."
     ],
     "approach": [
       "An undo cancels the latest retained addition, so a stack models the command history needed by this contract. Undone notes do not need to be kept because redo is not supported.",
-      "Check the exact command before extracting a note. A note containing undo is ordinary content, and removing the fixed add: prefix preserves additional colons."
+      "Check the exact command before you extract a note. A note containing undo is ordinary content, and removing the fixed add: prefix keeps any further colons."
     ],
     "solution": "def undo_notes(commands: list[str]) -> list[str]:\n    notes = []\n    for command in commands:\n        if command == \"undo\":\n            if notes:\n                notes.pop()\n        else:\n            notes.append(command[4:])\n    return notes\n",
     "complexity": "O(c + n) time for n commands with c total characters. O(c + n) worst-case retained output storage, including copied note strings.",
@@ -3448,9 +3448,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String slicing; list append and pop",
+        "section": "String slicing, and list append and pop",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -3462,7 +3462,7 @@
     "function": "read_settings",
     "signature": "lines: list[str]",
     "returns": "dict[str, str]",
-    "statement": "Parse settings into a dictionary. Strip literal ASCII spaces from both ends of each line, skip blank lines and lines starting with `#`, and split other lines at the first `=`. Strip literal spaces around the key and value. A valid key is nonempty and contains only lowercase ASCII letters or underscores. Skip invalid lines. A later valid assignment replaces an earlier value; values may be empty or contain `=` and `#`.",
+    "statement": "Parse settings into a dictionary. Strip literal ASCII spaces from both ends of each line. Skip blank lines and lines starting with `#`, and split other lines at the first `=`. Strip literal spaces around the key and the value. A valid key is not empty, and contains only lowercase ASCII letters or underscores. Skip invalid lines. A later valid assignment replaces an earlier value. Values may be empty, or contain `=` and `#`.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "All lines use printable ASCII characters. Invalid lines are expected and must be skipped."
@@ -3577,9 +3577,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String methods: strip with explicit characters, startswith and partition; mapping assignment",
+        "section": "String methods, including strip with explicit characters, startswith and partition, and mapping assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -3771,7 +3771,7 @@
       "Equality must replace the stored sample because the contract favors the later row. Build a fresh two-element list for each stored result rather than returning a mutable input row."
     ],
     "solution": "def latest_samples(samples: list[list]) -> dict[str, list[int]]:\n    latest = {}\n    for device, timestamp, reading in samples:\n        if device not in latest or timestamp >= latest[device][0]:\n            latest[device] = [timestamp, reading]\n    return latest\n",
-    "complexity": "Expected O(n + c) time for n rows and c device-name characters; O(u) output entries for u devices.",
+    "complexity": "Expected O(n + c) time for n rows and c characters in device names. O(u) output entries for u devices.",
     "pitfalls": [
       "Taking the last row without checking its timestamp.",
       "Using > and retaining the wrong row on a timestamp tie."
@@ -3781,9 +3781,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Dictionary membership and assignment; list indexing",
+        "section": "Dictionary membership and assignment, and list indexing",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -3947,7 +3947,7 @@
     "hints": [
       "Arrange intervals by their starting time before comparing coverage.",
       "Only the last output interval can overlap the next sorted input.",
-      "Start a new interval only when start > previous_end; otherwise extend the previous end to the maximum."
+      "Start a new interval only when `start > previous_end`. Otherwise extend the previous end to the maximum."
     ],
     "approach": [
       "Sorting makes starts nondecreasing. Once an interval begins after the end of the current coverage, no later interval can fill that gap, so the current result is complete.",
@@ -3966,7 +3966,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence comparisons and mutable sequence assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4111,7 +4111,7 @@
     ],
     "hints": [
       "Track the earliest start not ruled out by the busy intervals already examined.",
-      "Sort the intervals; a gap before the next start may fit the appointment.",
+      "Sort the intervals. A gap before the next start may fit the appointment.",
       "If candidate + duration <= start, return candidate. Otherwise move candidate to max(candidate, end)."
     ],
     "approach": [
@@ -4131,7 +4131,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence comparisons and numeric comparisons",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4143,7 +4143,7 @@
     "function": "peak_requests",
     "signature": "timestamps: list[int], width: int",
     "returns": "int",
-    "statement": "Timestamps are sorted integer seconds; duplicates represent separate requests. Return the greatest number of requests that can lie in an interval `[s, s + width)` for any integer start `s`. The right boundary is excluded. Return zero for no requests.",
+    "statement": "Timestamps are sorted integer seconds, and duplicates are separate requests. Return the greatest number of requests that can lie in an interval `[s, s + width)` for any integer start `s`. The right boundary is excluded. Return zero for no requests.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "Timestamps are nondecreasing integers from 0 to 1,000,000. `width` is from 1 to 1,000,000."
@@ -4236,7 +4236,7 @@
     "hints": [
       "A group fits if its last timestamp minus its first is less than width.",
       "Keep a left endpoint for the oldest request still fitting with the current request.",
-      "While timestamps[right] - timestamps[left] >= width, advance left."
+      "While `timestamps[right] - timestamps[left] >= width`, advance left."
     ],
     "approach": [
       "For any nonempty set of requests that fits, shifting the interval start to its earliest request still contains that set. It is enough to consider consecutive groups in the sorted list.",
@@ -4255,7 +4255,7 @@
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Sequence indexing and integer arithmetic",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4374,9 +4374,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String split and membership; integer conversion",
+        "section": "String split and membership, and integer conversion",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4480,9 +4480,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "String split; integer conversion and numeric comparisons",
+        "section": "String split, integer conversion and numeric comparisons",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4638,14 +4638,14 @@
     "hints": [
       "A task is ready when every prerequisite already appears in the completed set.",
       "Scan sorted task names for the first unfinished ready task, then repeat.",
-      "needed[task] <= done tests whether every prerequisite is in done; for sets, <= means subset, not a numeric comparison. If a full scan finds no ready task while unfinished tasks remain, return None."
+      "`needed[task] <= done` tests whether every prerequisite is in done. For sets, `<=` means subset, not a numeric comparison. If a full scan finds no ready task while unfinished tasks remain, return None."
     ],
     "approach": [
       "This small-input solution repeatedly chooses a ready task from sorted names. A set of prerequisites per task removes duplicate requirements without weakening the dependency rule.",
       "Each selected task is safe because all its prerequisites are complete. If none is ready, every unfinished task still depends on unfinished work, so a dependency cycle prevents completion. Rechecking readiness each round also honors the smallest-ready-name rule when new tasks become available."
     ],
     "solution": "def ready_order(tasks: list[str], requirements: list[list[str]]) -> list[str] | None:\n    needed = {task: set() for task in tasks}\n    for task, prerequisite in requirements:\n        needed[task].add(prerequisite)\n    ordered = sorted(tasks)\n    done = set()\n    result = []\n    while len(result) < len(tasks):\n        selected = None\n        for task in ordered:\n            if task not in done and needed[task] <= done:\n                selected = task\n                break\n        if selected is None:\n            return None\n        done.add(selected)\n        result.append(selected)\n    return result\n",
-    "complexity": "With bounded name lengths and expected set operations, O(r + v log(v + 1) + v * (v + e)) worst-case time and O(v + e) extra space for v tasks, r requirement rows and e distinct requirements. Repeated scans favor clarity at v <= 100.",
+    "complexity": "With bounded name lengths and expected set operations, the worst-case time is O(r + v log(v + 1) + v * (v + e)), with O(v + e) extra space, for v tasks, r requirement rows and e distinct requirements. Repeated scans favour clarity at v <= 100.",
     "pitfalls": [
       "Sorting only the initially ready tasks misses later priority changes.",
       "Returning a partial order without reporting the cycle."
@@ -4655,9 +4655,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Set types: subset comparison and add; mapping indexing",
+        "section": "Set types, subset comparison and add, and mapping indexing",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4669,7 +4669,7 @@
     "function": "fulfill_orders",
     "signature": "stock: dict[str, int], orders: list[list]",
     "returns": "list[bool]",
-    "statement": "Each order is `[item, quantity]`. Process orders in input order using a private working copy of `stock`. Accept an order only if its entire positive quantity is available, then deduct it. Rejected orders consume nothing. Unknown items have zero stock. Return one boolean per order; leave `stock` unchanged.",
+    "statement": "Each order is `[item, quantity]`. Process orders in input order, using a private working copy of `stock`. Accept an order only if its whole positive quantity is available, then deduct it. Rejected orders use nothing. Unknown items have zero stock. Return one boolean per order, and leave `stock` unchanged.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "ASCII item names. Stock quantities are integers from 0 to 10,000. Order quantities are integers from 1 to 10,000. Each order row has exactly two entries."
@@ -4824,7 +4824,7 @@
     ],
     "hints": [
       "You need changing inventory internally without changing the supplied dictionary.",
-      "Copy stock once; values are integers, so a shallow copy is sufficient.",
+      "Copy stock once. The values are integers, so a shallow copy is enough.",
       "Deduct only inside the acceptance branch, then append whether that order succeeded."
     ],
     "approach": [
@@ -4832,19 +4832,19 @@
       "Check the full quantity before deducting anything. Partial fulfillment would change both the returned answer and the inventory available to later requests, so rejection must leave the working quantity unchanged."
     ],
     "solution": "def fulfill_orders(stock: dict[str, int], orders: list[list]) -> list[bool]:\n    remaining = stock.copy()\n    accepted = []\n    for item, quantity in orders:\n        if remaining.get(item, 0) >= quantity:\n            remaining[item] -= quantity\n            accepted.append(True)\n        else:\n            accepted.append(False)\n    return accepted\n",
-    "complexity": "Expected O(s + n + c) time for s stock entries, n orders and c item-name characters examined; O(s) working entries and O(n) output space.",
+    "complexity": "Expected O(s + n + c) time for s stock entries, n orders and c characters of item names examined. O(s) working entries and O(n) output space.",
     "pitfalls": [
       "Deducting before checking whether the whole order fits.",
       "Copying the dictionary is essential even though integer values themselves are immutable."
     ],
-    "transfer": "Allow each order to request several distinct items atomically. With stock {\"pen\":2,\"pad\":0}, reject an order requesting one of each without consuming a pen; a following order for two pens must still succeed. Keep the original stock unchanged and add tests for the new order format.",
+    "transfer": "Allow each order to request several distinct items atomically. With stock {\"pen\":2,\"pad\":0}, reject an order for one of each without using up a pen. A following order for two pens must still succeed. Keep the original stock unchanged, and add tests for the new order format.",
     "references": [
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
         "section": "Dictionary copy, get and assignment",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4951,16 +4951,16 @@
       }
     ],
     "hints": [
-      "Treat each open cell as a node with edges to its open neighbours; every move costs the same.",
+      "Treat each open cell as a node with edges to its open neighbours. Every move costs the same.",
       "Breadth-first search visits cells in order of distance from the start.",
       "Mark a cell as seen when you add it to the queue, not when you remove it, so no cell is queued twice."
     ],
     "approach": [
-      "When every move costs 1, breadth-first search finds shortest paths: a queue processes all cells at distance d before any at distance d + 1, so the first time the exit is reached is with the fewest moves.",
+      "When every move costs 1, breadth-first search finds shortest paths. A queue processes every cell at distance d before any at distance d + 1, so the first time the exit is reached is with the fewest moves.",
       "A `deque` gives O(1) appends and pops from the front. Recording the distance with each queued cell, and a `seen` set, avoids revisiting cells. If the queue empties without reaching the exit, it is unreachable."
     ],
     "solution": "from collections import deque\n\ndef shortest_route(grid: list[str]) -> int:\n    rows, cols = len(grid), len(grid[0])\n    start = next((r, c) for r in range(rows) for c in range(cols) if grid[r][c] == \"S\")\n    queue = deque([(start, 0)])\n    seen = {start}\n    while queue:\n        (r, c), steps = queue.popleft()\n        if grid[r][c] == \"E\":\n            return steps\n        for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):\n            if 0 <= nr < rows and 0 <= nc < cols and grid[nr][nc] != \"#\" and (nr, nc) not in seen:\n                seen.add((nr, nc))\n                queue.append(((nr, nc), steps + 1))\n    return -1\n",
-    "complexity": "O(r × c) time and space for r rows and c columns: each cell is queued at most once.",
+    "complexity": "O(r × c) time and space for r rows and c columns, because each cell is queued at most once.",
     "pitfalls": [
       "Using depth-first search, which finds a route but not necessarily the shortest one.",
       "Marking cells as seen only when dequeued, which can queue the same cell many times on open floors."
@@ -4972,7 +4972,7 @@
         "url": "https://docs.python.org/3/library/collections.html#collections.deque",
         "section": "deque objects",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -4984,7 +4984,7 @@
     "function": "fewest_coins",
     "signature": "coins: list[int], amount: int",
     "returns": "int",
-    "statement": "A ticket machine gives change using coins of the values in `coins`; it has an unlimited number of each. Return the fewest coins that add up to exactly `amount`, or -1 if no combination does. An amount of 0 needs 0 coins.",
+    "statement": "A ticket machine gives change using coins of the values in `coins`, and has an unlimited number of each. Return the fewest coins that add up to exactly `amount`, or -1 if no combination does. An amount of 0 needs 0 coins.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "`coins` has 1 to 20 distinct values, each between 1 and 1,000. `amount` is between 0 and 10,000."
@@ -5087,15 +5087,15 @@
     ],
     "hints": [
       "Taking the largest coin first fails for coins [1, 3, 4] and amount 6.",
-      "Let best[a] be the fewest coins for amount a. How does best[a] relate to best[a - coin]?",
+      "Let `best[a]` be the fewest coins for amount a. How does `best[a]` relate to `best[a - coin]`?",
       "Fill best from 0 up to amount, using a large sentinel for amounts that cannot be made."
     ],
     "approach": [
-      "Greedy choice is not safe for arbitrary coin systems, so consider every last coin. The fewest coins for amount `a` is one more than the best of `best[a - coin]` over the coins that fit. That recurrence has overlapping subproblems, which dynamic programming solves once each.",
+      "A greedy choice is not safe for every coin system, so consider every possible last coin. The fewest coins for amount `a` is one more than the best of `best[a - coin]` over the coins that fit. That recurrence has overlapping subproblems, which dynamic programming solves once each.",
       "Filling a table from 0 upwards guarantees each smaller amount is ready when needed. A sentinel larger than any real answer marks impossible amounts, and is converted to -1 at the end."
     ],
     "solution": "def fewest_coins(coins: list[int], amount: int) -> int:\n    impossible = amount + 1\n    best = [0] + [impossible] * amount\n    for value in range(1, amount + 1):\n        for coin in coins:\n            if coin <= value and best[value - coin] + 1 < best[value]:\n                best[value] = best[value - coin] + 1\n    return -1 if best[amount] == impossible else best[amount]\n",
-    "complexity": "O(a × k) time for amount a and k coin values; O(a) space for the table.",
+    "complexity": "O(a × k) time for amount a and k coin values. O(a) space for the table.",
     "pitfalls": [
       "Using the largest coin first, which returns 3 (4 + 1 + 1) instead of 2 (3 + 3) for amount 6.",
       "Returning the sentinel instead of -1 for amounts that cannot be made."
@@ -5107,7 +5107,7 @@
         "url": "https://docs.python.org/3/tutorial/datastructures.html#more-on-lists",
         "section": "More on lists",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -5122,7 +5122,7 @@
     "statement": "Guests sit in a single row. Each pair in `rivals` must not sit next to each other, in either order. Return how many different orders of all the guests satisfy every rivalry. With no guests there is exactly one order, the empty one.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
-      "`guests` has 0 to 8 distinct names. Each rivalry names two different guests from the list; a pair may appear more than once."
+      "`guests` has 0 to 8 distinct names. Each rivalry names two different guests from the list, and a pair may appear more than once."
     ],
     "examples": [
       {
@@ -5260,14 +5260,14 @@
     "hints": [
       "Build an order one seat at a time, choosing an unseated guest for the next seat.",
       "Before placing a guest, check only the person in the previous seat.",
-      "After exploring a choice, undo it: remove the guest from the order and mark them unseated."
+      "After you explore a choice, undo it. Remove the guest from the order and mark them as unseated."
     ],
     "approach": [
       "Backtracking explores orders seat by seat and abandons a partial order as soon as it breaks a rule, so whole families of invalid orders are never generated. Only the newly placed neighbour pair needs checking, because earlier pairs were checked already.",
       "Storing rivalries as a set of frozensets makes the check order-independent and O(1). Undoing each choice after the recursive call returns the shared state to how it was, so one list and one set serve the whole search."
     ],
     "solution": "def seating_orders(guests: list[str], rivals: list[list[str]]) -> int:\n    banned = {frozenset(pair) for pair in rivals}\n    order: list[str] = []\n    seated: set[str] = set()\n\n    def place() -> int:\n        if len(order) == len(guests):\n            return 1\n        total = 0\n        for guest in guests:\n            if guest in seated:\n                continue\n            if order and frozenset((order[-1], guest)) in banned:\n                continue\n            order.append(guest)\n            seated.add(guest)\n            total += place()\n            order.pop()\n            seated.remove(guest)\n        return total\n\n    return place()\n",
-    "complexity": "O(n! × n) time in the worst case for n guests, but rivalries prune invalid branches early; O(n) space for the partial order and recursion.",
+    "complexity": "O(n! × n) time in the worst case for n guests, but rivalries cut off invalid branches early. O(n) space for the partial order and the recursion.",
     "pitfalls": [
       "Forgetting to undo a choice, so later branches see guests who are not really seated.",
       "Checking only (previous, guest) in one order when rivalries are unordered pairs."
@@ -5279,7 +5279,7 @@
         "url": "https://docs.python.org/3/library/stdtypes.html#frozenset",
         "section": "Set types",
         "reviewed": "2026-11-08",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   },
@@ -5291,7 +5291,7 @@
     "function": "book_most_sessions",
     "signature": "sessions: list[list[int]]",
     "returns": "int",
-    "statement": "Each `[start, end]` is an optional half-open session. Choose as many sessions as possible without overlaps and return the count. A session may start exactly when the previous one ends. All sessions have equal value; their durations may differ. Identical rows represent competing sessions and cannot both be attended.",
+    "statement": "Each `[start, end]` is an optional half-open session. Choose as many sessions as possible without overlaps, and return the count. A session may start exactly when the previous one ends. All sessions are worth the same, but their durations may differ. Identical rows are competing sessions, and you cannot attend both.",
     "constraints": [
       "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
       "Each row contains integer times with `0 <= start < end <= 1_000_000`. Input may be unsorted."
@@ -5448,11 +5448,11 @@
     "hints": [
       "Choosing the earliest starting session can block many shorter sessions.",
       "Among currently compatible sessions, the one ending earliest leaves the most remaining time.",
-      "Sort by end time; accept a session when its start is at least the last accepted end."
+      "Sort by end time. Accept a session when its start is at least the last accepted end."
     ],
     "approach": [
       "Consider the first session of any optimal schedule. Replacing it with the session that ends earliest cannot block a later session, because the replacement finishes no later. This preserves the achievable count.",
-      "After accepting that session, the same argument applies to compatible sessions that remain. Sorting by end time lets one forward scan make those choices. This reasoning depends on maximizing count; it does not solve a version with unequal rewards."
+      "After you accept that session, the same argument applies to the compatible sessions that remain. Sorting by end time lets one forward scan make those choices. This reasoning depends on maximising the count. It does not solve a version with unequal rewards."
     ],
     "solution": "def book_most_sessions(sessions: list[list[int]]) -> int:\n    count = 0\n    last_end = 0\n    for start, end in sorted(sessions, key=lambda interval: (interval[1], interval[0])):\n        if start >= last_end:\n            count += 1\n            last_end = end\n    return count\n",
     "complexity": "O(n log(n + 1)) time and O(n) sorting space. The selection scan itself uses O(1) auxiliary state.",
@@ -5465,9 +5465,9 @@
       {
         "title": "Python documentation: built-in types",
         "url": "https://docs.python.org/3/builtins/stdtypes.html",
-        "section": "Sequence indexing; numeric comparisons",
+        "section": "Sequence indexing and numeric comparisons",
         "reviewed": "2026-10-02",
-        "scope": "API behavior for original Python 3.14+ solutions. Algorithm reasoning and challenge scenarios are original; this page does not establish all complexity claims."
+        "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
     ]
   }

@@ -17,13 +17,13 @@
       "id": "cases",
       "href": "paths/python-problem-solving/practice/cases.json",
       "role": "test",
-      "description": "Readable test inputs and expected outputs; no hidden judge."
+      "description": "Readable test inputs and expected outputs. There is no hidden judge."
     },
     {
       "id": "reference",
       "href": "paths/python-problem-solving/practice/reference.py",
       "role": "reference",
-      "description": "Worked implementations; opened only when you choose."
+      "description": "Worked implementations, opened only when you choose."
     },
     {
       "id": "guide",
@@ -88,9 +88,9 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer. Standard library only; no accounts, packages or network requests.",
+        "Python 3.14 or newer. Standard library only, with no accounts, packages or network requests.",
         "The runner executes code with your normal local permissions. Its timeout is an accidental-hang safeguard, not a security sandbox.",
-        "Commands test the original challenge only. Variation prompts are ungraded follow-ups; add your own tests for changed requirements."
+        "Commands test the original challenge only. The variation prompts are follow-ups that are not graded. Add your own tests for changed requirements."
       ]
     },
     {
@@ -136,9 +136,9 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer. Standard library only; no accounts, packages or network requests.",
+        "Python 3.14 or newer. Standard library only, with no accounts, packages or network requests.",
         "The runner executes code with your normal local permissions. Its timeout is an accidental-hang safeguard, not a security sandbox.",
-        "Commands test the original challenge only. Variation prompts are ungraded follow-ups; add your own tests for changed requirements."
+        "Commands test the original challenge only. The variation prompts are follow-ups that are not graded. Add your own tests for changed requirements."
       ]
     },
     {
@@ -184,9 +184,9 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer. Standard library only; no accounts, packages or network requests.",
+        "Python 3.14 or newer. Standard library only, with no accounts, packages or network requests.",
         "The runner executes code with your normal local permissions. Its timeout is an accidental-hang safeguard, not a security sandbox.",
-        "Commands test the original challenge only. Variation prompts are ungraded follow-ups; add your own tests for changed requirements."
+        "Commands test the original challenge only. The variation prompts are follow-ups that are not graded. Add your own tests for changed requirements."
       ]
     }
   ],
