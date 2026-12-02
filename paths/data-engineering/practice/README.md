@@ -1,70 +1,86 @@
-# Data Engineering practice
+# Data engineering practice
 
-Python 3.14+ with its sqlite3 module; standard library only. Extract the ZIP;
-all files are flat in data-engineering-practice. From that folder run:
+Python 3.14 or later with its sqlite3 module, and only the standard library.
+Extract the ZIP. All the files sit flat in data-engineering-practice. From that
+folder, run:
 
 ```
 python pipeline_lab.py --demo
 python -m unittest -v test_pipeline_lab.py
 ```
 
-Expected demo: committed; replay; orders=2 total_cents=2000. The demo uses a
-temporary database and cleans it automatically. The eleven tests use isolated
-temporary directories and real SQLite transactions. They verify replay,
-content conflict, a later duplicate causing rollback of earlier new rows and
-the run marker, invalid rows preserving state, exact headers, duplicate source
-IDs, empty batches, byte/row limits, literal parameter binding and quoted CSV.
+The demo should print committed, then replay, then orders=2 total_cents=2000.
+It uses a temporary database and cleans it up automatically. The eleven tests
+use isolated temporary folders and real SQLite transactions. They check:
 
-For persistent practice in your own extracted folder:
+- replay
+- a conflict in content
+- a later duplicate that rolls back the earlier new rows and the run marker
+- invalid rows that leave the state unchanged
+- exact headers
+- duplicate source IDs
+- empty batches
+- byte and row limits
+- literal parameter binding
+- quoted CSV
+
+For practice that keeps its data, in your own extracted folder:
 
 ```
 python pipeline_lab.py sample_orders.csv practice.db sept-01
 python pipeline_lab.py sample_orders.csv practice.db sept-01
 ```
 
-First run commits; second replays without additional rows. Inspect identifiers,
-count and totals using `reconcile`. A successful CLI status alone does not establish that the stored data is correct. Remove **only your
-practice.db** after closing the program and reviewing your evidence.
+The first run commits. The second replays without adding rows. Inspect the
+identifiers, count and totals with `reconcile`. A successful CLI status alone
+does not show that the stored data is correct. After you close the program and
+review your evidence, remove **only your practice.db**.
 
 ## Contract and projects
 
-CSV headers exactly: order_id, customer_id, occurred_at, amount_cents in that
-order. UTF-8, bounded to 256 KiB and 1000 rows, strict field count. IDs use 1–64
-ASCII letters/digits/_/-. Source order IDs are unique. Timestamps are valid
-UTC instants at whole seconds ending Z. Amount is nonnegative integer cents
-represented by 1–12 digits, in one fictional two-decimal currency. No real PII.
-Empty header-only input is a valid batch. Refunds/currencies require a new
-contract rather than silently accepting negative/mixed-unit values.
+The CSV headers must be exactly order_id, customer_id, occurred_at,
+amount_cents, in that order. The file is UTF-8, bounded to 256 KiB and 1000
+rows, with a strict field count. IDs use 1 to 64 characters from ASCII letters,
+digits, _ and -. Source order IDs are unique. Timestamps are valid UTC instants
+at whole seconds, ending in Z. The amount is integer cents, not negative,
+written with 1 to 12 digits, in one made-up currency with two decimal places.
+There is no real personal data. Input with only a header is a valid empty
+batch. Refunds and other currencies need a new contract, instead of quietly
+accepting negative values or mixed units.
 
-1. Foundation: independently write contract.md and a parser. Test quoted CSV,
-   malformed headers/amounts/timestamps and an empty batch. Predict totals first.
-2. Intermediate: independently build the transactional importer and batch
-   fingerprint. Test an existing order appearing after a new row: neither that
-   new row nor its marker may commit. Explain exact-byte fingerprint semantics.
-3. Advanced: add one chosen extension (versioned currencies, event-day revision
-   or historical dimensions), reconcile keys and amounts, and document a
-   failure/recovery scenario. Add independent extension tests.
+1. Foundation: write contract.md and a parser yourself. Test quoted CSV,
+   malformed headers, amounts and timestamps, and an empty batch. Predict the
+   totals first.
+2. Intermediate: build the transactional importer and the batch fingerprint
+   yourself. Test an existing order that appears after a new row. Neither that
+   new row nor its marker may commit. Explain what a fingerprint of the exact
+   bytes means.
+3. Advanced: add one extension you choose, such as versioned currencies,
+   revisions by event day or historical dimensions. Reconcile the keys and
+   amounts, and document a failure and recovery scenario. Add your own tests
+   for the extension.
 
 ## Integration boundaries
 
-SQLite is the executed baseline. sql-server-bridge.sql is a reviewed optional
-T-SQL schema companion; it was **not executed** in this task and includes no
-Python adapter. SQL Server needs an external driver, an isolated target,
-authentication chosen by you, target-specific transaction/race tests and safe
+SQLite is the baseline that runs. sql-server-bridge.sql is a reviewed, optional
+T-SQL schema that goes with it. It was **not run** in this task, and it includes
+no Python adapter. SQL Server needs an external driver, an isolated target,
+authentication you choose, transaction and race tests for that target, and safe
 cleanup. No credentials belong in this public notebook.
 
-The reference assumes one local process and a trusted compatible database.
-BEGIN IMMEDIATE and uniqueness coordinate its SQLite writes; production
-connectors, concurrent multi-host consumers, CDC, deletion propagation,
-Airflow scheduling, streaming lateness, scale and failover remain separate
-integration exercises. No power-loss durability claim is made.
+The reference assumes one local process, and a trusted compatible database.
+BEGIN IMMEDIATE and uniqueness coordinate its SQLite writes. Production
+connectors, consumers on many hosts at once, CDC, passing on deletions, Airflow
+scheduling, lateness in streams, scale and failover are separate integration
+exercises. It makes no claim to survive power loss.
 
-Changing the same batch ID's exact input bytes conflicts even if parsed rows
-look equivalent. Source and target paths must differ. Schema initialization is
-separate from each data/marker transaction; an empty target may be initialized
-on a failed first transaction but no business rows/marker are committed.
+Changing the exact input bytes for the same batch ID is a conflict, even if the
+parsed rows look the same. The source and target paths must differ. Setting up
+the schema is separate from each transaction of data and marker. An empty target
+may have its schema set up by a failed first transaction, but no business rows
+or marker are committed.
 
 
 ## Reference scope and verification limits
 
-The local CSV and SQLite exercises require Python 3.14 or later. SQL Server 17 documentation and Airflow concepts support optional extensions. Their connectors were not executed locally.
+The local CSV and SQLite exercises need Python 3.14 or later. SQL Server 17 documentation and Airflow concepts support the optional extensions. Their connectors were not run locally.

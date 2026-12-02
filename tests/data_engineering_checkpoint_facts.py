@@ -209,7 +209,7 @@ def reordered_rows():
         first.load('a.csv', SAMPLE, 'sept-01'); second.load('b.csv', reordered, 'sept-01')
         a, b = reconcile(first.database), reconcile(second.database)
     same = (a['orders'], a['ids'], a['total_cents']) == (b['orders'], b['ids'], b['total_cents']) == (2, ['o1', 'o2'], 2000)
-    return pick((original != changed, same), {(True, True): 'The fingerprint differs; the orders, IDs and 2000-cent total are the same'})
+    return pick((original != changed, same), {(True, True): 'The fingerprint differs. The orders, the IDs and the 2000-cent total are the same'})
 
 
 def repeated_conflict():

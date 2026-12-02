@@ -62,7 +62,7 @@
         "sample_orders-csv"
       ],
       "steps": [
-        "Download and extract the bundle; all files are at the named folder root.",
+        "Download and extract the bundle. All the files sit at the root of the named folder.",
         "Read README.md and run the baseline.",
         "Attempt the stage brief independently and record evidence before comparing references.",
         "Document order grain, uniqueness, UTC-day calendar and monetary unit.",
@@ -80,7 +80,7 @@
         {
           "label": "Run baseline failure checks",
           "command": "python -m unittest -v test_pipeline_lab.py",
-          "expected": "The supplied unittest suite passes; optional Linux/SQL Server extensions remain separate."
+          "expected": "The supplied unittest suite passes. The optional Linux and SQL Server extensions are separate."
         }
       ],
       "prerequisites": [
@@ -105,7 +105,7 @@
         "sample_orders-csv"
       ],
       "steps": [
-        "Download and extract the bundle; all files are at the named folder root.",
+        "Download and extract the bundle. All the files sit at the root of the named folder.",
         "Read README.md and run the baseline.",
         "Attempt the stage brief independently and record evidence before comparing references.",
         "Use parameterized values and explicit transaction ownership.",
@@ -123,7 +123,7 @@
         {
           "label": "Run baseline failure checks",
           "command": "python -m unittest -v test_pipeline_lab.py",
-          "expected": "The supplied unittest suite passes; optional Linux/SQL Server extensions remain separate."
+          "expected": "The supplied unittest suite passes. The optional Linux and SQL Server extensions are separate."
         }
       ],
       "prerequisites": [
@@ -140,7 +140,7 @@
     {
       "id": "advanced",
       "title": "Reconciliation and recovery portfolio",
-      "goal": "Extend the baseline with one independently implemented policy: late-event revisions, currency-version migration or historical dimension matching. Reconcile the extension and document a recovery procedure.",
+      "goal": "Extend the baseline with one policy you implement yourself: revisions for late events, a migration between currency versions, or matching historical dimensions. Reconcile the extension, and document a recovery procedure.",
       "fileIds": [
         "README-md",
         "pipeline_lab-py",
@@ -152,7 +152,7 @@
         "depth-depth-lab-md"
       ],
       "steps": [
-        "Download and extract the bundle; all files are at the named folder root.",
+        "Download and extract the bundle. All the files sit at the root of the named folder.",
         "Read README.md and run the baseline.",
         "Attempt the stage brief independently and record evidence before comparing references.",
         "Compare input/stored keys, counts and exact sums, including an offsetting-error case.",
@@ -170,7 +170,7 @@
         {
           "label": "Run baseline failure checks",
           "command": "python -m unittest -v test_pipeline_lab.py",
-          "expected": "The supplied unittest suite passes; optional Linux/SQL Server extensions remain separate."
+          "expected": "The supplied unittest suite passes. The optional Linux and SQL Server extensions are separate."
         },
         {
           "label": "Optional depth exercise · extracted kit root",

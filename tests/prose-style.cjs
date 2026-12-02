@@ -27,6 +27,7 @@ const CLEAN = [
   'application-security',
   'cloud-infrastructure',
   'data-analysis-python',
+  'data-engineering',
 ];
 
 const FILES = [
