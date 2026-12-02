@@ -1,6 +1,6 @@
 # Close the project with usable evidence: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -24,4 +24,4 @@ Link the accepted materials and feedback, name an owner and follow-up date for t
 
 ## Source and scope
 
-[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/) — Verification and validation; adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/). Verification and validation, adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.

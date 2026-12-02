@@ -1,6 +1,6 @@
 # Handle new scope as a decision: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -24,4 +24,4 @@ Offer to replace an optional deliverable, move the video to a later project or o
 
 ## Source and scope
 
-[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/) — Technical planning, risk and decision analysis; adapted educational heuristics, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/). Technical planning, risk and decision analysis. These are adapted educational rules of thumb, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.

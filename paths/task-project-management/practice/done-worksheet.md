@@ -1,10 +1,10 @@
 # Agree what done means: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-Completion criteria describe the state of the deliverable, not merely time spent. They prevent a task from repeatedly returning because essential review was omitted. Criteria should be proportionate; a personal checklist need not copy the governance of a large organization.
+Completion criteria describe the state of the deliverable, not only the time spent. They stop a task from coming back again and again because essential review was skipped. Keep criteria in proportion. A personal checklist does not need to copy the governance of a large organization.
 
 ## Try before reading the answer
 
@@ -14,7 +14,7 @@ Your completion criteria: ________________________________
 
 ## Worked example
 
-The invitation includes date, location, accessibility contact and registration route; a peer checks the details; the approved file is stored at the agreed link. Drafting alone is insufficient.
+The invitation includes the date, location, accessibility contact and registration route. A peer checks the details. The approved file is stored at the agreed link. Drafting alone is not enough.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ The invitation includes date, location, accessibility contact and registration r
 
 ## Source and scope
 
-[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/) — Verification and validation; adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/). Verification and validation, adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.

@@ -20,7 +20,7 @@ Use these criteria to check your answer and choose what to revisit. A score is o
 
 ## Worked synthetic approach
 
-Use Ready, Doing, Review and Done with WIP two across started states. One blocked review and one draft consume both slots. Follow up on the blocker before pulling another item. A video request needs revised scope or capacity; three past cycle times give only a provisional range.
+Use Ready, Doing, Review and Done, with a WIP of two across the started states. One blocked review and one draft use up both slots. Follow up on the blocker before pulling another item. A video request needs a revised scope or more capacity. Three past cycle times give only a provisional range.
 
 ## Your evidence
 

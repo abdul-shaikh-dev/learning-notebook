@@ -20,7 +20,7 @@ Use these criteria to check your answer and choose what to revisit. A score is o
 
 ## Worked synthetic approach
 
-A Monday-to-Thursday card has three elapsed days of cycle time; an unfinished Tuesday card is three days old Friday. A beginner struggles to find the first exercise step despite a complete checklist, so revise and retest. Close with accepted links and a named owner for the access issue; trial scheduled reviews for recurring wait time.
+A card from Monday to Thursday has three elapsed days of cycle time. An unfinished card started on Tuesday is three days old on Friday. A beginner struggles to find the first exercise step even though the checklist is complete, so revise and retest. Close with accepted links and a named owner for the access issue. Try scheduled reviews for the wait time that keeps recurring.
 
 ## Your evidence
 

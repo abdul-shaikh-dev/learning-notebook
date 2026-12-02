@@ -1,10 +1,10 @@
 # Visualize the real workflow: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-A task board shows where work stands and what must happen before it moves. Ready, Doing, Review and Done are useful only when their meaning is shared. A Waiting label should retain owner and next follow-up; moving a card is not evidence that the work advanced.
+A task board shows where work stands and what must happen before it moves. Ready, Doing, Review and Done are useful only when everyone shares their meaning. A Waiting label should keep the owner and the next follow-up. Moving a card is not evidence that the work moved forward.
 
 ## Try before reading the answer
 
@@ -24,4 +24,4 @@ Ready requires a clear action, owner and needed input. Review exits when require
 
 ## Source and scope
 
-[The Kanban Guide, May 2025](https://kanbanguides.org/the-kanban-guide/2025.5/) — Definition of Workflow and Flow Metrics; normative method rather than controlled causal evidence. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[The Kanban Guide, May 2025](https://kanbanguides.org/the-kanban-guide/2025.5/). Definition of Workflow and Flow Metrics. This is a method that sets rules, not controlled evidence of cause and effect. Reviewed 2026-09-30. Original synthetic exercise and worked example.

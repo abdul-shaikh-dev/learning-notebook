@@ -20,7 +20,7 @@ Use these criteria to check your answer and choose what to revisit. A score is o
 
 ## Worked synthetic approach
 
-For a 20-person beginner workshop, plan venue, exercise sheet and invitation. Confirm venue before publishing its address; drafting can run independently. Each item has an owner and checked completion state. Exclude video production from the initial scope.
+For a beginner workshop of 20 people, plan the venue, an exercise sheet and the invitation. Confirm the venue before publishing its address. Drafting can go ahead on its own. Each item has an owner and a checked completion state. Leave video production out of the first scope.
 
 ## Your evidence
 

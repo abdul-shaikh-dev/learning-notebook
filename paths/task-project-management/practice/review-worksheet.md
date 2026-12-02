@@ -1,10 +1,10 @@
 # Inspect outcomes with the beneficiary: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-A review checks whether the deliverable helps the intended user. Verification asks whether specified criteria were met; validation asks whether the result serves its intended use. A checklist can pass while a beginner still cannot understand the exercise.
+A review checks whether the deliverable helps the intended user. Verification asks whether the stated criteria were met. Validation asks whether the result serves its intended use. A checklist can pass while a beginner still cannot understand the exercise.
 
 ## Try before reading the answer
 
@@ -24,4 +24,4 @@ Verification may pass the section checklist, but validation exposes an unclear s
 
 ## Source and scope
 
-[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/) — Verification and validation; adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Product Realization](https://www.nasa.gov/reference/5-0-product-realization/). Verification and validation, adapted to learner deliverables. Reviewed 2026-09-30. Original synthetic exercise and worked example.

@@ -155,7 +155,7 @@
       "id": "lab-html",
       "href": "paths/task-project-management/practice/lab.html",
       "role": "reference",
-      "description": "Interactive practice studio: capacity, task board, habit plan, recall card and conversation choices"
+      "description": "Interactive practice studio with capacity, a task board, a habit plan, a recall card and conversation choices"
     },
     {
       "id": "lab-js",
@@ -198,7 +198,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -225,7 +225,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -252,7 +252,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -279,7 +279,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -306,7 +306,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -333,7 +333,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -360,7 +360,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -387,7 +387,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -414,7 +414,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -423,7 +423,7 @@
     {
       "id": "practice-pull",
       "title": "Practise: Pull work when capacity exists",
-      "goal": "One item finishes under a WIP limit of two; choose between a ready dependency and a vague optional redesign.",
+      "goal": "One item finishes under a WIP limit of two. Choose between a ready dependency and a vague optional redesign.",
       "fileIds": [
         "pull-worksheet",
         "README-md",
@@ -441,7 +441,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -468,7 +468,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -495,7 +495,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -522,7 +522,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -549,7 +549,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -576,7 +576,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -585,7 +585,7 @@
     {
       "id": "practice-metrics",
       "title": "Practise: Measure flow with defined boundaries",
-      "goal": "An item started Monday and finished Thursday; another started Tuesday and is unfinished Friday. Use elapsed day differences.",
+      "goal": "One item started on Monday and finished on Thursday. Another started on Tuesday and is unfinished on Friday. Use elapsed day differences.",
       "fileIds": [
         "metrics-worksheet",
         "README-md",
@@ -603,7 +603,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -630,7 +630,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -657,7 +657,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -666,7 +666,7 @@
     {
       "id": "practice-parallel",
       "title": "Practise: Coordinate parallel branches and handoffs",
-      "goal": "Two people draft exercises and invitations independently; plan their integration.",
+      "goal": "Two people draft exercises and invitations independently. Plan how their work comes together.",
       "fileIds": [
         "parallel-worksheet",
         "README-md",
@@ -684,7 +684,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -711,7 +711,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -738,7 +738,7 @@
       "commands": [],
       "prerequisites": [],
       "notes": [
-        "The file is printable Markdown; no runtime is required.",
+        "The file is printable Markdown. No runtime is needed.",
         "Use synthetic examples if personal details would be sensitive.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -769,7 +769,7 @@
         "Decompose into deliverables and next actions.",
         "Write completion criteria for three tasks.",
         "Map genuine dependencies and name owners.",
-        "Score the rubric; revise missing criteria and preserve the evidence."
+        "Score the rubric. Revise the missing criteria and keep the evidence."
       ],
       "commands": [],
       "prerequisites": [
@@ -809,7 +809,7 @@
         "Set a WIP control and explain blocked-item counting.",
         "Handle one blocker and one scope request.",
         "Forecast with a small comparable sample and state limitations.",
-        "Score the rubric; revise missing criteria and preserve the evidence."
+        "Score the rubric. Revise the missing criteria and keep the evidence."
       ],
       "commands": [],
       "prerequisites": [
@@ -847,7 +847,7 @@
         "Perform verification and a beneficiary validation task.",
         "Review one recurring workflow bottleneck.",
         "Record accepted outputs, unresolved obligations and a follow-up owner.",
-        "Score the rubric; revise missing criteria and preserve the evidence."
+        "Score the rubric. Revise the missing criteria and keep the evidence."
       ],
       "commands": [],
       "prerequisites": [
