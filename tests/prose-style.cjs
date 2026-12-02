@@ -40,6 +40,7 @@ const CLEAN = [
   'python-problem-solving',
   'requirements-maintenance',
   'self-awareness-communication',
+  'system-design',
 ];
 
 const FILES = [

@@ -35,7 +35,7 @@
       "id": "threat-model-worksheet-md",
       "href": "paths/system-design/practice/threat-model-worksheet.md",
       "role": "guide",
-      "description": "Optional focused practice: threat-model-worksheet"
+      "description": "Optional focused practice with threat-model-worksheet"
     },
     {
       "id": "practice-booking_lab-py",
@@ -73,7 +73,7 @@
         "Read README.md before running the references.",
         "Run the reference and check its output.",
         "Design a hypothetical signed-in progress-sync service for 10,000 daily learners. Produce a design another developer could challenge.",
-        "Build the project described in the reader: Write user flows, exclusions, ownership and two invariants. Specify save/list API contracts, conflict behavior and a relational data model. Calculate average and peak traffic using 40 requests/user/day and peak factor 8; vary both by 2×. Define availability and latency SLIs with windows and error classification. Draw browser → API → database with trust boundaries.",
+        "Build the project described in the reader. Write the user flows, exclusions, ownership and two invariants. Specify the API contracts for save and list, the conflict behaviour and a relational data model. Calculate average and peak traffic using 40 requests per user per day and a peak factor of 8. Vary both by 2×. Define availability and latency SLIs, with windows and a classification of errors. Draw the browser, the API and the database, with arrows between them in that order and the trust boundaries marked.",
         "Check your result: Every number includes units and assumptions. A stale edit and timeout have documented user outcomes. Data constraints match the stated invariants. The simplest proposed architecture is justified and limitations are explicit."
       ],
       "commands": [
@@ -95,8 +95,8 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer to run the calculator; a text editor for the workbook and ADR.",
-        "The calculator checks arithmetic under stated assumptions. The workbook and ADR are paper assessments; no live load, availability, security or recovery test is supplied.",
+        "Python 3.14 or newer to run the calculator, and a text editor for the workbook and ADR.",
+        "The calculator checks the arithmetic under stated assumptions. The workbook and ADR are paper assessments. No live test of load, availability, security or recovery is supplied.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -134,7 +134,7 @@
           "expected": "The supplied regression suite should pass. Test your own changes separately."
         },
         {
-          "label": "Optional: observe transactions and key replay locally",
+          "label": "Optional. Observe transactions and key replay locally",
           "command": "python -m unittest -v test_booking_lab.BookingTests.test_last_seat_race_uses_separate_connections test_booking_lab.BookingTests.test_response_loss_replay_and_intent_conflict test_booking_lab.BookingTests.test_second_write_failure_rolls_back_capacity",
           "expected": "Three SQLite tests pass for the final seat, replay/conflict and rollback. Outbox relay behavior is studied in the advanced stage."
         }
@@ -146,15 +146,15 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer to run the calculator; a text editor for the workbook and ADR.",
-        "The calculator checks arithmetic under stated assumptions. The workbook and ADR are paper assessments; no live load, availability, security or recovery test is supplied.",
+        "Python 3.14 or newer to run the calculator, and a text editor for the workbook and ADR.",
+        "The calculator checks the arithmetic under stated assumptions. The workbook and ADR are paper assessments. No live test of load, availability, security or recovery is supplied.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
     {
       "id": "advanced",
       "title": "Failure-aware launch review",
-      "goal": "Prepare a review package for the notebook booking extension. Do not provision cloud services; use the calculator, failure timelines and test designs.",
+      "goal": "Prepare a review package for the notebook booking extension. Do not set up cloud services. Use the calculator, failure timelines and test designs.",
       "fileIds": [
         "capacity_calculator-py",
         "test_capacity_calculator-py",
@@ -170,7 +170,7 @@
         "Extract the bundle and open system-design-practice. All listed files are flat at this folder root.",
         "Read README.md before running the references.",
         "Run the reference and check its output.",
-        "Prepare a review package for the notebook booking extension. Do not provision cloud services; use the calculator, failure timelines and test designs.",
+        "Prepare a review package for the notebook booking extension. Do not set up cloud services. Use the calculator, failure timelines and test designs.",
         "Build the project described in the reader: Model a 60-second burst at 120 jobs/s against 100/s processing, followed by 80/s arrivals. Document retries at every layer and a bounded end-to-end deadline. Specify outbox/consumer crash handling and unresolved external-effect risks. Threat-model cross-user data access, upload abuse and credential exposure. Define RPO/RTO, an isolated restore drill and an expand-and-contract migration. Write an ADR comparing modular deployment with export-service extraction and define a load/failure experiment that could reverse the choice.",
         "Check your result: The burst produces 1200 jobs and a 60-second idealized drain, with assumptions acknowledged. Every important claim identifies a verification method and a remaining unknown. Runbooks identify ownership, rollback limits and validation criteria. No benchmark, availability or cost claim is invented from calculator output.",
         "Optionally run booking-lab.md and test_booking_lab.py to observe concurrent last-seat booking, durable key replay, rollback between writes and duplicate outbox delivery on a local SQLite database."
@@ -194,8 +194,8 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer to run the calculator; a text editor for the workbook and ADR.",
-        "The calculator checks arithmetic under stated assumptions. The workbook and ADR are paper assessments; no live load, availability, security or recovery test is supplied.",
+        "Python 3.14 or newer to run the calculator, and a text editor for the workbook and ADR.",
+        "The calculator checks the arithmetic under stated assumptions. The workbook and ADR are paper assessments. No live test of load, availability, security or recovery is supplied.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     }
