@@ -20,7 +20,7 @@ Use these criteria to check your answer and choose what to revisit. A score is o
 
 ## Worked synthetic approach
 
-For 240 available minutes, reserve 90 for essentials and transitions, 90 for a checked draft, 30 for practice and 30 for uncertainty. Optional formatting moves to another day. Record actual use without treating necessary care as failure. Return cue: draft.md, paragraph two checked; next verify paragraph three against the booking email.
+Of 240 available minutes, keep 90 for essentials and transitions, 90 for a checked draft, 30 for practice and 30 for uncertainty. Optional formatting moves to another day. Record what you actually did, without treating necessary care as failure. The return cue is "draft.md, paragraph two checked. Next, check paragraph three against the booking email."
 
 ## Your evidence
 

@@ -1,10 +1,10 @@
 # Reduce load when the plan repeatedly fails: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-Repeated carry-over can mean the plan exceeds capacity, tasks are unclear or the environment changed. Look for structural explanations before adding stricter rules. An overload response removes, reduces, delays or shares work; simply tracking more precisely does not create time.
+Work that keeps carrying over can mean the plan exceeds capacity, the tasks are unclear or the environment changed. Look for explanations in the structure before adding stricter rules. A response to overload removes, reduces, delays or shares work. Tracking more precisely does not create time.
 
 ## Try before reading the answer
 
@@ -24,4 +24,4 @@ Check which outcomes are essential and which can be deferred. If two essential o
 
 ## Source and scope
 
-[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066) — Discussion and limitations; associations are not individual guarantees. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066). Discussion and limitations. Associations are not guarantees for any one person. Reviewed 2026-09-30. Original synthetic exercise and worked example.

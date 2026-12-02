@@ -1,6 +1,6 @@
 # Renegotiate with specific trade-offs: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -8,7 +8,7 @@ A boundary is useful when it names available capacity and a concrete alternative
 
 ## Try before reading the answer
 
-Today includes a promised draft and only 30 spare minutes. Draft a reply to a new 90-minute request; completing it today would displace that draft.
+Today includes a promised draft and only 30 spare minutes. Draft a reply to a new 90-minute request. Completing it today would push that draft aside.
 
 Your proposed response: ________________________________
 
@@ -24,4 +24,4 @@ I can do the 30-minute first section today or complete the full review Thursday.
 
 ## Source and scope
 
-[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/) — Technical planning, risk and decision analysis; adapted educational heuristics, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/). Technical planning, risk and decision analysis. These are adapted educational rules of thumb, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.

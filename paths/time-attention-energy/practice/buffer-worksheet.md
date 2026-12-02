@@ -1,10 +1,10 @@
 # Make uncertainty visible: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-A buffer is unassigned capacity for variable work, delays or recovery. Its size is a local choice based on observed variation, not a universal percentage. A buffer cannot make a plan fit when essential work already exceeds capacity; remove scope or renegotiate first.
+A buffer is unassigned capacity for work that varies, delays or recovery. Its size is a local choice based on the variation you have seen, not a universal percentage. A buffer cannot make a plan fit when essential work already exceeds capacity. Remove scope or renegotiate first.
 
 ## Try before reading the answer
 
@@ -24,4 +24,4 @@ The plan exceeds capacity by 10 minutes before uncertainty. Reduce work to 130 m
 
 ## Source and scope
 
-[Buehler, Griffin and Ross: Exploring the planning fallacy](https://doi.org/10.1037/0022-3514.67.3.366) — Original 1994 experiments on completion-time predictions. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Buehler, Griffin and Ross: Exploring the planning fallacy](https://doi.org/10.1037/0022-3514.67.3.366). Original 1994 experiments on completion-time predictions. Reviewed 2026-09-30. Original synthetic exercise and worked example.

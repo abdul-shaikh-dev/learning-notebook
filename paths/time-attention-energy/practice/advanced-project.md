@@ -20,7 +20,7 @@ Use these criteria to check your answer and choose what to revisit. A score is o
 
 ## Worked synthetic approach
 
-Keep one commitment list, a daily capacity check and a weekly review. For a 90-minute request with 30 minutes available, offer a partial result today or a full result Thursday. Record fewer misses alongside workload differences; retain useful decisions and revise unsupported claims.
+Keep one commitment list, a daily capacity check and a weekly review. For a 90-minute request with 30 minutes available, offer a partial result today or a full result on Thursday. Record fewer misses alongside the differences in workload. Keep the decisions that helped, and revise claims the evidence does not support.
 
 ## Your evidence
 

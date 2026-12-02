@@ -1,6 +1,6 @@
 # Coordinate time with other people: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -24,4 +24,4 @@ Send a small draft Monday with two explicit questions, confirm a Wednesday reply
 
 ## Source and scope
 
-[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/) — Technical planning, risk and decision analysis; adapted educational heuristics, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/). Technical planning, risk and decision analysis. These are adapted educational rules of thumb, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.

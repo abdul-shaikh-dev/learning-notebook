@@ -1,6 +1,6 @@
 # Schedule from observations: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -24,4 +24,4 @@ Move one comparable drafting task to 10:00 for a week and keep task size and qua
 
 ## Source and scope
 
-[NHLBI: Healthy sleep habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits) — Protecting sleep opportunity; no diagnosis or treatment advice. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NHLBI: Healthy sleep habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits). Protecting the chance to sleep. No diagnosis or treatment advice. Reviewed 2026-09-30. Original synthetic exercise and worked example.

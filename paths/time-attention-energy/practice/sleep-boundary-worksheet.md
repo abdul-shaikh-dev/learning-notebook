@@ -1,14 +1,14 @@
 # Protect essential recovery: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-Treat sleep opportunity and essential recovery as constraints when making a plan. A timetable that repeatedly depends on cutting them is infeasible. Personal alertness varies; this course offers scheduling experiments, not clinical explanations or a prescription for sleep problems.
+Treat the chance to sleep and essential recovery as constraints when making a plan. A timetable that keeps depending on cutting them cannot work. Personal alertness varies. This course offers scheduling experiments, not clinical explanations or a prescription for sleep problems.
 
 ## Try before reading the answer
 
-An evening plan includes a required 60-minute section, optional formatting and preparation for tomorrow; together the planned work needs three hours. Only 90 minutes remain before the protected bedtime. Revise it.
+An evening plan includes a required 60-minute section, optional formatting and preparation for tomorrow. Together the planned work needs three hours. Only 90 minutes are left before the protected bedtime. Revise it.
 
 Your revised 90-minute plan: ________________________________
 
@@ -24,4 +24,4 @@ Complete the essential 60-minute section, allow 15 minutes to prepare tomorrow a
 
 ## Source and scope
 
-[NHLBI: Healthy sleep habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits) — Protecting sleep opportunity; no diagnosis or treatment advice. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NHLBI: Healthy sleep habits](https://www.nhlbi.nih.gov/health/sleep-deprivation/healthy-sleep-habits). Protecting the chance to sleep. No diagnosis or treatment advice. Reviewed 2026-09-30. Original synthetic exercise and worked example.
