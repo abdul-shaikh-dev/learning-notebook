@@ -1,11 +1,11 @@
 # Threat-model worksheet
 
-For each workflow fill one row:
+Fill in one row for each workflow:
 
-| Asset | Entry point | Trust boundary | Abuse case | Control | Verification | Observed result / limit |
+| Asset | Entry point | Trust boundary | Abuse case | Control | Verification | Observed result or limit |
 |---|---|---|---|---|---|---|
-| Bob private document | document read | request -> trusted principal -> stored object | Alice guesses b | tenant/owner/action policy | foreign read denied without payload | fill after execution |
-| Document ownership | title update | body -> allowed fields -> mutation | caller adds owner/role | exact field allowlist + authorization | extra fields denied before state change | fill after execution |
-| Account access | login/recovery | browser -> authentication adapter | repeated guesses or weak recovery | provider credential/MFA/recovery policy + abuse controls | real-provider negative cases | unexecuted in local baseline |
+| Bob's private document | document read | request, then trusted principal, then stored object | Alice guesses b | tenant, owner and action policy | a read of another person's document is denied without data | fill in after running |
+| Document ownership | title update | body, then allowed fields, then the change | caller adds owner or role | an exact allowlist of fields, plus authorization | extra fields are denied before state changes | fill in after running |
+| Account access | login or recovery | browser, then authentication adapter | repeated guesses or weak recovery | the provider's credential, MFA and recovery policy, plus abuse controls | negative cases with a real provider | not run in the local baseline |
 
-Add actors, dependencies and alternate endpoints. State where trusted identity is produced, which data can change concurrently, who may deploy the control, and what the control cannot establish. Keep credentials and private payloads out of this worksheet.
+Add actors, dependencies and other endpoints. State where the trusted identity is produced, which data can change at the same time, who may deploy the control, and what the control cannot establish. Keep credentials and private payloads out of this worksheet.

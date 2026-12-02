@@ -111,7 +111,7 @@ def authentication_boundary():
 
 
 def authorization_ownership():
-    return pick(lab.authorized(ALICE, lab.DOCUMENTS['a'], 'delete'), {False: 'False: delete is not an allowed action'})
+    return pick(lab.authorized(ALICE, lab.DOCUMENTS['a'], 'delete'), {False: 'False. Delete is not an allowed action'})
 
 
 def input_contracts():
@@ -176,7 +176,7 @@ def foundation_expiry():
     at = outcome(lambda: sessions.identity(sid, 300))
     return pick((before == ALICE, at),
                 {(True, 'PermissionError: session unavailable'):
-                 'Returns the principal at 299; raises PermissionError at 300'})
+                 'Returns the principal at 299, and raises PermissionError at 300'})
 
 
 def foundation_logout():
@@ -217,7 +217,7 @@ def advanced_keys():
     limiter = FixedWindowLimiter(3, 60)
     for now in (1, 2, 3):
         limiter.allow('alice', now)
-    return pick((limiter.allow('alice', 5), limiter.allow('bob', 5)), {(False, True): 'Yes: each key has its own count'})
+    return pick((limiter.allow('alice', 5), limiter.allow('bob', 5)), {(False, True): 'Yes. Each key has its own count'})
 
 
 def advanced_audit_subject():

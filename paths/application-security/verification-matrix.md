@@ -1,16 +1,16 @@
 # Security verification record
 
-Candidate/runtime/library versions:
-Applicable ASVS version and chosen requirement scope: 5.0.0, selected course controls.
+Candidate, runtime and library versions:
+ASVS version that applies, and the chosen scope of requirements: 5.0.0, the selected course controls.
 
-| Control/source section | Entry point | Synthetic or authorized attack case | Expected denial/effect | Executed command | Observed result | Remaining boundary |
+| Control or source section | Entry point | Made-up or authorized attack case | Expected denial or effect | Command run | Observed result | Remaining boundary |
 |---|---|---|---|---|---|---|
-| V8 authorization | read_document | Alice requests Bob b / other tenant c | unavailable, no private contents | fill | fill | real routes, concurrent ownership |
-| V2 validation | parse_update | owner/role, wrong type, 81 chars, control text | ValueError, no mutation | fill | fill | persisted constraints/HTTP body parsing |
-| V1 SQL binding | find_title | literal apostrophe OR expression | zero matches, two stored rows remain | fill | fill | actual driver/query/tenant scope |
-| V7 sessions | identity/logout | old, expired or revoked session | PermissionError | fill | fill | browser transport/shared storage |
-| V3 CSRF | csrf | missing/foreign/Unicode supplied token | safe denial | fill | fill | real route + browser origin behavior |
-| Local HTTP mutation boundary | PATCH /documents/a | absent/expired session, missing CSRF, other owner or tenant, mass assignment | 403/404/400 and unchanged rows read from a new SQLite connection; owner succeeds | `python -B -m unittest -v test_security_http.py` | fill | real identity adapter, cookie attributes, browser behavior |
-| V9/V10 tokens | real validator | wrong issuer/audience, expired/tampered/token-purpose confusion | rejected by maintained validator | optional extension | unexecuted until observed | provider keys/correlation/rotation |
+| V8 authorization | read_document | Alice requests Bob's b, or c in another tenant | unavailable, with no private contents | fill | fill | real routes, ownership changing at the same time |
+| V2 validation | parse_update | owner or role, wrong type, 81 characters, control characters | ValueError, and nothing changes | fill | fill | stored constraints, parsing the HTTP body |
+| V1 SQL binding | find_title | a literal apostrophe and OR expression | no matches, and the two stored rows remain | fill | fill | the real driver, query and tenant scope |
+| V7 sessions | identity and logout | an old, expired or revoked session | PermissionError | fill | fill | browser transport, shared storage |
+| V3 CSRF | csrf | a missing token, another session's token, or a Unicode token | a safe denial | fill | fill | a real route, and browser origin behaviour |
+| Local HTTP change boundary | PATCH /documents/a | no session or an expired one, missing CSRF, another owner or tenant, mass assignment | 403, 404 or 400, with unchanged rows read from a new SQLite connection, and success for the owner | `python -B -m unittest -v test_security_http.py` | fill | a real identity adapter, cookie attributes, browser behaviour |
+| V9 and V10 tokens | a real validator | wrong issuer or audience, an expired or tampered token, or confusion about token purpose | rejected by a maintained validator | optional extension | not run until observed | provider keys, correlation, rotation |
 
-Preserve expected and actual separately. Add legitimate-success cases so a deny-all implementation cannot pass. Record denied mutations as unchanged state, not only an error label. A local pass proves the local code's stated contract; do not claim complete ASVS compliance/certification or provider/browser verification from it.
+Keep the expected and actual results apart. Add cases where the real user succeeds, so that an implementation that denies everything cannot pass. Record denied changes as unchanged state, not only as an error label. A local pass proves the local code's stated contract. Do not use it to claim full ASVS compliance or certification, or verification of a provider or browser.
