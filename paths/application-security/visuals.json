@@ -2,7 +2,7 @@
  "authorization-ownership": {
   "title": "Check the record, not just the session",
   "intro": "Alice (tenant red) edits document a, then changes only the ID in the path. Compare the lab's handler with one that checks the session alone.",
-  "scope": "The lab's authorized(principal, document, action) and the PATCH /documents/{id} handler in security_http.py, which loads the row and checks tenant, owner and action before updating, answering 404 for missing and denied alike. The session-only handler is a deliberately broken contrast: an IDOR. Every request has a valid session and CSRF token.",
+  "scope": "The lab's authorized(principal, document, action), and the PATCH /documents/{id} handler in security_http.py. The handler loads the row and checks the tenant, owner and action before updating. It answers 404 for missing and denied alike. The handler that checks only the session is broken on purpose, as a contrast. It is an IDOR. Every request has a valid session and CSRF token.",
   "sources": [
    {
     "title": "OWASP API Security Top 10 2023: Broken Object Level Authorization",
@@ -12,7 +12,7 @@
   "scenarios": [
    {
     "id": "checked",
-    "label": "Tenant, owner and action: denied",
+    "label": "Tenant, owner and action checked, so denied",
     "steps": [
      {
       "title": "Alice updates her own document",
@@ -29,7 +29,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Row a: red, owner alice",
+        "detail": "Row a is in red, with owner alice",
         "tone": "success",
         "x": 280,
         "y": 40
@@ -133,7 +133,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Row b: owner bob, not alice",
+        "detail": "Row b has owner bob, not alice",
         "tone": "warning",
         "x": 280,
         "y": 40
@@ -237,7 +237,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Row c: tenant blue, not red",
+        "detail": "Row c is in tenant blue, not red",
         "tone": "warning",
         "x": 280,
         "y": 40
@@ -342,7 +342,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Session valid; row not checked",
+        "detail": "The session is valid, but the row is not checked",
         "tone": "warning",
         "x": 280,
         "y": 40
@@ -447,7 +447,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Session valid; row not checked",
+        "detail": "The session is valid, but the row is not checked",
         "tone": "warning",
         "x": 280,
         "y": 40
@@ -551,7 +551,7 @@
        {
         "id": "handler",
         "label": "Handler",
-        "detail": "Session valid; row not checked",
+        "detail": "The session is valid, but the row is not checked",
         "tone": "warning",
         "x": 280,
         "y": 40

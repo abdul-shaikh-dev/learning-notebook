@@ -99,7 +99,7 @@
         "test_security_http-py"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit flat at its root.",
         "Read README.md and foundation-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run the AuthorizationTests suite.",
@@ -113,7 +113,7 @@
         {
           "label": "Run authorization matrix",
           "command": "python -B -m unittest -v test_security_lab.AuthorizationTests",
-          "expected": "Two methods pass: permission matrix/default denial and allowed-field/copy boundaries."
+          "expected": "Two methods pass. One covers the permission matrix and default denial, and one covers the allowed fields and copy boundaries."
         }
       ],
       "prerequisites": [
@@ -147,7 +147,7 @@
         "depth-depth-lab-md"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit flat at its root.",
         "Read README.md and intermediate-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run ValidationTests and SessionTests.",
@@ -162,7 +162,7 @@
         {
           "label": "Run content and session defenses",
           "command": "python -B -m unittest -v test_security_lab.ValidationTests test_security_lab.SessionTests",
-          "expected": "Five methods pass: content boundaries, HTML encoding, SQLite binding, session lifecycle and CSRF denials."
+          "expected": "Five methods pass. They cover content boundaries, HTML encoding, SQLite binding, the session lifecycle and CSRF denials."
         },
         {
           "label": "Optional: practise callback ordering locally",
@@ -206,13 +206,13 @@
         "depth-depth-lab-md"
       ],
       "steps": [
-        "Extract the full bundle into an empty folder; all listed files are flat at its root.",
+        "Extract the full bundle into an empty folder. All the listed files sit flat at its root.",
         "Read README.md and advanced-kit.md before running the references.",
         "Run the commands below and record actual results separately from expected results.",
         "Run the entire local regression suite and OperationsTests.",
         "Document log fields and single-process rate-limit limitations.",
         "Map selected ASVS 5.0.0 controls to executed/unexecuted evidence.",
-        "For optional offline practice, describe provider prerequisites and proposed negative tests without secrets; execute identity-provider-lab.md only as an opt-in training-tenant extension.",
+        "For optional offline practice, describe the provider prerequisites and the negative tests you propose, without secrets. Run identity-provider-lab.md only as an opt-in extension in a training tenant.",
         "Specify real issuer/audience/expiry/signature/correlation negative tests through maintained libraries.",
         "Write an incident/rotation plan with authorized containment and recovery.",
         "Compare submitted evidence with the rubric: No raw token, cookie, credential or private body enters evidence. Local test claims match their actual boundary. Provider and browser results are labeled unexecuted until observed. No fake JWT cryptography is implemented. The report rejects blanket ASVS certification and covers practical recovery.",
@@ -227,7 +227,7 @@
         {
           "label": "Optional depth exercise · extracted kit root",
           "command": "python login_flow_lab.py",
-          "expected": "Three synthetic flow-binding tests pass; no identity provider is contacted."
+          "expected": "Three tests on how made-up flows are tied together pass. No identity provider is contacted."
         }
       ],
       "prerequisites": [

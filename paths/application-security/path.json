@@ -4,14 +4,14 @@
   "category": "Software engineering",
   "status": "ready",
   "description": "Study trusted identity, object authorization, input validation, session controls and OAuth/OIDC in 24 lessons. Three offline projects test these controls with synthetic records.",
-  "level": "Foundations → intermediate application controls → integration extensions",
+  "level": "Foundations, then intermediate application controls, then integration extensions",
   "prerequisites": [
-    "Basic programming and HTTP concepts; complete the {path:python|Python} or {path:networking-web|web foundations} path if functions, dictionaries and requests are unfamiliar."
+    "Basic programming and HTTP concepts. If functions, dictionaries and requests are new to you, complete the {path:python|Python} or {path:networking-web|web foundations} path first."
   ],
   "setup": [
     "Extract the practice bundle and keep all files together at its flat folder root.",
     "Read README.md and the three stage kits before executing commands.",
-    "Use Python 3.14+ with SQLite; run python -B -m unittest -v test_security_lab.py test_security_http.py. The HTTP test uses only a loopback fixture server; no live credentials or identity provider are needed."
+    "Use Python 3.14 or later with SQLite, and run python -B -m unittest -v test_security_lab.py test_security_http.py. The HTTP test uses only a fixture server on loopback. You need no live credentials or identity provider."
   ],
   "outcomes": [
     "Trace assets, trust boundaries and abuse cases.",
@@ -23,7 +23,7 @@
   "nextSteps": [
     "Integrate the controls into a real framework and test actual routes/browser behavior.",
     "Opt into the identity-provider worksheet only with an authorized training tenant and maintained libraries.",
-    "Choose broader applicable ASVS 5.0.0 requirements; this selected path is not compliance or certification."
+    "Choose the wider ASVS 5.0.0 requirements that apply. This selected path is not compliance or certification."
   ],
   "sources": [
     {
@@ -162,8 +162,8 @@
         {
           "title": "Assets and authority",
           "paragraphs": [
-            "An asset is something the application must protect: private documents, account access, money, availability or evidence of an action. A threat is a way that asset could be harmed. Start with the workflow and the assets it exposes before choosing security tools.",
-            "A trust boundary separates components with different authority. Browser inputs, HTTP headers and uploaded files are untrusted even when the interface looks friendly. A server-side identity adapter and an application database have different responsibilities; a browser assertion is not proof of identity."
+            "An asset is something the application must protect, such as private documents, account access, money, availability or evidence of an action. A threat is a way that asset could be harmed. Start with the workflow and the assets it exposes, before you choose security tools.",
+            "A trust boundary separates parts with different authority. Browser inputs, HTTP headers and uploaded files are untrusted, even when the interface looks friendly. An identity adapter on the server and an application database have different jobs. A claim from the browser does not prove identity."
           ]
         },
         {
@@ -177,7 +177,7 @@
       ],
       "exercise": {
         "prompt": "Alice changes PATCH /documents/a to PATCH /documents/b. Document b belongs to Bob. Name the asset, unwanted change and one result that would show the server protected it.",
-        "solution": "The asset is Bob's document and its title. Alice must not rename it. The server must deny the foreign update and leave Bob's stored title unchanged; an error response alone would not prove the write was prevented. Login and request validation are separate boundaries introduced in the next lessons.",
+        "solution": "The asset is Bob's document and its title. Alice must not rename it. The server must deny the foreign update and leave Bob's stored title unchanged. An error response alone would not prove that the write was prevented. Login and request validation are separate boundaries, covered in the next lessons.",
         "checks": [
           "Name the owner and requested action.",
           "Check both denial and unchanged stored data."
@@ -207,7 +207,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html",
           "section": "Assets, threats and trust boundaries",
           "reviewed": "2026-10-02",
-          "scope": "Threat-model concepts and abuse-case design; the synthetic exercise is not a production assessment."
+          "scope": "Concepts for threat models and designing abuse cases. The made-up exercise is not a production assessment."
         }
       ]
     },
@@ -221,7 +221,7 @@
           "title": "Verified identity and policy",
           "paragraphs": [
             "Authentication establishes who is acting under a particular mechanism. A principal is the server's representation of that identity, such as a subject identifier and tenant. Authorization then decides which actions that identity may perform. A display name or email string supplied by a caller is not sufficient evidence.",
-            "The offline `Principal` dataclass represents an identity already verified by a trusted adapter. It does not parse tokens, compare passwords or verify cryptographic signatures. Only tests and trusted application code construct it; accepting this object's fields from request JSON would defeat the boundary."
+            "The offline `Principal` dataclass stands for an identity that a trusted adapter has already verified. It does not parse tokens, compare passwords or check cryptographic signatures. Only tests and trusted application code create it. Accepting this object's fields from request JSON would defeat the boundary."
           ]
         },
         {
@@ -235,7 +235,7 @@
       ],
       "exercise": {
         "prompt": "Identify where a request becomes a trusted principal in a real web application. Explain what the synthetic fixture omits.",
-        "solution": "The session middleware or standards-compliant token adapter verifies the authentication mechanism and establishes server context. The fixture begins after that step. It tests downstream policy with synthetic identities; it cannot prove a real login, JWT signature or issuer integration.",
+        "solution": "The session middleware, or a token adapter that follows the standards, verifies the authentication mechanism and sets up the server context. The fixture starts after that step. It tests the policy further down with made-up identities. It cannot prove a real login, a JWT signature or an issuer integration.",
         "solutionFormat": "prose",
         "checks": [
           "Identity context comes from a trusted adapter.",
@@ -247,11 +247,11 @@
         "question": "Can an API trust a caller's JSON field subject=alice?",
         "options": [
           "Yes, because JSON has a defined syntax.",
-          "No; trusted server authentication must establish the principal before authorization uses it.",
+          "No. Trusted authentication on the server must establish the principal before authorization uses it.",
           "Yes, if the caller also supplies role=admin."
         ],
         "correct": 1,
-        "explanation": "No; trusted server authentication must establish the principal before authorization uses it."
+        "explanation": "No. Trusted authentication on the server must establish the principal before authorization uses it."
       },
       "references": [
         {
@@ -272,7 +272,7 @@
         {
           "title": "Credentials and account lifecycle",
           "paragraphs": [
-            "A username locates an account; a credential or authentication protocol provides evidence about control of that account. Credential verification, login throttling, recovery and session creation form a lifecycle. Protecting just the initial password check leaves reset and recovery paths as alternate entrances.",
+            "A username finds an account. A credential or authentication protocol gives evidence that someone controls that account. Checking credentials, throttling logins, recovery and creating sessions form one lifecycle. Protecting only the first password check leaves reset and recovery as other ways in.",
             "Use established authentication libraries or an identity provider rather than inventing password storage or token verification. The training kit has no credential database. Its login method means the trusted adapter already authenticated the principal."
           ]
         },
@@ -287,7 +287,7 @@
       ],
       "exercise": {
         "prompt": "Design failure handling for an absent credential, wrong credential and disabled account. Which evidence stays internal?",
-        "solution": "All fail to establish a principal. Return a consistent public failure appropriate to the protocol and retain sanitized internal outcome categories for diagnosis. Never log credentials. Test recovery and disabled-account behavior using a real adapter in the opt-in extension; they are not proved by the local policy suite.",
+        "solution": "None of them establish a principal. Return the same public failure, suited to the protocol, and keep cleaned-up internal outcome categories for diagnosis. Never log credentials. Test recovery and disabled accounts with a real adapter in the opt-in extension. The local policy suite does not prove them.",
         "solutionFormat": "prose",
         "checks": [
           "Missing authentication defaults to denial.",
@@ -300,10 +300,10 @@
         "options": [
           "It validates every JWT signature and password.",
           "It proves a real identity provider accepted the user.",
-          "Only a local session for an already authenticated fixture principal; it performs no credential verification."
+          "Only a local session for a fixture principal that is already authenticated. It checks no credentials."
         ],
         "correct": 2,
-        "explanation": "Only a local session for an already authenticated fixture principal; it performs no credential verification."
+        "explanation": "Only a local session for a fixture principal that is already authenticated. It checks no credentials."
       },
       "references": [
         {
@@ -318,7 +318,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html",
           "section": "Authentication responses and reauthentication",
           "reviewed": "2026-09-27",
-          "scope": "Current OWASP guidance reviewed 2026-09-27; production mechanisms remain provider-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-09-27. Production mechanisms still depend on the provider."
         }
       ]
     },
@@ -331,7 +331,7 @@
         {
           "title": "Principal, resource and action",
           "paragraphs": [
-            "Authorization is a decision over principal, resource, action and relevant context. Roles alone often miss object relationships: a member may update their own document but not another member's. Tenant checks prevent a same-named subject from crossing organizational boundaries.",
+            "Authorization decides over a principal, a resource, an action and the relevant context. Roles alone often miss how objects relate to people. A member may update their own document, but not another member's. Tenant checks stop a subject with the same name from crossing between organizations.",
             "The reference policy accepts only read/update, requires matching tenant, then grants owners both actions and readers read-only access. Every other action defaults to denial. UI visibility and unpredictable identifiers are usability measures, not authorization enforcement."
           ]
         },
@@ -346,15 +346,15 @@
         {
           "title": "Break a convincing but incomplete ownership check",
           "paragraphs": [
-            "Alice in tenant Red requests document a. The request has a valid session and a valid CSRF token. Now change only the path to Bob's document b: the session is still valid, but object authorization must fail. Next use Alice's identity in tenant Blue against a. Checking only the owner name now fails to separate tenants. The predicate needs the authenticated tenant, owner and permitted action together.",
-            "Run `test_security_http.py` and inspect the persisted rows after every denial. A 403 or 404 response alone is insufficient: a handler could update first and reject afterward. In an isolated copy, remove the tenant condition from authorization and rerun. The cross-tenant case must fail the test. Restore the condition and verify the legitimate owner can still update.",
-            "Changed case: add a read-only collaborator. Decide whether they may read, rename or delete before altering the code. A role called member cannot replace action-specific requirements. Add one allowed read and one denied mutation; avoid solving the negative test by denying every request."
+            "Alice in tenant Red requests document a. The request has a valid session and a valid CSRF token. Now change only the path to Bob's document b. The session is still valid, but object authorization must fail. Next, use Alice's identity in tenant Blue against a. Checking only the owner's name now fails to keep the tenants apart. The check needs the authenticated tenant, the owner and the allowed action together.",
+            "Run `test_security_http.py`, and inspect the stored rows after every denial. A 403 or 404 response alone is not enough, because a handler could update first and reject afterwards. In an isolated copy, remove the tenant condition from authorization and run the tests again. The cross-tenant case must fail the test. Put the condition back, and check that the real owner can still update.",
+            "Changed case: add a read-only collaborator. Decide whether they may read, rename or delete before you change the code. A role called member cannot replace requirements for each action. Add one allowed read and one denied change. Do not make the negative test pass by denying every request."
           ]
         }
       ],
       "exercise": {
         "prompt": "Predict read and update permission on document b for Alice/red/member, reviewer/red/reader and Bob/blue/member. Check authorized in the fixture. Then try the unsupported delete action.",
-        "solution": "Alice/red/member is denied both actions because she does not own b. The red reader may read but not update it. Bob/blue/member is denied because b is in red, despite the matching owner name. Delete is denied for all because it is unsupported. Optional extension: design delete rules before adding code.",
+        "solution": "Alice/red/member is denied both actions, because she does not own b. The red reader may read it but not update it. Bob/blue/member is denied because b is in red, even though the owner's name matches. Delete is denied for everyone, because it is not supported. Optional extension: design the delete rules before you add code.",
         "checks": [
           "Include the permitted read so always-deny code would fail.",
           "Apply tenant matching before owner or reader permission."
@@ -372,12 +372,12 @@
       "quiz": {
         "question": "Alice owns a blue-tenant document but has a red-tenant principal. Should ownership alone grant access?",
         "options": [
-          "No; the tenant boundary must also match before ownership grants an action.",
-          "Yes; matching the owner string overrides tenant boundaries.",
-          "Yes; an authenticated member can read all private objects."
+          "No. The tenant boundary must also match before ownership allows an action.",
+          "Yes. Matching the owner string overrides tenant boundaries.",
+          "Yes. An authenticated member can read all private objects."
         ],
         "correct": 0,
-        "explanation": "No; the tenant boundary must also match before ownership grants an action."
+        "explanation": "No. The tenant boundary must also match before ownership allows an action."
       },
       "references": [
         {
@@ -390,7 +390,7 @@
         {
           "title": "OWASP Authorization Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
-          "section": "Deny by default; validate permissions on every request",
+          "section": "Deny by default, and check permissions on every request",
           "reviewed": "2026-09-27",
           "scope": "Selected server-side object-authorization guidance, not a complete enterprise entitlement model."
         }
@@ -398,7 +398,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Finish the matrix for document `a` (tenant red, owner alice): may Alice in red, the red reader and Alice in blue each read and update it?",
+          "prompt": "Finish the matrix for document `a`, in tenant red with owner alice. May Alice in red, the red reader and Alice in blue each read it and update it?",
           "hints": [
             "Evaluate the policy's conditions in order for each principal."
           ],
@@ -413,9 +413,9 @@
           "kind": "variation",
           "prompt": "A new action, `share`, should let the owner grant read access to another member of the same tenant. A teammate adds `share` to the allowed actions and changes nothing else. Who can share now, and what is missing?",
           "hints": [
-            "The policy now has a second subject: the person receiving access."
+            "The policy now has a second subject, the person who receives access."
           ],
-          "solution": "Under the existing rule, owners get every allowed action, so only owners can share; readers still get only `read`. What is missing is a policy for the target of the share: the recipient must be in the same tenant, and sharing must not let a reader re-share. Add tests for owner shares to a same-tenant member (allowed), owner shares across tenants (denied) and a reader trying to share (denied).",
+          "solution": "Under the existing rule, owners get every allowed action, so only owners can share. Readers still get only `read`. What is missing is a policy for the person the item is shared with. They must be in the same tenant, and sharing must not let a reader share again. Add tests for an owner sharing with a member of the same tenant (allowed), an owner sharing across tenants (denied) and a reader trying to share (denied).",
           "solutionFormat": "prose",
           "checks": [
             "Traces the new action through the existing rule.",
@@ -429,7 +429,7 @@
           "hints": [
             "Which rows does the database read before the filter runs?"
           ],
-          "solution": "If any code path skips or alters the filter, rows from other tenants leak, and the query still reads them. Counts, timings or error messages can also reveal what exists. Put the tenant condition in the query itself, `WHERE tenant = :tenant AND id IN (...)`, so other tenants' rows are never selected, then apply per-object action checks to what remains.",
+          "solution": "If any code path skips or changes the filter, rows from other tenants leak, and the query still reads them. Counts, timings or error messages can also reveal what exists. Put the tenant condition in the query itself, `WHERE tenant = :tenant AND id IN (...)`, so other tenants' rows are never selected. Then apply the per-object action checks to what remains.",
           "solutionFormat": "prose",
           "checks": [
             "Moves the tenant condition into the query.",
@@ -442,7 +442,7 @@
           "hints": [
             "How might another user come to know an ID?"
           ],
-          "solution": "No. IDs leak through shared links, logs, browser history and referrer headers, and anyone who has one would then have access. Unguessable IDs reduce enumeration; they do not decide who may act. Keep the tenant, owner and action check on every request.",
+          "solution": "No. IDs leak through shared links, logs, browser history and referrer headers, and anyone who has one would then have access. IDs that cannot be guessed make listing them harder. They do not decide who may act. Keep the tenant, owner and action check on every request.",
           "solutionFormat": "prose",
           "checks": [
             "Lists ways an ID can leak.",
@@ -455,19 +455,19 @@
       "id": "input-contracts",
       "title": "5. Validate a narrow update contract",
       "stage": "foundation",
-      "takeaway": "Validation accepts supported data; authorization determines whether it may be applied.",
+      "takeaway": "Validation accepts supported data. Authorization decides whether it may be applied.",
       "sections": [
         {
           "title": "Accepted update fields",
           "paragraphs": [
-            "A request schema should define accepted fields, types, sizes and normalization. It should reject unsupported shapes before state changes. Validation does not prove identity, permission or business correctness; it is one boundary among several.",
+            "A request schema should define the accepted fields, types, sizes and normalization. It should reject unsupported shapes before any state changes. Validation does not prove identity, permission or that the business rules are right. It is one boundary among several.",
             "`parse_update` accepts exactly a title field. It strips surrounding whitespace, accepts 1..80 printable characters and rejects unknown fields. This prevents callers from setting owner, tenant or role through a broad object-to-model assignment. Unicode normalization and grapheme-length policy are separate choices not implemented by this code."
           ]
         },
         {
           "title": "Rejecting mass assignment",
           "paragraphs": [
-            "A payload with title plus owner is rejected even when the title is valid. A title at 80 characters succeeds; 81 fails. A control character embedded inside the normalized title fails. All accepted output is a new dictionary, so validation does not mutate the caller.",
+            "A payload with a title plus an owner is rejected, even when the title is valid. A title of 80 characters succeeds, and 81 fails. A control character inside the normalized title fails. All accepted output is a new dictionary, so validation does not change the caller's data.",
             "Validate at the server boundary and then authorize the particular update. Browser validation can improve feedback but is easily bypassed. Database constraints provide another layer for persisted invariants."
           ],
           "example": "from security_lab import parse_update\nassert parse_update({'title':' Notes '}) == {'title':'Notes'}\n# {'title':'Notes','owner':'alice'} is rejected, not mass-assigned."
@@ -475,7 +475,7 @@
       ],
       "exercise": {
         "prompt": "Predict parse_update for {\"title\":\" Notes \"}, {\"title\":\"\"}, {\"title\":\"x\" * 80}, {\"title\":\"x\" * 81} and {\"title\":\"Notes\",\"owner\":\"alice\"}. Run each in a practice copy and compare.",
-        "solution": "The first returns {\"title\":\"Notes\"}; empty text fails; 80 printable characters succeeds; 81 fails; the owner field fails even with a valid title. Optional extension: add an optional description string of at most 200 characters while still rejecting owner, tenant and role. Decide whether an empty description is allowed before implementing it.",
+        "solution": "The first returns {\"title\":\"Notes\"}. Empty text fails. 80 printable characters succeed, and 81 fail. The owner field fails even with a valid title. Optional extension: add an optional description string of at most 200 characters, while still rejecting owner, tenant and role. Decide whether an empty description is allowed before you implement it.",
         "checks": [
           "Test valid boundaries as well as rejections.",
           "Do not allow a privilege field merely because title is valid."
@@ -526,7 +526,7 @@
       ],
       "exercise": {
         "prompt": "Create a session at time 1. Predict identity lookups at 300 and 301. In a fresh Sessions instance rotate a session at time 2, then try both the old and new IDs at time 3. Finally log out and retry the new ID.",
-        "solution": "At 300 the first session is valid; at 301 it raises PermissionError. Rotation invalidates the old ID and allows the new one at time 3. Logout invalidates the new ID too. Use injected time, not sleep. Optional extension after this works: add idle expiry without weakening the absolute expiry.",
+        "solution": "At 300 the first session is valid, and at 301 it raises PermissionError. Rotation makes the old ID invalid, and allows the new one at time 3. Logout makes the new ID invalid too. Use injected time, not sleep. Optional extension once this works: add idle expiry without weakening the absolute expiry.",
         "checks": [
           "Check the exact expiry boundary.",
           "Verify rotation and logout reject old authority while valid access still works."
@@ -557,12 +557,12 @@
       "id": "cookies-transport",
       "title": "7. Set cookies and transport policies deliberately",
       "stage": "foundation",
-      "takeaway": "Cookie attributes reduce specific exposure paths; they do not replace application checks.",
+      "takeaway": "Cookie attributes close off some specific paths of exposure. They do not replace application checks.",
       "sections": [
         {
           "title": "Cookie attributes",
           "paragraphs": [
-            "A browser sends cookies according to scope and attributes. Secure limits transmission to secure contexts; HttpOnly prevents ordinary JavaScript cookie reads; SameSite influences cross-site sending. Path/domain scope and expiry also matter. None of these attributes establishes object authorization.",
+            "A browser sends cookies according to their scope and attributes. Secure limits sending to secure contexts. HttpOnly stops ordinary JavaScript from reading the cookie. SameSite affects sending across sites. Path and domain scope and expiry also matter. None of these attributes provides object authorization.",
             "Set the session cookie's scope to match the application. Avoid exposing the session ID to JavaScript unless the application requires it. For a __Host- prefixed cookie, browsers require Secure, Path=/ and no Domain. A real integration must be tested under HTTPS and the browser's current behavior."
           ]
         },
@@ -570,8 +570,8 @@
           "title": "HTTPS and browser integration",
           "paragraphs": [
             "The example is a response-header design, not an HTTP server in the fixture. HttpOnly can hinder token theft via script, but an XSS payload may still send authenticated actions from the same page. SameSite defense also has workflow limitations and should not be described as universal CSRF protection.",
-            "Cross-origin frontend/backend designs need careful credential, origin and cookie decisions. Test the intended browser flow rather than copying a permissive CORS rule. TLS protects traffic in transit; it does not make a compromised endpoint trustworthy.",
-            "Cookie Path selects where the browser sends the cookie; it does not isolate an application from hostile content on another path. Keep untrusted applications on appropriate distinct origins and test the actual browser policy."
+            "Designs where the frontend and backend are on different origins need careful decisions about credentials, origins and cookies. Test the browser flow you intend, instead of copying a permissive CORS rule. TLS protects traffic in transit. It does not make a compromised endpoint trustworthy.",
+            "Cookie Path chooses where the browser sends the cookie. It does not isolate an application from hostile content on another path. Keep untrusted applications on suitable separate origins, and test the real browser policy."
           ],
           "example": "Set-Cookie: __Host-session=<opaque>; Secure; HttpOnly; Path=/; SameSite=Lax\n# No Domain attribute. Use HTTPS.\n# Header illustration only; the offline lab sends no HTTP traffic."
         }
@@ -589,12 +589,12 @@
       "quiz": {
         "question": "Does HttpOnly prevent a same-page malicious script from making authenticated requests?",
         "options": [
-          "No; it blocks ordinary cookie reads, but the script may still trigger requests that carry the cookie.",
-          "Yes; it disables every script in the page.",
-          "Yes; it performs object authorization for the server."
+          "No. It blocks ordinary cookie reads, but the script may still trigger requests that carry the cookie.",
+          "Yes. It turns off every script in the page.",
+          "Yes. It performs object authorization for the server."
         ],
         "correct": 0,
-        "explanation": "No; it blocks ordinary cookie reads, but the script may still trigger requests that carry the cookie."
+        "explanation": "No. It blocks ordinary cookie reads, but the script may still trigger requests that carry the cookie."
       },
       "references": [
         {
@@ -607,16 +607,16 @@
         {
           "title": "RFC 6265 HTTP State Management Mechanism",
           "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
-          "section": "Sections 4.1.2.5–4.1.2.6: Secure and HttpOnly",
+          "section": "Sections 4.1.2.5 to 4.1.2.6, Secure and HttpOnly",
           "reviewed": "2026-09-27",
-          "scope": "RFC 6265 cookie semantics; SameSite and cookie prefixes are additional current browser policies, not defined by this original RFC."
+          "scope": "Cookie semantics from RFC 6265. SameSite and cookie prefixes are extra current browser policies. This original RFC does not define them."
         },
         {
           "title": "MDN Set-Cookie reference",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie",
           "section": "Attributes, SameSite, cookie prefixes and browser compatibility",
           "reviewed": "2026-09-27",
-          "scope": "Current browser-reference guidance reviewed 2026-09-27; Path controls sending scope but is not a security boundary. Verify supported browser behavior."
+          "scope": "Current browser reference guidance was reviewed on 2026-09-27. Path controls the scope of sending, but it is not a security boundary. Check how supported browsers behave."
         }
       ]
     },
@@ -629,14 +629,14 @@
         {
           "title": "Password hashing and factors",
           "paragraphs": [
-            "Passwords must be stored using a suitable password-hashing mechanism with salts and an appropriate work factor, not encryption for later recovery or a fast general-purpose hash. Established libraries/providers handle these details; the course provides no custom password-hashing implementation.",
+            "Passwords must be stored with a suitable password-hashing mechanism, with salts and a fitting work factor. Do not use encryption that allows later recovery, or a fast general-purpose hash. Established libraries and providers handle these details. The course provides no custom password-hashing implementation.",
             "Multi-factor authentication combines factors with distinct compromise properties. Two passwords are not two independent factor types. Recovery, factor enrollment and replacement can become weaker bypasses if they are not protected and monitored."
           ]
         },
         {
           "title": "Login and recovery policy",
           "paragraphs": [
-            "Design a login-and-recovery table: operation, required proof, throttling, session effect and safe audit outcome. A password change or account recovery may require revoking prior sessions. The offline module can test the downstream revocation policy but cannot prove a real factor ceremony.",
+            "Design a table for login and recovery, with the operation, the proof required, throttling, the effect on sessions and a safe audit outcome. A password change or account recovery may need earlier sessions revoked. The offline module can test the revocation policy further down. It cannot prove a real ceremony with a second factor.",
             "Choose phishing-resistant mechanisms where the application's risk and provider support justify them. Avoid treating an SMS code or authenticator code as identical to a passkey's properties. Record the actual provider mechanism and tested failure paths."
           ],
           "example": "Operation: factor replacement\nRequired proof: strong reauthentication + provider policy\nFailure: do not change factor or issue privileged session\nEvidence: old factor revoked, new enrollment verified, sanitized audit"
@@ -655,12 +655,12 @@
       "quiz": {
         "question": "Does a password plus a second password constitute distinct factor types?",
         "options": [
-          "Yes; a second password removes the need for secure recovery.",
-          "No; both are knowledge factors and can share compromise paths.",
-          "Yes; any two text fields automatically provide independent factors."
+          "Yes. A second password removes the need for secure recovery.",
+          "No. Both are knowledge factors and can be compromised the same way.",
+          "Yes. Any two text fields automatically give independent factors."
         ],
         "correct": 1,
-        "explanation": "No; both are knowledge factors and can share compromise paths."
+        "explanation": "No. Both are knowledge factors and can be compromised the same way."
       },
       "references": [
         {
@@ -675,7 +675,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html",
           "section": "Password hashing algorithms and work factors",
           "reviewed": "2026-09-27",
-          "scope": "Current mechanism guidance reviewed 2026-09-27; no production hashing implementation supplied."
+          "scope": "Current guidance on the mechanism was reviewed on 2026-09-27. No production hashing implementation is supplied."
         }
       ]
     },
@@ -689,21 +689,21 @@
           "title": "Ambient credentials and intent",
           "paragraphs": [
             "Cross-site request forgery exploits ambient browser credentials to cause an unwanted action. A victim's browser may attach a valid session cookie to an attacker-initiated request. Authentication alone therefore does not establish deliberate user intent for a state-changing operation.",
-            "The synthetic session stores an unpredictable CSRF token and requires a matching token for a mutation. This illustrates the server-side synchronizer-token decision. A real implementation also defines safe methods, origin checks, SameSite policy and framework integration; GET should not mutate state."
+            "The made-up session stores a CSRF token that cannot be predicted, and requires a matching token for a change. This shows the synchronizer-token decision on the server. A real implementation also defines safe methods, origin checks, SameSite policy and framework integration. GET should not change state."
           ]
         },
         {
           "title": "Session-bound CSRF checks",
           "paragraphs": [
             "The tests accept the token belonging to session A, reject missing/empty/wrong/Unicode tokens, reject session B's token, and reject an expired session. ASCII validation makes malformed input fail as `PermissionError` instead of exposing an internal comparison exception.",
-            "CSRF protection does not stop same-origin XSS, because malicious script may obtain or use the legitimate token. Keep XSS prevention and object authorization even after CSRF succeeds. The local method verifies a value; it does not prove browser transport or an HTTP route calls it."
+            "CSRF protection does not stop XSS from the same origin, because a malicious script may get or use the real token. Keep XSS prevention and object authorization even after CSRF checks pass. The local method checks a value. It does not prove browser transport, or that an HTTP route calls it."
           ],
           "example": "from security_lab import Sessions, Principal\ns=Sessions(); sid=s.login(Principal('alice','red'),0)\ntoken=s.records[sid][2]  # trusted fixture inspection\ns.csrf(sid,token,1)\n# A missing or another session's token is denied."
         }
       ],
       "exercise": {
         "prompt": "Write a state-changing endpoint contract covering authentication, CSRF, authorization and validation in a safe order. Use security_http.py and test_security_http.py to observe denied PATCH requests and unchanged SQLite rows.",
-        "solution": "Establish the session, verify the framework CSRF/origin policy, authorize the requested object/action, validate allowed fields, then apply the mutation and audit its outcome. Denials must leave state unchanged. The supplied HTTP tests exercise route integration. Add real browser and identity-provider tests separately; local token comparisons alone do not establish those boundaries.",
+        "solution": "Establish the session, and check the framework's CSRF and origin policy. Authorize the requested object and action, and validate the allowed fields. Then apply the change and audit its outcome. Denials must leave the state unchanged. The supplied HTTP tests exercise route integration. Add real browser and identity provider tests separately. Comparing tokens locally does not cover those boundaries.",
         "solutionFormat": "prose",
         "checks": [
           "Missing and cross-session tokens fail.",
@@ -742,7 +742,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html",
           "section": "Synchronizer token pattern and defense in depth",
           "reviewed": "2026-09-27",
-          "scope": "Cookie-authenticated web mutations; bearer-only APIs and browser integrations require separate threat analysis."
+          "scope": "Web changes authenticated by cookies. APIs that use only bearer tokens, and browser integrations, need their own threat analysis."
         }
       ],
       "practice": [
@@ -752,7 +752,7 @@
           "hints": [
             "Which stored token is the submitted one compared with?"
           ],
-          "solution": "It raises `PermissionError: csrf verification failed`. The session is valid, but the token is compared with the one stored for session A, and Bob's token does not match. If any valid token were accepted, an attacker could log in, take their own token and place it in a forged request for the victim's session.",
+          "solution": "It raises `PermissionError: csrf verification failed`. The session is valid, but the token is compared with the one stored for session A, and Bob's token does not match. If any valid token were accepted, an attacker could log in, take their own token, and put it in a forged request for the victim's session.",
           "solutionFormat": "prose",
           "checks": [
             "Gives the outcome.",
@@ -791,7 +791,7 @@
           "hints": [
             "Which requests still carry a `Lax` cookie?"
           ],
-          "solution": "Not entirely. `Lax` stops cookies on most cross-site POSTs, which covers the common attack, but it still sends them on top-level GET navigations and does not cover same-site subdomains you do not control or older clients. Keep tokens or an origin check for state-changing requests as defence in depth, and make sure GET never mutates.",
+          "solution": "Not entirely. `Lax` stops cookies on most cross-site POSTs, which covers the common attack. It still sends them on top-level GET navigations. It does not cover same-site subdomains you do not control, or older clients. Keep tokens or an origin check for requests that change state, as an extra layer of defence, and make sure GET never changes anything.",
           "solutionFormat": "prose",
           "checks": [
             "Describes what `Lax` does and does not cover.",
@@ -809,14 +809,14 @@
         {
           "title": "Output contexts",
           "paragraphs": [
-            "Cross-site scripting occurs when untrusted content is interpreted as executable browser content. The safe operation depends on the output context: text nodes, attributes, URLs, JavaScript and CSS have different rules. Generic input validation is not a universal output encoder.",
+            "Cross-site scripting happens when untrusted content is treated as browser content that runs. The safe operation depends on the output context. Text nodes, attributes, URLs, JavaScript and CSS have different rules. General input validation does not encode output for every context.",
             "`title_html` validates the title then uses Python `html.escape` for an HTML text-node context. A literal script-shaped string is rendered as text. It is not a safe JavaScript string encoder, URL allowlist, rich-HTML sanitizer or solution for every template sink."
           ]
         },
         {
           "title": "HTML text encoding tests",
           "paragraphs": [
-            "The test compares the exact encoded output for a synthetic script string and checks that an img-shaped input is not emitted as a raw tag. These strings are test data in memory; no attack is sent to a site or browser.",
+            "The test compares the exact encoded output for a made-up script string. It also checks that an input shaped like an img tag is not emitted as a raw tag. These strings are test data in memory. No attack is sent to a site or a browser.",
             "Prefer template autoescaping and safe DOM text APIs. If rich HTML is truly required, use a maintained sanitizer with an explicit allowed-content policy. A content security policy can reduce impact but does not make unsafe sinks correct."
           ],
           "example": "from security_lab import title_html\nassert title_html('<script>alert(1)</script>') == '<h1>&lt;script&gt;alert(1)&lt;/script&gt;</h1>'\n# Valid only for the documented HTML text context."
@@ -835,12 +835,12 @@
       "quiz": {
         "question": "Can HTML text escaping be reused as a universal JavaScript/URL defense?",
         "options": [
-          "No; encoding and validation must match the actual sink context.",
-          "Yes; replacing angle brackets secures every possible browser context.",
-          "Yes; validation makes output encoding unnecessary."
+          "No. Encoding and validation must match the real context where the output lands.",
+          "Yes. Replacing angle brackets secures every possible browser context.",
+          "Yes. Validation makes output encoding unnecessary."
         ],
         "correct": 0,
-        "explanation": "No; encoding and validation must match the actual sink context."
+        "explanation": "No. Encoding and validation must match the real context where the output lands."
       },
       "references": [
         {
@@ -855,7 +855,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html",
           "section": "Output encoding by context and safe sinks",
           "reviewed": "2026-09-27",
-          "scope": "HTML text-only fixture; no browser certification or rich-HTML sanitizer."
+          "scope": "A fixture for HTML text only. It does not certify a browser, and it is not a sanitizer for rich HTML."
         }
       ]
     },
@@ -863,13 +863,13 @@
       "id": "security-headers",
       "title": "11. Add browser security headers as a second layer",
       "stage": "intermediate",
-      "takeaway": "Response headers tell the browser which scripts may run, whether the page may be framed, and to use HTTPS only; they limit the damage of a mistake but do not replace output encoding.",
+      "takeaway": "Response headers tell the browser which scripts may run, whether the page may be framed, and to use only HTTPS. They limit the damage of a mistake, but they do not replace output encoding.",
       "sections": [
         {
           "title": "What each header controls",
           "paragraphs": [
-            "Content-Security-Policy (CSP) restricts where scripts, styles, images and connections may load from. A strict policy allows scripts only from the site or with a per-response nonce, and forbids inline event handlers, so an injected `<script>` that slipped past encoding (lesson 10) does not run. `object-src 'none'` and `base-uri 'none'` close common bypasses, and `frame-ancestors 'none'` stops other sites framing your pages for clickjacking.",
-            "Strict-Transport-Security (HSTS) tells the browser to use HTTPS for the host for `max-age` seconds, removing the first insecure request that lesson 7's redirect cannot protect. Add `includeSubDomains` only when every subdomain serves HTTPS, and treat preload lists as hard to undo. `X-Content-Type-Options: nosniff` stops the browser guessing a script type from content. `Referrer-Policy: strict-origin-when-cross-origin` keeps paths and query strings, which may contain identifiers, out of other sites' logs."
+            "Content-Security-Policy (CSP) restricts where scripts, styles, images and connections may load from. A strict policy allows scripts only from the site or with a nonce for each response, and forbids inline event handlers. So an injected `<script>` that got past encoding (lesson 10) does not run. `object-src 'none'` and `base-uri 'none'` close common ways around it. `frame-ancestors 'none'` stops other sites framing your pages for clickjacking.",
+            "Strict-Transport-Security (HSTS) tells the browser to use HTTPS for the host for `max-age` seconds. That removes the first insecure request, which the redirect from lesson 7 cannot protect. Add `includeSubDomains` only when every subdomain serves HTTPS, and treat preload lists as hard to undo. `X-Content-Type-Options: nosniff` stops the browser guessing that content is a script. `Referrer-Policy: strict-origin-when-cross-origin` keeps paths and query strings, which may contain identifiers, out of other sites' logs."
           ]
         },
         {
@@ -882,7 +882,7 @@
       ],
       "exercise": {
         "prompt": "The notebook renders learner-written notes and embeds a video player from a third-party origin. Write a Content-Security-Policy for it and the other headers you would send, explain one directive that stops an attack, and say how you would deploy the policy without breaking pages.",
-        "solution": "Policy: default-src 'self'; script-src 'self' 'nonce-{per-response}'; object-src 'none'; base-uri 'none'; frame-src https://player.example.org; frame-ancestors 'none'; img-src 'self' data:; connect-src 'self'. Other headers: Strict-Transport-Security: max-age=31536000 (add includeSubDomains once all subdomains are HTTPS), X-Content-Type-Options: nosniff, Referrer-Policy: strict-origin-when-cross-origin. Example: if a note's text escaped encoding and contained an inline script, script-src without 'unsafe-inline' and without the nonce stops it running. Deploy with Content-Security-Policy-Report-Only, review reports, remove inline scripts or add nonces, then enforce, and keep HTML encoding as the primary defence.",
+        "solution": "Policy: default-src 'self'; script-src 'self' 'nonce-{per-response}'; object-src 'none'; base-uri 'none'; frame-src https://player.example.org; frame-ancestors 'none'; img-src 'self' data:; connect-src 'self'.\nOther headers:\n- Strict-Transport-Security: max-age=31536000 (add includeSubDomains once all subdomains are HTTPS)\n- X-Content-Type-Options: nosniff\n- Referrer-Policy: strict-origin-when-cross-origin\nFor example, suppose a note's text escaped encoding and contained an inline script. A script-src without 'unsafe-inline' and without the nonce stops it running. Deploy first with Content-Security-Policy-Report-Only, and review the reports. Remove inline scripts or add nonces, then enforce. Keep HTML encoding as the main defence.",
         "solutionFormat": "prose",
         "checks": [
           "Allows scripts only from self or a per-response nonce, without unsafe-inline.",
@@ -912,23 +912,23 @@
         {
           "title": "OWASP Content Security Policy Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html",
-          "section": "Strict CSP; refactoring inline code",
+          "section": "Strict CSP, and refactoring inline code",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         },
         {
           "title": "OWASP HTTP Headers Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html",
           "section": "Security headers",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         },
         {
           "title": "MDN: Content Security Policy (CSP)",
           "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP",
-          "section": "Strict CSP; testing your policy",
+          "section": "Strict CSP, and testing your policy",
           "reviewed": "2026-11-08",
-          "scope": "Browser documentation; support for individual directives varies by browser version."
+          "scope": "Browser documentation. Support for each directive varies by browser version."
         }
       ]
     },
@@ -936,12 +936,12 @@
       "id": "sql-injection",
       "title": "12. Bind data separately from SQL structure",
       "stage": "intermediate",
-      "takeaway": "A query parameter is data; it must not become SQL syntax.",
+      "takeaway": "A query parameter is data. It must not become SQL syntax.",
       "sections": [
         {
           "title": "SQL values and structure",
           "paragraphs": [
-            "SQL injection occurs when untrusted input changes the structure of a database instruction. Bind parameters with the driver rather than concatenate quoted values. Parameters handle values; identifiers or sort directions require an explicit allowlist mapping because they are part of structure.",
+            "SQL injection happens when untrusted input changes the structure of a database instruction. Bind parameters through the driver, instead of joining quoted values into the string. Parameters handle values. Identifiers and sort directions are part of the structure, so they need an explicit allowlist mapping.",
             "`find_title` uses SQLite's `?` parameter binding against a fresh in-memory synthetic database. It does not assemble a string from the title. The connection contains only two training rows and is closed after each test."
           ]
         },
@@ -956,7 +956,7 @@
       ],
       "exercise": {
         "prompt": "Add a caller-selectable sort order without concatenating arbitrary caller text into SQL. Explain how ownership remains enforced.",
-        "solution": "Map a small allowed name such as title_ascending to a fixed SQL fragment chosen by server code; reject every other sort value. Bind all values through the driver. Add principal/tenant restrictions to data access and test foreign-object requests separately from injection-shaped input.",
+        "solution": "Map a small allowed name, such as title_ascending, to a fixed SQL fragment that server code chooses. Reject every other sort value. Bind all values through the driver. Add principal and tenant restrictions to data access, and test requests for other people's objects separately from input shaped like injection.",
         "solutionFormat": "prose",
         "checks": [
           "Injection-shaped input remains data.",
@@ -968,11 +968,11 @@
         "question": "Can a value parameter safely stand in for an arbitrary table name?",
         "options": [
           "No parameter binding is needed when using an ORM.",
-          "No; identifiers are query structure and need a fixed server-side allowlist or another trusted construction policy.",
-          "Yes; the driver interprets any bound string as a table identifier."
+          "No. Identifiers are query structure, and need a fixed allowlist on the server or another trusted way to build them.",
+          "Yes. The driver treats any bound string as a table identifier."
         ],
         "correct": 1,
-        "explanation": "No; identifiers are query structure and need a fixed server-side allowlist or another trusted construction policy."
+        "explanation": "No. Identifiers are query structure, and need a fixed allowlist on the server or another trusted way to build them."
       },
       "references": [
         {
@@ -987,7 +987,7 @@
           "url": "https://docs.python.org/3.14/library/sqlite3.html",
           "section": "How to use placeholders to bind values",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14+ SQLite in-memory fixture; syntax of another database driver may differ."
+          "scope": "An in-memory SQLite fixture for Python 3.14 or later. Another database driver's syntax may differ."
         }
       ]
     },
@@ -995,27 +995,27 @@
       "id": "ssrf",
       "title": "13. Restrict the requests your server makes for users",
       "stage": "intermediate",
-      "takeaway": "When a user can influence a URL your server fetches, allowlist the destinations, check every resolved address, connect to the checked address, and limit outbound network access as a second layer.",
+      "takeaway": "When a user can influence a URL your server fetches, allowlist the destinations, and check every resolved address. Connect to the address you checked, and limit outbound network access as a second layer.",
       "sections": [
         {
           "title": "How server-side request forgery works",
           "paragraphs": [
-            "A feature such as \"import a note from a URL\" or \"fetch a link preview\" makes the server send a request the user chose. The server sits inside your network, so it can reach what the attacker cannot: admin ports on localhost, internal APIs, databases and the cloud instance metadata endpoint at 169.254.169.254, which can return credentials. The response, an error message or even the response time can leak what was reached.",
-            "Blocklists of strings fail: addresses have many spellings (decimal, IPv6-mapped, short forms), redirects can point anywhere after the check, URL parsers disagree about `user@host` forms, and DNS can return a public address when you check and a private one when you connect (DNS rebinding). OWASP's Top 10:2025 places SSRF under Broken Access Control because the server is acting with authority the user does not have (lesson 4)."
+            "A feature such as \"import a note from a URL\" or \"fetch a link preview\" makes the server send a request the user chose. The server sits inside your network, so it can reach what the attacker cannot. That includes admin ports on localhost, internal APIs, databases and the cloud instance metadata endpoint at 169.254.169.254, which can return credentials. The response, an error message or even the response time can leak what was reached.",
+            "Blocklists of strings fail. Addresses have many spellings, such as decimal, IPv6-mapped and short forms. Redirects can point anywhere after the check. URL parsers disagree about `user@host` forms. DNS can return a public address when you check and a private one when you connect, which is called DNS rebinding. OWASP's Top 10:2025 puts SSRF under Broken Access Control, because the server acts with authority the user does not have (lesson 4)."
           ]
         },
         {
           "title": "An allowlist with address checks",
           "paragraphs": [
-            "Allow only the schemes, hosts and ports the feature needs. Resolve the name, reject any non-public address, then connect to that exact address so the check and the connection cannot diverge; disable redirects or re-check each hop; set short timeouts and a response size limit; and never return raw upstream errors. The stub resolver keeps the example offline. Notice that the `user@host` URL is parsed with the metadata address as its host and is rejected.",
-            "Add a network layer: run fetchers in an egress-restricted subnet or through a proxy that enforces the allowlist, and require session tokens for instance metadata (for example IMDSv2 on AWS) so a simple GET cannot read credentials."
+            "Allow only the schemes, hosts and ports the feature needs. Resolve the name and reject any address that is not public. Then connect to that exact address, so the check and the connection cannot differ. Turn off redirects, or check each hop again. Set short timeouts and a limit on response size, and never return raw errors from upstream. The stub resolver keeps the example offline. Notice that the `user@host` URL is parsed with the metadata address as its host, and is rejected.",
+            "Add a network layer. Run fetchers in a subnet with restricted outbound access, or through a proxy that enforces the allowlist. Require session tokens for instance metadata (for example IMDSv2 on AWS), so a simple GET cannot read credentials."
           ],
           "example": "import ipaddress\nfrom urllib.parse import urlsplit\n\nALLOWED_HOSTS = {'images.example.org'}            # destinations this feature needs\nDNS = {'images.example.org': ['93.184.215.14'],    # stub resolver: a public address\n       'evil.example': ['169.254.169.254']}\n\ndef check(url):\n    parts = urlsplit(url)\n    if parts.scheme != 'https':\n        return 'blocked: scheme'\n    host = parts.hostname or ''\n    if host not in ALLOWED_HOSTS:\n        return 'blocked: host not allowlisted'\n    for address in DNS.get(host, []):              # check every resolved address\n        ip = ipaddress.ip_address(address)\n        if not ip.is_global:\n            return f'blocked: {ip} is not a public address'\n    return f'allowed: connect to {DNS[host][0]} with Host {host}'\n\nfor url in ['https://images.example.org/cat.png', 'http://images.example.org/cat.png',\n            'https://evil.example/latest/meta-data/', 'https://127.0.0.1:8080/admin',\n            'https://images.example.org@169.254.169.254/']:\n    print(url, '->', check(url))\n\n# Expected output:\n# https://images.example.org/cat.png -> allowed: connect to 93.184.215.14 with Host images.example.org\n# http://images.example.org/cat.png -> blocked: scheme\n# https://evil.example/latest/meta-data/ -> blocked: host not allowlisted\n# https://127.0.0.1:8080/admin -> blocked: host not allowlisted\n# https://images.example.org@169.254.169.254/ -> blocked: host not allowlisted"
         }
       ],
       "exercise": {
         "prompt": "Learners may add a cover image to a notebook by pasting an image URL, and the server downloads and resizes it. List the controls you would put on that fetch, in the order the request passes through them, and the tests that prove them.",
-        "solution": "Prefer uploads or a fixed set of image hosts; if arbitrary hosts are a requirement, still allow only https on port 443. Parse with one URL parser, reject credentials in the URL, resolve the host, reject any non-global address (loopback, private, link-local, IPv6 forms), and connect to the checked address with the original Host and TLS name. Disable redirects or repeat the checks for each redirect. Apply a short timeout, a maximum byte count and an image content check, then re-encode the image. Return a generic error. Run the fetcher with egress only through a filtering proxy and with metadata service tokens required. Tests: requests to 127.0.0.1, 169.254.169.254, an IPv6 loopback, a host resolving to a private address, a redirect to a private address and an oversized response are all refused without contacting the target.",
+        "solution": "Prefer uploads, or a fixed set of image hosts. If any host must be allowed, still allow only https on port 443. Parse with one URL parser, and reject credentials in the URL. Resolve the host, and reject any address that is not global, including loopback, private, link-local and IPv6 forms. Connect to the checked address with the original Host and TLS name. Turn off redirects, or repeat the checks for each redirect. Apply a short timeout, a maximum byte count and a check that the content is an image, then encode the image again. Return a generic error. Run the fetcher with outbound access only through a filtering proxy, and with metadata service tokens required. Tests: requests to 127.0.0.1, 169.254.169.254, an IPv6 loopback, a host that resolves to a private address, a redirect to a private address and an oversized response are all refused without contacting the target.",
         "solutionFormat": "prose",
         "checks": [
           "Allowlists scheme, host and port rather than blocklisting strings.",
@@ -1047,23 +1047,23 @@
         {
           "title": "OWASP ASVS 5.0.0: V1: encoding and sanitization",
           "url": "https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x10-V1-Encoding-and-Sanitization.md",
-          "section": "1.3.6 Server-side request forgery; 1.5.3 consistent parsers",
+          "section": "1.3.6 Server-side request forgery, and 1.5.3 consistent parsers",
           "reviewed": "2026-11-08",
           "scope": "Selected ASVS 5.0.0 controls with Python 3.14+ exercises. The practice guide explains implementation and certification limits."
         },
         {
           "title": "OWASP SSRF Prevention Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
-          "section": "Case 1: allowlist; Case 2: network layer and application layer",
+          "section": "Case 1 is the allowlist. Case 2 is the network layer and the application layer",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         },
         {
           "title": "OWASP Top 10:2025 A01 Broken Access Control",
           "url": "https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/",
           "section": "List of mapped CWEs (CWE-918)",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         }
       ],
       "practice": [
@@ -1100,7 +1100,7 @@
           "hints": [
             "How many times was the name resolved?"
           ],
-          "solution": "DNS rebinding: the name returned a public address for the check and a private one for the connection. Resolve once, check that address, and connect to it directly while sending the original Host header and TLS server name. Repeat the check for every redirect, or disable redirects, and keep egress filtering as a second layer.",
+          "solution": "This is DNS rebinding. The name returned a public address for the check and a private one for the connection. Resolve once, check that address, and connect to it directly, while sending the original Host header and TLS server name. Repeat the check for every redirect, or turn redirects off. Keep filtering of outbound traffic as a second layer.",
           "solutionFormat": "prose",
           "checks": [
             "Names DNS rebinding.",
@@ -1127,28 +1127,28 @@
       "id": "deserialization-uploads",
       "title": "14. Treat serialized objects and uploaded files as hostile",
       "stage": "intermediate",
-      "takeaway": "Never deserialize untrusted bytes with a format that can build arbitrary objects; accept uploads only after checking size and real content type, store them under server-chosen names, and serve them so the browser cannot run them.",
+      "takeaway": "Never deserialize untrusted bytes with a format that can build any object. Accept uploads only after checking their size and real content type. Store them under names the server chooses, and serve them so the browser cannot run them.",
       "sections": [
         {
           "title": "Unsafe deserialization",
           "paragraphs": [
             "Formats such as Python's `pickle`, Java native serialization and .NET's removed `BinaryFormatter` rebuild arbitrary objects, and object construction can run code. Whoever controls the bytes controls what runs, before your validation sees a value. The Python documentation warns that `pickle` is not secure against malicious data. OWASP's Top 10:2025 lists this under Software or Data Integrity Failures.",
-            "Use a data-only format (JSON) for anything crossing a trust boundary and validate its shape as narrowly as lesson 5 did. If you must accept a richer format, use its safe loader (`yaml.safe_load`, not `yaml.load`), or sign the bytes and verify the signature before parsing so only your own service's output is read. The demonstration below runs only a harmless `print` while loading."
+            "Use a format that holds only data (JSON) for anything that crosses a trust boundary. Validate its shape as narrowly as lesson 5 did. If you must accept a richer format, use its safe loader (`yaml.safe_load`, not `yaml.load`). Or sign the bytes and check the signature before parsing, so only your own service's output is read. The demonstration below runs only a harmless `print` while loading."
           ],
           "example": "import json, pickle\n\nclass Payload:                       # what an attacker can put in a pickle\n    def __reduce__(self):\n        return (print, ('code ran during pickle.loads',))\n\nblob = pickle.dumps(Payload())\npickle.loads(blob)                   # never do this with untrusted bytes\n\ndef load_note(text):                 # data-only format plus an explicit schema\n    data = json.loads(text)\n    if set(data) != {'title', 'body'} or not all(isinstance(v, str) for v in data.values()):\n        raise ValueError('unexpected note shape')\n    return data\n\nprint(load_note('{\"title\": \"Joins\", \"body\": \"inner and outer\"}'))\n\n# Expected output:\n# code ran during pickle.loads\n# {'title': 'Joins', 'body': 'inner and outer'}"
         },
         {
           "title": "File uploads",
           "paragraphs": [
-            "An upload carries a name, a declared type and content, and the client controls all three. Limit size before reading everything; decide the type from the content's signature and an allowlist, not the extension or Content-Type header; store the file under a generated name outside the web root (or in object storage), so `../` paths and overwrites are impossible; keep the original name only as an escaped display label.",
-            "Serve user files from a separate origin or with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff`, so an HTML or SVG file cannot run script in your site's origin. Re-encode images to strip active content and metadata, scan files where malware matters, and check authorization on download like any other object (lesson 4)."
+            "An upload carries a name, a declared type and content, and the client controls all three. Limit the size before reading everything. Decide the type from the content's signature and an allowlist, not from the extension or the Content-Type header. Store the file under a generated name outside the web root, or in object storage, so `../` paths and overwrites are impossible. Keep the original name only as an escaped display label.",
+            "Serve user files from a separate origin, or with `Content-Disposition: attachment` and `X-Content-Type-Options: nosniff`, so an HTML or SVG file cannot run script in your site's origin. Encode images again to strip active content and metadata. Scan files where malware matters. Check authorization on download, as for any other object (lesson 4)."
           ],
           "example": "import re, uuid\n\nSIGNATURES = {b'\\x89PNG\\r\\n\\x1a\\n': ('png', 'image/png'), b'%PDF-': ('pdf', 'application/pdf')}\nMAX_BYTES = 5_000_000\n\ndef accept(filename, content):\n    if len(content) > MAX_BYTES:\n        return 'rejected: too large'\n    kind = next((v for sig, v in SIGNATURES.items() if content.startswith(sig)), None)\n    if kind is None:\n        return 'rejected: content is not an allowed type'\n    ext, mime = kind\n    stored = f'{uuid.uuid4().hex}.{ext}'          # server-chosen name, never the user's path\n    label = re.sub(r'[^A-Za-z0-9._ -]', '_', filename)[-100:]\n    return f'stored as <id>.{ext}, served as {mime}, shown as {label!r}'\n\nprint(accept('diagram.png', b'\\x89PNG\\r\\n\\x1a\\n...'))\nprint(accept('report.pdf', b'<script>alert(1)</script>'))\nprint(accept('../../app/settings.png', b'\\x89PNG\\r\\n\\x1a\\n...'))\n\n# Expected output:\n# stored as <id>.png, served as image/png, shown as 'diagram.png'\n# rejected: content is not an allowed type\n# stored as <id>.png, served as image/png, shown as '.._.._app_settings.png'"
         }
       ],
       "exercise": {
         "prompt": "A colleague proposes saving learner session state by pickling a Python object into a cookie, and accepting notebook attachments \"if the filename ends in .pdf\". Explain the attack each proposal enables and give a safer design for both.",
-        "solution": "Pickle in a cookie: the client controls the cookie, so an attacker sends a crafted pickle and pickle.loads runs code on the server. Use an opaque session ID that maps to server-side state (lesson 6), or a signed and validated JSON payload with no executable types. Attachments: the extension proves nothing; an HTML or SVG file renamed to .pdf could be served and run script in the site's origin, and an attacker-chosen name could traverse paths. Check size, verify the PDF signature against an allowlist, store under a generated name in object storage, record the escaped original name as metadata, scan if needed, and serve with Content-Disposition: attachment, the correct Content-Type and nosniff after an ownership check.",
+        "solution": "Pickle in a cookie: the client controls the cookie, so an attacker sends a crafted pickle, and pickle.loads runs code on the server. Use an opaque session ID that maps to state on the server (lesson 6), or a signed and validated JSON payload with no executable types.\nAttachments: the extension proves nothing. An HTML or SVG file renamed to .pdf could be served and run script in the site's origin, and a name the attacker chose could move through paths. Check the size, and check the PDF signature against an allowlist. Store the file under a generated name in object storage, and record the escaped original name as metadata. Scan it if needed. After an ownership check, serve it with Content-Disposition: attachment, the correct Content-Type and nosniff.",
         "solutionFormat": "prose",
         "checks": [
           "Explains that deserializing attacker bytes can run code.",
@@ -1171,28 +1171,28 @@
         {
           "title": "OWASP ASVS 5.0.0: V5: file handling",
           "url": "https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x14-V5-File-Handling.md",
-          "section": "V5.2 File upload and content; V5.3 file storage",
+          "section": "V5.2 File upload and content, and V5.3 file storage",
           "reviewed": "2026-11-08",
           "scope": "Selected ASVS 5.0.0 controls with Python 3.14+ exercises. The practice guide explains implementation and certification limits."
         },
         {
           "title": "OWASP Deserialization Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html",
-          "section": "Python; guidance on deserializing objects safely",
+          "section": "Python, and guidance on deserializing objects safely",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         },
         {
           "title": "OWASP File Upload Cheat Sheet",
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html",
           "section": "File upload protection",
           "reviewed": "2026-11-08",
-          "scope": "Current OWASP guidance reviewed 2026-11-08; production mechanisms remain framework- and platform-specific."
+          "scope": "Current OWASP guidance was reviewed on 2026-11-08. Production mechanisms still depend on the framework and platform."
         },
         {
           "title": "Python pickle documentation",
           "url": "https://docs.python.org/3/library/pickle.html",
-          "section": "Warning; restricting globals",
+          "section": "Warning, and restricting globals",
           "reviewed": "2026-11-08",
           "scope": "Python 3.14 standard library documentation."
         }
@@ -1202,7 +1202,7 @@
       "id": "oauth-roles",
       "title": "15. Understand OAuth delegation and its participants",
       "stage": "intermediate",
-      "takeaway": "OAuth delegates access; it is not by itself a complete user-login protocol.",
+      "takeaway": "OAuth delegates access. On its own, it is not a complete protocol for user login.",
       "sections": [
         {
           "title": "OAuth participants",
@@ -1214,15 +1214,15 @@
         {
           "title": "The notebook delegation flow",
           "paragraphs": [
-            "Draw a notebook client, training identity provider and document API. The authorization server issues access for the API; the API validates the token using its configured mechanism and then applies object authorization. The client should not invent validation based on merely decoding token text.",
-            "The offline fixture begins after a trusted adapter produces a principal. The opt-in provider worksheet specifies the real flow and required negative cases; no outbound requests, account creation or credentials are part of the local baseline."
+            "Draw a notebook client, a training identity provider and a document API. The authorization server issues access for the API. The API validates the token with its configured mechanism, and then applies object authorization. The client should not invent its own validation by only decoding the token text.",
+            "The offline fixture starts after a trusted adapter produces a principal. The opt-in provider worksheet sets out the real flow and the negative cases it needs. The local baseline makes no outbound requests, creates no accounts and uses no credentials."
           ],
           "example": "Client -> authorization server: authorization request\nAuthorization server -> client: code\nClient -> token endpoint: code + applicable proof\nClient -> document API: access token\nAPI: validate token, then authorize document action"
         }
       ],
       "exercise": {
         "prompt": "Label every participant and distinguish client login evidence from API access evidence.",
-        "solution": "Use OpenID Connect for the client's identity needs and an appropriately validated access token for the API. Record issuer, audience, client type and scope. Map trusted identity into application policy; a provider login does not establish document ownership. Execute a real flow only in the opted-in training tenant.",
+        "solution": "Use OpenID Connect for the client's identity needs, and a properly validated access token for the API. Record the issuer, audience, client type and scope. Map the trusted identity into application policy. A login at the provider does not establish who owns a document. Run a real flow only in the training tenant you opted into.",
         "solutionFormat": "prose",
         "checks": [
           "OAuth participants are correctly named.",
@@ -1233,12 +1233,12 @@
       "quiz": {
         "question": "Does an OAuth access token automatically prove a client's user-login identity?",
         "options": [
-          "Yes; every access token is an ID token with the same audience.",
-          "Yes; any decoded subject field is sufficient.",
-          "No; OAuth access delegation and a standardized identity/login layer have different contracts."
+          "Yes. Every access token is an ID token with the same audience.",
+          "Yes. Any decoded subject field is enough.",
+          "No. OAuth access delegation and a standard identity and login layer have different contracts."
         ],
         "correct": 2,
-        "explanation": "No; OAuth access delegation and a standardized identity/login layer have different contracts."
+        "explanation": "No. OAuth access delegation and a standard identity and login layer have different contracts."
       },
       "references": [
         {
@@ -1251,9 +1251,9 @@
         {
           "title": "RFC 9700 OAuth Security BCP",
           "url": "https://www.rfc-editor.org/rfc/rfc9700.html",
-          "section": "Sections 2.1–2.3: flows, tokens and privileges",
+          "section": "Sections 2.1 to 2.3, flows, tokens and privileges",
           "reviewed": "2026-09-27",
-          "scope": "Published January 2025 best current practice; no custom protocol implementation."
+          "scope": "A best current practice published in January 2025. No custom protocol is implemented."
         }
       ]
     },
@@ -1266,8 +1266,8 @@
         {
           "title": "Identity tokens and recipients",
           "paragraphs": [
-            "OpenID Connect builds an identity layer on OAuth. An ID token communicates authentication claims to its intended client. The client must validate it under the issuer's documented metadata, key and claim rules; it should not treat a decoded payload as a verified identity.",
-            "ID tokens and access tokens serve different recipients and purposes. An ID token for the client is not a bearer access token for every API. Stable subject identity includes the issuer context; email is not universally a permanent account key."
+            "OpenID Connect builds an identity layer on top of OAuth. An ID token passes authentication claims to the client it is meant for. The client must validate it under the issuer's documented rules for metadata, keys and claims. It should not treat a decoded payload as a verified identity.",
+            "ID tokens and access tokens serve different recipients and purposes. An ID token for the client is not a bearer access token for every API. A stable subject identity includes the issuer as context. Email is not always a permanent account key."
           ]
         },
         {
@@ -1292,12 +1292,12 @@
       "quiz": {
         "question": "Should an API accept a client ID token as its access credential without an explicit protocol contract?",
         "options": [
-          "No; tokens have intended recipients and purposes, and the API needs its documented access-token validation contract.",
-          "Yes; all JWT-looking strings authorize all APIs.",
-          "Yes; a matching display email replaces audience validation."
+          "No. Tokens have intended recipients and purposes, and the API needs its documented contract for validating access tokens.",
+          "Yes. Every string that looks like a JWT authorizes every API.",
+          "Yes. A matching display email replaces audience validation."
         ],
         "correct": 0,
-        "explanation": "No; tokens have intended recipients and purposes, and the API needs its documented access-token validation contract."
+        "explanation": "No. Tokens have intended recipients and purposes, and the API needs its documented contract for validating access tokens."
       },
       "references": [
         {
@@ -1312,7 +1312,7 @@
           "url": "https://openid.net/specs/openid-connect-core-1_0.html#IDTokenValidation",
           "section": "Section 3.1.3.7: ID Token Validation",
           "reviewed": "2026-09-27",
-          "scope": "OIDC Core 1.0 incorporating errata set 2; implement through a maintained provider/library."
+          "scope": "OIDC Core 1.0, including errata set 2. Implement it through a maintained provider or library."
         }
       ]
     },
@@ -1325,14 +1325,14 @@
         {
           "title": "PKCE, state and nonce",
           "paragraphs": [
-            "In authorization-code flows, PKCE binds code redemption to proof based on a per-request verifier. The authorization request sends a derived challenge; redemption includes the verifier. S256 is the standard challenge method normally required by modern provider policy. A public client cannot securely hide a static secret in distributed code.",
-            "State binds the returned response to client request context under the selected framework; OIDC nonce binds the identity response to the authentication request. These values are not interchangeable. Use library-managed correlation and one-time flow handling rather than homegrown storage tricks."
+            "In authorization-code flows, PKCE ties redeeming the code to proof based on a verifier made for each request. The authorization request sends a challenge derived from it, and the redemption includes the verifier. S256 is the standard challenge method, and modern provider policy normally requires it. A public client cannot safely hide a fixed secret in code it distributes.",
+            "State ties the returned response to the context of the client's request, under the chosen framework. The OIDC nonce ties the identity response to the authentication request. These values cannot replace each other. Use correlation that the library manages, and handle each flow once, instead of homemade storage tricks."
           ]
         },
         {
           "title": "Tracing the authorization callback",
           "paragraphs": [
-            "Trace the training flow: initiation stores correlation, authorization sends challenge/state/nonce as applicable, callback checks correlation and redeems the code with the verifier, and the client validates the ID token. Replay and mismatched redirect/correlation cases must fail.",
+            "Trace the training flow. Starting the flow stores the correlation. The authorization request sends the challenge, state and nonce, as they apply. The callback checks the correlation, and redeems the code with the verifier. The client validates the ID token. Replays, and mismatched redirects or correlation, must fail.",
             "The worksheet has no cryptographic implementation or live endpoint. Real tests use the provider's supported flow and record sanitized outcomes. A passing authorization policy unit test says nothing about PKCE verification."
           ],
           "example": "Authorization: code_challenge=<S256 challenge>, state=<correlation>\nRedemption: code_verifier=<per-flow verifier>\nOIDC request/ID token: nonce under the chosen library contract\n# Do not log these values or implement fake redemption."
@@ -1340,15 +1340,15 @@
         {
           "title": "Track two browser login attempts independently",
           "paragraphs": [
-            "Two tabs begin login. Tab A stores state A and verifier A; tab B stores state B and verifier B. If your implementation keeps one global verifier, B overwrites A. The response for A may then be associated with the wrong initiating transaction. Store pending flows by unpredictable state with expiry and one-time consumption, rather than one shared current-login value.",
-            "A local transaction-binding test can create A and B, complete B first, and then complete A. Completing A again must fail; an unknown state must fail before exchanging a code. This test proves your state bookkeeping, not an identity provider's signature validation. Keep the provider adapter separate so a fake successful token response cannot bypass issuer, audience or nonce checks.",
+            "Two tabs begin a login. Tab A stores state A and verifier A, and tab B stores state B and verifier B. If your implementation keeps one global verifier, B overwrites A. The response for A may then be linked to the wrong starting transaction. Store pending flows by a state that cannot be predicted, with expiry and single use, instead of one shared value for the current login.",
+            "A local test of how transactions are tied together can create A and B, complete B first, and then complete A. Completing A again must fail. An unknown state must fail before any code is exchanged. This test proves your bookkeeping of state. It does not prove that an identity provider validates signatures. Keep the provider adapter separate, so a fake successful token response cannot get past the issuer, audience or nonce checks.",
             "Use `login_flow_lab.py` for the out-of-order, replay and expiry cases, then implement the pending-flow class independently. In a future real-provider exercise, preserve the same cases while adding actual authorization-code exchange and the library's documented token-validation path."
           ]
         }
       ],
       "exercise": {
         "prompt": "Write negative tests for a reused code, wrong verifier and mismatched callback state. State which component must enforce each.",
-        "solution": "The authorization server rejects invalid/reused code redemption and wrong PKCE proof under its contract. The client/library rejects mismatched callback correlation and validates nonce where required. Use a training tenant and maintained library; record observed denials rather than inventing a local fake token result.",
+        "solution": "Under its contract, the authorization server rejects a code that is invalid or reused, and wrong PKCE proof. The client or library rejects mismatched callback correlation, and validates the nonce where required. Use a training tenant and a maintained library. Record the denials you observe, instead of inventing a local fake token result.",
         "solutionFormat": "prose",
         "checks": [
           "Code redemption and callback correlation are distinct.",
@@ -1356,7 +1356,7 @@
           "Negative evidence comes from the actual provider integration."
         ],
         "hints": [
-          "Three values, three different checks: which one does the provider check, and which does your client check?",
+          "Three values, three different checks. Which one does the provider check, and which does your client check?",
           "Replaying a code and replaying a callback are different attacks."
         ],
         "pitfalls": [
@@ -1367,12 +1367,12 @@
       "quiz": {
         "question": "Are state, nonce and PKCE verifier interchangeable?",
         "options": [
-          "Yes; PKCE removes all redirect URI and token validation needs.",
-          "No; they bind different parts of the client and authorization flow and must follow their own protocol contracts.",
-          "Yes; any random string in one field secures the entire protocol."
+          "Yes. PKCE removes all need to validate redirect URIs and tokens.",
+          "No. They tie together different parts of the client and the authorization flow, and each must follow its own protocol contract.",
+          "Yes. Any random string in one field secures the whole protocol."
         ],
         "correct": 1,
-        "explanation": "No; they bind different parts of the client and authorization flow and must follow their own protocol contracts."
+        "explanation": "No. They tie together different parts of the client and the authorization flow, and each must follow its own protocol contract."
       },
       "references": [
         {
@@ -1385,9 +1385,9 @@
         {
           "title": "RFC 7636 PKCE",
           "url": "https://www.rfc-editor.org/rfc/rfc7636.html",
-          "section": "Sections 4.1–4.6: verifier, challenge and verification",
+          "section": "Sections 4.1 to 4.6, verifier, challenge and verification",
           "reviewed": "2026-09-27",
-          "scope": "RFC 7636 plus OAuth Security BCP RFC 9700; no custom verifier protocol supplied."
+          "scope": "RFC 7636, plus the OAuth Security BCP, RFC 9700. No custom verifier protocol is supplied."
         }
       ],
       "practice": [
@@ -1397,7 +1397,7 @@
           "hints": [
             "Each state maps to its own stored verifier."
           ],
-          "solution": "Consuming B at 2 returns 'verifier-B'. Consuming A at 3 returns 'verifier-A', so out-of-order completion works because each flow is stored by its own state. Consuming A again at 4 raises `ValueError: unknown, expired or consumed`, because consumption removes the record. A single global verifier would have given A the wrong verifier.",
+          "solution": "Consuming B at 2 returns 'verifier-B'. Consuming A at 3 returns 'verifier-A', so completing out of order works, because each flow is stored under its own state. Consuming A again at 4 raises `ValueError: unknown, expired or consumed`, because consuming removes the record. A single global verifier would have given A the wrong verifier.",
           "solutionFormat": "prose",
           "checks": [
             "Returns each flow's own verifier.",
@@ -1407,11 +1407,11 @@
         },
         {
           "kind": "variation",
-          "prompt": "Same lab: flow A begins at time 0 with a 60-second lifetime. Is it accepted at 59, at 60 and at 61?",
+          "prompt": "In the same lab, flow A begins at time 0 with a 60-second lifetime. Is it accepted at 59, at 60 and at 61?",
           "hints": [
             "Compare each time with the stored expiry, 60."
           ],
-          "solution": "At 59 it is accepted. At 60 it is rejected: the record expires at `now + lifetime` = 60 and the lab treats `now >= expiry` as expired. At 61 it is rejected too, and so would any later attempt. Tests should cover the exact boundary, because off-by-one expiry is a common bug.",
+          "solution": "At 59 it is accepted. At 60 it is rejected, because the record expires at `now + lifetime` = 60, and the lab treats `now >= expiry` as expired. At 61 it is rejected too, and so would any later attempt be. Tests should cover the exact boundary, because being off by one on expiry is a common bug.",
           "solutionFormat": "prose",
           "checks": [
             "Decides each of the three times.",
@@ -1424,7 +1424,7 @@
           "hints": [
             "Who else can read `localStorage` on this origin?"
           ],
-          "solution": "Any script running on the origin, including injected XSS, can read the verifier and complete the code exchange. Keep it in memory or `sessionStorage` for the short life of the flow, delete it once used, or move the token exchange to a backend-for-frontend so the browser never holds tokens. PKCE protects against interception of the code, not against script on your own page.",
+          "solution": "Any script running on the origin, including injected XSS, can read the verifier and complete the code exchange. Keep it in memory or in `sessionStorage` for the short life of the flow, and delete it once used. Or move the token exchange to a backend-for-frontend, so the browser never holds tokens. PKCE protects against someone intercepting the code. It does not protect against script on your own page.",
           "solutionFormat": "prose",
           "checks": [
             "Names script access to `localStorage`.",
@@ -1437,7 +1437,7 @@
           "hints": [
             "What does the client secret prove, and what does the verifier prove?"
           ],
-          "solution": "Yes. Current OAuth guidance recommends PKCE for all clients. The secret proves which client redeems the code; PKCE proves that the redeemer is the same flow that started the login, which also stops authorization code injection. It costs one extra parameter on each request.",
+          "solution": "Yes. Current OAuth guidance recommends PKCE for all clients. The secret proves which client redeems the code. PKCE proves that the redeemer is the same flow that started the login, which also stops authorization code injection. It costs one extra parameter on each request.",
           "solutionFormat": "prose",
           "checks": [
             "Distinguishes client authentication from flow binding.",
@@ -1450,20 +1450,20 @@
       "id": "token-validation",
       "title": "18. Verify tokens before trusting claims",
       "stage": "intermediate",
-      "takeaway": "Decoding is parsing; cryptographic and claim validation establish a trusted token.",
+      "takeaway": "Decoding is only parsing. Cryptographic and claim validation are what make a token trusted.",
       "sections": [
         {
           "title": "Trusted validation rules",
           "paragraphs": [
             "A JWT payload can be decoded without establishing who created it. A resource server must use a maintained validator configured for allowed algorithms, trusted issuer/key sources, intended audience and relevant lifetime/type rules. Accepting whichever algorithm or key URL a token suggests can cross a trust boundary.",
-            "Signature success alone is insufficient: a correctly signed token for another audience or issuer must still fail. Token purpose and expected claim rules matter. Opaque access tokens require the provider's documented mechanism, which may be introspection rather than local JWT validation."
+            "A valid signature alone is not enough. A correctly signed token for another audience or issuer must still fail. The token's purpose and the expected claim rules matter. Opaque access tokens need the provider's documented mechanism, which may be introspection instead of local JWT validation."
           ]
         },
         {
           "title": "Negative token cases",
           "paragraphs": [
             "The opt-in validation matrix includes wrong issuer, wrong audience, expiry, tampered signature, disallowed algorithm, token-type confusion and key rotation. It states expected outcomes before recording provider/library results. The offline module implements none of those cryptographic checks.",
-            "After validation, map minimal trusted claims to a principal and still perform action/object authorization. Do not log raw bearer tokens as evidence; use sanitized case IDs and validator outcomes."
+            "After validation, map the smallest set of trusted claims to a principal, and still authorize the action and the object. Do not log raw bearer tokens as evidence. Use cleaned-up case IDs and the validator's outcomes."
           ],
           "example": "Untrusted token -> established validator\nChecks: signature/key policy + issuer + audience + lifetime + purpose\nVerified claims -> principal mapping -> object policy\n# JSON/base64 decoding is not a validation step."
         }
@@ -1489,12 +1489,12 @@
       "quiz": {
         "question": "Is a parsed payload with exp in the future a verified token?",
         "options": [
-          "Yes; expiry is the only required token property.",
-          "Yes; base64 text proves the issuer's identity.",
-          "No; parsing and one claim check do not establish signature, issuer, audience or token-purpose validity."
+          "Yes. Expiry is the only required token property.",
+          "Yes. Base64 text proves the issuer's identity.",
+          "No. Parsing and one claim check do not establish that the signature, issuer, audience or token purpose are valid."
         ],
         "correct": 2,
-        "explanation": "No; parsing and one claim check do not establish signature, issuer, audience or token-purpose validity."
+        "explanation": "No. Parsing and one claim check do not establish that the signature, issuer, audience or token purpose are valid."
       },
       "references": [
         {
@@ -1509,17 +1509,17 @@
           "url": "https://www.rfc-editor.org/rfc/rfc8725.html",
           "section": "Section 3: algorithm, issuer, audience and explicit typing",
           "reviewed": "2026-09-27",
-          "scope": "JWT BCP; use maintained validators, not the synthetic Principal constructor."
+          "scope": "JWT BCP. Use maintained validators, not the made-up Principal constructor."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Supply the missing checks, in order, that a resource server applies to a JWT before using any claim: the validator is configured with allowed algorithms and the issuer's key set. What comes after the signature?",
+          "prompt": "The validator is configured with the allowed algorithms and the issuer's key set. A resource server checks a JWT before it uses any claim. Name the missing checks, in order. What comes after the signature?",
           "hints": [
             "A valid signature from the right issuer can still be meant for another API."
           ],
-          "solution": "After verifying the signature with a key from the trusted issuer and an allowed algorithm, check the issuer equals the expected one, the audience includes this API, the token is within its lifetime (expiry, and not-before if present, with a small clock-skew allowance), and the token type or purpose is an access token. Only then map the claims to a principal and run object authorization.",
+          "solution": "First verify the signature with a key from the trusted issuer and an allowed algorithm. Then check that the issuer is the expected one, and that the audience includes this API. Check that the token is within its lifetime: expiry, and not-before if present, with a small allowance for clock skew. Check that the token's type or purpose is an access token. Only then map the claims to a principal and run object authorization.",
           "solutionFormat": "prose",
           "checks": [
             "Lists issuer, audience, lifetime and purpose.",
@@ -1532,7 +1532,7 @@
           "hints": [
             "Who decides which algorithm is acceptable?"
           ],
-          "solution": "A validator with an explicit allowed-algorithm list rejects it, because `none` is not allowed. A naive validator that reads the algorithm from the token may skip verification entirely and accept any claims the attacker wrote. Always configure algorithms on the server; never take them from the token.",
+          "solution": "A validator with an explicit list of allowed algorithms rejects it, because `none` is not allowed. A naive validator that reads the algorithm from the token may skip verification entirely, and accept any claims the attacker wrote. Always configure algorithms on the server. Never take them from the token.",
           "solutionFormat": "prose",
           "checks": [
             "States what each validator does.",
@@ -1541,7 +1541,7 @@
         },
         {
           "kind": "transfer",
-          "prompt": "Your API receives opaque access tokens: random strings with no readable claims. How do you validate them?",
+          "prompt": "Your API receives opaque access tokens, which are random strings with no readable claims. How do you validate them?",
           "hints": [
             "Where is the token's meaning stored?"
           ],
@@ -1577,7 +1577,7 @@
         {
           "title": "Secret storage and rotation",
           "paragraphs": [
-            "Secrets include credentials, signing material, session identifiers and bearer tokens. Configuration names or public client IDs are not automatically secrets, but classify them deliberately. Store production secrets in an appropriate managed mechanism with least access; do not embed them in source, bundles, screenshots or logs.",
+            "Secrets include credentials, signing material, session identifiers and bearer tokens. Configuration names and public client IDs are not automatically secrets, but classify them on purpose. Store production secrets in a suitable managed mechanism with the least access needed. Do not embed them in source, bundles, screenshots or logs.",
             "Rotation changes the value and the consumers that depend on it. A deployment needs a defined transition, old-value revocation and failure handling. Deleting a source file does not revoke leaked copies. The downloaded course uses no live credentials."
           ]
         },
@@ -1585,7 +1585,7 @@
           "title": "Sanitized evidence and revocation",
           "paragraphs": [
             "The identity-provider worksheet records environment variable names and sanitized metadata only. Test evidence uses case IDs, not tokens. For a suspected leak, revoke/rotate, investigate scope and preserve approved sanitized evidence before claiming remediation.",
-            "Environment variables can still leak through process diagnostics or error reporting. Redaction should be field-aware and tested; a broad promise that logs are safe is weaker than checking the actual emitted fields."
+            "Environment variables can still leak through process diagnostics or error reporting. Redaction should know about fields, and be tested. A broad promise that logs are safe is weaker than checking the fields that are really written."
           ],
           "example": "Evidence: issuer URL, client type, validator/library version, case ID\nExcluded: client secret, bearer token, authorization code, session cookie\nRotation: create -> deploy consumers -> verify -> revoke old -> audit"
         }
@@ -1603,12 +1603,12 @@
       "quiz": {
         "question": "Does removing a leaked credential from the latest source snapshot revoke it?",
         "options": [
-          "No; revoke or rotate it through the issuing system and investigate historical/external copies.",
-          "Yes; credentials depend on whether Git tracks them.",
-          "Yes; log redaction automatically deletes remote access."
+          "No. Revoke or rotate it through the system that issued it, and look for copies in history and outside the repository.",
+          "Yes. Credentials depend on whether Git tracks them.",
+          "Yes. Log redaction automatically removes remote access."
         ],
         "correct": 0,
-        "explanation": "No; revoke or rotate it through the issuing system and investigate historical/external copies."
+        "explanation": "No. Revoke or rotate it through the system that issued it, and look for copies in history and outside the repository."
       },
       "references": [
         {
@@ -1623,7 +1623,7 @@
           "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
           "section": "Lifecycle, rotation and access control",
           "reviewed": "2026-09-27",
-          "scope": "Current guidance; no live secret store is provisioned by the course."
+          "scope": "Current guidance. The course does not set up a live secret store."
         }
       ]
     },
@@ -1637,13 +1637,13 @@
           "title": "Security events and log injection",
           "paragraphs": [
             "Security evidence needs enough context to diagnose denied access, login abuse and configuration failures. Structured event names, internal subject IDs, outcome categories and correlation identifiers can help. Raw passwords, tokens, cookies and full private bodies should not be routine evidence.",
-            "Log injection can forge apparent records when untrusted text contains control characters or when an application concatenates log lines. Use structured logging and validated fields; apply storage permissions, retention and monitoring to the log system itself."
+            "Log injection can forge records that look real, when untrusted text contains control characters or an application joins log lines together. Use structured logging and validated fields. Apply storage permissions, retention and monitoring to the log system itself."
           ]
         },
         {
           "title": "Allowlisted audit fields",
           "paragraphs": [
-            "`safe_audit` permits a small event/outcome vocabulary and a bounded control-free subject string. The test rejects a newline-bearing subject and an unknown event. The function returns a dictionary; it does not supply durable storage, access controls or an alerting service.",
+            "`safe_audit` allows a small vocabulary of events and outcomes, and a bounded subject string with no control characters. The test rejects a subject that contains a newline, and an unknown event. The function returns a dictionary. It does not supply durable storage, access controls or an alerting service.",
             "A denied request can be audited without publishing private object contents or detailed account-existence information. Logs should be reviewed for actual emitted fields, not only for a redaction helper that callers can bypass."
           ],
           "example": "from security_lab import safe_audit\nassert safe_audit('document.read','u-123','denied') == {'event':'document.read','subject':'u-123','outcome':'denied'}\n# The subject is an internal ID, never a password/token/body."
@@ -1663,11 +1663,11 @@
         "question": "What does the local safe_audit test establish?",
         "options": [
           "That tokens should be stored to make debugging easier.",
-          "Only that the emitted structured record meets the small field contract; durable protection and monitoring remain separate.",
+          "Only that the structured record it writes meets the small field contract. Durable protection and monitoring are separate.",
           "That every application log is permanently confidential."
         ],
         "correct": 1,
-        "explanation": "Only that the emitted structured record meets the small field contract; durable protection and monitoring remain separate."
+        "explanation": "Only that the structured record it writes meets the small field contract. Durable protection and monitoring are separate."
       },
       "references": [
         {
@@ -1714,12 +1714,12 @@
       "quiz": {
         "question": "Does a scanner with zero findings prove the application has no security flaws?",
         "options": [
-          "Yes; zero findings is equivalent to complete security verification.",
-          "Yes; runtime maintenance is unnecessary once source is tested.",
-          "No; it reports the scanner's known coverage, while design, configuration and unknown vulnerabilities still matter."
+          "Yes. Zero findings is the same as complete security verification.",
+          "Yes. Runtime maintenance is not needed once the source is tested.",
+          "No. It reports what the scanner is known to cover. Design, configuration and unknown vulnerabilities still matter."
         ],
         "correct": 2,
-        "explanation": "No; it reports the scanner's known coverage, while design, configuration and unknown vulnerabilities still matter."
+        "explanation": "No. It reports what the scanner is known to cover. Design, configuration and unknown vulnerabilities still matter."
       },
       "references": [
         {
@@ -1740,8 +1740,8 @@
         {
           "title": "Work and request limits",
           "paragraphs": [
-            "Attackers can abuse legitimate operations through repetition: login attempts, expensive searches, uploads or repeated notifications. Bound inputs, work and request rates according to the asset and failure cost. Authentication does not eliminate abuse by compromised or legitimate accounts.",
-            "`FixedWindowLimiter` allows three requests per key per minute under injected monotonic time. Its dictionary is single-process, not shared across workers, and fixed windows can permit a burst across a boundary. The key must come from trusted server context; a caller-selected key trivially evades the limit."
+            "Attackers can abuse real operations by repeating them, such as login attempts, expensive searches, uploads or repeated notifications. Bound inputs, work and request rates according to the asset and the cost of failure. Authentication does not stop abuse by compromised or legitimate accounts.",
+            "`FixedWindowLimiter` allows three requests per key per minute, using injected monotonic time. Its dictionary lives in one process and is not shared across workers. Fixed windows can let a burst through across a window boundary. The key must come from trusted server context. If the caller chooses the key, it gets around the limit easily."
           ]
         },
         {
@@ -1792,14 +1792,14 @@
         {
           "title": "Adversarial control tests",
           "paragraphs": [
-            "Security tests should challenge each control's actual failure mode. A successful request demonstrates functionality; foreign ownership, malformed input, expired session and injected text demonstrate selected defenses. Keep assertions about effects as well as status: a denied mutation must not change stored state.",
+            "Security tests should challenge the way each control really fails. A successful request shows that a feature works. Another owner's object, malformed input, an expired session and injected text test selected defences. Assert on effects as well as status, because a denied change must not change the stored state.",
             "ASVS is a verification standard with a larger scope than this selected course. Choose applicable requirements and a suitable level for the actual application. Do not call a handful of local tests ASVS certification or assume every requirement is applicable to every architecture."
           ]
         },
         {
           "title": "Verification matrix and integration",
           "paragraphs": [
-            "The supplied `unittest` suite exercises the policy matrix, mass-assignment rejection, normalization boundaries, HTML text encoding, real local SQL binding, session rotation/expiry, CSRF comparisons, safe event construction and a local rate limiter. Those core policy tests use no HTTP server or cryptographic validator. The separate `test_security_http.py` suite starts a loopback HTTP server and checks session/CSRF/object-policy integration against persisted SQLite rows. It still does not test browser cookies or a real identity provider.",
+            "The supplied `unittest` suite exercises the policy matrix, rejecting mass assignment, normalization boundaries, encoding HTML text, real local SQL binding, session rotation and expiry, CSRF comparisons, building safe events and a local rate limiter. Those core policy tests use no HTTP server and no cryptographic validator. The separate `test_security_http.py` suite starts an HTTP server on loopback. It checks how sessions, CSRF and object policy work together against stored SQLite rows. It still does not test browser cookies or a real identity provider.",
             "The `verification-matrix.md` worksheet records control/source, entry point, attack case, expected result, actual result and remaining limit. Add integration tests proving the real routes invoke each control and browser/provider tests for the boundaries the local suite cannot execute."
           ],
           "example": "Claim: foreign owner cannot read private document\nUnit evidence: read_document(alice,b) denied\nIntegration evidence: real authenticated HTTP request denied without payload\nRemaining: concurrent ownership changes, alternate endpoints, tenant mapping"
@@ -1814,7 +1814,7 @@
       ],
       "exercise": {
         "prompt": "Create a verification record for two passing local controls and two unexecuted provider/browser controls.",
-        "solution": "Record the exact fixture command and observed assertions for local authorization and SQL binding. Mark token signature validation and browser cookie/CSRF behavior unexecuted until tested through real adapters/routes. Use ASVS 5.0.0 section pointers to guide applicability; avoid a blanket compliance claim.",
+        "solution": "Record the exact fixture command and the assertions you saw for local authorization and SQL binding. Mark token signature validation, and browser cookie and CSRF behaviour, as not run until they are tested through real adapters and routes. Use ASVS 5.0.0 section pointers to judge what applies, and avoid a blanket claim of compliance.",
         "solutionFormat": "prose",
         "checks": [
           "Expected and observed outcomes are separated.",
@@ -1825,12 +1825,12 @@
       "quiz": {
         "question": "Does the local authorization matrix prove real API routes are protected?",
         "options": [
-          "Yes; any unit suite is complete ASVS certification.",
-          "No; integration evidence must show each actual route uses the trusted identity and authorization boundary.",
-          "Yes; imported policy code automatically protects every endpoint."
+          "Yes. Any unit suite is complete ASVS certification.",
+          "No. Integration evidence must show that each real route uses the trusted identity and authorization boundary.",
+          "Yes. Imported policy code automatically protects every endpoint."
         ],
         "correct": 1,
-        "explanation": "No; integration evidence must show each actual route uses the trusted identity and authorization boundary."
+        "explanation": "No. Integration evidence must show that each real route uses the trusted identity and authorization boundary."
       },
       "references": [
         {
@@ -1866,7 +1866,7 @@
           "title": "An offline incident runbook",
           "paragraphs": [
             "For a cross-owner read defect, stop the affected exposure, establish the scope, fix server authorization and test every alternate endpoint. For a leaked bearer or key, revocation/rotation is necessary even after source cleanup. Communication and destructive operations require the organization's actual authority.",
-            "The advanced kit produces an offline runbook with triggers, actions, ownership, validation, rollback and remaining risk. It sends no messages or scans live systems. Writing the runbook prepares the response; it does not show that anyone has executed it."
+            "The advanced kit produces an offline runbook with triggers, actions, owners, validation, rollback and remaining risk. It sends no messages and scans no live systems. Writing the runbook prepares the response. It does not show that anyone has carried it out."
           ],
           "example": "Trigger: cross-tenant read observed\nContainment: restrict affected route under approved authority\nEvidence: sanitized request IDs and candidate versions\nCorrection: tenant + object policy at data boundary\nVerification: foreign subject/tenant denial + legitimate success\nRecovery: approved rollout and monitoring"
         }
@@ -1905,7 +1905,7 @@
   "stages": [
     {
       "id": "foundation",
-      "title": "Foundation: private-document authorization contract",
+      "title": "Foundation: an authorization contract for private documents",
       "description": "Test tenant, owner and action checks on synthetic records. Reject unexpected update fields.",
       "exitCriteria": [
         "Cross-owner and cross-tenant reads are denied without private data.",
@@ -1929,12 +1929,12 @@
           "Privilege fields cannot be mass-assigned.",
           "The report does not call synthetic principals real authentication."
         ],
-        "solution": "Use Principal only as trusted fixture context. The policy requires a matching tenant and either ownership or read-only reader permission; unknown actions deny. read_document returns a copy and the same outward unavailable error for denied/missing. parse_update accepts only title. Run AuthorizationTests, record the matrix and extend a copy with a new explicitly tested action."
+        "solution": "Use Principal only as trusted fixture context. The policy needs a matching tenant, and either ownership or read-only reader permission. Unknown actions are denied. read_document returns a copy, and gives the same outward unavailable error whether the document is denied or missing. parse_update accepts only title. Run AuthorizationTests, record the matrix, and extend a copy with a new action that you test explicitly."
       }
     },
     {
       "id": "intermediate",
-      "title": "Intermediate: validated content and session defense portfolio",
+      "title": "Intermediate: a portfolio of validated content and session defences",
       "description": "Test text encoding, SQL parameters, session state and CSRF decisions, including rejected requests.",
       "exitCriteria": [
         "Synthetic attack strings remain data in the documented contexts.",
@@ -1959,12 +1959,12 @@
           "Expired/revoked sessions and wrong CSRF tokens fail.",
           "Local methods are not presented as browser or cryptographic integration."
         ],
-        "solution": "Use the bounded title parser, HTML text-node encoder and SQLite placeholder binding; do not reuse HTML escaping for other sinks. Control time explicitly for session rotation/expiry/logout. Session tokens are random and CSRF checks fail safely for malformed supplied text. Run the two suites and record expected versus observed results. test_security_http.py checks the loopback route and persisted rows. Browser cookie behavior and real-provider authentication remain separate extensions."
+        "solution": "Use the bounded title parser, the encoder for HTML text nodes and SQLite placeholder binding. Do not reuse HTML escaping for other places output lands. Control time explicitly for session rotation, expiry and logout. Session tokens are random, and CSRF checks fail safely when the supplied text is malformed. Run the two suites, and record the expected and observed results. test_security_http.py checks the loopback route and the stored rows. Browser cookie behaviour and authentication with a real provider are separate extensions."
       }
     },
     {
       "id": "advanced",
-      "title": "Applied extension: security verification and identity integration review",
+      "title": "Applied extension: reviewing security verification and identity integration",
       "description": "Write an incident runbook and identify which controls still need a real provider or browser test.",
       "exitCriteria": [
         "No raw token, cookie, credential or private body enters evidence.",
@@ -1980,7 +1980,7 @@
           "Run the entire local regression suite and OperationsTests.",
           "Document log fields and single-process rate-limit limitations.",
           "Map selected ASVS 5.0.0 controls to executed/unexecuted evidence.",
-          "For optional offline practice, describe provider prerequisites and proposed negative tests without secrets; execute identity-provider-lab.md only as an opt-in training-tenant extension.",
+          "For optional offline practice, describe the provider prerequisites and the negative tests you propose, without secrets. Run identity-provider-lab.md only as an opt-in extension in a training tenant.",
           "Specify real issuer/audience/expiry/signature/correlation negative tests through maintained libraries.",
           "Write an incident/rotation plan with authorized containment and recovery."
         ],
@@ -1991,7 +1991,7 @@
           "No fake JWT cryptography is implemented.",
           "The report rejects blanket ASVS certification and covers practical recovery."
         ],
-        "solution": "Run the ten local unittest methods, including loopback HTTP denial and persisted-state checks. Use safe_audit and the limiter as narrowly scoped local examples, and complete verification-matrix.md with exact commands/outcomes. The IdP worksheet requires explicit learner opt-in to a training tenant and a maintained OIDC/token library; execute its matrix only after configuring that environment. Record sanitized provider/library versions and denial outcomes, not token text. Add an incident response and rotation plan targeting the actual compromised mechanism."
+        "solution": "Run the ten local unittest methods, including the loopback HTTP denial and the checks on stored state. Use safe_audit and the limiter as narrowly scoped local examples. Complete verification-matrix.md with the exact commands and outcomes. The IdP worksheet needs the learner to opt in explicitly to a training tenant, and a maintained OIDC and token library. Run its matrix only after you configure that environment. Record cleaned-up provider and library versions and the denial outcomes, not token text. Add an incident response and rotation plan aimed at the mechanism that was really compromised."
       }
     }
   ]

@@ -1,11 +1,11 @@
 {
   "authorization-ownership": {
     "title": "A trusted identity still needs object permission",
-    "summary": "Alice/red requests a private object. Tenant matching is required before owner/reader and action checks; denial returns no private payload.",
+    "summary": "Alice in red requests a private object. The tenant must match before the owner or reader check and the action check. A denial returns no private data.",
     "nodes": [
       {
         "id": "request",
-        "label": "Request: document ID",
+        "label": "Request with a document ID",
         "description": "Untrusted request selects a target."
       },
       {
@@ -27,7 +27,7 @@
       },
       {
         "id": "deny",
-        "label": "Denied: no private data",
+        "label": "Denied, with no private data",
         "description": "Missing/foreign/unsupported paths fail."
       },
       {
@@ -93,7 +93,7 @@
       },
       {
         "title": "Check object and action",
-        "explanation": "Within red, Bob b is denied to Alice; Alice a is granted. A reader gets read only, not update.",
+        "explanation": "Within red, Bob's b is denied to Alice, and Alice's a is granted. A reader gets read only, not update.",
         "activeNodes": [
           "owner",
           "deny",
@@ -119,7 +119,7 @@
       {
         "id": "n1",
         "label": "Login and rotation",
-        "description": "Generate a new random opaque ID; invalidate the old ID."
+        "description": "Generate a new random opaque ID, and make the old ID invalid."
       },
       {
         "id": "n2",
@@ -188,7 +188,7 @@
           1,
           5
         ],
-        "explanation": "Login creation is not credential verification; rotation makes the prior bearer ID unusable."
+        "explanation": "Creating a session at login is not checking credentials. Rotation makes the earlier bearer ID unusable."
       },
       {
         "title": "Test exact time boundaries",
@@ -212,7 +212,7 @@
         "activeEdges": [
           4
         ],
-        "explanation": "Logout must invalidate authority rather than only clear a display flag; shared storage remains an extension."
+        "explanation": "Logout must remove authority, not only clear a display flag. Shared storage is still an extension."
       }
     ]
   },
@@ -346,7 +346,7 @@
           4,
           8
         ],
-        "explanation": "The local HTTP extension checks denied status and unchanged SQLite rows; browser behavior remains separate evidence."
+        "explanation": "The local HTTP extension checks the denied status and the unchanged SQLite rows. Browser behaviour is separate evidence."
       }
     ]
   },
@@ -449,7 +449,7 @@
           3,
           4
         ],
-        "explanation": "Do not invent validation by decoding a token; use maintained provider mechanisms."
+        "explanation": "Do not invent validation by decoding a token. Use the provider's maintained mechanisms."
       },
       {
         "title": "Authorize the API object",
@@ -566,7 +566,7 @@
           1,
           2
         ],
-        "explanation": "Email can change; use the issuer contract and an explicit account/tenant mapping."
+        "explanation": "Email can change. Use the issuer's contract and an explicit mapping to accounts and tenants."
       },
       {
         "title": "Keep authorization separate",
@@ -681,7 +681,7 @@
           2,
           4
         ],
-        "explanation": "The client rejects mismatched correlation; the authorization server owns code/proof redemption checks."
+        "explanation": "The client rejects mismatched correlation. The authorization server owns the checks when the code and proof are redeemed."
       },
       {
         "title": "Observe real denials",
@@ -695,13 +695,13 @@
           5,
           6
         ],
-        "explanation": "Negative evidence belongs to the actual library/provider integration; local policy tests do not prove PKCE."
+        "explanation": "Negative evidence comes from the real library and provider integration. Local policy tests do not prove PKCE."
       }
     ]
   },
   "token-validation": {
     "title": "Token syntax is not trusted API identity",
-    "summary": "Use a maintained validator configured for the API token format and purpose; opaque tokens follow the provider mechanism.",
+    "summary": "Use a maintained validator configured for the API's token format and purpose. Opaque tokens follow the provider's mechanism.",
     "nodes": [
       {
         "id": "n0",

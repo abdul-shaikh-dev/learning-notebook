@@ -24,6 +24,7 @@ const CLEAN = [
   'design-patterns',
   'agent-harnesses',
   'ai-agents',
+  'application-security',
 ];
 
 const FILES = [
