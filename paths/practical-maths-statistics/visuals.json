@@ -167,7 +167,7 @@
               "median"
             ],
             "focusLabel": "Compare",
-            "explanation": "Both numbers are correct. The mean reflects the slow request; the median describes the typical one. Report both with units and n = 5, and keep the slow request: it may matter more than the typical delay.",
+            "explanation": "Both numbers are correct. The mean reflects the slow request, and the median describes the typical one. Report both, with units and n = 5. Keep the slow request, because it may matter more than the typical delay.",
             "nodes": [
               {
                 "id": "obs",
@@ -180,7 +180,7 @@
               {
                 "id": "mean",
                 "label": "Mean",
-                "detail": "28 ms: reflects the slow request",
+                "detail": "28 ms, which reflects the slow request",
                 "x": 390,
                 "y": 50,
                 "tone": "success"
@@ -188,7 +188,7 @@
               {
                 "id": "median",
                 "label": "Median",
-                "detail": "10 ms: the typical request",
+                "detail": "10 ms, the typical request",
                 "x": 740,
                 "y": 50,
                 "tone": "success"
@@ -246,7 +246,7 @@
         "steps": [
           {
             "title": "One duration was not recorded",
-            "explanation": "Request E has no recorded duration. A missing value is unknown; it is not a request that took 0 ms.",
+            "explanation": "Request E has no recorded duration. A missing value is unknown. It is not a request that took 0 ms.",
             "nodes": [
               {
                 "id": "obs",
@@ -318,7 +318,7 @@
             ]
           },
           {
-            "title": "Wrong: enter the gap as 0",
+            "title": "Wrong. Enter the gap as 0",
             "focus": [
               "obs-e",
               "mean"
@@ -395,7 +395,7 @@
             ]
           },
           {
-            "title": "Right: keep it missing and say so",
+            "title": "Right. Keep it missing and say so",
             "focus": [
               "obs-e",
               "mean"

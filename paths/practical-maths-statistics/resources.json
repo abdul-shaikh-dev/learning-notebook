@@ -71,7 +71,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with the standard library only.",
         "Run from the extracted folder with all Python files together.",
         "The synthetic examples check arithmetic and input contracts, not real-world causal effects."
       ]
@@ -99,7 +99,7 @@
         {
           "label": "Run stage reference",
           "command": "python intermediate_project.py",
-          "expected": "n=5, mean=28, median=10, sample_variance=1620; then 0.4706 and (48.04, 51.96)."
+          "expected": "n=5, mean=28, median=10, sample_variance=1620, then 0.4706 and (48.04, 51.96)."
         },
         {
           "label": "Run independent checks",
@@ -114,7 +114,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with the standard library only.",
         "Run from the extracted folder with all Python files together.",
         "The synthetic examples check arithmetic and input contracts, not real-world causal effects."
       ]
@@ -157,7 +157,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with the standard library only.",
         "Run from the extracted folder with all Python files together.",
         "The synthetic examples check arithmetic and input contracts, not real-world causal effects."
       ]
