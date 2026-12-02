@@ -265,7 +265,7 @@ def distance_and_clustering():
     a = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)
     b = KMeans(n_clusters=3, n_init=10, random_state=1).fit_predict(X)
     return pick((bool((a != b).any()), adjusted_rand_score(a, b) == 1.0),
-                {(True, True): 'Not necessarily: the same groups can carry different numbers'})
+                {(True, True): 'Not necessarily. The same groups can carry different numbers'})
 
 
 def explain_a_model():
@@ -291,7 +291,7 @@ def neural_networks():
         warnings.simplefilter('always')
         MLPClassifier(hidden_layer_sizes=(16, 16), max_iter=5, random_state=0).fit(X_train, y_train)
     return pick(any(issubclass(w.category, ConvergenceWarning) for w in caught),
-                {True: 'A ConvergenceWarning: the optimiser stopped before converging'})
+                {True: 'A ConvergenceWarning, because the optimiser stopped before converging'})
 
 
 FACTS = {

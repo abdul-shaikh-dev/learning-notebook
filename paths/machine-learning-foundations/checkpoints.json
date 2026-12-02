@@ -1,7 +1,7 @@
 {
   "lessons": {
     "prediction-question": [
-      {"question": "In metrics_lab.make_tickets, what decides a row's breached label?", "options": ["Whether resolution_hours is above 24", "The number of customer messages", "A random draw stored separately from the hours"], "correct": 0, "explanation": "The label is computed from the outcome duration, so the target matches the question: does the ticket end up taking more than a day?"}
+      {"question": "In metrics_lab.make_tickets, what decides a row's breached label?", "options": ["Whether resolution_hours is above 24", "The number of customer messages", "A random draw stored separately from the hours"], "correct": 0, "explanation": "The label is computed from how long the outcome took, so the target matches the question. Does the ticket end up taking more than a day?"}
     ],
     "features-and-targets": [
       {"question": "Which fields does ml_lab pass to the model as inputs?", "options": ["channel, priority, team and customer_messages", "All of those plus resolution_hours", "ticket_id and created_date"], "correct": 0, "explanation": "FEATURES lists only values known at intake. The duration and the label are outcomes, and IDs carry no general signal."}
@@ -19,7 +19,7 @@
       {"question": "What does mae([4, 10], [6, 6]) return?", "options": ["3.0", "2.0", "4.0"], "correct": 0, "explanation": "The absolute errors are 2 and 4, and their mean is 3, in the same unit as the target."}
     ],
     "class-imbalance": [
-      {"question": "How many of make_tickets' 240 rows are breaches?", "options": ["95, about 39.6%", "120, exactly half", "24, 10%"], "correct": 0, "explanation": "Count the classes before choosing a metric: a model that never predicts a breach would still be right about 60% of the time."}
+      {"question": "How many of make_tickets' 240 rows are breaches?", "options": ["95, about 39.6%", "120, exactly half", "24, 10%"], "correct": 0, "explanation": "Count the classes before you choose a metric. A model that never predicts a breach would still be right about 60% of the time."}
     ],
     "fit-a-regression": [
       {"question": "mae receives a prediction of NaN. What happens?", "options": ["Raises ValueError: Require finite numbers", "Returns NaN", "Skips that pair"], "correct": 0, "explanation": "A non-finite value would make the average meaningless, so the metric refuses it instead of reporting a misleading error."}
@@ -43,13 +43,13 @@
       {"question": "A DecisionTreeClassifier with no depth limit is fitted on 420 noisy training rows with distinct feature values. What training accuracy does it reach?", "options": ["1.000: it keeps splitting until every leaf is pure", "About the same as its test accuracy", "0.5, because noise cancels out"], "correct": 0, "explanation": "Without a limit the tree splits until each leaf holds one class, so it memorises the training rows, noise included."}
     ],
     "learning-curves": [
-      {"question": "A learning curve compares models trained on 50% and 100% of the training rows. What must be refitted for each size?", "options": ["The preprocessing and the estimator, on that subset", "Only the estimator", "Nothing: reuse the full-data pipeline"], "correct": 0, "explanation": "Reusing preprocessing fitted on more rows would leak information into the smaller experiment."}
+      {"question": "A learning curve compares models trained on 50% and 100% of the training rows. What must be refitted for each size?", "options": ["The preprocessing and the estimator, on that subset", "Only the estimator", "Nothing, because you can reuse the pipeline fitted on all the data"], "correct": 0, "explanation": "Reusing preprocessing fitted on more rows would leak information into the smaller experiment."}
     ],
     "distance-and-clustering": [
-      {"question": "k-means is run twice on the same data with different random_state values and finds identical groups. Do the cluster numbers match?", "options": ["Not necessarily: the same groups can carry different numbers", "Yes: k-means numbers clusters by size", "Yes, whenever n_init is 10"], "correct": 0, "explanation": "Cluster labels are arbitrary. Compare partitions with a label-free measure such as the adjusted Rand index, which is 1.0 for identical groupings."}
+      {"question": "k-means is run twice on the same data with different random_state values and finds identical groups. Do the cluster numbers match?", "options": ["Not necessarily. The same groups can carry different numbers", "Yes. k-means numbers clusters by size", "Yes, whenever n_init is 10"], "correct": 0, "explanation": "Cluster labels are arbitrary. Compare partitions with a label-free measure such as the adjusted Rand index, which is 1.0 for identical groupings."}
     ],
     "leakage-audit": [
-      {"question": "A logistic regression is given resolution_hours alone and scored on validation. What accuracy does it reach?", "options": ["100%, because the feature reconstructs the label", "About 56%, like the real model", "About 50%"], "correct": 0, "explanation": "A perfect score from an outcome field is a warning: the label is a threshold on that value, which is unknown at intake."}
+      {"question": "A logistic regression is given resolution_hours alone and scored on validation. What accuracy does it reach?", "options": ["100%, because the feature reconstructs the label", "About 56%, like the real model", "About 50%"], "correct": 0, "explanation": "A perfect score from an outcome field is a warning. The label is a threshold on that value, which is unknown at intake."}
     ],
     "time-and-group-splits": [
       {"question": "run(final=True) counts customers who appear in both training and test. How many are there?", "options": ["48: every test customer also appears in training", "0, because the split is by time", "12"], "correct": 0, "explanation": "A time split does not separate customers. The report says so, because a score on familiar customers may not carry over to new ones."}
@@ -70,7 +70,7 @@
       {"question": "What breach rates do the training, validation and test partitions have?", "options": ["37.5%, 50% and about 35.4%", "39.6% in all three", "50%, 37.5% and about 35.4%"], "correct": 0, "explanation": "The class mix differs between periods even in a single generated dataset, so a metric from one period needs care when compared with another."}
     ],
     "neural-networks": [
-      {"question": "MLPClassifier(hidden_layer_sizes=(16, 16), max_iter=5) is fitted on 420 rows. What does scikit-learn report?", "options": ["A ConvergenceWarning: the optimiser stopped before converging", "Nothing: five epochs are enough for small data", "A ValueError: max_iter must be at least 100"], "correct": 0, "explanation": "max_iter caps the epochs. Stopping before the loss settles raises a ConvergenceWarning, which signals an under-trained model."}
+      {"question": "MLPClassifier(hidden_layer_sizes=(16, 16), max_iter=5) is fitted on 420 rows. What does scikit-learn report?", "options": ["A ConvergenceWarning, because the optimiser stopped before converging", "Nothing, because five epochs are enough for small data", "A ValueError saying max_iter must be at least 100"], "correct": 0, "explanation": "max_iter caps the epochs. Stopping before the loss settles raises a ConvergenceWarning, which signals an under-trained model."}
     ],
     "model-review-capstone": [
       {"question": "On the test rows, what cost do the model and the baseline reach?", "options": ["34 for the model and 68 for the baseline", "68 for the model and 34 for the baseline", "34 for both"], "correct": 0, "explanation": "The model halves the declared cost on this fictional fixture. That supports the evaluation method, not a claim about real support performance."}

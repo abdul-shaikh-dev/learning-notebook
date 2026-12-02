@@ -67,7 +67,7 @@
       ],
       "prerequisites": [],
       "notes": [
-        "The model lab requires the separately installed requirements.txt; standard-library checks do not.",
+        "The model lab needs the packages in requirements.txt installed separately. The standard-library checks do not.",
         "The dataset is fictional and does not establish real support performance."
       ]
     },
@@ -110,7 +110,7 @@
       ],
       "prerequisites": [],
       "notes": [
-        "The model lab requires the separately installed requirements.txt; standard-library checks do not.",
+        "The model lab needs the packages in requirements.txt installed separately. The standard-library checks do not.",
         "The dataset is fictional and does not establish real support performance."
       ]
     },
@@ -154,7 +154,7 @@
       ],
       "prerequisites": [],
       "notes": [
-        "The model lab requires the separately installed requirements.txt; standard-library checks do not.",
+        "The model lab needs the packages in requirements.txt installed separately. The standard-library checks do not.",
         "The dataset is fictional and does not establish real support performance."
       ]
     }

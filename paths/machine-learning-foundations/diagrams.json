@@ -85,7 +85,7 @@
           1,
           2
         ],
-        "explanation": "The validation probabilities stay fixed while thresholds change. The declared cost chooses one threshold; validation rows do not refit the model."
+        "explanation": "The validation probabilities stay fixed while the thresholds change. The declared cost chooses one threshold. Validation rows do not refit the model."
       },
       {
         "title": "Report one frozen comparison",
