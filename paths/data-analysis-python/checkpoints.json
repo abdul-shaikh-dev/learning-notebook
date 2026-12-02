@@ -13,13 +13,13 @@
       {"question": "One created_date is changed to 2026-13-01. What does validate do?", "options": ["Raises ValueError, because the date does not match %Y-%m-%d", "Stores the value as missing", "Rolls it over to January 2027"], "correct": 0, "explanation": "The date is parsed with an explicit format and errors set to raise, so an impossible month stops the report instead of becoming NaT."}
     ],
     "select-and-filter": [
-      {"question": "Among high-priority tickets in the dataset, what share breached?", "options": ["2 of 6, about 33.3%", "2 of 24, about 8.3%", "10 of 24, about 41.7%"], "correct": 0, "explanation": "A rate for a subset uses that subset's own count as the denominator: six high-priority tickets, two of them breached."}
+      {"question": "Among high-priority tickets in the dataset, what share breached?", "options": ["2 of 6, about 33.3%", "2 of 24, about 8.3%", "10 of 24, about 41.7%"], "correct": 0, "explanation": "A rate for a subset uses that subset's own count as the denominator. There are six high-priority tickets, and two of them breached."}
     ],
     "missing-and-duplicates": [
       {"question": "A copy of T001 with a different duration is appended to the data. What does validate do?", "options": ["Raises ValueError: Ticket IDs must be nonblank and unique", "Keeps the later row", "Averages the two durations"], "correct": 0, "explanation": "The reference has no documented rule for choosing between conflicting records, so it rejects the duplicate instead of picking one silently."}
     ],
     "text-cleaning": [
-      {"question": "In the lesson's example, how many raw channel spellings are there before cleaning?", "options": ["4", "7", "8"], "correct": 1, "explanation": "Email, ' email ', E-mail, EMAIL, chat, 'Chat ' and fax are seven distinct non-missing values; nunique ignores the missing one."}
+      {"question": "In the lesson's example, how many raw channel spellings are there before cleaning?", "options": ["4", "7", "8"], "correct": 1, "explanation": "Email, ' email ', E-mail, EMAIL, chat, 'Chat ' and fax are seven distinct values that are not missing. nunique ignores the missing one."}
     ],
     "indexes-and-alignment": [
       {"question": "high = df[df.priority == 'high']. What does high.iloc[1].ticket_id return?", "options": ["T005", "T002", "A KeyError"], "correct": 0, "explanation": "iloc counts positions in the filtered table, whose second row is T005. Its index label is still 4, from the original table."}
@@ -43,7 +43,7 @@
       {"question": "In the lesson's example, what happens to Pearson's coefficient when the 400-hour ticket is included?", "options": ["It stays at 0.98", "It falls to 0.64", "It becomes negative"], "correct": 1, "explanation": "The single extreme point dominates the linear measure, while Spearman, based on ranks, stays at 0.99."}
     ],
     "dates-and-aggregation": [
-      {"question": "Tickets are counted per week ending on Sunday. How many fall in the week ending 2026-01-04?", "options": ["4, because the data starts on Thursday 1 January", "7", "0"], "correct": 0, "explanation": "The first week is partial: the data begins mid-week. Say so instead of comparing it with full weeks."}
+      {"question": "Tickets are counted per week ending on Sunday. How many fall in the week ending 2026-01-04?", "options": ["4, because the data starts on Thursday 1 January", "7", "0"], "correct": 0, "explanation": "The first week is partial, because the data begins in the middle of a week. Say so, instead of comparing it with full weeks."}
     ],
     "charts-for-questions": [
       {"question": "What does run() draw in counts.png?", "options": ["One bar per team, showing ticket counts on a labelled axis", "A histogram of resolution hours", "A line of tickets per day"], "correct": 0, "explanation": "The chart answers the team comparison. Each bar is labelled with its count, and the distribution belongs in a separate histogram."}
@@ -89,7 +89,7 @@
     ],
     "advanced": [
       {"question": "One resolution_hours value is changed to inf in the CSV. What does validate do?", "options": ["Raises ValueError: Nonfinite resolution_hours", "Accepts it as a very long ticket", "Treats it as missing"], "correct": 0, "explanation": "pandas reads inf as a float, so the finiteness check, not type conversion, is what rejects it."},
-      {"question": "run() is called twice on the same files, writing to two folders. Are the two report.json files identical?", "options": ["Yes, byte for byte", "No: each contains its run time", "No: the keys are in a different order"], "correct": 0, "explanation": "The report holds only values computed from the input and library versions, and it is written with sorted keys."},
+      {"question": "run() is called twice on the same files, writing to two folders. Are the two report.json files identical?", "options": ["Yes, byte for byte", "No. Each contains its run time", "No. The keys are in a different order"], "correct": 0, "explanation": "The report holds only values computed from the input and library versions, and it is written with sorted keys."},
       {"question": "A blank line is appended to a copy of the CSV, and run() reads that copy. What changes in report.json?", "options": ["Only source_sha256: it still reports 24 rows", "Nothing at all", "rows becomes 25"], "correct": 0, "explanation": "pandas skips blank lines, but the hash covers every byte, so the provenance shows the input file changed."}
     ]
   }

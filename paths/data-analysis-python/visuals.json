@@ -2,7 +2,7 @@
   "group-and-denominators": {
     "title": "Split tickets by team, then weight the rate",
     "intro": "Follow ten tickets through groupby, then compare a ticket-weighted rate with an average of team rates.",
-    "scope": "Fictional tickets from the lesson's worked example: team A has 1 breach in 2 tickets and team B 1 in 8. Breach flags are already validated as 0 or 1.",
+    "scope": "Made-up tickets from the lesson's worked example. Team A has 1 breach in 2 tickets, and team B has 1 in 8. The breach flags are already checked to be 0 or 1.",
     "sources": [
       {
         "title": "pandas user guide: Group by: split-apply-combine",
@@ -21,7 +21,7 @@
               {
                 "id": "rows",
                 "label": "Ticket rows",
-                "detail": "10 rows: team and breach flag (0 or 1)",
+                "detail": "10 rows, each with a team and a breach flag (0 or 1)",
                 "x": 40,
                 "y": 50,
                 "tone": "active"
@@ -108,7 +108,7 @@
               "agg-A",
               "agg-B"
             ],
-            "explanation": "size counts each team's tickets, sum counts its breaches, and the mean of the 0/1 flags is its breach rate. Show the count beside each rate: team A's 50% rests on only 2 tickets.",
+            "explanation": "size counts each team's tickets, and sum counts its breaches. The mean of the 0/1 flags is its breach rate. Show the count next to each rate, because team A's 50% rests on only 2 tickets.",
             "nodes": [
               {
                 "id": "a",
