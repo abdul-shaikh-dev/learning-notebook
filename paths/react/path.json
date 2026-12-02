@@ -345,7 +345,7 @@
           "title": "Concept",
           "paragraphs": [
             "A function receives inputs and returns an output. A pure function depends only on its inputs and does not change external state. Logging and network calls are side effects. They are useful, but keep them at clear boundaries.",
-            "Arrow functions are concise syntax, not a separate execution model. A function passed as an argument can be called later; calling it immediately passes its result instead."
+            "Arrow functions are a shorter syntax, not a separate execution model. A function passed as an argument can be called later. Calling it immediately passes its result instead."
           ],
           "example": "function completion(done, total) {\n  return total === 0 ? 0 : Math.round(100 * done / total);\n}\nconsole.log(completion(3, 4)); // 75"
         },
@@ -426,7 +426,7 @@
         {
           "title": "Dates and errors",
           "paragraphs": [
-            "A `Date` holds one instant in UTC milliseconds. Months count from 0, so `Date.UTC(2026, 0, 31)` is 31 January. Use the UTC methods and ISO strings for storage and comparison; format for a person's time zone only when displaying, for example with `Intl.DateTimeFormat`.",
+            "A `Date` holds one instant in UTC milliseconds. Months count from 0, so `Date.UTC(2026, 0, 31)` is 31 January. Use the UTC methods and ISO strings for storage and comparison. Format for a person's time zone only when you display the date, for example with `Intl.DateTimeFormat`.",
             "Throw `Error` objects, not strings, so a stack trace and `name` travel with them. `finally` runs whether or not an error occurred. When you catch and rethrow with more context, pass the original as `cause` so the root problem is not lost."
           ],
           "example": "const due = new Date(Date.UTC(2026, 0, 31, 9, 0)); // month 0 is January\nconsole.log(due.toISOString());\nconst next = new Date(due);\nnext.setUTCDate(due.getUTCDate() + 1);              // rolls over into February\nconsole.log(next.toISOString().slice(0, 10));\n\nfunction parseMinutes(text) {\n  const value = Number(text);\n  if (!Number.isInteger(value) || value < 0) throw new RangeError(`invalid minutes: ${text}`);\n  return value;\n}\ntry {\n  parseMinutes(\"ten\");\n} catch (error) {\n  const wrapped = new Error(\"import failed\", { cause: error });\n  console.log(wrapped.message, \"-\", wrapped.cause.message);\n} finally {\n  console.log(\"finally runs either way\");\n}\n// Output:\n// 2026-01-31T09:00:00.000Z\n// 2026-02-01\n// import failed - invalid minutes: ten\n// finally runs either way"
@@ -1147,7 +1147,7 @@
       ],
       "exercise": {
         "prompt": "Describe ownership for a search box, a selected lesson and shared lesson records.",
-        "solution": "Search draft: local to the search feature unless the URL must preserve it.\nSelected lesson: route/URL state when deep linking matters.\nLesson records: shared owner or data cache.\nDerived filtered records: calculate from records and search; do not store a duplicate.",
+        "solution": "Search draft: local to the search feature, unless the URL must keep it.\nSelected lesson: route or URL state when deep linking matters.\nLesson records: a shared owner or a data cache.\nDerived filtered records: calculate them from the records and the search. Do not store a duplicate.",
         "checks": [
           "Explain which values should survive navigation.",
           "Avoid a global context for every keystroke.",
@@ -1458,7 +1458,7 @@
       ],
       "exercise": {
         "prompt": "Choose a rendering approach for each of three screens and give your reason. The screens are a public course catalogue that changes weekly and should appear in search results, a signed-in progress dashboard, and a heavy chart editor that is rarely used.",
-        "solution": "Course catalogue: static generation, rebuilt or revalidated when the catalogue changes. HTML arrives immediately and search engines can index it.\nProgress dashboard: per-request server rendering or client rendering behind sign-in. It is personal, so it must not be cached as shared HTML; search indexing does not matter.\nChart editor: client-rendered and loaded with lazy() inside a Suspense boundary and an error boundary, so its code is downloaded only by people who open it.",
+        "solution": "Course catalogue: static generation, rebuilt or revalidated when the catalogue changes. HTML arrives immediately and search engines can index it.\nProgress dashboard: server rendering for each request, or client rendering behind sign-in. It is personal, so it must not be cached as shared HTML. Search indexing does not matter.\nChart editor: rendered on the client and loaded with lazy() inside a Suspense boundary and an error boundary, so only people who open it download its code.",
         "checks": [
           "Personal data is never placed in a shared cache.",
           "The lazily loaded editor has both a loading fallback and a failure message with retry.",
@@ -1535,7 +1535,7 @@
       ],
       "exercise": {
         "prompt": "Create a test matrix for the tracker's add/remove/filter behavior.",
-        "solution": "Unit: blank title, duplicate ID, unknown toggle, input immutability.\nComponent: labeled input, Enter submission, visible validation error, empty filter result.\nBrowser: refresh policy, keyboard-only operation, URL Back/Forward if routing is added.\nRegression: reproduce one real bug with the smallest meaningful test.",
+        "solution": "Unit: blank title, duplicate ID, unknown toggle, input left unchanged.\nComponent: labelled input, submitting with Enter, a visible validation error, an empty filter result.\nBrowser: refresh policy, keyboard-only use, and the URL with Back and Forward if routing is added.\nRegression: reproduce one real bug with the smallest meaningful test.",
         "checks": [
           "Each test has an observable expected result.",
           "At least one negative case per boundary.",
@@ -1590,7 +1590,7 @@
       ],
       "exercise": {
         "prompt": "Threat-model a lesson editor with public read and owner-only write.",
-        "solution": "Server verifies identity and ownership on every write.\nClient validates for usability; server validates authoritatively.\nRender titles as text; sanitize only if explicitly supporting rich HTML.\nAvoid logging tokens or full sensitive payloads.\nHandle expired sessions without silently losing a local draft.",
+        "solution": "The server checks identity and ownership on every write.\nThe client validates to help the user. The server's validation is the one that counts.\nRender titles as text. Sanitise only if you explicitly support rich HTML.\nDo not log tokens or full sensitive payloads.\nHandle expired sessions without quietly losing a local draft.",
         "checks": [
           "Describe what an attacker can bypass in the UI.",
           "Distinguish rendering failures from rejected API calls.",
@@ -1770,7 +1770,7 @@
           "Original data is unchanged.",
           "Explain where runtime validation ends and static typing begins."
         ],
-        "solution": "Parse into unknown. Check the envelope version and array. Validate each record and use a Set for duplicate IDs. Construct new typed records. Derive counts with filter/reduce. See decodeSaved and tracker-core.test.ts for a reference implementation; attempt your own before opening it."
+        "solution": "Parse into unknown. Check the envelope version and the array. Validate each record, and use a Set to catch duplicate IDs. Build new typed records. Derive the counts with filter or reduce. See decodeSaved and tracker-core.test.ts for a reference implementation. Try your own before you open it."
       }
     },
     {
@@ -1799,7 +1799,7 @@
           "A failed input cannot appear as a successful update.",
           "Explain the ownership of each state value."
         ],
-        "solution": "Separate tracker-core.ts from AdvancedApp.tsx. Generate IDs in event handlers, validate domain transitions in the reducer, derive filtered rows during rendering and use a labeled form. The downloadable workshop implements these interactions in memory; storage and API synchronization are separate extensions."
+        "solution": "Keep tracker-core.ts apart from AdvancedApp.tsx. Generate IDs in event handlers, validate domain transitions in the reducer, derive filtered rows during rendering and use a labelled form. The downloadable workshop implements these interactions in memory. Storage and API synchronisation are separate extensions."
       }
     },
     {

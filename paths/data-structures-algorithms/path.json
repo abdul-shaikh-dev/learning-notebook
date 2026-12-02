@@ -2037,7 +2037,7 @@
           "No duplicate is silently counted as a new unique event.",
           "Complexity claims name their assumptions."
         ],
-        "solution": "Scan commands once. For a new add ID, record the ID permanently, add minutes under its topic and push the accepted event onto a history list. Ignore duplicate IDs without pushing. Undo pops only the active history and subtracts that event's minutes while retaining the topic key. Empty undo is a no-op. This contract counts each ID at most once across the whole command stream, including after undo; it is not redo support."
+        "solution": "Scan the commands once. For a new add ID, record the ID permanently, add the minutes under its topic and push the accepted event onto a history list. Ignore duplicate IDs without pushing. Undo pops only the active history and subtracts that event's minutes, while keeping the topic key. Undo on an empty history does nothing. This contract counts each ID at most once across the whole command stream, including after an undo. It does not support redo."
       }
     },
     {
