@@ -35,19 +35,19 @@
       "id": "durable_state-py",
       "href": "paths/agent-harnesses/practice/durable_state.py",
       "role": "reference",
-      "description": "Optional focused practice: durable state"
+      "description": "Optional focused practice on durable state"
     },
     {
       "id": "test_durable_state-py",
       "href": "paths/agent-harnesses/practice/test_durable_state.py",
       "role": "test",
-      "description": "Optional focused practice: test durable state"
+      "description": "Optional focused practice on testing durable state"
     },
     {
       "id": "test_parser_properties-py",
       "href": "paths/agent-harnesses/practice/test_parser_properties.py",
       "role": "test",
-      "description": "Optional focused practice: test parser properties"
+      "description": "Optional focused practice on testing parser properties"
     },
     {
       "id": "practice-persisted_run_lab-py",
@@ -112,7 +112,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with only the standard library.",
         "The demo includes a trusted approval followed by an in-memory fake write. The foundation assessment asks you to build the read-only subset. The baseline has no real model, external tool execution, authenticated approval service or durable store.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
@@ -155,7 +155,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with only the standard library.",
         "The demo includes a trusted approval followed by an in-memory fake write. The foundation assessment asks you to build the read-only subset. The baseline has no real model, external tool execution, authenticated approval service or durable store.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
@@ -185,8 +185,8 @@
         "Run the reference and check its output.",
         "Defend the offline harness and design its next production boundary without deploying infrastructure.",
         "Build the project described in the reader: Run the provided suite and add two adversarial proposal fixtures. Write an ADR for a durable checkpoint/receipt service with concurrency ownership. Draw the trusted host, model, tool and optional compute boundaries. Specify safe telemetry fields, retention and operator authority. Write a response-loss incident timeline and controlled release/rollback plan. Define a separate real-model evaluation dataset and explicitly mark it unexecuted.",
-        "Check your result: Claims match executed fixtures; no sandbox or intelligence certification is implied. The ADR distinguishes CAS/fencing from external-effect idempotency. Runbook actions preserve evidence and avoid blind retries. Every new permission or external adapter has a verification plan.",
-        "Run persisted-run-lab.md and test_persisted_run_lab.py to recover a SQLite-backed checkpoint and effect after a lost reply or a crash before the uncertain checkpoint is saved; keep the single-host boundary explicit."
+        "Check your result. The claims match the fixtures that ran. They do not certify a sandbox or intelligence. The ADR separates compare-and-swap and fencing from idempotency of external effects. Runbook actions keep the evidence and avoid blind retries. Every new permission or external adapter has a plan to verify it.",
+        "Run persisted-run-lab.md and test_persisted_run_lab.py to recover a checkpoint and an effect stored in SQLite. Recover after a lost reply, or after a crash before the uncertain checkpoint is saved. Keep the single-host boundary explicit."
       ],
       "commands": [
         {
@@ -202,7 +202,7 @@
         {
           "label": "Optional depth exercise · extracted kit root",
           "command": "python owner_version_lab.py",
-          "expected": "Two tests pass: stale replacement and competing creation."
+          "expected": "Two tests pass, one for stale replacement and one for competing creation."
         }
       ],
       "prerequisites": [
@@ -212,7 +212,7 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; standard library only.",
+        "Python 3.14 or newer, with only the standard library.",
         "The demo includes a trusted approval followed by an in-memory fake write. The foundation assessment asks you to build the read-only subset. The baseline has no real model, external tool execution, authenticated approval service or durable store.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]

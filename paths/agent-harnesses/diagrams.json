@@ -104,7 +104,7 @@
           4,
           5
         ],
-        "explanation": "An execution result updates runtime state; a generated completion sentence is not a receipt."
+        "explanation": "A result from running something updates the runtime state. A generated sentence saying it finished is not a receipt."
       }
     ],
     "textExampleSections": [
@@ -133,7 +133,7 @@
       {
         "id": "n3",
         "label": "Done",
-        "description": "Accepted final step; ordinary execution stays terminal."
+        "description": "The final step is accepted, and ordinary execution stays finished."
       },
       {
         "id": "n4",
@@ -221,7 +221,7 @@
           5,
           6
         ],
-        "explanation": "Uncertain means an effect may have happened; recovery needs trusted receipt evidence."
+        "explanation": "Uncertain means an effect may have happened. Recovery needs evidence from a trusted receipt."
       },
       {
         "title": "Stop explicitly",
@@ -420,7 +420,7 @@
           0,
           1
         ],
-        "explanation": "Operation identity is bound to its payload; changing arguments with the same ID conflicts."
+        "explanation": "An operation's identity is tied to its payload. Changing the arguments with the same ID is a conflict."
       },
       {
         "title": "Report uncertainty",
@@ -444,7 +444,7 @@
           3,
           4
         ],
-        "explanation": "The receipt resolves the original effect; new generated IDs are not proof of new user intent."
+        "explanation": "The receipt settles the original effect. New generated IDs do not prove a new user intent."
       }
     ],
     "textExampleSections": [
@@ -478,7 +478,7 @@
       {
         "id": "n4",
         "label": "Fresh pending review",
-        "description": "Approval authority is omitted; waiting writes need review."
+        "description": "Approval authority is left out, so waiting writes need review."
       },
       {
         "id": "n5",
@@ -523,7 +523,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Checkpoint data records observed state; JSON validation does not authenticate it."
+        "explanation": "Checkpoint data records the state that was observed. JSON validation does not authenticate it."
       },
       {
         "title": "Validate recovery inputs",
@@ -646,7 +646,7 @@
           3,
           4
         ],
-        "explanation": "Stopping a worker does not undo effects already sent; reconcile those separately."
+        "explanation": "Stopping a worker does not undo effects already sent. Reconcile those separately."
       }
     ],
     "textExampleSections": [
@@ -747,7 +747,7 @@
           3,
           4
         ],
-        "explanation": "Logging a fencing token does not prevent a write; the protected receiver must check it."
+        "explanation": "Logging a fencing token does not stop a write. The receiver being protected must check it."
       },
       {
         "title": "Separate effects from checkpoints",
@@ -902,7 +902,7 @@
       {
         "id": "n5",
         "label": "Recovery decision",
-        "description": "Continue only under explicit policy; record the decision."
+        "description": "Continue only under an explicit policy, and record the decision."
       }
     ],
     "edges": [
