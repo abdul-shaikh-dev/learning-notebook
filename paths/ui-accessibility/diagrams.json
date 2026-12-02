@@ -11,7 +11,7 @@
       {
         "id": "1",
         "label": "Validate required text",
-        "description": "Trim for validation; whitespace alone is invalid."
+        "description": "Trim for validation. Whitespace alone is invalid."
       },
       {
         "id": "2",
@@ -68,7 +68,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Trim for validation; whitespace alone is invalid."
+        "explanation": "Trim for validation. Whitespace alone is invalid."
       },
       {
         "title": "Show field error",
@@ -119,7 +119,7 @@
       {
         "id": "2",
         "label": "Focus inside modal",
-        "description": "Focus the heading or appropriate first control; contain Tab navigation."
+        "description": "Focus the heading or a suitable first control, and keep Tab navigation inside."
       },
       {
         "id": "3",
@@ -181,7 +181,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "Focus the heading or appropriate first control; contain Tab navigation."
+        "explanation": "Focus the heading or a suitable first control, and keep Tab navigation inside."
       },
       {
         "title": "Close or Escape",

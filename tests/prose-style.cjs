@@ -44,6 +44,7 @@ const CLEAN = [
   'task-project-management',
   'testing-debugging',
   'time-attention-energy',
+  'ui-accessibility',
 ];
 
 const FILES = [
