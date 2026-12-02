@@ -1,11 +1,11 @@
-# Verification record — 2026-09-30
+# Verification record, 2026-09-30
 
-Executed locally on Windows / Python 3.14.0:
+Run locally on Windows with Python 3.14.0:
 
-- `python telemetry.test.py`: 7 checks passed (nearest rank, nonmutation, invalid values, unknown empty data, good-event boundary/failed-fast outcomes, burn rate, status validation).
-- `python integration.test.py`: real loopback HTTP check passed for 200/503 outcomes and the injected slow response. Its child server was terminated after the run.
-- `python benchmark.py`: equivalent outputs checked for 5,000 records and 1,001 queries. Seven lookup-only batches measured; one run had linear median about 87.3ms and indexed median about 0.030ms. Index construction is excluded; these numbers are environment-specific.
-- `python -m cProfile -s cumulative benchmark.py`: executed; linear lookup generator dominated the captured workload. Profiled timings were not used as the benchmark claim.
-- Three actual four-worker/20-request loopback load runs were executed and the server stopped. Healthy profile p95 about 104.9ms, slow profile p95 about 151.5ms, fail profile p95 about 94.9ms. Each run had 20 observations; fail returned four 503s. The healthy profile still had four measured durations over the illustrative 100ms threshold, demonstrating why intentional service delay is not the complete client duration and a profile name is not an SLO guarantee. Slow profile lowered achieved throughput in this closed-loop test.
+- `python telemetry.test.py`: 7 checks passed. They cover nearest rank, not changing the input, invalid values, empty data treated as unknown, the good-event boundary with fast failures, burn rate and status validation.
+- `python integration.test.py`: the real loopback HTTP check passed for 200 and 503 outcomes and the injected slow response. Its child server was stopped after the run.
+- `python benchmark.py`: equivalent outputs were checked for 5,000 records and 1,001 queries. Seven batches of lookups alone were measured. One run had a linear median of about 87.3ms and an indexed median of about 0.030ms. Building the index is left out, and these numbers depend on the environment.
+- `python -m cProfile -s cumulative benchmark.py`: run. The linear lookup generator took most of the captured workload. The profiled timings were not used for the benchmark claim.
+- Three real loopback load runs, with four workers and 20 requests each, were run, and the server was stopped. The healthy profile's p95 was about 104.9ms, the slow profile's about 151.5ms, and the fail profile's about 94.9ms. Each run had 20 observations, and fail returned four 503s. The healthy profile still had four measured durations over the example 100ms threshold. That shows the delay built into the service is not the whole duration the client sees, and a profile's name does not guarantee an SLO. The slow profile lowered the throughput achieved in this closed-loop test.
 
-No production database, OpenTelemetry SDK/collector, real distributed context, backend retention, alert delivery or production-capacity test was executed. The duration estimator is nearest rank; 20 observations do not establish a stable population tail. Local sleeping fault injection is not proof of a real dependency root cause.
+No production database, OpenTelemetry SDK or collector, real distributed context, backend retention, alert delivery or test of production capacity was run. The duration estimator is nearest rank, and 20 observations do not show a stable population tail. Injecting a local sleep as a fault does not prove the root cause of a real dependency problem.

@@ -1,12 +1,12 @@
 {
   "trace-spans": {
     "title": "Related timing boundaries",
-    "summary": "A parent contains child work; overlapping child elapsed durations are not added to the parent.",
+    "summary": "A parent contains child work. Overlapping elapsed durations of children are not added to the parent.",
     "nodes": [
       {
         "id": "0",
         "label": "Request span 150 ms",
-        "description": "Parent boundary: user operation on the API."
+        "description": "Parent boundary, a user operation on the API."
       },
       {
         "id": "1",
@@ -26,7 +26,7 @@
       {
         "id": "4",
         "label": "Assembly 130\u2013150 ms",
-        "description": "Finish after both required calls; the path through B dominates."
+        "description": "Finish after both required calls. The path through B decides when it completes."
       }
     ],
     "edges": [
@@ -63,7 +63,7 @@
           "0"
         ],
         "activeEdges": [],
-        "explanation": "Parent boundary: user operation on the API."
+        "explanation": "Parent boundary, a user operation on the API."
       },
       {
         "title": "Parse 0\u201310 ms",
@@ -104,7 +104,7 @@
           3,
           4
         ],
-        "explanation": "Finish after both required calls; the path through B dominates."
+        "explanation": "Finish after both required calls. The path through B decides when it completes."
       }
     ]
   },
@@ -228,7 +228,7 @@
       {
         "id": "2",
         "label": "Observed SLI",
-        "description": "Good divided by eligible; no data is unknown."
+        "description": "Good divided by eligible. No data means unknown."
       },
       {
         "id": "3",
@@ -296,7 +296,7 @@
           1,
           2
         ],
-        "explanation": "Good divided by eligible; no data is unknown."
+        "explanation": "Good divided by eligible. No data means unknown."
       },
       {
         "title": "Target allowance",
