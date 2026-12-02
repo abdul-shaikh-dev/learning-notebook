@@ -78,11 +78,11 @@
       ],
       "steps": [
         "Open lab.html in your browser, or open the Practice studio link below. Switch among the five activities.",
-        "Open README.md; no installation is needed.",
+        "Open README.md. No installation is needed.",
         "Complete the exact numbered tasks in foundation-kit.md.",
         "Record your own answers in the blank worksheet before reading the filled sample.",
         "Compare with the rubric and revise a missed criterion.",
-        "Keep completed work; mark future checks pending rather than complete."
+        "Keep completed work. Mark future checks as pending, not complete."
       ],
       "commands": [],
       "prerequisites": [
@@ -93,7 +93,7 @@
       ],
       "notes": [
         "The filled examples are synthetic, not the learner's results.",
-        "There is no automated assessment of personal improvement; use the stated scoring criteria and evidence.",
+        "Nothing assesses your personal improvement automatically. Use the stated scoring criteria and evidence.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ]
     },
@@ -112,11 +112,11 @@
       ],
       "steps": [
         "Open lab.html in your browser, or open the Practice studio link below. Switch among the five activities.",
-        "Open README.md; no installation is needed.",
+        "Open README.md. No installation is needed.",
         "Complete the exact numbered tasks in intermediate-kit.md.",
         "Record your own answers in the blank worksheet before reading the filled sample.",
         "Compare with the rubric and revise a missed criterion.",
-        "Keep completed work; mark future checks pending rather than complete."
+        "Keep completed work. Mark future checks as pending, not complete."
       ],
       "commands": [],
       "prerequisites": [
@@ -127,7 +127,7 @@
       ],
       "notes": [
         "The filled examples are synthetic, not the learner's results.",
-        "There is no automated assessment of personal improvement; use the stated scoring criteria and evidence.",
+        "Nothing assesses your personal improvement automatically. Use the stated scoring criteria and evidence.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ]
     },
@@ -146,11 +146,11 @@
       ],
       "steps": [
         "Open lab.html in your browser, or open the Practice studio link below. Switch among the five activities.",
-        "Open README.md; no installation is needed.",
+        "Open README.md. No installation is needed.",
         "Complete the exact numbered tasks in advanced-kit.md.",
         "Record your own answers in the blank worksheet before reading the filled sample.",
         "Compare with the rubric and revise a missed criterion.",
-        "Keep completed work; mark future checks pending rather than complete."
+        "Keep completed work. Mark future checks as pending, not complete."
       ],
       "commands": [],
       "prerequisites": [
@@ -161,7 +161,7 @@
       ],
       "notes": [
         "The filled examples are synthetic, not the learner's results.",
-        "There is no automated assessment of personal improvement; use the stated scoring criteria and evidence.",
+        "Nothing assesses your personal improvement automatically. Use the stated scoring criteria and evidence.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ]
     }
