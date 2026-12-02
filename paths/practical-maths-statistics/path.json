@@ -86,7 +86,7 @@
           "title": "How it works",
           "paragraphs": [
             "A proposition has a truth value. For a download rule, let A mean that the account is active and B mean that the file is public. A and B permits a download only when both statements are true. A or B permits either statement or both. Write the four possible input pairs to check the rule before using it in code.",
-            "Negation changes true to false and false to true. The rule not (A and B) is equivalent to (not A) or (not B). It is not equivalent to (not A) and (not B). With Boolean inputs these expressions form a truth table; with other Python objects, `and` and `or` can return an operand rather than a `bool`."
+            "Negation changes true to false and false to true. The rule not (A and B) is equivalent to (not A) or (not B). It is not equivalent to (not A) and (not B). With Boolean inputs these expressions form a truth table. With other Python objects, `and` and `or` can return an operand instead of a `bool`."
           ]
         },
         {
@@ -128,7 +128,7 @@
           "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
           "section": "Boolean operations, numeric types and set types",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 standard-library semantics; examples use plain bool, int, float and set values."
+          "scope": "Python 3.14 standard-library semantics. The examples use plain bool, int, float and set values."
         }
       ]
     },
@@ -141,8 +141,8 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "A set records membership without duplicates or order. Intersection contains members shared by both sets. Union contains members present in either set. Difference A - B contains members in A that are absent from B, so reversing the operands changes the question.",
-            "Adding the two set sizes counts every shared member twice. The union size is len(A) + len(B) - len(A & B). This reasoning also explains why a join can inflate a count when you intended to count unique people."
+            "A set records membership, without duplicates or order. The intersection contains members shared by both sets. The union contains members present in either set. The difference `A - B` contains members of A that are not in B, so swapping the operands changes the question.",
+            "Adding the two set sizes counts every shared member twice. The size of the union is `len(A) + len(B) - len(A & B)`. The same reasoning explains why a join can inflate a count when you meant to count unique people."
           ]
         },
         {
@@ -164,7 +164,7 @@
         "solution": "A & B == {3, 4}\nA | B == {1, 2, 3, 4, 5}\nB - A == {5}",
         "checks": [
           "Union has five unique members.",
-          "Only-in-B uses B - A."
+          "Only-in-B uses `B - A`."
         ],
         "solutionFormat": "code"
       },
@@ -184,7 +184,7 @@
           "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
           "section": "Boolean operations, numeric types and set types",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 standard-library semantics; examples use plain bool, int, float and set values."
+          "scope": "Python 3.14 standard-library semantics. The examples use plain bool, int, float and set values."
         }
       ]
     },
@@ -198,7 +198,7 @@
           "title": "How it works",
           "paragraphs": [
             "A mathematical function assigns one output to each input in its domain. The rule cost(q)=50+12q maps an order quantity to its cost in cents. Its domain might be nonnegative integers because an order cannot contain a fractional item. The formula alone does not enforce that business rule.",
-            "Composition feeds one function into another. If bytes(size_mb)=size_mb*1_000_000 and seconds(bytes)=bytes/250_000, then seconds(bytes(2)) is 8. Track what each intermediate value means; reversing the functions would mix incompatible inputs."
+            "Composition feeds one function into another. If bytes(size_mb)=size_mb*1_000_000 and seconds(bytes)=bytes/250_000, then seconds(bytes(2)) is 8. Track what each value in between means. Swapping the functions would mix inputs that do not fit together."
           ]
         },
         {
@@ -240,7 +240,7 @@
           "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
           "section": "Boolean operations, numeric types and set types",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 standard-library semantics; examples use plain bool, int, float and set values."
+          "scope": "Python 3.14 standard-library semantics. The examples use plain bool, int, float and set values."
         }
       ]
     },
@@ -253,8 +253,8 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "Write the unit beside each number before calculating. Dividing 1,200 requests by 60 seconds gives 20 requests per second. Multiplying that rate by 15 seconds gives 300 requests. Seconds cancel; the remaining unit describes the answer.",
-            "An average rate over several periods uses total work divided by total time. Equal-duration periods let you average their rates without weights. Otherwise, weight each rate by its duration; an unweighted average can give the wrong result. Decimal MB means 1,000,000 bytes here; binary MiB means 1,048,576 bytes. State which unit a size uses."
+            "Write the unit beside each number before you calculate. Dividing 1,200 requests by 60 seconds gives 20 requests per second. Multiplying that rate by 15 seconds gives 300 requests. The seconds cancel, and the unit left over describes the answer.",
+            "An average rate over several periods is the total work divided by the total time. When the periods last equally long, you can average their rates without weights. Otherwise, weight each rate by its duration, because an unweighted average can give the wrong result. Decimal MB means 1,000,000 bytes here, while binary MiB means 1,048,576 bytes. State which unit a size uses."
           ]
         },
         {
@@ -296,7 +296,7 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "mean, median, pvariance, variance and correlation",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ]
     },
@@ -328,7 +328,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Errors fall from 50 to 40. Report the absolute change and relative change. A success rate rises from 0.80 to 0.90; report percentage-point and relative changes.",
+        "prompt": "Errors fall from 50 to 40. Report the absolute change and the relative change. A success rate rises from 0.80 to 0.90. Report the change in percentage points and the relative change.",
         "solution": "Errors change by -10, or -10/50 = -20%.\nSuccess rises by 10 percentage points, or 0.10/0.80 = 12.5%.",
         "checks": [
           "The original count is the denominator.",
@@ -352,7 +352,7 @@
           "url": "https://docs.python.org/3.14/builtins/stdtypes.html",
           "section": "Boolean operations, numeric types and set types",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 standard-library semantics; examples use plain bool, int, float and set values."
+          "scope": "Python 3.14 standard-library semantics. The examples use plain bool, int, float and set values."
         }
       ]
     },
@@ -408,7 +408,7 @@
           "url": "https://openstax.org/books/college-algebra-2e/pages/6-3-logarithmic-functions",
           "section": "6.3, conversion between logarithmic and exponential form",
           "reviewed": "2026-10-02",
-          "scope": "Positive real arguments and valid logarithm bases; lesson uses exact powers of two and three."
+          "scope": "Positive real arguments and valid bases for the logarithm. The lesson uses exact powers of two and three."
         }
       ]
     },
@@ -416,27 +416,27 @@
       "id": "logarithms-and-log-scales",
       "title": "7. Undo growth with logarithms and read log scales",
       "stage": "foundation",
-      "takeaway": "A logarithm counts how many times you multiply by the base; equal steps on a log scale are equal ratios.",
+      "takeaway": "A logarithm counts how many times you multiply by the base. Equal steps on a log scale are equal ratios.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
-            "`log2(1024) = 10` because 2 multiplied by itself 10 times is 1024. A logarithm undoes a power: if `b**x = y`, then `log_b(y) = x`. Base 10 counts digits (a six-figure number has a base-10 log between 5 and 6), base 2 counts halvings or doublings, and the natural log uses e, which appears in continuous growth.",
-            "Logarithms turn multiplication into addition: `log(a*b) = log(a) + log(b)`. That is why they answer \"how many periods?\" questions about compound growth from lesson 6. Growing by a factor r per period reaches k times the start after `log(k) / log(r)` periods; at 7% per period, doubling takes about 10.24 periods.",
+            "`log2(1024) = 10` because 2 multiplied by itself 10 times is 1024. A logarithm undoes a power. If `b**x = y`, then `log_b(y) = x`. Base 10 counts digits (a six-figure number has a base-10 log between 5 and 6). Base 2 counts halvings or doublings. The natural log uses e, which appears in continuous growth.",
+            "Logarithms turn multiplication into addition, so `log(a*b) = log(a) + log(b)`. That is why they answer \"how many periods?\" questions about compound growth from lesson 6. Growing by a factor r each period reaches k times the start after `log(k) / log(r)` periods. At 7% per period, doubling takes about 10.24 periods.",
             "A log scale on a chart spaces 10, 100 and 1000 equally, because each is ten times the last. Use it when values span several orders of magnitude, or when relative change matters more than absolute change, such as latency percentiles or growth curves. A straight line on a log-scaled y-axis means steady percentage growth."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "Binary search halves a sorted list each step, so a million items need at most `ceil(log2(1,000,000)) = 20` comparisons. On a log scale, 10 → 100 → 1000 → 10000 are steps of exactly 1."
+            "Binary search halves a sorted list at each step, so a million items need at most `ceil(log2(1,000,000)) = 20` comparisons. On a log scale, going from 10 to 100, then 1000, then 10000 takes steps of exactly 1."
           ],
           "example": "import math\n\nprint(math.log2(1024), math.log10(1_000_000))\nprint(round(math.log(2) / math.log(1.07), 2), 'periods to double at 7% growth')\nprint(math.ceil(math.log2(1_000_000)), 'halvings to search a million sorted items')\nvalues = [10, 100, 1000, 10000]\nprint([round(math.log10(b) - math.log10(a), 6) for a, b in zip(values, values[1:])])\n\n# Expected output:\n# 10.0 6.0\n# 10.24 periods to double at 7% growth\n# 20 halvings to search a million sorted items\n# [1.0, 1.0, 1.0]"
         },
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Logarithms are defined only for positive numbers. Zero or negative values (refunds, zero-latency samples) need handling before a log transform or a log axis, and adding a constant such as `log(x + 1)` changes the meaning near zero.",
+            "Logarithms are defined only for positive numbers. Zero or negative values (refunds, or samples with zero latency) need handling before a log transform or a log axis. Adding a constant, as in `log(x + 1)`, changes the meaning near zero.",
             "A log axis makes large differences look small. Label it clearly, and do not compare the visual gap between two lines as if the axis were linear."
           ]
         }
@@ -465,9 +465,9 @@
         {
           "title": "Python 3.14 math documentation",
           "url": "https://docs.python.org/3.14/library/math.html",
-          "section": "Power and logarithmic functions; comb",
+          "section": "Power and logarithmic functions, and comb",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ]
     },
@@ -487,20 +487,20 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "A fictional batch has a fixed two-second setup and costs three seconds per item. To fit a 20-second limit, 2+3n<=20 gives n<=6. Six items fit exactly; seven take 23 seconds."
+            "A made-up batch has a fixed setup of two seconds, and costs three seconds per item. To fit a 20-second limit, 2+3n<=20 gives n<=6. Six items fit exactly, and seven take 23 seconds."
           ],
           "example": "limit, setup, per_item = 20, 2, 3\nn = (limit - setup) // per_item\nprint(n, setup + per_item * n)  # 6 20"
         },
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Floating-point arithmetic can make equality checks fragile. For measured decimal values use an appropriate tolerance; do not use rounding to hide a model that fails its unit or domain checks."
+            "Floating-point arithmetic can make equality checks fragile. For measured decimal values, use a suitable tolerance. Do not use rounding to hide a model that fails its checks on units or domain."
           ]
         }
       ],
       "exercise": {
         "prompt": "A fee is 8+4q cents. Find q when the total is 36. Under a 35-cent limit, what is the largest whole q?",
-        "solution": "4q = 28, so q = 7; substituting gives 36.\nUnder 35 cents, q <= 27/4 = 6.75. The largest whole q is 6, which costs 32 cents.",
+        "solution": "4q = 28, so q = 7, and substituting gives 36.\nUnder 35 cents, q <= 27/4 = 6.75. The largest whole q is 6, which costs 32 cents.",
         "checks": [
           "Substitute q=7 into the equality.",
           "Check both 6 and 7 against the limit."
@@ -523,7 +523,7 @@
           "url": "https://openstax.org/books/college-algebra-2e/pages/2-2-linear-equations-in-one-variable",
           "section": "2.2, solving linear equations and checking solutions",
           "reviewed": "2026-10-02",
-          "scope": "Elementary real-number algebra; application-specific nonnegative integer domains are stated in each example."
+          "scope": "Elementary algebra on real numbers. Each example states its own domain of nonnegative integers."
         }
       ]
     },
@@ -537,13 +537,13 @@
           "title": "How it works",
           "paragraphs": [
             "The arithmetic mean shares the total equally among observations. The median is the middle ordered observation, or the mean of the two middle observations for an even-sized list. Sorting changes positions without changing the total, so the mean does not require sorting.",
-            "Inspect the observations before choosing a summary. A high value can move the mean strongly while leaving the median unchanged. That is not a reason to delete it: a genuine long delay may matter more than the typical delay. Report units and the number of observations."
+            "Look at the observations before you choose a summary. A high value can move the mean a lot while leaving the median unchanged. That is not a reason to delete it. A real long delay may matter more than the typical delay. Report the units and the number of observations."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "Latencies of 10, 10, 10, 10 and 100 milliseconds have mean 28 and median 10. The mean reflects the slow request; the median describes the middle request. Both calculations are correct."
+            "Latencies of 10, 10, 10, 10 and 100 milliseconds have a mean of 28 and a median of 10. The mean reflects the slow request, and the median describes the middle request. Both calculations are correct."
           ],
           "example": "from statistics import mean, median\nx = [10, 10, 10, 10, 100]\nprint(mean(x), median(x))  # 28 10"
         },
@@ -579,7 +579,7 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "mean, median, pvariance, variance and correlation",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ]
     },
@@ -587,19 +587,19 @@
       "id": "variance-and-spread",
       "title": "10. Measure spread around the mean",
       "stage": "intermediate",
-      "takeaway": "Variance averages squared deviations; standard deviation restores the original unit.",
+      "takeaway": "Variance averages squared deviations. Standard deviation brings back the original unit.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
             "Subtract the mean from each value to get deviations. Their signed sum is zero, so averaging those deviations cannot measure spread. Squaring removes the signs. Population variance divides the sum of squared deviations by N when describing the full set of interest.",
-            "For an independent sample used to estimate population variance, the usual sample variance divides by n-1. Estimating the mean from the same sample uses one degree of freedom. Standard deviation is the square root of variance. It has the data unit; variance has that unit squared."
+            "For an independent sample used to estimate the variance of a population, the usual sample variance divides by n-1. Estimating the mean from the same sample uses up one degree of freedom. Standard deviation is the square root of variance. It has the unit of the data, while variance has that unit squared."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "For [2,4,6], the mean is 4 and squared deviations are 4,0,4. Population variance is 8/3; sample variance is 8/2=4. The sample standard deviation is 2."
+            "For [2,4,6], the mean is 4, and the squared deviations are 4,0,4. The population variance is 8/3, and the sample variance is 8/2=4. The sample standard deviation is 2."
           ],
           "example": "from statistics import pvariance, variance, stdev\nx = [2, 4, 6]\nprint(pvariance(x), variance(x), stdev(x))\n# 2.6666666666666665 4 2.0"
         },
@@ -612,7 +612,7 @@
       ],
       "exercise": {
         "prompt": "Find population variance and sample variance for [1,1,5,5]. State the standard deviation unit if these values are seconds.",
-        "solution": "Mean=3. Squared deviations total 16.\nPopulation variance=16/4=4; sample variance=16/3.\nStandard deviation is in seconds; variance is in seconds squared.",
+        "solution": "Mean=3. Squared deviations total 16.\nPopulation variance=16/4=4, and sample variance=16/3.\nStandard deviation is in seconds, and variance is in seconds squared.",
         "checks": [
           "Use four in the population denominator.",
           "Use three in the sample denominator."
@@ -635,7 +635,7 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "mean, median, pvariance, variance and correlation",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ]
     },
@@ -691,7 +691,7 @@
           "url": "https://openstax.org/books/introductory-statistics-2e/pages/3-1-terminology",
           "section": "3.1, sample space, events and equally likely outcomes",
           "reviewed": "2026-10-02",
-          "scope": "Finite probability models; equal likelihood must be justified before dividing event counts by total outcomes."
+          "scope": "Finite probability models. Justify equal likelihood before you divide counts of events by the total outcomes."
         }
       ]
     },
@@ -705,7 +705,7 @@
           "title": "How it works",
           "paragraphs": [
             "P(A given B) asks how often A occurs among cases where B occurs. With counts it is count(A and B)/count(B), provided count(B)>0. The denominator shrinks to B. Reversing A and B usually changes that denominator and the answer.",
-            "Independence means learning B does not change the probability of A. Disjoint events cannot both occur; independent events can. For two disjoint events with positive probabilities, observing one makes the other impossible, so they are dependent."
+            "Independence means that learning B does not change the probability of A. Disjoint events cannot both happen, while independent events can. For two disjoint events with positive probabilities, seeing one makes the other impossible, so they are dependent."
           ]
         },
         {
@@ -731,7 +731,7 @@
         ],
         "solutionFormat": "prose",
         "hints": [
-          "Write the two denominators before dividing: all failures, then all alerts.",
+          "Write the two denominators before you divide. First all failures, then all alerts.",
           "Alerts include failures and successes."
         ],
         "pitfalls": [
@@ -765,7 +765,7 @@
           "hints": [
             "Fill in all four cells of the flagged/not-flagged by corrupted/clean table first."
           ],
-          "solution": "Clean files: 90, of which 9 are flagged, so P(flagged | clean) = 9 / 90 = 0.1. Files not flagged: 100 − 17 = 83, of which 90 − 9 = 81 are clean, so P(clean | not flagged) = 81 / 83 ≈ 0.976. Each question has its own denominator: clean files, then unflagged files.",
+          "solution": "There are 90 clean files, of which 9 are flagged, so P(flagged | clean) = 9 / 90 = 0.1. There are 100 − 17 = 83 files not flagged, of which 90 − 9 = 81 are clean, so P(clean | not flagged) = 81 / 83 ≈ 0.976. Each question has its own denominator, first clean files and then unflagged files.",
           "solutionFormat": "prose",
           "checks": [
             "Uses clean files as the first denominator.",
@@ -779,7 +779,7 @@
           "hints": [
             "Count flagged corrupted and flagged clean files separately."
           ],
-          "solution": "Flagged corrupted files: 10 × 0.8 = 8. Flagged clean files: 990 × 0.1 = 99. P(corrupted | flagged) = 8 / (8 + 99) = 8 / 107 ≈ 0.075, down from about 0.471 in the lesson. The checker did not change; the rarer corruption made most flags false.",
+          "solution": "Flagged corrupted files: 10 × 0.8 = 8. Flagged clean files: 990 × 0.1 = 99. P(corrupted | flagged) = 8 / (8 + 99) = 8 / 107 ≈ 0.075, down from about 0.471 in the lesson. The checker did not change. Rarer corruption made most of the flags false.",
           "solutionFormat": "prose",
           "checks": [
             "Applies each rate to its own group.",
@@ -823,9 +823,9 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "Lesson 12 showed that conditioning changes the denominator. Bayes' theorem turns a conditional probability around: `P(A | B) = P(B | A) × P(A) / P(B)`. A test's accuracy gives `P(positive | condition)`; the question people care about is `P(condition | positive)`.",
-            "`P(B)` usually needs the law of total probability: positives come from true cases and from false alarms, `P(positive) = P(positive | condition) × P(condition) + P(positive | no condition) × P(no condition)`. The starting probability `P(condition)` is the base rate or prior; the result is the posterior.",
-            "When the base rate is low, even an accurate test produces mostly false alarms, because the many people without the condition generate more false positives than the few with it generate true positives. Counting a concrete population, such as 10,000 people, makes this visible and avoids arithmetic slips."
+            "Lesson 12 showed that conditioning changes the denominator. Bayes' theorem turns a conditional probability around, as `P(A | B) = P(B | A) × P(A) / P(B)`. A test's accuracy gives `P(positive | condition)`. The question people care about is `P(condition | positive)`.",
+            "`P(B)` usually needs the law of total probability. Positives come from true cases and from false alarms, so `P(positive) = P(positive | condition) × P(condition) + P(positive | no condition) × P(no condition)`. The starting probability `P(condition)` is the base rate, or prior. The result is the posterior.",
+            "When the base rate is low, even an accurate test produces mostly false alarms. The many people without the condition create more false positives than the few with it create true positives. Counting a concrete population, such as 10,000 people, makes this visible and avoids slips in the arithmetic."
           ]
         },
         {
@@ -875,9 +875,9 @@
         {
           "title": "Wikipedia: Bayes' theorem",
           "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem",
-          "section": "Examples: drug testing",
+          "section": "Examples, including drug testing",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ],
       "practice": [
@@ -900,7 +900,7 @@
           "hints": [
             "Which term in the denominator is larger?"
           ],
-          "solution": "P(flagged) = 0.95 × 0.01 + 0.025 × 0.99 = 0.0095 + 0.02475 = 0.03425. P(fraud | flagged) = 0.0095 / 0.03425 ≈ 0.277. Halving false alarms raised precision from about 16% to about 28%; with rare fraud, the false positive rate matters more than sensitivity.",
+          "solution": "P(flagged) = 0.95 × 0.01 + 0.025 × 0.99 = 0.0095 + 0.02475 = 0.03425. P(fraud | flagged) = 0.0095 / 0.03425 ≈ 0.277. Halving the false alarms raised precision from about 16% to about 28%. With rare fraud, the false positive rate matters more than sensitivity.",
           "solutionFormat": "prose",
           "checks": [
             "Recomputes P(flagged).",
@@ -909,7 +909,7 @@
         },
         {
           "kind": "transfer",
-          "prompt": "A payment is flagged by the rule, giving P(fraud) ≈ 0.161. A second, independent rule with the same rates also flags it. Use 0.161 as the new prior: what is P(fraud) now?",
+          "prompt": "A payment is flagged by the rule, giving P(fraud) ≈ 0.161. A second, independent rule with the same rates also flags it. Use 0.161 as the new prior. What is P(fraud) now?",
           "hints": [
             "Replace the 1% base rate with 0.161."
           ],
@@ -958,7 +958,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "A random seed makes a simulation repeatable; it does not make a biased sampling method representative. A fixed seed is useful for debugging, not evidence that one sample is typical."
+            "A random seed makes a simulation repeatable. It does not make a biased sampling method representative. A fixed seed is useful for debugging. It is not evidence that one sample is typical."
           ]
         }
       ],
@@ -987,7 +987,7 @@
           "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-2-data-sampling-and-variation-in-data-and-sampling",
           "section": "1.2, random sampling, sampling bias and variation",
           "reviewed": "2026-10-02",
-          "scope": "Sampling methods and selection bias; the finite population and samples are original examples."
+          "scope": "Sampling methods and selection bias. The finite population and the samples are original examples."
         }
       ]
     },
@@ -1000,7 +1000,7 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "For a finite distribution, multiply each numerical outcome by its probability and add the products. Probabilities must be nonnegative and sum to one. The expected value describes a long-run average under repeated comparable trials; it need not equal any possible individual outcome.",
+            "For a finite distribution, multiply each numerical outcome by its probability and add the products. Probabilities must be nonnegative and add up to one. The expected value describes a long-run average over repeated, comparable trials. It need not equal any possible single outcome.",
             "Linearity of expectation lets you add expected contributions even when the contributions are dependent. Independence is a separate issue when calculating a joint probability or the variability of a sum. Expected value alone also omits the size of rare adverse outcomes."
           ]
         },
@@ -1051,7 +1051,7 @@
           "url": "https://openstax.org/books/introductory-statistics-2e/pages/4-2-mean-or-expected-value-and-standard-deviation",
           "section": "4.2, mean of a discrete probability distribution",
           "reviewed": "2026-10-02",
-          "scope": "Finite distributions with stated probabilities; fictional job-cost examples are original."
+          "scope": "Finite distributions with stated probabilities. The made-up examples of job costs are original."
         }
       ],
       "practice": [
@@ -1113,14 +1113,14 @@
       "id": "distributions",
       "title": "16. Recognise binomial and normal distributions",
       "stage": "intermediate",
-      "takeaway": "Counts of independent yes/no trials follow a binomial distribution; many sums and averages are close to normal, where 68%, 95% and 99.7% fall within 1, 2 and 3 standard deviations.",
+      "takeaway": "Counts of independent yes or no trials follow a binomial distribution. Many sums and averages are close to normal, where 68%, 95% and 99.7% fall within 1, 2 and 3 standard deviations.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
-            "A distribution assigns probabilities to every possible value. The binomial distribution counts successes in n independent trials that each succeed with probability p, such as failed requests out of 20 when each fails 10% of the time: `P(k) = C(n, k) × p**k × (1 - p)**(n - k)`. Its mean is `n × p` and its variance `n × p × (1 - p)`.",
+            "A distribution gives a probability to every possible value. The binomial distribution counts successes in n independent trials that each succeed with probability p. An example is failed requests out of 20, when each fails 10% of the time. Then `P(k) = C(n, k) × p**k × (1 - p)**(n - k)`. Its mean is `n × p` and its variance is `n × p × (1 - p)`.",
             "The normal distribution is the symmetric bell curve described by a mean and a standard deviation (lesson 10). Sums and averages of many independent, similar contributions tend toward it, which is why sample means and measurement errors are often close to normal. About 68% of values lie within one standard deviation of the mean, 95% within two and 99.7% within three.",
-            "A z-score `(x - mean) / sd` says how many standard deviations a value lies from the mean. Python's `statistics.NormalDist` gives probabilities directly through `cdf`, the probability of a value at or below x."
+            "A z-score, `(x - mean) / sd`, says how many standard deviations a value lies from the mean. Python's `statistics.NormalDist` gives probabilities directly through `cdf`, which is the probability of a value at or below x."
           ]
         },
         {
@@ -1134,7 +1134,7 @@
           "title": "Check the assumption",
           "paragraphs": [
             "The binomial model needs independent trials with the same probability. Requests that fail together during an outage are not independent, so the real chance of many failures is far higher than the binomial predicts.",
-            "Many real measurements are skewed or heavy-tailed: latency, file sizes, incomes. A mean and standard deviation then describe them poorly, and the 68-95-99.7 rule understates extreme values. Plot the data and compare percentiles before assuming a normal shape."
+            "Many real measurements are skewed or have heavy tails, such as latency, file sizes and incomes. A mean and a standard deviation then describe them poorly, and the 68-95-99.7 rule understates extreme values. Plot the data and compare percentiles before you assume a normal shape."
           ]
         }
       ],
@@ -1164,14 +1164,14 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "NormalDist",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         },
         {
           "title": "Python 3.14 math documentation",
           "url": "https://docs.python.org/3.14/library/math.html",
-          "section": "Power and logarithmic functions; comb",
+          "section": "Power and logarithmic functions, and comb",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ]
     },
@@ -1185,7 +1185,7 @@
           "title": "How it works",
           "paragraphs": [
             "A sample mean estimates a population mean and changes across samples. Under independent sampling with known population standard deviation sigma, the standard error of the mean is sigma/sqrt(n). For a normal population, a 95% interval is mean plus or minus about 1.96 standard errors.",
-            "The 95% statement describes the procedure: over repeated samples, about 95% of intervals cover the fixed population mean under the assumptions. It does not mean 95% of individual observations lie inside an interval for the mean. An interval also does not correct selection bias or an incorrect measurement process."
+            "The 95% statement describes the procedure. Over repeated samples, about 95% of intervals cover the fixed population mean, if the assumptions hold. It does not mean that 95% of single observations lie inside an interval for the mean. An interval also does not correct selection bias, or a flawed measurement process."
           ]
         },
         {
@@ -1284,7 +1284,7 @@
           "hints": [
             "What does sigma = 10 ms say about individual requests?"
           ],
-          "solution": "No. The interval describes uncertainty about the mean, not where individual requests fall; with sigma = 10 ms, many requests are far outside it. For individual requests, use percentiles of the observed latencies, such as p95 or p99.",
+          "solution": "No. The interval describes uncertainty about the mean, not where single requests fall. With sigma = 10 ms, many requests are far outside it. For single requests, use percentiles of the observed latencies, such as p95 or p99.",
           "solutionFormat": "prose",
           "checks": [
             "Distinguishes the mean's interval from individual spread.",
@@ -1297,14 +1297,14 @@
       "id": "hypothesis-tests",
       "title": "18. Test a claim and read a p-value correctly",
       "stage": "intermediate",
-      "takeaway": "A p-value measures how surprising the data would be if there were no effect; it is not the probability the effect is real, and it says nothing about its size.",
+      "takeaway": "A p-value measures how surprising the data would be if there were no effect. It is not the probability that the effect is real, and it says nothing about its size.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
             "A hypothesis test starts from a null hypothesis, usually \"no difference\", and a test statistic that measures how far the data are from it. The p-value is the probability, if the null hypothesis were true, of a statistic at least as extreme as the one observed. A small p-value means the data would be unusual under the null.",
-            "Choose the significance level (often 0.05) before looking. If p is below it, reject the null; otherwise, say the data do not show a difference, not that there is none. With that rule, about 5% of tests of true null hypotheses still come out \"significant\": a false positive. Missing a real effect is a false negative, which small samples make likely.",
-            "A p-value is not the probability that the null hypothesis is true, and not the probability the result happened by chance. It also does not measure size: with enough data a trivial difference is significant. Report the estimated difference with a confidence interval (lesson 17) alongside the test."
+            "Choose the significance level (often 0.05) before you look. If p is below it, reject the null. Otherwise, say the data do not show a difference, not that there is none. With that rule, about 5% of tests of true null hypotheses still come out \"significant\". That is a false positive. Missing a real effect is a false negative, which small samples make likely.",
+            "A p-value is not the probability that the null hypothesis is true, and not the probability that the result happened by chance. It also does not measure size. With enough data, a trivial difference is significant. Report the estimated difference with a confidence interval (lesson 17) alongside the test."
           ]
         },
         {
@@ -1317,14 +1317,14 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Decide the sample size, metric and stopping rule before the test. Checking repeatedly and stopping as soon as p < 0.05, or testing many metrics and reporting the best, inflates false positives; correct for multiple comparisons or pre-register one primary metric.",
+            "Decide the sample size, the metric and the stopping rule before the test. Checking again and again and stopping as soon as p < 0.05 inflates false positives. So does testing many metrics and reporting the best one. Correct for multiple comparisons, or register one primary metric in advance.",
             "The z-test assumes independent observations and large enough counts. Visitors who return several times, or rates computed per session instead of per user, break independence. A significant result also depends on random assignment (lesson 23) to support a causal claim."
           ]
         }
       ],
       "exercise": {
         "prompt": "A colleague reports: \"p = 0.03, so there is a 97% chance the new checkout increases revenue.\" Rewrite the conclusion correctly, and list what else you would ask for.",
-        "solution": "Correct reading: if the new checkout made no difference, data at least this extreme would occur about 3% of the time. It is not a 97% probability that the change works. Ask for the estimated effect size with a confidence interval, whether the metric, sample size and stopping rule were fixed in advance, how many other metrics or variants were tested, and whether assignment was random and observations independent.",
+        "solution": "The correct reading is this. If the new checkout made no difference, data at least this extreme would happen about 3% of the time. It is not a 97% probability that the change works. Ask for the estimated effect size with a confidence interval. Ask whether the metric, the sample size and the stopping rule were fixed in advance, and how many other metrics or variants were tested. Ask whether assignment was random and the observations independent.",
         "checks": [
           "States the p-value as a probability of data given no effect.",
           "Asks for effect size and an interval.",
@@ -1348,7 +1348,7 @@
           "There is a 20% chance the effect is real"
         ],
         "correct": 1,
-        "explanation": "A large p-value means the data are not unusual under the null hypothesis. It does not prove the null; small samples often miss real effects."
+        "explanation": "A large p-value means the data are not unusual under the null hypothesis. It does not prove the null. Small samples often miss real effects."
       },
       "references": [
         {
@@ -1356,7 +1356,7 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "NormalDist",
           "reviewed": "2026-11-08",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ],
       "practice": [
@@ -1366,7 +1366,7 @@
           "hints": [
             "Change only the four counts in the example."
           ],
-          "solution": "The difference is still 0.036, but the standard error shrinks, so z ≈ 2.708 and p ≈ 0.0068, now below 0.05. The effect estimate is unchanged; more data made the same difference distinguishable from noise.",
+          "solution": "The difference is still 0.036, but the standard error shrinks, so z ≈ 2.708 and p ≈ 0.0068, now below 0.05. The effect estimate is unchanged. More data made the same difference stand out from the noise.",
           "solutionFormat": "prose",
           "checks": [
             "Runs the same calculation with the new counts.",
@@ -1379,7 +1379,7 @@
           "hints": [
             "Compute the chance that all 20 tests stay non-significant first."
           ],
-          "solution": "Each test uses α = 0.0025. The chance of at least one false positive is 1 − (1 − 0.0025)²⁰ ≈ 0.0488, just under 5% for the whole family. The cost is lower power: real effects need stronger evidence to be detected.",
+          "solution": "Each test uses α = 0.0025. The chance of at least one false positive is 1 − (1 − 0.0025)²⁰ ≈ 0.0488, just under 5% for the whole family. The cost is lower power. Real effects need stronger evidence to be detected.",
           "solutionFormat": "prose",
           "checks": [
             "Divides alpha by the number of tests.",
@@ -1406,7 +1406,7 @@
           "hints": [
             "What does a large sample do to the p-value of a tiny effect?"
           ],
-          "solution": "Significance only says the difference is unlikely to be noise; with 10 million users even tiny effects are significant. Look at the effect size and its interval: 0.01 points may not cover the cost of building and maintaining the change. Decide on the practical value, not the p-value.",
+          "solution": "Significance only says the difference is unlikely to be noise. With 10 million users, even tiny effects are significant. Look at the effect size and its interval. 0.01 points may not cover the cost of building and maintaining the change. Decide on the practical value, not the p-value.",
           "solutionFormat": "prose",
           "checks": [
             "Separates statistical significance from practical size.",
@@ -1431,7 +1431,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Weekly study totals [2,3] and [1,4] hours for Python and SQL add to [3,7]. The first vector has Euclidean length sqrt(13), but that length is not total study hours; its coordinate sum is 5."
+            "Weekly study totals of [2,3] and [1,4] hours for Python and SQL add up to [3,7]. The first vector has a Euclidean length of sqrt(13), but that length is not the total study hours. Its coordinate sum, 5, is."
           ],
           "example": "from math import sqrt\na, b = [2,3], [1,4]\nprint([x+y for x,y in zip(a,b)])  # [3,7]\nprint(sqrt(sum(x*x for x in a)))  # about 3.606"
         },
@@ -1467,7 +1467,7 @@
           "url": "https://textbooks.math.gatech.edu/ila/dot-product.html",
           "section": "Dot products, length and orthogonality",
           "reviewed": "2026-10-02",
-          "scope": "Finite real vectors; course examples use small coordinate lists without a numerical linear algebra library."
+          "scope": "Finite real vectors. The course examples use small lists of coordinates, without a numerical linear algebra library."
         }
       ]
     },
@@ -1523,7 +1523,7 @@
           "url": "https://textbooks.math.gatech.edu/ila/dot-product.html",
           "section": "Dot products, length and orthogonality",
           "reviewed": "2026-10-02",
-          "scope": "Finite real vectors; course examples use small coordinate lists without a numerical linear algebra library."
+          "scope": "Finite real vectors. The course examples use small lists of coordinates, without a numerical linear algebra library."
         }
       ]
     },
@@ -1536,7 +1536,7 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "A matrix is a rectangular arrangement of numbers. An m by n matrix maps an n-coordinate input vector to an m-coordinate output by taking one dot product per row. Write the dimensions before calculating; the number of columns must match the input length.",
+            "A matrix is a rectangular arrangement of numbers. An m by n matrix maps an input vector with n coordinates to an output with m coordinates, by taking one dot product per row. Write the dimensions before you calculate. The number of columns must match the length of the input.",
             "For matrix multiplication AB, each entry uses a row of A and a column of B. If A has shape m by n and B has shape n by p, the result has shape m by p. The inner dimensions must match. Multiplication order matters because the operations compose in that order."
           ]
         },
@@ -1579,7 +1579,7 @@
           "url": "https://textbooks.math.gatech.edu/ila/matrix-multiplication.html",
           "section": "Matrix multiplication, dimensions and composition",
           "reviewed": "2026-10-02",
-          "scope": "Finite real matrices; hand calculations illustrate the operation rather than efficient implementation."
+          "scope": "Finite real matrices. The hand calculations show the operation, not an efficient implementation."
         }
       ]
     },
@@ -1587,7 +1587,7 @@
       "id": "correlation-and-causation",
       "title": "22. Read association without claiming a cause",
       "stage": "advanced",
-      "takeaway": "Correlation summarizes a pattern; it does not identify why the pattern occurs.",
+      "takeaway": "Correlation summarises a pattern. It does not tell you why the pattern happens.",
       "sections": [
         {
           "title": "How it works",
@@ -1620,7 +1620,7 @@
         "solutionFormat": "prose",
         "hints": [
           "Which comes first in time, the incident or its report?",
-          "What would deleting reports change: the incidents, or what you can see of them?"
+          "What would deleting reports change, the incidents or what you can see of them?"
         ],
         "pitfalls": [
           "Inferring that changing one variable changes the other from a correlation.",
@@ -1643,7 +1643,7 @@
           "url": "https://docs.python.org/3.14/library/statistics.html",
           "section": "mean, median, pvariance, variance and correlation",
           "reviewed": "2026-11-07",
-          "scope": "Python 3.14 APIs; descriptions distinguish population summaries from sample estimates."
+          "scope": "Python 3.14 APIs. The descriptions keep summaries of a population apart from estimates from a sample."
         }
       ],
       "practice": [
@@ -1693,7 +1693,7 @@
           "hints": [
             "Who decided which teams attended?"
           ],
-          "solution": "Not on its own. Teams that chose to attend may already care more about reliability, or have simpler systems: selection and confounding. To estimate the course's effect, randomise which teams attend first, or compare incident trends before and after attendance against similar teams that have not yet attended.",
+          "solution": "Not on its own. Teams that chose to attend may already care more about reliability, or have simpler systems. That is selection and confounding. To estimate the course's effect, randomise which teams attend first. Or compare incident trends before and after attending against similar teams that have not attended yet.",
           "solutionFormat": "prose",
           "checks": [
             "Names selection or confounding.",
@@ -1711,7 +1711,7 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "An observational comparison records what already happened. An experiment assigns a treatment. If faster machines all receive a new algorithm, observed speed can reflect hardware rather than the algorithm. Random assignment reduces systematic treatment-group differences in expectation; it does not guarantee perfectly balanced small groups.",
+            "An observational comparison records what already happened. An experiment assigns a treatment. If faster machines all get a new algorithm, the observed speed can reflect the hardware rather than the algorithm. Random assignment reduces systematic differences between treatment groups on average. It does not guarantee that small groups are perfectly balanced.",
             "Choose the assignment unit, outcome and analysis before seeing the result. Repeated requests on the same machine can share conditions, so treating them as independent machines overstates the available information. Keep hardware and measurement rules comparable and report missing results."
           ]
         },
@@ -1754,7 +1754,7 @@
           "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-4-experimental-design-and-ethics",
           "section": "1.4, random assignment, control and confounding",
           "reviewed": "2026-10-02",
-          "scope": "Introductory experimental design; the local demonstration does not establish a real treatment effect."
+          "scope": "Introductory experimental design. The local demonstration does not show a real treatment effect."
         }
       ]
     },
@@ -1781,7 +1781,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Scaling does not establish that every feature deserves equal influence. A chosen scale and a chosen weight each encode a modeling decision; inspect whether the decision changes under reasonable alternatives."
+            "Scaling does not show that every feature deserves equal influence. A chosen scale and a chosen weight each build in a modelling decision. Check whether the decision changes under reasonable alternatives."
           ]
         }
       ],
@@ -1867,7 +1867,7 @@
           "url": "https://textbooks.math.gatech.edu/ila/dot-product.html",
           "section": "Dot products, length and orthogonality",
           "reviewed": "2026-10-02",
-          "scope": "Finite real vectors; course examples use small coordinate lists without a numerical linear algebra library."
+          "scope": "Finite real vectors. The course examples use small lists of coordinates, without a numerical linear algebra library."
         }
       ]
     }
