@@ -31,6 +31,7 @@ const CLEAN = [
   'full-stack-journey',
   'habits-behaviour-change',
   'kubernetes',
+  'learning-how-to-learn',
 ];
 
 const FILES = [

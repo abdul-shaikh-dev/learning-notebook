@@ -1,32 +1,32 @@
 # Advanced kit: delayed application and transfer
 
-## New supplied fictional booking rule
+## New supplied made-up booking rule
 
-Standard equipment bookings up to and including two hours go to the desk coordinator. Longer standard bookings go to the facilities lead. Restricted equipment always goes to the facilities lead. Urgency has no separate rule here. Check both the new boundary and the relevant exception; do not import the leave policy.
+Standard equipment bookings of up to and including two hours go to the desk coordinator. Longer standard bookings go to the facilities lead. Restricted equipment always goes to the facilities lead. Urgency has no separate rule here. Check both the new limit and the exception that applies. Do not bring in the leave policy.
 
 ## Exact tasks
 
-1. Retain the baseline and practice log. Choose a real gap, write its length and label support used during the delayed check.
-2. Answer three fresh leave cases: planned five days; urgent same-day one day; planned one day next week. Count route plus reason against the policy.
-3. Read the new booking rule, then close it and route these cases with reasons: standard two-hour equipment booking; restricted half-hour booking; standard urgent ninety-minute booking. Explain the shared principle and the changed details.
-4. Evaluate this claim: memorising leave cards guarantees safe machine operation. State the measured outcome, missing evidence and one source you would consult.
-5. Decide which prompts to maintain, revise or retire. Explain what happens if the policy changes.
-6. Write a portfolio conclusion with demonstrated result, unresolved result, limitation and next step. Score the rubric and repair the missing criterion.
+1. Keep the baseline and the practice log. Choose a real gap, write down its length, and label any help you used during the delayed check.
+2. Answer three fresh leave cases. One is planned for five days. One is urgent for one day, today. One is planned for one day next week. Count the route and the reason together against the policy.
+3. Read the new booking rule, then close it and route these cases with reasons. One is a standard two-hour equipment booking. One is a restricted half-hour booking. One is a standard urgent ninety-minute booking. Explain the shared principle and the details that changed.
+4. Evaluate this claim: memorising leave cards guarantees safe machine operation. State the outcome that was measured, the missing evidence and one source you would consult.
+5. Decide which prompts to keep, revise or retire. Explain what happens if the policy changes.
+6. Write a portfolio conclusion with the result you showed, the result still open, a limitation and a next step. Score the rubric and repair the missing criterion.
 
-## Worked solution — synthetic
+## Worked solution (made-up)
 
-Baseline Tuesday 1/3; first corrected attempt Tuesday; mixed practice Thursday 2/3; delayed Monday 3/3 after four days since Thursday. Delayed answers: manager because planned five days; manager because urgent today; coordinator because planned one day. Counts come from route plus reason, with source closed until checking.
+The baseline on Tuesday was 1/3, and the first corrected attempt was also on Tuesday. Mixed practice on Thursday scored 2/3. The delayed check on Monday scored 3/3, four days after Thursday. The delayed answers were manager, because it is planned for five days. Manager, because it is urgent today. Coordinator, because it is planned for one day. The counts come from the route and the reason together, with the source closed until checking.
 
-Booking answers: desk coordinator because standard two hours is within the limit; facilities lead because restricted equipment overrides duration; desk coordinator because standard ninety minutes is within the limit and urgency adds no exception. Shared principle: check the applicable exception before the ordinary threshold. Changed details: equipment status, an inclusive two-hour boundary and desk coordinator/facilities lead. Boundary: real policies must be checked; these invented rules grant no actual authority.
+The booking answers were the desk coordinator, because a standard two-hour booking is within the limit. The facilities lead, because restricted equipment overrides the length. The desk coordinator, because a standard ninety-minute booking is within the limit and urgency adds no exception. The shared principle is to check the exception that applies before the ordinary limit. The changed details are the status of the equipment, a two-hour limit that includes two hours, and the desk coordinator and facilities lead as the routes. A limit on all this is that real policies must be checked. These invented rules give no real authority.
 
-Claim evaluation: the original card work tests recall and case decisions, not operation of equipment. Evidence about delayed memory does not establish safe procedural performance. Butler's prose-learning experiments support investigating transfer but do not certify arbitrary workplace skill. Consult task-specific authoritative instruction and relevant supervised assessment for a real procedure.
+Evaluating the claim: the card work tests recall and decisions about cases, not operating equipment. Evidence about delayed memory does not show that someone can carry out a procedure safely. Butler's experiments on learning prose support looking into transfer, but they do not certify any workplace skill. For a real procedure, consult authoritative instruction for that task, and a relevant supervised assessment.
 
-Maintenance: keep occasional urgent cases because that was the repeated error; reduce repeated easy planned cases; save the source; retire an obsolete threshold after verifying a policy update. Conclusion: on these small sets I improved from 1/3 to 3/3 and applied the structure to three supplied booking cases. Actual workplace application and long-term retention remain untested. Next I will check a later new case when the target is still relevant.
+To maintain it, keep occasional urgent cases, because that was the repeated error. Cut down repeated easy planned cases. Save the source. Retire an out-of-date limit after you confirm a policy update. The conclusion is that on these small sets, I improved from 1/3 to 3/3, and applied the structure to three supplied booking cases. Applying it at a real workplace, and long-term retention, are still untested. Next, I will check a new case later, while the target is still relevant.
 
 ## Failed-transfer alternative
 
-If you send the standard urgent ninety-minute booking to the facilities lead solely because it is urgent, retain that actual error. You imported the old urgency exception into a policy that does not contain it. Repair by rereading the new policy and explaining the changed details, then attempt a fresh booking case later. Improved leave recall can coexist with unestablished transfer.
+If you send the standard urgent ninety-minute booking to the facilities lead only because it is urgent, keep that real error. You brought the old urgency exception into a policy that does not contain it. To repair it, reread the new policy and explain the changed details. Then try a fresh booking case later. Better recall of the leave rules can go together with transfer that has not been shown.
 
 ## Check your attempt
 
-Check your later attempt, your explanation of the changed cases, and your use of the research sources. Explain what the results suggest and what you will try next. Scoring is optional. Keep a wrong answer visible when you correct and retry it. These tasks check the small target you chose, not every skill you might need.
+Check your later attempt, your explanation of the changed cases, and how you used the research sources. Explain what the results suggest, and what you will try next. Scoring is optional. Keep a wrong answer visible when you correct it and try again. These tasks check the small target you chose, not every skill you might need.
