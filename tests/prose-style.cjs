@@ -28,6 +28,7 @@ const CLEAN = [
   'cloud-infrastructure',
   'data-analysis-python',
   'data-engineering',
+  'full-stack-journey',
 ];
 
 const FILES = [
