@@ -6,7 +6,7 @@
       {
         "id": "client",
         "label": "HTTP client",
-        "description": "Sends POST /tasks, Content-Type: application/json, and {\"title\":\"Read\"}."
+        "description": "Sends POST /tasks with Content-Type: application/json and {\"title\":\"Read\"}."
       },
       {
         "id": "binding",
@@ -16,7 +16,7 @@
       {
         "id": "endpoint",
         "label": "Validate the title",
-        "description": "The endpoint rejects blank titles with 400; Read passes and is trimmed."
+        "description": "The endpoint rejects blank titles with 400. Read passes and is trimmed."
       },
       {
         "id": "store",
@@ -47,7 +47,7 @@
       },
       {
         "to": "store",
-        "label": "valid title: call Add",
+        "label": "Valid title, so call Add",
         "from": "endpoint"
       },
       {
@@ -57,7 +57,7 @@
       },
       {
         "to": "bad",
-        "label": "blank title: reject",
+        "label": "Blank title, so reject",
         "from": "endpoint"
       },
       {
@@ -128,7 +128,7 @@
   },
   "linq": {
     "title": "LINQ stages and materialization",
-    "summary": "Where, OrderBy and Select define a deferred in-memory query. ToList triggers enumeration and materializes Pass 75, Pass 90; the arrows show logical data transformations, not eager execution at each operator call.",
+    "summary": "Where, OrderBy and Select define a deferred in-memory query. ToList starts the enumeration and materialises Pass 75 and Pass 90. Each step shows a logical change to the data. Nothing runs at each operator call.",
     "nodes": [
       {
         "id": "n0",
@@ -143,7 +143,7 @@
       {
         "id": "n2",
         "label": "OrderBy ascending",
-        "description": "Define ascending ordering over the filtered sequence; sorting occurs during enumeration."
+        "description": "Define ascending order over the filtered sequence. The sort happens during enumeration."
       },
       {
         "id": "n3",
@@ -153,7 +153,7 @@
       {
         "id": "n4",
         "label": "ToList",
-        "description": "Trigger query enumeration: filter, order and project the source, then store the resulting list."
+        "description": "Start enumerating the query. Filter, order and project the source, then store the resulting list."
       }
     ],
     "edges": [
@@ -192,7 +192,7 @@
           1,
           2
         ],
-        "explanation": "Calling Where, OrderBy and Select builds a query over scores. These operator calls do not yet enumerate the list; the arrows describe its logical stages."
+        "explanation": "Calling Where, OrderBy and Select builds a query over scores. These operator calls do not enumerate the list yet. The steps describe its logical stages."
       },
       {
         "title": "ToList triggers enumeration",
@@ -217,14 +217,14 @@
           "n4"
         ],
         "activeEdges": [],
-        "explanation": "The result list now holds Pass 75 and Pass 90 for display. Mutating the source before enumeration could change a deferred query's result; ToList stores the values produced by this enumeration."
+        "explanation": "The result list now holds Pass 75 and Pass 90 for display. Changing the source before enumeration could change a deferred query's result. ToList stores the values that this enumeration produced."
       }
     ],
     "direction": "LR"
   },
   "ef-evolution": {
     "title": "One transaction around two saves",
-    "summary": "The task and audit writes share one transaction. A failure before commit leaves changes uncommitted; the scaffold verifies rollback from a fresh context.",
+    "summary": "The task and audit writes share one transaction. A failure before the commit leaves the changes uncommitted. The scaffold checks the rollback from a fresh context.",
     "nodes": [
       {
         "id": "n0",
@@ -296,7 +296,7 @@
           0,
           1
         ],
-        "explanation": "A task save alone does not finish the business operation; the audit still needs to succeed."
+        "explanation": "Saving the task alone does not finish the business operation. The audit entry still has to succeed."
       },
       {
         "title": "Commit success",
@@ -388,7 +388,7 @@
           0,
           1
         ],
-        "explanation": "Either source can request stopping; this is not a forced thread abort."
+        "explanation": "Either source can ask for a stop. This does not force a thread to abort."
       },
       {
         "title": "Propagate to work",
@@ -518,7 +518,7 @@
           3,
           4
         ],
-        "explanation": "Startup alone is insufficient; readiness precedes limited traffic."
+        "explanation": "Startup alone is not enough. Readiness comes before limited traffic."
       },
       {
         "title": "Observe and recover",

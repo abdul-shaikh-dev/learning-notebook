@@ -2,7 +2,7 @@
   "objects": {
     "title": "References or a new object?",
     "intro": "Trace assignment, mutation and explicit copying without confusing a variable with the object it names.",
-    "scope": "Conceptual object identities, not a memory layout. TaskItem is a mutable class; the copy scenario explicitly constructs a new TaskItem. Record equality and shallow record copies are separate topics.",
+    "scope": "These are conceptual object identities, not a memory layout. TaskItem is a mutable class, and the copy scenario explicitly builds a new TaskItem. Record equality and shallow record copies are separate topics.",
     "scenarios": [
       {
         "id": "alias",
@@ -31,7 +31,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -71,7 +71,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -117,7 +117,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = true",
+                "detail": "Read, Done = true",
                 "x": 750,
                 "y": 45,
                 "tone": "success"
@@ -165,7 +165,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -214,7 +214,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -222,7 +222,7 @@
               {
                 "id": "two",
                 "label": "TaskItem #2",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 30,
                 "y": 265,
                 "tone": "active"
@@ -268,7 +268,7 @@
               {
                 "id": "one",
                 "label": "TaskItem #1",
-                "detail": "Read; Done = false",
+                "detail": "Read, Done = false",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -276,7 +276,7 @@
               {
                 "id": "two",
                 "label": "TaskItem #2",
-                "detail": "Read; Done = true",
+                "detail": "Read, Done = true",
                 "x": 30,
                 "y": 265,
                 "tone": "success"
@@ -308,7 +308,7 @@
   "api-di": {
     "title": "When does DI reuse an instance?",
     "intro": "Compare service identities across resolutions and HTTP request scopes.",
-    "scope": "Built-in ASP.NET Core DI, two explicit request scopes, one root provider. IDs represent instance identity; disposal timing and factory registrations are omitted. Singleton state must support concurrent access.",
+    "scope": "Built-in ASP.NET Core DI, with two explicit request scopes and one root provider. IDs show instance identity. Disposal timing and factory registrations are left out. Singleton state must support concurrent access.",
     "scenarios": [
       {
         "id": "within",
@@ -418,7 +418,7 @@
             "focus": [
               "di-T2"
             ],
-            "explanation": "In scope A, singleton and scoped identities repeat. Transient resolution creates T2; it does not reuse T1.",
+            "explanation": "In scope A, the singleton and scoped identities repeat. Resolving a transient creates T2. It does not reuse T1.",
             "nodes": [
               {
                 "id": "request",
@@ -538,7 +538,7 @@
               "di-request-A",
               "di-C1"
             ],
-            "explanation": "Scope A ends; container-owned scoped services are disposed. The singleton stays with the root provider. This trace stops using T1.",
+            "explanation": "Scope A ends, and the container disposes the scoped services it owns. The singleton stays with the root provider. This trace stops using T1.",
             "nodes": [
               {
                 "id": "request",
@@ -648,7 +648,7 @@
   "async": {
     "title": "Cancellation must reach the wait",
     "intro": "Follow a caller, an awaited method and a token-aware delay.",
-    "scope": "Deterministic teaching trace of LoadAsync and Task.Delay. Cancellation is cooperative, not forced termination; actual I/O APIs and timing vary. Await observes completion or cancellation.",
+    "scope": "A fixed teaching trace of LoadAsync and Task.Delay. Cancellation is cooperative. It does not force anything to stop, and real I/O APIs and timing vary. Await observes completion or cancellation.",
     "scenarios": [
       {
         "id": "passed",
@@ -677,7 +677,7 @@
               {
                 "id": "wait",
                 "label": "Task.Delay",
-                "detail": "Pending; token supplied",
+                "detail": "Pending, with a token",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -782,7 +782,7 @@
               {
                 "id": "method",
                 "label": "LoadAsync(token)",
-                "detail": "Canceled; no 42 returned",
+                "detail": "Cancelled, no 42 returned",
                 "x": 390,
                 "y": 45,
                 "tone": "warning"
@@ -841,7 +841,7 @@
               {
                 "id": "wait",
                 "label": "Task.Delay",
-                "detail": "Pending; no token",
+                "detail": "Pending, no token",
                 "x": 750,
                 "y": 45,
                 "tone": "neutral"
@@ -1001,7 +1001,7 @@
               {
                 "id": "identity",
                 "label": "Authentication",
-                "detail": "Valid token; subject A",
+                "detail": "Valid token, subject A",
                 "x": 30,
                 "y": 45,
                 "tone": "success"
@@ -1057,7 +1057,7 @@
               {
                 "id": "policy",
                 "label": "Write policy",
-                "detail": "tasks.write present; pass",
+                "detail": "tasks.write present, so pass",
                 "x": 390,
                 "y": 45,
                 "tone": "success"
@@ -1065,7 +1065,7 @@
               {
                 "id": "owner",
                 "label": "Ownership",
-                "detail": "Task owner = A; check next",
+                "detail": "Task owner = A, check next",
                 "x": 750,
                 "y": 45,
                 "tone": "active"
@@ -1119,7 +1119,7 @@
               {
                 "id": "owner",
                 "label": "Ownership",
-                "detail": "A equals A; write allowed",
+                "detail": "A equals A, so the write is allowed",
                 "x": 750,
                 "y": 45,
                 "tone": "success"
@@ -1127,7 +1127,7 @@
               {
                 "id": "response",
                 "label": "HTTP response",
-                "detail": "200; task updated",
+                "detail": "200, task updated",
                 "x": 30,
                 "y": 265,
                 "tone": "success"
@@ -1149,12 +1149,12 @@
         "steps": [
           {
             "title": "Another valid identity",
-            "explanation": "Subject B has a valid token. Authentication succeeds exactly as it did for A; identity validation is not the owner check.",
+            "explanation": "Subject B has a valid token. Authentication succeeds just as it did for A. Validating the identity is not the owner check.",
             "nodes": [
               {
                 "id": "identity",
                 "label": "Authentication",
-                "detail": "Valid token; subject B",
+                "detail": "Valid token, subject B",
                 "x": 30,
                 "y": 45,
                 "tone": "success"
@@ -1197,7 +1197,7 @@
             "focus": [
               "auth-policy"
             ],
-            "explanation": "B also has tasks.write. Letting the write proceed here would expose A's resource; the endpoint still checks the owner.",
+            "explanation": "B also has tasks.write. Letting the write go ahead here would expose A's resource, so the endpoint still checks the owner.",
             "nodes": [
               {
                 "id": "identity",
@@ -1210,7 +1210,7 @@
               {
                 "id": "policy",
                 "label": "Write policy",
-                "detail": "tasks.write present; pass",
+                "detail": "tasks.write present, so pass",
                 "x": 390,
                 "y": 45,
                 "tone": "success"
@@ -1218,7 +1218,7 @@
               {
                 "id": "owner",
                 "label": "Ownership",
-                "detail": "Task owner = A; check next",
+                "detail": "Task owner = A, check next",
                 "x": 750,
                 "y": 45,
                 "tone": "active"
@@ -1246,7 +1246,7 @@
               "auth-owner",
               "auth-response"
             ],
-            "explanation": "B does not match owner A. This API returns 404 consistently; the stored task stays unchanged. Invalid identity instead stops at authentication (401), and missing write permission stops at policy (403).",
+            "explanation": "B does not match owner A. This API always returns 404 here, and the stored task stays unchanged. An invalid identity stops at authentication instead (401). A missing write permission stops at the policy (403).",
             "nodes": [
               {
                 "id": "identity",
@@ -1267,7 +1267,7 @@
               {
                 "id": "owner",
                 "label": "Ownership",
-                "detail": "B differs from A; denied",
+                "detail": "B differs from A, so access is denied",
                 "x": 750,
                 "y": 45,
                 "tone": "warning"
@@ -1275,7 +1275,7 @@
               {
                 "id": "response",
                 "label": "HTTP response",
-                "detail": "404; task unchanged",
+                "detail": "404, task unchanged",
                 "x": 30,
                 "y": 265,
                 "tone": "warning"

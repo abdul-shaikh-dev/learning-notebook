@@ -13,13 +13,13 @@
       {"question": "new LearningTask(0, \"Read\") is called. What happens?", "options": ["It throws ArgumentOutOfRangeException", "It creates task 0", "It throws ArgumentException for the title"], "correct": 0, "explanation": "The constructor checks the ID first. A method that refuses invalid input keeps every LearningTask valid after construction."}
     ],
     "objects": [
-      {"question": "new Session(7, 0) == new Session(7, 0) is evaluated. What is the result?", "options": ["True: records compare by value", "False: they are different objects", "It does not compile"], "correct": 0, "explanation": "A record generates value equality, which is why the boundary check can compare a decoded session with an expected one."}
+      {"question": "new Session(7, 0) == new Session(7, 0) is evaluated. What is the result?", "options": ["True, because records compare by value", "False, because they are different objects", "It does not compile"], "correct": 0, "explanation": "A record generates value equality, which is why the boundary check can compare a decoded session with an expected one."}
     ],
     "inheritance": [
-      {"question": "a is a struct whose X is 1. After var b = a; b.X = 10;, what is a.X?", "options": ["1", "10"], "correct": 0, "explanation": "Assigning a struct copies the value, so b is independent of a. With a class, both names would refer to one object."}
+      {"question": "a is a struct whose X is 1. After `var b = a; b.X = 10;`, what is a.X?", "options": ["1", "10"], "correct": 0, "explanation": "Assigning a struct copies the value, so b is independent of a. With a class, both names would refer to one object."}
     ],
     "exceptions": [
-      {"question": "SessionClient.Get receives a 500 response. What does it throw?", "options": ["HttpRequestException with status code 500", "FormatException", "Nothing: it returns null"], "correct": 0, "explanation": "EnsureSuccessStatusCode turns a server error into an exception that carries the status. Only 404 is mapped to a missing result."}
+      {"question": "SessionClient.Get receives a 500 response. What does it throw?", "options": ["HttpRequestException with status code 500", "FormatException", "Nothing. It returns null"], "correct": 0, "explanation": "EnsureSuccessStatusCode turns a server error into an exception that carries the status. Only 404 is mapped to a missing result."}
     ],
     "linq": [
       {"question": "A TaskStore holds tasks 1 to 5. Which IDs does Page(2, 2) return?", "options": ["3 and 4", "1 and 2", "2 and 3"], "correct": 0, "explanation": "Where keeps IDs above the cursor, OrderBy sorts them and Take limits the page, so the cursor itself is excluded."}
@@ -28,19 +28,19 @@
       {"question": "By default, what does System.Text.Json do with a JSON property that has no matching C# property?", "options": ["Ignores it", "Throws JsonException", "Stores it in a hidden field"], "correct": 0, "explanation": "Unmapped properties are skipped unless you set UnmappedMemberHandling to Disallow, so silent extra input is the default."}
     ],
     "async": [
-      {"question": "The caller's token is cancelled while the scripted handler is still waiting. What does SessionClient.Get throw?", "options": ["TaskCanceledException, with no TimeoutException inside", "TimeoutException", "Nothing: it returns null"], "correct": 0, "explanation": "The handler awaits with the token, so cancelling it ends the wait. A caller's cancellation, unlike a timeout, has no inner TimeoutException."}
+      {"question": "The caller's token is cancelled while the scripted handler is still waiting. What does SessionClient.Get throw?", "options": ["TaskCanceledException, with no TimeoutException inside", "TimeoutException", "Nothing. It returns null"], "correct": 0, "explanation": "The handler awaits with the token, so cancelling it ends the wait. A caller's cancellation, unlike a timeout, has no inner TimeoutException."}
     ],
     "contracts-generics": [
       {"question": "store.Page(0, 3) returns an array, and the caller replaces its first element. What does store.Find(1) then return?", "options": ["The original task, unchanged", "The replaced task", "null"], "correct": 0, "explanation": "Page returns a new array of immutable records, so a caller can change only its own copy, never the store's state."}
     ],
     "resource-ownership": [
-      {"question": "A TaskStore registered as a singleton is resolved from a service provider, and the provider is disposed. What happens to its Meter?", "options": ["It is disposed: a MeterListener sees its measurements complete", "Nothing: singletons are never disposed", "It throws ObjectDisposedException at once"], "correct": 0, "explanation": "The container that created the singleton owns it, so disposing the provider calls TaskStore.Dispose, which disposes the meter."}
+      {"question": "A TaskStore registered as a singleton is resolved from a service provider, and the provider is disposed. What happens to its Meter?", "options": ["It is disposed, so a MeterListener sees its measurements complete", "Nothing, because singletons are never disposed", "It throws ObjectDisposedException at once"], "correct": 0, "explanation": "The container that created the singleton owns it, so disposing the provider calls TaskStore.Dispose, which disposes the meter."}
     ],
     "delegates-patterns": [
       {"question": "A completion is sent with a stale expectedVersion. What does the API's switch over the result return?", "options": ["409 with the title Task changed; reload before retrying", "400 with a validation error", "200 with the current task"], "correct": 0, "explanation": "The switch maps each CompletionStatus to one response, so a conflict cannot fall through to the success case."}
     ],
     "testing": [
-      {"question": "What does dotnet run --project BoundaryChecks.csproj print when every check passes?", "options": ["PASS: HTTP adapter success, missing, malformed, failure and cancellation contracts.", "PASS: 11 HTTP acceptance assertions.", "Build succeeded."], "correct": 0, "explanation": "The output names what was checked: the HttpClient adapter with a scripted handler, not server routing or storage."}
+      {"question": "What does dotnet run --project BoundaryChecks.csproj print when every check passes?", "options": ["PASS: HTTP adapter success, missing, malformed, failure and cancellation contracts.", "PASS: 11 HTTP acceptance assertions.", "Build succeeded."], "correct": 0, "explanation": "The output names what was checked. That is the HttpClient adapter with a scripted handler, not server routing or storage."}
     ],
     "api-di": [
       {"question": "Two POST /tasks requests are sent to a fresh API. Which IDs do they get?", "options": ["1, then 2, because one TaskStore serves every request", "1 both times", "Two random IDs"], "correct": 0, "explanation": "TaskStore is registered with AddSingleton, so its counter is shared across requests until the process stops."}
@@ -61,13 +61,13 @@
       {"question": "POST /tasks is sent with a body larger than 16 KB. What does the API return?", "options": ["413 Payload Too Large", "400 with a title error", "201"], "correct": 0, "explanation": "Kestrel's MaxRequestBodySize is set to 16 KB, so an oversized body is refused before the endpoint reads it."}
     ],
     "cancellation-budgets": [
-      {"question": "An HttpClient has a 100 ms Timeout, and the handler never answers. What does SessionClient.Get throw?", "options": ["TaskCanceledException, with a TimeoutException inside", "TimeoutException directly", "Nothing: it waits forever"], "correct": 0, "explanation": "The timeout cancels the request through its token. The inner TimeoutException tells a timeout apart from a caller's cancellation."}
+      {"question": "An HttpClient has a 100 ms Timeout, and the handler never answers. What does SessionClient.Get throw?", "options": ["TaskCanceledException, with a TimeoutException inside", "TimeoutException directly", "Nothing. It waits forever"], "correct": 0, "explanation": "The timeout cancels the request through its token. The inner TimeoutException tells a timeout apart from a caller's cancellation."}
     ],
     "concurrency": [
       {"question": "50 tasks call TaskStore.Add at the same time. How many distinct IDs result?", "options": ["50, numbered 1 to 50", "Fewer than 50, because some collide", "1"], "correct": 0, "explanation": "Add takes a lock around the counter and the dictionary, so concurrent callers cannot read the same next ID."}
     ],
     "auth-boundaries": [
-      {"question": "In persistence-checks.cs, a signed-in user without the tasks permission calls GET /tasks/1. What does the test expect?", "options": ["403 Forbidden", "401 Unauthorized", "404 Not Found"], "correct": 0, "explanation": "401 means no identity; 403 means an identity that the policy does not allow. The fake principal exists only in the test host."}
+      {"question": "In persistence-checks.cs, a signed-in user without the tasks permission calls GET /tasks/1. What does the test expect?", "options": ["403 Forbidden", "401 Unauthorized", "404 Not Found"], "correct": 0, "explanation": "401 means there is no identity. 403 means there is an identity that the policy does not allow. The fake principal exists only in the test host."}
     ],
     "observability": [
       {"question": "A MeterListener watches the completion counter while one completion succeeds, one conflicts and one targets a missing task. Which tags are recorded?", "options": ["outcome as success, conflict and missing", "The task ID for each attempt", "No tags"], "correct": 0, "explanation": "The single outcome tag has three possible values, which keeps the metric low-cardinality. The task ID goes to the log line instead."}
@@ -82,7 +82,7 @@
   "stages": {
     "foundation": [
       {"question": "SessionClient.Get(7) receives minutes 1440, then in another call minutes 1441. What happens?", "options": ["1440 is accepted, and 1441 throws FormatException", "Both are accepted", "Both throw FormatException"], "correct": 0, "explanation": "The client checks the value's range as well as its type, so an impossible duration never becomes a Session."},
-      {"question": "SessionClient.Get(7) receives a valid session with an extra property. What happens?", "options": ["It returns the session; extra properties are allowed", "It throws FormatException", "It returns null"], "correct": 0, "explanation": "The teaching protocol checks the fields it needs and tolerates additions, so a server can add fields without breaking this client."},
+      {"question": "SessionClient.Get(7) receives a valid session with an extra property. What happens?", "options": ["It returns the session, because extra properties are allowed", "It throws FormatException", "It returns null"], "correct": 0, "explanation": "The teaching protocol checks the fields it needs and tolerates additions, so a server can add fields without breaking this client."},
       {"question": "SessionClient.Get(7) receives a body that is not JSON. What does it throw?", "options": ["JsonException", "FormatException", "HttpRequestException"], "correct": 0, "explanation": "Syntactically invalid JSON fails in JsonDocument.Parse. FormatException is kept for valid JSON with the wrong shape or values."}
     ],
     "intermediate": [
