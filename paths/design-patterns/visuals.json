@@ -2,7 +2,7 @@
   "strategy": {
     "title": "Exchange the ranking policy",
     "intro": "Compare two policies whose shared contract keeps the workflow stable.",
-    "scope": "Illustrative records chosen so the policies produce different orders. Pure callables; no class lifecycle.",
+    "scope": "Made-up records, chosen so the policies produce different orders. Pure callables, with no class lifecycle.",
     "scenarios": [
       {
         "id": "title",
@@ -10,7 +10,7 @@
         "steps": [
           {
             "title": "Choose a policy",
-            "explanation": "The caller supplies the ranking callable. Both policies accept one record and return a comparable key; input order stays API then SQL.",
+            "explanation": "The caller supplies the ranking callable. Both policies accept one record and return a key that can be compared. The input order stays API, then SQL.",
             "nodes": [
               {
                 "id": "0",
@@ -31,7 +31,7 @@
               {
                 "id": "2",
                 "label": "Input records",
-                "detail": "API: 40 min; SQL: 10 min",
+                "detail": "API is 40 min, and SQL is 10 min",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -53,7 +53,7 @@
           {
             "title": "Evaluate keys",
             "focus": [],
-            "explanation": "sorted evaluates the selected key for each record. Title keys compare alphabetically; numeric keys compare durations.",
+            "explanation": "sorted works out the chosen key for each record. Title keys compare alphabetically, and number keys compare durations.",
             "nodes": [
               {
                 "id": "0",
@@ -74,7 +74,7 @@
               {
                 "id": "2",
                 "label": "Input records",
-                "detail": "API: 40 min; SQL: 10 min",
+                "detail": "API is 40 min, and SQL is 10 min",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -99,7 +99,7 @@
               "record-API",
               "record-SQL"
             ],
-            "explanation": "The workflow returns a new list ordered API, SQL. The duration policy changes order; neither policy mutates the input.",
+            "explanation": "The workflow returns a new list in the order API, SQL. The duration policy changes the order, and neither policy changes the input.",
             "nodes": [
               {
                 "id": "0",
@@ -142,7 +142,7 @@
         "steps": [
           {
             "title": "Choose a policy",
-            "explanation": "The caller supplies the ranking callable. Both policies accept one record and return a comparable key; input order stays API then SQL.",
+            "explanation": "The caller supplies the ranking callable. Both policies accept one record and return a key that can be compared. The input order stays API, then SQL.",
             "nodes": [
               {
                 "id": "0",
@@ -163,7 +163,7 @@
               {
                 "id": "2",
                 "label": "Input records",
-                "detail": "API: 40 min; SQL: 10 min",
+                "detail": "API is 40 min, and SQL is 10 min",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -185,7 +185,7 @@
           {
             "title": "Evaluate keys",
             "focus": [],
-            "explanation": "sorted evaluates the selected key for each record. Title keys compare alphabetically; numeric keys compare durations.",
+            "explanation": "sorted works out the chosen key for each record. Title keys compare alphabetically, and number keys compare durations.",
             "nodes": [
               {
                 "id": "0",
@@ -206,7 +206,7 @@
               {
                 "id": "2",
                 "label": "Input records",
-                "detail": "API: 40 min; SQL: 10 min",
+                "detail": "API is 40 min, and SQL is 10 min",
                 "x": 740,
                 "y": 50,
                 "tone": "neutral"
@@ -231,7 +231,7 @@
               "record-SQL",
               "record-API"
             ],
-            "explanation": "The workflow returns a new list ordered SQL, API. The duration policy changes order; neither policy mutates the input.",
+            "explanation": "The workflow returns a new list in the order SQL, API. The duration policy changes the order, and neither policy changes the input.",
             "nodes": [
               {
                 "id": "0",
@@ -273,7 +273,7 @@
   "adapter": {
     "title": "Translate units and failures",
     "intro": "Follow one consumer contract across an incompatible legacy interface.",
-    "scope": "Matches the lesson floor conversion policy; not a billing precision rule.",
+    "scope": "This matches the lesson's policy of rounding down. It is not a precision rule for billing.",
     "scenarios": [
       {
         "id": "valid",
@@ -281,7 +281,7 @@
         "steps": [
           {
             "title": "Consumer calls minutes",
-            "explanation": "The notebook requests whole minutes. The adapter owns translation; the legacy interface still returns seconds.",
+            "explanation": "The notebook asks for whole minutes. The adapter owns the translation, and the legacy interface still returns seconds.",
             "nodes": [
               {
                 "id": "0",
@@ -327,7 +327,7 @@
               "seconds"
             ],
             "focusLabel": "Check",
-            "explanation": "An exact nonnegative int is required: bool and nonintegers also fail. 125 passes validation.",
+            "explanation": "An exact integer that is not negative is required, so bool and values that are not integers also fail. 125 passes validation.",
             "nodes": [
               {
                 "id": "0",
@@ -410,7 +410,7 @@
         "steps": [
           {
             "title": "Consumer calls minutes",
-            "explanation": "The notebook requests whole minutes. The adapter owns translation; the legacy interface still returns seconds.",
+            "explanation": "The notebook asks for whole minutes. The adapter owns the translation, and the legacy interface still returns seconds.",
             "nodes": [
               {
                 "id": "0",
@@ -456,7 +456,7 @@
               "seconds"
             ],
             "focusLabel": "Check",
-            "explanation": "An exact nonnegative int is required: bool and nonintegers also fail. -1 fails before any conversion.",
+            "explanation": "An exact integer that is not negative is required, so bool and values that are not integers also fail. -1 fails before any conversion.",
             "nodes": [
               {
                 "id": "0",
@@ -496,7 +496,7 @@
             "focus": [
               "minutes"
             ],
-            "explanation": "No fabricated minute value is returned. ValueError reaches the caller; upstream data must be corrected.",
+            "explanation": "No made-up minute value is returned. ValueError reaches the caller, and the data upstream must be corrected.",
             "nodes": [
               {
                 "id": "0",
@@ -538,7 +538,7 @@
   "decorator": {
     "title": "Wrap, delegate, unwind",
     "intro": "Watch the wrapper add a success measurement without changing the formatter role.",
-    "scope": "The lesson wrapper records only successful output sizes; no retries or exception swallowing.",
+    "scope": "The lesson's wrapper records only the sizes of successful output. It does not retry or swallow exceptions.",
     "scenarios": [
       {
         "id": "success",
@@ -712,7 +712,7 @@
             "focus": [
               "formatter-output"
             ],
-            "explanation": "The wrapper calls the formatter exactly once. It raises before a text value exists; append has not run.",
+            "explanation": "The wrapper calls the formatter exactly once. The formatter raises before a text value exists, so append has not run.",
             "nodes": [
               {
                 "id": "0",
@@ -850,7 +850,7 @@
             "focus": [
               "badge"
             ],
-            "explanation": "A synchronous lesson-completed event calls Badge first. Badge succeeds; delivery may continue.",
+            "explanation": "A synchronous lesson-completed event calls Badge first. Badge succeeds, so delivery may continue.",
             "nodes": [
               {
                 "id": "0",
@@ -978,7 +978,7 @@
             "focus": [
               "badge"
             ],
-            "explanation": "A synchronous lesson-completed event calls Badge first. Badge raises ValueError; fail-fast policy stops iteration.",
+            "explanation": "A synchronous lesson-completed event calls Badge first. Badge raises ValueError, and the fail-fast policy stops the loop.",
             "nodes": [
               {
                 "id": "0",

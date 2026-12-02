@@ -21,6 +21,7 @@ const CLEAN = [
   'git-team-workflows',
   'weekly-planning-journey',
   'delivery-operations',
+  'design-patterns',
 ];
 
 const FILES = [

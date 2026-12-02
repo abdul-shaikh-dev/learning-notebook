@@ -445,7 +445,7 @@ try:
     answer = 'Yes'
 except TypeError:
     assert list(g) == [1, 2] and list(g) == []
-    answer = 'No: callers that use len() or loop twice now break'
+    answer = 'No. Callers that use len() or loop twice now break'
 ''',
     'design-patterns/stage/advanced/3': '''
 log = []
