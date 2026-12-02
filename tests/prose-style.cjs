@@ -37,6 +37,7 @@ const CLEAN = [
   'messaging-events',
   'observability-performance',
   'practical-maths-statistics',
+  'python-problem-solving',
 ];
 
 const FILES = [

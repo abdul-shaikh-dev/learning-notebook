@@ -1,4 +1,4 @@
-"""Worked solutions. Open after an attempt; check.py uses solutions.py by default."""
+"""Worked solutions. Open after an attempt. By default, check.py uses solutions.py."""
 
 from __future__ import annotations
 

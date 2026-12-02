@@ -1,4 +1,4 @@
-"""Your attempts. Complete one function at a time; keep the others unchanged."""
+"""Your attempts. Complete one function at a time, and keep the others unchanged."""
 
 from __future__ import annotations
 
