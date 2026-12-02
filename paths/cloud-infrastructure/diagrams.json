@@ -118,7 +118,7 @@
       {
         "id": "2",
         "label": "Storage account",
-        "description": "References group name and location; private access is not supplied.",
+        "description": "It refers to the group's name and location. Private access is not supplied.",
         "shape": "database"
       },
       {
@@ -165,7 +165,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "References group name and location; private access is not supplied."
+        "explanation": "It refers to the group's name and location. Private access is not supplied."
       },
       {
         "title": "3. expose selected ID",
@@ -183,7 +183,7 @@
   },
   "state": {
     "title": "State association and data are different",
-    "summary": "Protected state maps configuration addresses; it does not contain a backup of application rows.",
+    "summary": "Protected state maps configuration addresses. It does not contain a backup of application rows.",
     "nodes": [
       {
         "id": "0",

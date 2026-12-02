@@ -75,12 +75,12 @@
         {
           "label": "Run local demonstration",
           "command": "python infra_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Fixed JSON teaching results. No network, and no external resources created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_infra_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is exercised."
         }
       ],
       "prerequisites": [
@@ -113,25 +113,25 @@
         "Run positive and negative tests.",
         "Classify create/update/replace/destroy.",
         "Review typed inputs, state handling and dependencies.",
-        "Optionally init/validate in a separate empty folder; record results.",
+        "As an option, run init and validate in a separate empty folder, and record the results.",
         "Compare your findings with workbook.md and the stage rubric.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Optional: read mechanism-lab.md, and run the real mechanism drill if you have its prerequisites."
       ],
       "commands": [
         {
           "label": "Run local demonstration",
           "command": "python infra_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Fixed JSON teaching results. No network, and no external resources created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_infra_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is exercised."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
           "command": "python terraform_plan_drill.py",
-          "expected": "Four PASS plan lines: create/2, no-op/0, update/2, delete-create/2. Only initial built-in local state is applied; no cloud provider runs."
+          "expected": "Four PASS plan lines: create/2, no-op/0, update/2 and delete-create/2. Only the first built-in local state is applied, and no cloud provider runs."
         }
       ],
       "prerequisites": [
@@ -143,7 +143,7 @@
       "notes": [
         "Python 3.14+ and standard library only.",
         "Optional external tools are separately documented and not included in the local verification claim.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and limits on what it checks. See mechanism-lab.md."
       ]
     },
     {
@@ -170,12 +170,12 @@
         {
           "label": "Run local demonstration",
           "command": "python infra_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Fixed JSON teaching results. No network, and no external resources created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_infra_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is exercised."
         }
       ],
       "prerequisites": [
