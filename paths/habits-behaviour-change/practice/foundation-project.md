@@ -2,7 +2,7 @@
 
 ## Brief
 
-Complete the following requirements using the related numbered worksheets. Use a fictional case or a low-stakes voluntary practice; no personal disclosure is required.
+Use the related numbered worksheets to meet these requirements. Use a made-up case, or a low-stakes practice you choose. You do not need to share anything personal.
 
 1. State a useful outcome and a controllable action.
 2. Record three opportunities with context, completion and constraints.
@@ -10,9 +10,9 @@ Complete the following requirements using the related numbered worksheets. Use a
 
 ## Supplied fictional case
 
-Mira wants to find keys without searching. Monday she arrives with free hands and puts keys on the table; Tuesday she arrives carrying bags and leaves them in a coat; Wednesday she arrives with free hands and uses the existing door-side bowl.
+Mira wants to find her keys without searching. On Monday she arrives with free hands and puts the keys on the table. On Tuesday she arrives carrying bags and leaves them in a coat. On Wednesday she arrives with free hands and uses the existing bowl by the door.
 
-Try the task aloud or in a short note. The detailed record below is optional; use it only if it helps.
+Try the task aloud or in a short note. The detailed record below is optional. Use it only if it helps.
 
 ## Optional printable project record
 
@@ -30,7 +30,7 @@ Next decision and review date: ____________________________________
 
 ## Worked fictional project
 
-Outcome: less searching before leaving. Controllable action: put keys in the reachable bowl when arriving. The three arrival opportunities produced table, coat and bowl placement; only Wednesday used the target. Carrying bags constrained Tuesday, so Mira checks whether she can put bags down safely before reaching the bowl. The useful minimum is storing the keys, not organising the whole hallway. This baseline describes three events and does not show automaticity.
+Outcome: less searching before leaving. Action she controls: put the keys in the reachable bowl when she arrives. The three arrivals put the keys on the table, in the coat and in the bowl, and only Wednesday used the target. Carrying bags limited Tuesday, so Mira checks whether she can put the bags down safely before she reaches the bowl. The useful minimum is storing the keys, not organising the whole hallway. This baseline describes three events. It does not show automaticity.
 
 ## Exit criteria
 

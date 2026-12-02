@@ -155,7 +155,7 @@
       "id": "lab-html",
       "href": "paths/habits-behaviour-change/practice/lab.html",
       "role": "reference",
-      "description": "Interactive practice studio: capacity, task board, habit plan, recall card and conversation choices"
+      "description": "Interactive practice studio, with capacity, a task board, a habit plan, a recall card and conversation choices"
     },
     {
       "id": "lab-js",
@@ -195,11 +195,11 @@
         "Read the fictional case in 01-behaviour-not-identity.md.",
         "Rewrite Mira's label as an observable action and choose one low-cost target.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -224,11 +224,11 @@
         "Read the fictional case in 02-goals-and-actions.md.",
         "Write an outcome, controllable action and boundary for Arun.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -253,11 +253,11 @@
         "Read the fictional case in 03-baseline-observation.md.",
         "Design three columns that reveal opportunities and constraints.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -282,11 +282,11 @@
         "Read the fictional case in 04-cue-map.md.",
         "Map the cue, action, immediate payoff and competing option.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -311,11 +311,11 @@
         "Read the fictional case in 05-habit-or-routine.md.",
         "Explain why Lea has a useful routine without evidence of automaticity.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -340,11 +340,11 @@
         "Read the fictional case in 06-small-start.md.",
         "Define a useful minimum and optional extension.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -369,11 +369,11 @@
         "Read the fictional case in 07-time-variation.md.",
         "Write a fair interpretation of Dev's experience and a next check.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -383,7 +383,7 @@
     {
       "id": "practice-if-then",
       "title": "Turn an intention into a situation/action plan practice",
-      "goal": "Write one recognisable if–then plan for Farah.",
+      "goal": "Write one recognisable if-then plan for Farah.",
       "fileIds": [
         "README",
         "08-if-then",
@@ -396,13 +396,13 @@
       "steps": [
         "Open lab.html in your browser, or open the Practice studio link below. Switch among the five activities.",
         "Read the fictional case in 08-if-then.md.",
-        "Write one recognisable if–then plan for Farah.",
+        "Write one recognisable if-then plan for Farah.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -427,11 +427,11 @@
         "Read the fictional case in 09-friction.md.",
         "Choose one reversible change and predict what it may improve.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -456,11 +456,11 @@
         "Read the fictional case in 10-prompt-design.md.",
         "Redesign the prompt and define what to observe.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -485,11 +485,11 @@
         "Read the fictional case in 11-replacement.md.",
         "Design an alternative that respects the need for contact and timing.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -514,11 +514,11 @@
         "Read the fictional case in 12-obstacle-plan.md.",
         "Write a normal plan and a travel-day branch.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -543,11 +543,11 @@
         "Read the fictional case in 13-measurement.md.",
         "Calculate the opportunity-based rate and state its limit.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -572,11 +572,11 @@
         "Read the fictional case in 14-feedback-reward.md.",
         "Name an immediate consequence and a separate longer-term outcome.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -601,11 +601,11 @@
         "Read the fictional case in 15-missed-opportunity.md.",
         "Write a recovery note and a next action without blame.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -630,11 +630,11 @@
         "Read the fictional case in 16-one-change-test.md.",
         "Choose a cleaner comparison and state a confound.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -659,11 +659,11 @@
         "Read the fictional case in 17-changed-context.md.",
         "Translate the routine into the new context.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -688,11 +688,11 @@
         "Read the fictional case in 18-support-consent.md.",
         "Draft a narrower agreement with an exit option.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -717,11 +717,11 @@
         "Read the fictional case in 19-maintain-or-retire.md.",
         "Choose a review decision and the evidence needed.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -746,11 +746,11 @@
         "Read the fictional case in 20-evidence-review.md.",
         "Write a keep/change decision with an uncertainty statement.",
         "Write a response before revealing the worked example.",
-        "Compare the response with the self-check; record one adjustment."
+        "Compare the response with the self-check, and record one adjustment."
       ],
       "commands": [],
       "notes": [
-        "Printable offline exercise; personal disclosure is optional.",
+        "A printable offline exercise. Sharing anything personal is optional.",
         "The worked response is an example, not the only correct wording.",
         "Practice entries stay in page memory and reset on reload. Export explicitly to keep them. Exported files can contain personal reflections. No server, account or automatic sync is used."
       ],
@@ -760,7 +760,7 @@
     {
       "id": "foundation",
       "title": "A factual baseline and a feasible target",
-      "goal": "Use the supplied fictional case. Try an answer aloud or in a short note before comparing with the worked example. The full worksheet is optional. Mira wants to find keys without searching. Monday she arrives with free hands and puts keys on the table; Tuesday she arrives carrying bags and leaves them in a coat; Wednesday she arrives with free hands and uses the existing door-side bowl.",
+      "goal": "Use the supplied made-up case. Try an answer aloud or in a short note before you compare it with the worked example. The full worksheet is optional. Mira wants to find her keys without searching. On Monday she arrives with free hands and puts the keys on the table. On Tuesday she arrives carrying bags and leaves them in a coat. On Wednesday she arrives with free hands and uses the existing bowl by the door.",
       "fileIds": [
         "README",
         "foundation-project",
@@ -800,7 +800,7 @@
     {
       "id": "intermediate",
       "title": "A small routine experiment",
-      "goal": "Use the supplied fictional case. Try an answer aloud or in a short note before comparing with the worked example. The full worksheet is optional. Keep the keys-in-bowl action. Mira may move the existing bowl to a reachable clear shelf. In a supplied five-arrival trial there are four usable opportunities: three completions and one noticed cue without completion. The fifth arrival needed immediate assistance and had no opportunity. Starting was described as easy twice and deliberate once.",
+      "goal": "Use the supplied made-up case. Try an answer aloud or in a short note before you compare it with the worked example. The full worksheet is optional. Keep the keys-in-bowl action. Mira may move the existing bowl to a clear shelf she can reach. A supplied trial of five arrivals has four usable opportunities. Three were completed, and once she noticed the cue without completing it. The fifth arrival needed help straight away, so it had no opportunity. Starting was described as easy twice and deliberate once.",
       "fileIds": [
         "README",
         "intermediate-project",

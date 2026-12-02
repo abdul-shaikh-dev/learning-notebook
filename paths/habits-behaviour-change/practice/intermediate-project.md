@@ -2,17 +2,17 @@
 
 ## Brief
 
-Complete the following requirements using the related numbered worksheets. Use a fictional case or a low-stakes voluntary practice; no personal disclosure is required.
+Use the related numbered worksheets to meet these requirements. Use a made-up case, or a low-stakes practice you choose. You do not need to share anything personal.
 
-1. Write a cue/action plan and an obstacle branch.
+1. Write a plan that links a cue to an action, and a branch for an obstacle.
 2. Try one reversible setup change, keeping the target stable.
 3. Record available opportunities, completion and ease separately.
 
 ## Supplied fictional case
 
-Keep the keys-in-bowl action. Mira may move the existing bowl to a reachable clear shelf. In a supplied five-arrival trial there are four usable opportunities: three completions and one noticed cue without completion. The fifth arrival needed immediate assistance and had no opportunity. Starting was described as easy twice and deliberate once.
+Keep the keys-in-bowl action. Mira may move the existing bowl to a clear shelf she can reach. A supplied trial of five arrivals has four usable opportunities. Three were completed, and once she noticed the cue without completing it. The fifth arrival needed help straight away, so it had no opportunity. Starting was described as easy twice and deliberate once.
 
-Try the task aloud or in a short note. The detailed record below is optional; use it only if it helps.
+Try the task aloud or in a short note. The detailed record below is optional. Use it only if it helps.
 
 ## Optional printable project record
 
@@ -30,11 +30,11 @@ Next decision and review date: ____________________________________
 
 ## Worked fictional project
 
-If I arrive and can put my bags down, then I put my keys in the bowl. If immediate assistance is needed, I skip that moment and store the keys at the next available pause. The single setup change is moving the bowl; the action stays the same. Completion is three of four available opportunities, with the unavailable arrival retained separately. Two easy starts and one deliberate start are observations, not proof of automaticity. Compare retrieval usefulness before deciding to keep the setup.
+If I arrive and can put my bags down, then I put my keys in the bowl. If someone needs help straight away, I skip that moment and store the keys at the next available pause. The single change to the setup is moving the bowl, and the action stays the same. Completion is three of four available opportunities, with the unavailable arrival kept separate. Two easy starts and one deliberate start are observations. They do not prove automaticity. Compare how much easier it is to find the keys before you decide to keep the setup.
 
 ## Exit criteria
 
-- Write a cue/action plan and an obstacle branch.
+- Write a plan that links a cue to an action, and a branch for an obstacle.
 - Try one reversible setup change, keeping the target stable.
 - Record available opportunities, completion and ease separately.
 - Use the measures from this stage to separate known facts from what remains uncertain.

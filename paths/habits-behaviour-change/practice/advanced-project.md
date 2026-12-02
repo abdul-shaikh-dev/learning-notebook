@@ -2,7 +2,7 @@
 
 ## Brief
 
-Complete the following requirements using the related numbered worksheets. Use a fictional case or a low-stakes voluntary practice; no personal disclosure is required.
+Use the related numbered worksheets to meet these requirements. Use a made-up case, or a low-stakes practice you choose. You do not need to share anything personal.
 
 1. Compare benefit, effort and context fit.
 2. State what was observed and what cannot be inferred.
@@ -10,9 +10,9 @@ Complete the following requirements using the related numbered worksheets. Use a
 
 ## Supplied fictional case
 
-After moving the bowl, a fictional sample has four of five usable arrivals completed and searches on one of five departures, compared with searches on three of five earlier departures. The later week involved fewer bags. Moving the bowl costs little, but a forthcoming trip removes the usual doorway cue.
+After the bowl moves, a made-up sample has four of five usable arrivals completed. She searched on one of five departures, compared with three of five earlier departures. The later week involved fewer bags. Moving the bowl costs little, but an upcoming trip removes the usual cue at the door.
 
-Try the task aloud or in a short note. The detailed record below is optional; use it only if it helps.
+Try the task aloud or in a short note. The detailed record below is optional. Use it only if it helps.
 
 ## Optional printable project record
 
@@ -30,7 +30,7 @@ Next decision and review date: ____________________________________
 
 ## Worked fictional project
 
-Keep the reachable bowl provisionally: fewer searches were observed and setup cost is small. The lighter bag load also changed, so the sample cannot isolate the bowl as the cause. On the trip, use an agreed secure place when unpacking; if no opportunity exists, resume at the next suitable pause. Review after the next five home arrivals and again after travel. Change or retire the setup if it obstructs access or stops helping retrieval; preserve the purpose rather than the streak.
+Keep the reachable bowl for now, because fewer searches were seen and the setup costs little. The bags also got lighter, so the sample cannot single out the bowl as the cause. On the trip, use an agreed safe place when unpacking. If there is no opportunity, start again at the next suitable pause. Review after the next five arrivals home, and again after the trip. Change or retire the setup if it gets in the way, or stops helping her find the keys. Keep the purpose, not the streak.
 
 ## Exit criteria
 
