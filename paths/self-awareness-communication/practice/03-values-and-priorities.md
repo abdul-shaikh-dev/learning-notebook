@@ -2,7 +2,7 @@
 
 ## Aim
 
-A value describes what matters to you; a priority chooses where to act under current constraints.
+A value describes what matters to you. A priority chooses where to act under the current constraints.
 
 Values can conflict in a particular situation: helping someone and protecting study time may both matter. Choose a feasible action rather than ranking yourself as good or bad. Describe the trade-off openly and revisit it when circumstances change.
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-I can spend five minutes identifying the question, then return to my work. I can offer a longer discussion tomorrow. Lina’s limit does not erase her wish to help; it makes the available help clear.
+I can spend five minutes finding the question, then go back to my work. I can offer a longer discussion tomorrow. Lina's limit does not erase her wish to help. It makes clear what help is available.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ I can spend five minutes identifying the question, then return to my work. I can
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

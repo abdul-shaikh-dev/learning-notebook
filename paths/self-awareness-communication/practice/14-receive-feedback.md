@@ -2,13 +2,13 @@
 
 ## Aim
 
-Feedback is information to examine; accepting it respectfully does not require immediate agreement.
+Feedback is information to examine. Accepting it respectfully does not mean agreeing straight away.
 
 Ask for a specific example, restate the point and decide what you can use. You may need time to compare it with other evidence. Avoid turning one comment into a global identity verdict, and avoid dismissing it solely because it feels uncomfortable.
 
 ## Mechanism and practical trade-off
 
-Receiving feedback involves two separate decisions: whether you understand it and whether you will act on it. Clarify the first before debating the second. A small test can reveal whether a proposed change improves the task. If you decline part of the advice, explain the relevant constraint rather than dismissing the person’s experience.
+Receiving feedback involves two separate decisions. The first is whether you understand it, and the second is whether you will act on it. Clarify the first before debating the second. A small test can show whether a proposed change improves the task. If you decline part of the advice, explain the relevant constraint rather than dismissing the person's experience.
 
 ## Fictional case
 
@@ -40,4 +40,4 @@ Could you point to a recent update that was difficult to follow? I hear that the
 
 ## Source
 
-[Oregon State University Ombuds: Giving and Receiving Feedback](https://ombuds.oregonstate.edu/sites/ombuds.oregonstate.edu/files/2026-01/OMBUDS%20Handouts_Feedback.pdf) — Giving and receiving feedback tip sheet. University educational handout; used for specific, respectful feedback, not a clinical intervention.
+[Oregon State University Ombuds: Giving and Receiving Feedback](https://ombuds.oregonstate.edu/sites/ombuds.oregonstate.edu/files/2026-01/OMBUDS%20Handouts_Feedback.pdf). Giving and receiving feedback tip sheet. An educational handout from a university. It is used for specific, respectful feedback, not as a clinical intervention.

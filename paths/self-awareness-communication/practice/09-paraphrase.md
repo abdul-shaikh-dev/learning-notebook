@@ -2,7 +2,7 @@
 
 ## Aim
 
-A paraphrase restates the speaker’s meaning in your own words and checks it.
+A paraphrase restates the speaker's meaning in your own words and checks it.
 
 Keep the summary short enough that the other person can correct it. Distinguish the facts they reported from your interpretation of their concern. Checking meaning is more useful than mechanically repeating every sentence or announcing that you know exactly how they feel.
 
@@ -30,14 +30,14 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-You can complete the analysis if the figures arrive before noon; the timing is the blocker. Have I understood that, or is there another dependency? This identifies the condition while leaving Zara room to correct it.
+You can complete the analysis if the figures arrive before noon, so the timing is the blocker. Have I understood that, or is there another dependency? This identifies the condition while leaving Zara room to correct it.
 
 ## Self-check
 
-- The summary preserves the speaker’s condition.
+- The summary preserves the speaker's condition.
 - The speaker is invited to correct it.
 - Compare your answer with the example. Explain any different choice.
 
 ## Source
 
-[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf) — Active Listening Techniques handout listing. University practice guidance; techniques encourage understanding, not agreement or a guaranteed response.
+[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf). Active Listening Techniques handout listing. University guidance on practice. The techniques encourage understanding, not agreement or a guaranteed response.

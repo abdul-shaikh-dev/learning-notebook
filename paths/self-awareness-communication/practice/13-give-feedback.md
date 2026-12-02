@@ -8,7 +8,7 @@ Choose a relevant example and avoid global labels. Ask whether the timing is wor
 
 ## Mechanism and practical trade-off
 
-Feedback about an artefact is easier to revise when it identifies the exact location and effect. Avoid exaggerations such as everyone was confused when only two readers asked. A proposed change is a starting point for discussion: the author may know a constraint that suggests a different solution. Ask for that perspective before treating your fix as mandatory.
+Feedback about an artefact is easier to act on when it names the exact location and effect. Avoid exaggerations such as "everyone was confused" when only two readers asked. A proposed change is a starting point for discussion. The author may know a constraint that suggests a different solution. Ask for that view before treating your fix as required.
 
 ## Fictional case
 
@@ -40,4 +40,4 @@ In the summary slide, ABC and QRT are not defined. I could not interpret the com
 
 ## Source
 
-[Oregon State University Ombuds: Giving and Receiving Feedback](https://ombuds.oregonstate.edu/sites/ombuds.oregonstate.edu/files/2026-01/OMBUDS%20Handouts_Feedback.pdf) — Giving and receiving feedback tip sheet. University educational handout; used for specific, respectful feedback, not a clinical intervention.
+[Oregon State University Ombuds: Giving and Receiving Feedback](https://ombuds.oregonstate.edu/sites/ombuds.oregonstate.edu/files/2026-01/OMBUDS%20Handouts_Feedback.pdf). Giving and receiving feedback tip sheet. An educational handout from a university. It is used for specific, respectful feedback, not as a clinical intervention.

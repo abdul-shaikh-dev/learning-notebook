@@ -12,7 +12,7 @@ An alternative should not erase an actual impact. Even if an invitation was omit
 
 ## Fictional case
 
-Noor receives no invite to a study session. It may be an oversight or a deliberate choice; she does not yet know.
+Noor receives no invite to a study session. It may be an oversight or a deliberate choice, and she does not know yet.
 
 ## Your practice
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Possibilities: the organiser used an old list, or the group planned a smaller session. Question: I heard there was a session yesterday; how are invitations being organised? Noor can then respond to what she learns instead of asserting either story as fact.
+One possibility is that the organiser used an old list. Another is that the group planned a smaller session. The question is, "I heard there was a session yesterday. How are invitations being organised?" Noor can then respond to what she learns, instead of asserting either story as fact.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ Possibilities: the organiser used an old list, or the group planned a smaller se
 
 ## Source
 
-[NHS Every Mind Matters: Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) — Catch, check, change; considering evidence and alternatives. Public guidance adapted only for everyday reflection on fictional low-stakes situations; no diagnosis, therapy protocol or treatment promise.
+[NHS Every Mind Matters: Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/). Catch, check, change, and considering evidence and alternatives. Public guidance, adapted only for everyday reflection on made-up situations with low stakes. It offers no diagnosis, therapy protocol or promise of treatment.

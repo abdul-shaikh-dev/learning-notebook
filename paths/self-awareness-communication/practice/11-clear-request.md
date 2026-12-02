@@ -4,7 +4,7 @@
 
 A clear request names an action, timing and relevant reason while allowing a response.
 
-A request is not a hidden test of caring. State what would help and ask whether it is feasible. If a deadline is fixed, explain the constraint; if it is flexible, say so. Avoid vague demands such as communicate better that leave success undefined.
+A request is not a hidden test of caring. State what would help and ask whether it is feasible. If a deadline is fixed, explain the constraint. If it is flexible, say so. Avoid vague demands such as "communicate better", which leave success undefined.
 
 ## Mechanism and practical trade-off
 
@@ -12,7 +12,7 @@ Requests often fail because the response window is hidden. State when you need c
 
 ## Fictional case
 
-Isha needs a teammate’s chart before preparing slides.
+Isha needs a teammate's chart before preparing slides.
 
 ## Your practice
 
@@ -40,4 +40,4 @@ Could you send the chart by 4 pm so I can build the slides tonight? If that is n
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

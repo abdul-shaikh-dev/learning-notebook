@@ -2,7 +2,7 @@
 
 ## Brief
 
-Complete the following requirements using the related numbered worksheets. Use a fictional case or a low-stakes voluntary practice; no personal disclosure is required.
+Complete the following requirements using the related numbered worksheets. Use a made-up case or a voluntary practice with low stakes. You do not need to share anything personal.
 
 1. Map positions, concerns, constraints and power differences.
 2. Compare two options using agreed practical criteria.
@@ -10,9 +10,9 @@ Complete the following requirements using the related numbered worksheets. Use a
 
 ## Supplied fictional case
 
-Dana wants the document frozen today; Lee wants to revise its introduction. They are peers, and the shared purpose is accurate information by Friday noon. A full rewrite needs two hours; only thirty minutes remain. A factual correction needs twenty minutes. The organiser decides release scope.
+Dana wants the document frozen today, and Lee wants to revise its introduction. They are peers, and their shared purpose is accurate information by Friday noon. A full rewrite needs two hours, and only thirty minutes remain. A factual correction needs twenty minutes. The organiser decides what goes into the release.
 
-Try the task aloud or in a short note. The detailed record below is optional; use it only if it helps.
+Try the task aloud or in a short note. The detailed record below is optional. Use it only if it helps.
 
 ## Optional printable project record
 
@@ -30,7 +30,7 @@ Next decision and review date: ____________________________________
 
 ## Worked fictional project
 
-Dana values a stable version; Lee wants clearer information. They compare a full rewrite and a twenty-minute factual correction against accuracy and the Friday deadline. The rewrite does not fit the thirty-minute window, so they propose the factual correction and ask the organiser to confirm scope. In the fictional outcome, the organiser agrees; Lee edits and Dana checks by 11:30. The introduction rewrite remains unresolved and is reviewed next Tuesday. Dana records that agreement and responsibility without claiming that both prefer the result or that a peer can unilaterally approve release.
+Dana values a stable version, and Lee wants clearer information. They compare a full rewrite with a twenty-minute factual correction, against accuracy and the Friday deadline. The rewrite does not fit the thirty-minute window. So they propose the factual correction and ask the organiser to confirm the scope. In this made-up outcome, the organiser agrees. Lee edits, and Dana checks by 11:30. The rewrite of the introduction stays unresolved, and is reviewed next Tuesday. Dana records that agreement and who is responsible. She does not claim that both of them prefer the result, or that a peer can approve a release alone.
 
 ## Exit criteria
 

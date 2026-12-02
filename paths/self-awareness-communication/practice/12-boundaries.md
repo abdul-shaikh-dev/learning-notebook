@@ -8,7 +8,7 @@ Say what you can offer and suggest an alternative when one is available. You do 
 
 ## Mechanism and practical trade-off
 
-A boundary must specify something you can carry out, such as when you respond or whether you join a task. It cannot guarantee another person’s behaviour. Check responsibilities you have already agreed to before declining. If expectations conflict, discuss them with the person who assigns the work. Clarity avoids both hidden resentment and impossible promises.
+A boundary must specify something you can carry out, such as when you respond or whether you join a task. It cannot guarantee another person's behaviour. Check responsibilities you have already agreed to before declining. If expectations conflict, discuss them with the person who assigns the work. Clarity avoids both hidden resentment and impossible promises.
 
 ## Fictional case
 
@@ -30,14 +30,14 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-I am not available for homework messages after 9 pm. I can look at one question during tomorrow’s lunch break. Theo can silence notifications at night; he cannot require everyone else never to send a message.
+I am not available for homework messages after 9 pm. I can look at one question during tomorrow's lunch break. Theo can silence notifications at night. He cannot require everyone else never to send a message.
 
 ## Self-check
 
-- The boundary describes the learner’s own action.
+- The boundary describes the learner's own action.
 - An available alternative is stated without coercion.
 - Compare your answer with the example. Explain any different choice.
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

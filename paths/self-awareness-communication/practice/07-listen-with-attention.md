@@ -12,7 +12,7 @@ Attention can be communicated through a checked summary even when eye contact or
 
 ## Fictional case
 
-Bea’s friend explains a timetable problem while Bea keeps glancing at notifications.
+Bea's friend explains a timetable problem while Bea keeps glancing at notifications.
 
 ## Your practice
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-I have ten minutes and want to understand. I will silence notifications; is now a good time? If you need longer, we can find another slot. Bea does not promise unlimited availability, and asks rather than assumes what helps.
+I have ten minutes and want to understand. I will silence notifications. Is now a good time? If you need longer, we can find another slot. Bea does not promise unlimited availability, and she asks what helps rather than assuming it.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ I have ten minutes and want to understand. I will silence notifications; is now 
 
 ## Source
 
-[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf) — Active Listening Techniques handout listing. University practice guidance; techniques encourage understanding, not agreement or a guaranteed response.
+[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf). Active Listening Techniques handout listing. University guidance on practice. The techniques encourage understanding, not agreement or a guaranteed response.

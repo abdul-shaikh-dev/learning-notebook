@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Plan A splits pages equally; Plan B assigns layout to the available designer and research checks to others. Compare total hours and whether each person can complete their part by Friday. Plan B may fit better, but confirm consent and backup coverage rather than assuming skill creates obligation.
+Plan A splits pages equally. Plan B assigns layout to the available designer and research checks to others. Compare total hours and whether each person can complete their part by Friday. Plan B may fit better, but confirm consent and backup coverage rather than assuming skill creates obligation.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ Plan A splits pages equally; Plan B assigns layout to the available designer and
 
 ## Source
 
-[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) — Multiple perspectives and collaborative resolution. University practical guidance, not experimental proof that every disagreement can be resolved collaboratively.
+[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) covers multiple perspectives and resolving conflict together. It is practical university guidance, not experimental proof that every disagreement can be resolved together.

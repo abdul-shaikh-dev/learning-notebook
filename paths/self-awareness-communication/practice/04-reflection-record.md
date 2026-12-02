@@ -8,7 +8,7 @@ Keep the record brief and use low-stakes examples. The purpose is curiosity and 
 
 ## Mechanism and practical trade-off
 
-Reflection works best when it ends with a useful question or action rather than repeated analysis of the same event. Include evidence that supports and challenges the first account, and leave uncertainty when evidence is missing. A record can be complete even if the feeling does not change; the purpose here is a clearer everyday decision.
+Reflection works best when it ends with a useful question or action, rather than going over the same event again. Include evidence that supports the first account and evidence that challenges it. Leave the uncertainty in place when evidence is missing. A record can be complete even if the feeling does not change. The purpose here is a clearer everyday decision.
 
 ## Fictional case
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Event: a two-line reply. First interpretation: annoyance. Evidence: short length only; against it, the question is answered clearly. Alternative: the tutor writes concise replies. Next action: use the answer and ask a follow-up if necessary.
+The event is a two-line reply. The first interpretation is annoyance. The evidence is the short length only. Against it, the question is answered clearly. An alternative is that the tutor writes short replies. The next action is to use the answer, and to ask a follow-up if needed.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ Event: a two-line reply. First interpretation: annoyance. Evidence: short length
 
 ## Source
 
-[NHS Every Mind Matters: Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/) — Catch, check, change; considering evidence and alternatives. Public guidance adapted only for everyday reflection on fictional low-stakes situations; no diagnosis, therapy protocol or treatment promise.
+[NHS Every Mind Matters: Reframing unhelpful thoughts](https://www.nhs.uk/every-mind-matters/mental-wellbeing-tips/self-help-cbt-techniques/reframing-unhelpful-thoughts/). Catch, check, change, and considering evidence and alternatives. Public guidance, adapted only for everyday reflection on made-up situations with low stakes. It offers no diagnosis, therapy protocol or promise of treatment.
