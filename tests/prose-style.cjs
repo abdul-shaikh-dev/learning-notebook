@@ -10,7 +10,15 @@ const fs = require('node:fs'),
 process.chdir(process.env.LEARNING_REPO || path.resolve(__dirname, '..'));
 
 // Courses already rewritten to the rules. Add each course here in the pull request that cleans it.
-const CLEAN = ['financial-foundations', 'react', 'python', 'sql-server', 'dotnet', 'data-structures-algorithms'];
+const CLEAN = [
+  'financial-foundations',
+  'react',
+  'python',
+  'sql-server',
+  'dotnet',
+  'data-structures-algorithms',
+  'networking-web',
+];
 
 const FILES = [
   'path.json',

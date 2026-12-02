@@ -69,7 +69,7 @@ def dns():
 def dns_cache():
     cache = DnsCache()
     cache.remember('lessons.example', '192.0.2.10', 0, 10)
-    return pick(cache.lookup('lessons.example', 10), {None: 'None: there is no cached answer'})
+    return pick(cache.lookup('lessons.example', 10), {None: 'None, because there is no cached answer'})
 
 
 def transport():
@@ -78,7 +78,7 @@ def transport():
 
 def urls_origins():
     result = outcome(lambda: origin('https://example.test/page#top'))
-    return pick(result, {'ValueError: request URL must not include fragment': 'Raises ValueError: request URLs must not include a fragment'})
+    return pick(result, {'ValueError: request URL must not include fragment': 'Raises ValueError, because request URLs must not include a fragment'})
 
 
 def encoding():
@@ -101,7 +101,7 @@ def status():
 
 
 def methods_retries():
-    return pick(retry_allowed('HEAD', 1, 3, 0), {False: 'False: no time remains'})
+    return pick(retry_allowed('HEAD', 1, 3, 0), {False: 'False, because no time remains'})
 
 
 def tls():
@@ -115,7 +115,7 @@ def certificates():
         context.verify_mode = ssl.CERT_NONE
     result = outcome(weaken)
     still_checking = context.verify_mode == ssl.CERT_REQUIRED and context.check_hostname
-    return pick(result.startswith('ValueError') and still_checking, {True: 'Raises ValueError: hostname checking must be turned off first'})
+    return pick(result.startswith('ValueError') and still_checking, {True: 'Raises ValueError, because hostname checking must be turned off first'})
 
 
 def cookies():
@@ -156,7 +156,7 @@ def timeouts():
     with local_server() as server:
         result = outcome(lambda: fetch(server, '/stall', timeout=0.15))
         reached = server.started.wait(timeout=2)
-    return pick((result.split(':')[0], reached), {('TimeoutError', True): 'Yes: the handler had started; the client only stopped waiting'})
+    return pick((result.split(':')[0], reached), {('TimeoutError', True): 'Yes. The handler had started, and the client only stopped waiting'})
 
 
 def retry_budgets():
@@ -171,7 +171,7 @@ def retry_budgets():
 
 def body_contracts():
     result = outcome(lambda: decode_observation(200, JSON, b'{"lesson":"http","version":true}'))
-    return pick(result, {'ProtocolError: invalid lesson contract': 'ProtocolError: true is a boolean, not an integer version'})
+    return pick(result, {'ProtocolError: invalid lesson contract': 'ProtocolError, because true is a boolean, not an integer version'})
 
 
 def diagnostics():
@@ -187,7 +187,7 @@ def foundation_origin():
 
 def foundation_ttl():
     result = outcome(lambda: DnsCache().remember('lessons.example', '192.0.2.10', 2.5, 0))
-    return pick(result, {'ValueError: nonnegative TTL required': 'Raises ValueError: the TTL must be a nonnegative whole number'})
+    return pick(result, {'ValueError: nonnegative TTL required': 'Raises ValueError, because the TTL must be a nonnegative whole number'})
 
 
 def foundation_split():
@@ -222,12 +222,12 @@ def advanced_deadline():
 
 def advanced_charset():
     value = decode_observation(200, {'Content-Type': 'application/json; charset=utf-8'}, BODY)
-    return pick(value == json.loads(BODY), {True: 'It is accepted: the media type before the parameters is application/json'})
+    return pick(value == json.loads(BODY), {True: 'It is accepted, because the media type before the parameters is application/json'})
 
 
 def advanced_extra():
     result = outcome(lambda: decode_observation(200, JSON, b'{"lesson":"http","version":1,"extra":true}'))
-    return pick(result, {'ProtocolError: invalid lesson contract': 'ProtocolError: the contract allows exactly the fields lesson and version'})
+    return pick(result, {'ProtocolError: invalid lesson contract': 'ProtocolError, because the contract allows exactly the fields lesson and version'})
 
 
 def subnets_nat_routing():
@@ -244,7 +244,7 @@ def udp_and_tcp():
         for message in (b'hello', b'world'):
             sender.sendto(message, receiver.getsockname())
         received = [receiver.recvfrom(1024)[0] for _ in range(2)]
-    return pick(tuple(received), {(b'hello', b'world'): 'Two: each datagram arrives as one message'})
+    return pick(tuple(received), {(b'hello', b'world'): 'Two, because each datagram arrives as one message'})
 
 
 def websockets_and_sse():

@@ -1,7 +1,7 @@
 {
   "request-journey": {
     "title": "A 200 response can still fail the lesson contract",
-    "summary": "The real loopback lab stops at body validation; DNS and TLS remain separate model or extension boundaries.",
+    "summary": "The real loopback lab stops at body validation. DNS and TLS stay as separate models or extensions.",
     "nodes": [
       {
         "id": "name",
@@ -102,7 +102,7 @@
     ]
   },
   "timeouts": {
-    "title": "The caller stops waiting; the server still needs cleanup",
+    "title": "The caller stops waiting, but the server still needs cleanup",
     "summary": "An Event confirms the local server received the request before the controlled header wait expires.",
     "nodes": [
       {
@@ -128,7 +128,7 @@
       {
         "id": "cleanup",
         "label": "Release and join",
-        "description": "Fixture releases the handler and closes listener/threads."
+        "description": "The fixture releases the handler and closes the listener and threads."
       }
     ],
     "edges": [
@@ -163,7 +163,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "A refusal would be a different test; readiness proves this route started."
+        "explanation": "A refusal would be a different test. Readiness proves that this route started."
       },
       {
         "title": "Observe bounded waiting",
@@ -195,7 +195,7 @@
   },
   "dns-cache": {
     "title": "An exact TTL boundary requires fresh resolution",
-    "summary": "Offline injected-clock model only; no DNS query or connection migration is demonstrated.",
+    "summary": "An offline model with an injected clock only. It does not show a DNS query or a connection moving.",
     "nodes": [
       {
         "id": "n0",
@@ -215,7 +215,7 @@
       {
         "id": "n3",
         "label": "Resolve again separately",
-        "description": "New resolution may return a changed address or fail; a short TTL does not migrate an open connection."
+        "description": "A new resolution may return a changed address or fail. A short TTL does not move an open connection."
       }
     ],
     "edges": [
@@ -259,7 +259,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "New resolution may return a changed address or fail; a short TTL does not migrate an open connection.",
+        "explanation": "A new resolution may return a changed address or fail. A short TTL does not move an open connection.",
         "activeNodes": [
           "n2",
           "n3"
@@ -276,7 +276,7 @@
   },
   "validators": {
     "title": "304 reuses an existing representation",
-    "summary": "The fixed ETag is an immutable sample teaching constant; 304 does not send a new lesson body.",
+    "summary": "The fixed ETag is a teaching constant for a sample that never changes. A 304 does not send a new lesson body.",
     "nodes": [
       {
         "id": "n0",
@@ -339,7 +339,7 @@
     "steps": [
       {
         "title": "Acquire representation and validator",
-        "explanation": "The body is needed later; an ETag alone is insufficient.",
+        "explanation": "The body is needed later, and an ETag alone is not enough.",
         "activeNodes": [
           "n0",
           "n1"
@@ -362,7 +362,7 @@
       },
       {
         "title": "Choose reuse or recovery",
-        "explanation": "Use the suitable stored body; otherwise recover under the application request policy.",
+        "explanation": "Use the suitable stored body. Otherwise recover under the application's request policy.",
         "activeNodes": [
           "n3",
           "n4",
@@ -390,7 +390,7 @@
       {
         "id": "n1",
         "label": "307 + relative Location /lesson",
-        "description": "Record the redirect itself; method is preserved when following 307."
+        "description": "Record the redirect itself. The method is kept when following a 307."
       },
       {
         "id": "n2",
@@ -400,7 +400,7 @@
       {
         "id": "n3",
         "label": "Follow allowed target or stop",
-        "description": "Reject loops/out-of-policy destinations; an allowed first target does not approve every later Location."
+        "description": "Reject loops and destinations outside the policy. An allowed first target does not approve every later Location."
       }
     ],
     "edges": [
@@ -431,7 +431,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Record the redirect itself; method is preserved when following 307. Check hop count, destination origin and credential-forwarding policy again.",
+        "explanation": "Record the redirect itself. The method is kept when following a 307. Check the hop count, the destination origin and the policy for forwarding credentials again.",
         "activeNodes": [
           "n0",
           "n1",
@@ -444,7 +444,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Reject loops/out-of-policy destinations; an allowed first target does not approve every later Location.",
+        "explanation": "Reject loops and destinations outside the policy. An allowed first target does not approve every later Location.",
         "activeNodes": [
           "n2",
           "n3"
@@ -460,7 +460,7 @@
   },
   "body-contracts": {
     "title": "Validate more than HTTP success",
-    "summary": "The decoder accepts only the declared lesson observation; malformed 200 responses remain failures.",
+    "summary": "The decoder accepts only the declared lesson observation. Malformed 200 responses are still failures.",
     "nodes": [
       {
         "id": "n0",
@@ -480,12 +480,12 @@
       {
         "id": "n3",
         "label": "Validate exact schema",
-        "description": "Require object fields lesson (a string) and version (an exact integer); a boolean version is rejected."
+        "description": "Require the object fields lesson (a string) and version (an exact integer). A boolean version is rejected."
       },
       {
         "id": "n4",
         "label": "Publish validated observation",
-        "description": "Every rejected stage must prevent publishing a lesson; streaming extensions enforce size during reading."
+        "description": "Every rejected stage must stop a lesson from being published. Streaming extensions enforce the size limit while reading."
       }
     ],
     "edges": [
@@ -521,7 +521,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Require intended JSON media type and the 4096-byte teaching limit. Malformed JSON or decoding failure raises ProtocolError. Require object fields lesson (a string) and version (an exact integer); a boolean version is rejected.",
+        "explanation": "Require the intended JSON media type and the 4096-byte teaching limit. Malformed JSON or a decoding failure raises ProtocolError. Require the object fields lesson (a string) and version (an exact integer). A boolean version is rejected.",
         "activeNodes": [
           "n0",
           "n1",
@@ -536,7 +536,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Every rejected stage must prevent publishing a lesson; streaming extensions enforce size during reading.",
+        "explanation": "Every rejected stage must stop a lesson from being published. Streaming extensions enforce the size limit while reading.",
         "activeNodes": [
           "n3",
           "n4"
@@ -552,7 +552,7 @@
   },
   "retry-budgets": {
     "title": "Check attempt and time budgets before dispatch",
-    "summary": "The injected-clock GET helper is a policy model; callbacks need their own transport timeout and this helper has no backoff or jitter.",
+    "summary": "The GET helper with an injected clock is a policy model. Callbacks need their own transport timeout, and this helper has no backoff or jitter.",
     "nodes": [
       {
         "id": "n0",
@@ -573,13 +573,13 @@
       {
         "id": "n3",
         "label": "Response status",
-        "description": "Selected gateway/unavailable failures can lead to another attempt.",
+        "description": "Selected gateway and unavailable failures can lead to another attempt.",
         "shape": "decision"
       },
       {
         "id": "n4",
         "label": "Return final result / stop",
-        "description": "Exhausted deadline starts zero new calls; three failures stop after three calls."
+        "description": "A used-up deadline starts no new calls. Three failures stop after three calls."
       }
     ],
     "edges": [
@@ -643,7 +643,7 @@
       },
       {
         "title": "Account for added load",
-        "explanation": "503 then 200 succeeds on attempt two; coordinated retry ownership prevents multiplied deepest calls.",
+        "explanation": "A 503 then a 200 succeeds on the second attempt. Giving retries one owner stops calls to the deepest layer from multiplying.",
         "activeNodes": [
           "n3",
           "n0",
@@ -671,12 +671,12 @@
       {
         "id": "n1",
         "label": "Set-Cookie session=synthetic",
-        "description": "Path=/, HttpOnly and SameSite=Lax are the lesson attributes; the HTTP lab makes no Secure-cookie claim."
+        "description": "Path=/, HttpOnly and SameSite=Lax are the lesson's attributes. The HTTP lab makes no claim about Secure cookies."
       },
       {
         "id": "n2",
         "label": "Request /private with matching Cookie",
-        "description": "Without it the synthetic route returns 401; the known value can be supplied by any learner."
+        "description": "Without it the made-up route returns 401. Any learner can supply the known value."
       },
       {
         "id": "n3",
@@ -712,7 +712,7 @@
       },
       {
         "title": "Follow the mechanism",
-        "explanation": "Path=/, HttpOnly and SameSite=Lax are the lesson attributes; the HTTP lab makes no Secure-cookie claim. Without it the synthetic route returns 401; the known value can be supplied by any learner.",
+        "explanation": "Path=/, HttpOnly and SameSite=Lax are the lesson's attributes. The HTTP lab makes no claim about Secure cookies. Without it the made-up route returns 401. Any learner can supply the known value.",
         "activeNodes": [
           "n0",
           "n1",
@@ -741,7 +741,7 @@
   },
   "browser-boundaries": {
     "title": "CORS controls browser response exposure",
-    "summary": "Python's HTTP client does not enforce browser CORS; authorization is a separate server decision.",
+    "summary": "Python's HTTP client does not enforce browser CORS. Authorization is a separate decision for the server.",
     "nodes": [
       {
         "id": "n0",
@@ -761,7 +761,7 @@
       {
         "id": "n3",
         "label": "Separate client and server evidence",
-        "description": "A Python read does not prove browser access; CORS permission does not authorize private data."
+        "description": "A read from Python does not prove browser access. CORS permission does not authorise access to private data."
       }
     ],
     "edges": [
@@ -805,7 +805,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "A Python read does not prove browser access; CORS permission does not authorize private data.",
+        "explanation": "A read from Python does not prove browser access. CORS permission does not authorise access to private data.",
         "activeNodes": [
           "n2",
           "n3"
@@ -821,7 +821,7 @@
   },
   "proxies": {
     "title": "Proxy timeout does not establish origin rollback",
-    "summary": "Conceptual topology; the supplied loopback reference contains no proxy.",
+    "summary": "A conceptual topology. The supplied loopback reference contains no proxy.",
     "nodes": [
       {
         "id": "n0",
@@ -841,7 +841,7 @@
       {
         "id": "n3",
         "label": "Proxy returns 504 after waiting",
-        "description": "Correlate proxy and origin evidence; this response does not prove remote effects stopped."
+        "description": "Correlate the evidence from the proxy and the origin. This response does not prove that remote effects stopped."
       }
     ],
     "edges": [
@@ -885,7 +885,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "Correlate proxy and origin evidence; this response does not prove remote effects stopped.",
+        "explanation": "Correlate the evidence from the proxy and the origin. This response does not prove that remote effects stopped.",
         "activeNodes": [
           "n2",
           "n3"

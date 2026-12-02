@@ -2,7 +2,7 @@
 
 Read the worked lesson, then use this optional lab to try the mechanism yourself.
 
-Requirements: Python 3.14+ standard library; permission to bind an ephemeral loopback TCP port.
+You need Python 3.14 or later with the standard library, and permission to bind a temporary loopback TCP port.
 
 From the extracted practice folder:
 
@@ -10,22 +10,20 @@ From the extracted practice folder:
 python tcp_framing.py
 ```
 
-Expected: PASS covers valid split/coalesced UTF-8 frames, empty EOF, truncated EOF and the 64-byte frame limit.
+Expected: PASS covers valid UTF-8 frames that are split or combined, an empty EOF, a truncated EOF and the 64-byte frame limit.
 
-Read `tcp_framing.py` to follow the assertion sequence. An assertion failure is evidence
-to investigate, not a prompt to weaken the expected outcome. Use the changed case
-in the linked lesson to explain why the outcome follows.
+Read `tcp_framing.py` to follow the order of the assertions. An assertion failure is evidence to investigate. It is not a reason to weaken the expected outcome. Use the changed case in the linked lesson to explain why the outcome follows.
 
 ## Cleanup and scope
 
-Sockets and worker threads close on success or failure; no server remains running and no files are written. Reads/connection acceptance have three-second bounds. The newline parser is a teaching protocol, not HTTP framing or a production streaming implementation.
+Sockets and worker threads close whether the lab passes or fails. No server is left running, and no files are written. Reads and accepting connections are limited to three seconds. The newline parser is a teaching protocol. It is not HTTP framing or a production streaming implementation.
 
 ## Primary references
 
-Mechanism documentation checked 2026-10-02; execution evidence is separate.
+The mechanism documentation was checked on 2026-10-02. The run evidence is separate.
 
 - https://docs.python.org/3/library/socket.html
 
-## Execution evidence
+## Run evidence
 
-Executed on Windows with Python 3.14 on 2026-10-02: every bundled assertion passed. This establishes the described local mechanism, not a production deployment.
+Run on Windows with Python 3.14 on 2026-10-02, and every bundled assertion passed. This shows the described local mechanism. It does not cover a production deployment.

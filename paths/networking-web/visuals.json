@@ -2,7 +2,7 @@
  "dns-cache": {
   "title": "A cached answer has an exact end",
   "intro": "Follow one DNS answer to the end of its TTL, then compare it with a connection that was opened before the address changed.",
-  "scope": "The offline teaching cache from the lab: an entry stored at now with a TTL expires at now + TTL, and a lookup at or after that time returns None. The clock is injected; no DNS query or socket is made. Real resolvers follow more rules (RFC 1035). Addresses are from the 203.0.113.0/24 documentation range.",
+  "scope": "This is the offline teaching cache from the lab. An entry stored at now with a TTL expires at now + TTL, and a lookup at or after that time returns None. The clock is injected, so no DNS query is sent and no socket is opened. Real resolvers follow more rules (RFC 1035). The addresses come from the 203.0.113.0/24 documentation range.",
   "sources": [
    {
     "title": "IETF RFC 1035: DNS, section 3.2.1 TTL field",
@@ -29,7 +29,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.10 until t=15",
+        "detail": "api.example.test resolves to 203.0.113.10 until t=15",
         "tone": "active",
         "x": 270,
         "y": 35
@@ -70,7 +70,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.10 until t=15",
+        "detail": "api.example.test resolves to 203.0.113.10 until t=15",
         "tone": "neutral",
         "x": 270,
         "y": 35
@@ -78,7 +78,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(14.99) → 203.0.113.10",
+        "detail": "lookup(14.99) returns 203.0.113.10",
         "tone": "success",
         "x": 510,
         "y": 35
@@ -119,7 +119,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(15) → None",
+        "detail": "lookup(15) returns None",
         "tone": "warning",
         "x": 510,
         "y": 35
@@ -152,7 +152,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.20 until t=20",
+        "detail": "api.example.test resolves to 203.0.113.20 until t=20",
         "tone": "success",
         "x": 270,
         "y": 35
@@ -160,7 +160,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "New resolution → 203.0.113.20",
+        "detail": "New resolution returns 203.0.113.20",
         "tone": "success",
         "x": 510,
         "y": 35
@@ -195,7 +195,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.10 until t=15",
+        "detail": "api.example.test resolves to 203.0.113.10 until t=15",
         "tone": "active",
         "x": 270,
         "y": 35
@@ -203,7 +203,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(10) → 203.0.113.10",
+        "detail": "lookup(10) returns 203.0.113.10",
         "tone": "neutral",
         "x": 510,
         "y": 35
@@ -249,7 +249,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.20 until t=20",
+        "detail": "api.example.test resolves to 203.0.113.20 until t=20",
         "tone": "success",
         "x": 270,
         "y": 35
@@ -257,7 +257,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(15) after refresh → .20",
+        "detail": "lookup(15) after refresh returns .20",
         "tone": "success",
         "x": 510,
         "y": 35
@@ -285,7 +285,7 @@
        "dns-conn"
       ],
       "focusLabel": "Unchanged",
-      "explanation": "At t=16 the existing connection still sends to 203.0.113.10. A short TTL does not migrate an open connection: the DNS cache and connection reuse have separate lifetimes.",
+      "explanation": "At t=16 the existing connection still sends to 203.0.113.10. A short TTL does not move an open connection. The DNS cache and connection reuse have separate lifetimes.",
       "nodes": [
        {
         "id": "clock",
@@ -298,7 +298,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.20 until t=20",
+        "detail": "api.example.test resolves to 203.0.113.20 until t=20",
         "tone": "neutral",
         "x": 270,
         "y": 35
@@ -306,7 +306,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(15) after refresh → .20",
+        "detail": "lookup(15) after refresh returns .20",
         "tone": "neutral",
         "x": 510,
         "y": 35
@@ -347,7 +347,7 @@
        {
         "id": "cache",
         "label": "Resolver cache",
-        "detail": "api.example.test → 203.0.113.20 until t=20",
+        "detail": "api.example.test resolves to 203.0.113.20 until t=20",
         "tone": "neutral",
         "x": 270,
         "y": 35
@@ -355,7 +355,7 @@
        {
         "id": "lookup",
         "label": "Lookup result",
-        "detail": "lookup(17) → 203.0.113.20",
+        "detail": "lookup(17) returns 203.0.113.20",
         "tone": "success",
         "x": 510,
         "y": 35

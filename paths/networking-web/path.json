@@ -4,14 +4,14 @@
   "category": "Infrastructure & operations",
   "status": "ready",
   "description": "Follow requests from names to validated bodies through 28 lessons, offline protocol models, an ephemeral loopback HTTP server and bounded diagnostic-client projects.",
-  "level": "Foundations → intermediate practice with optional systems labs",
+  "level": "Foundations, then intermediate practice, with optional systems labs",
   "prerequisites": [
-    "Basic Python functions, lists and exceptions; vocabulary is introduced before deeper diagnosis.",
-    "Python 3.14+ and a terminal for runnable labs; no third-party package, account or external service required."
+    "Basic Python functions, lists and exceptions. The vocabulary is introduced before deeper diagnosis.",
+    "Python 3.14 or later and a terminal for the runnable labs. No third-party package, account or external service is needed."
   ],
   "outcomes": [
     "Implement URL-origin comparisons and offline DNS expiry, then explain where an HTTP response fits in the request journey.",
-    "Run a complete ephemeral local server/client exercise and classify transport, HTTP and body outcomes.",
+    "Run a complete local server and client exercise on a temporary port, and classify the transport, HTTP and body outcomes.",
     "Validate observations, cache public responses in the model and track retries against a deadline. Explain what the resulting tests establish.",
     "Explain the difference between supplied test evidence and unexecuted deployment extensions."
   ],
@@ -89,7 +89,7 @@
         "title": "Layered request and DNS worksheet",
         "brief": "Implement URL-origin comparisons and offline DNS expiry, then explain where an HTTP response fits in the request journey.",
         "requirements": [
-          "Parse scheme/host/default port and reject credentials, fragments and unsupported schemes.",
+          "Parse the scheme, host and default port, and reject credentials, fragments and unsupported schemes.",
           "Store an offline address with TTL and test just before and at expiry using injected time.",
           "Distinguish a resolved name, an available listener, an HTTP response and readable body bytes. Certificate identity checks follow in the intermediate stage."
         ],
@@ -98,13 +98,13 @@
           "TTL tests do not sleep or access a public resolver.",
           "The model is labeled incomplete and separate from real DNS."
         ],
-        "solution": "Compare origin tuples and DnsCache lookups before and exactly at expiry. Run the two named ProtocolModels tests. The address is documentation-only; no DNS request occurs. Leave retry_allowed for methods-retries in the next stage."
+        "solution": "Compare origin tuples, and DnsCache lookups just before expiry and exactly at it. Run the two named ProtocolModels tests. The address is for documentation only, and no DNS request is sent. Leave retry_allowed for methods-retries in the next stage."
       }
     },
     {
       "id": "intermediate",
       "title": "Intermediate practice",
-      "description": "Run a complete ephemeral local server/client exercise and classify transport, HTTP and body outcomes.",
+      "description": "Run a complete local server and client exercise on a temporary port, and classify the transport, HTTP and body outcomes.",
       "exitCriteria": [
         "Status, headers and content are asserted separately.",
         "HEAD and 304 have no body.",
@@ -112,12 +112,12 @@
       ],
       "project": {
         "title": "Loopback HTTP diagnostic client",
-        "brief": "Run a complete ephemeral local server/client exercise and classify transport, HTTP and body outcomes.",
+        "brief": "Run a complete local server and client exercise on a temporary port, and classify the transport, HTTP and body outcomes.",
         "requirements": [
-          "Use the supplied local_server context manager for its loopback port and cleanup; focus on client observations before changing server internals.",
-          "Check GET, HEAD, ETag/304 and a missing route; save redirect policy for the advanced stage.",
-          "Observe synthetic cookie issuance/private denial without claiming real authentication.",
-          "Compare malformed 200 JSON with a 503 status; save the full schema decoder for body-contracts in the advanced stage.",
+          "Use the supplied local_server context manager for its loopback port and cleanup. Focus on what the client observes before you change the server's internals.",
+          "Check GET, HEAD, ETag with 304, and a missing route. Leave redirect policy for the advanced stage.",
+          "Observe the made-up cookie being issued and the private route being denied, without claiming real authentication.",
+          "Compare malformed JSON in a 200 with a 503 status. Leave the full schema decoder for body-contracts in the advanced stage.",
           "Permit retries only for the explicit safe-read policy with attempts and time left."
         ],
         "rubric": [
@@ -126,7 +126,7 @@
           "The fixture owns its port, threads and cleanup.",
           "Evidence is HTTP/1.1 loopback, with no TLS or browser enforcement claim."
         ],
-        "solution": "Use the supplied local_server and fetch helpers to compare GET, HEAD, conditional GET and cookie denial. Run the four selected tests, including the read-retry policy and TLS configuration assertions. The fixed cookie does not authenticate accounts; redirects and stalled responses are revisited in the advanced project."
+        "solution": "Use the supplied local_server and fetch helpers to compare GET, HEAD, a conditional GET and the cookie denial. Run the four selected tests, including the assertions on the read-retry policy and the TLS configuration. The fixed cookie does not authenticate accounts. Redirects and stalled responses come back in the advanced project."
       }
     },
     {
@@ -142,11 +142,11 @@
         "title": "Bounded observation and cache review",
         "brief": "Validate observations, cache public responses in the model and track retries against a deadline. Explain what the resulting tests establish.",
         "requirements": [
-          "Bound body size and require media type plus exact lesson/version schema.",
+          "Limit the body size, and require the media type and the exact schema with lesson and version.",
           "Reject private cache insertion and test exact freshness expiry with an injected clock.",
           "Stop new GET attempts after the attempt budget or overall deadline.",
-          "Record only status/attempt metadata and classify final failure.",
-          "Explain real-TLS, browser/CORS, real-DNS and proxy drills still needed.",
+          "Record only the status and attempt metadata, and classify the final failure.",
+          "Explain which drills are still needed for real TLS, browser CORS, real DNS and proxies.",
           "Use the supplied /stall fixture to observe a client timeout, and inspect a 307 before deciding whether to follow it."
         ],
         "rubric": [
@@ -156,7 +156,7 @@
           "An exhausted deadline causes no new dispatch.",
           "Callback timeouts, backoff and complete HTTP caching remain named extensions."
         ],
-        "solution": "network_resilience.py implements the observation decoder, private-excluding SharedCache and bounded_get with an injected clock. ResilienceTests checks contract errors, cache expiry and retry counts; ProtocolModels only verifies default TLS settings. The retry callback must itself be bounded and this model has no jitter or production HTTP cache parser."
+        "solution": "network_resilience.py implements the observation decoder, a SharedCache that leaves out private responses, and bounded_get with an injected clock. ResilienceTests checks contract errors, cache expiry and retry counts. ProtocolModels only checks the default TLS settings. The retry callback must have its own limit. This model has no jitter and no production HTTP cache parser."
       }
     }
   ],
@@ -176,13 +176,13 @@
         {
           "title": "Request layers",
           "paragraphs": [
-            "A browser action becomes a request with a destination, transport, protocol and application meaning. Naming, connectivity, encryption, HTTP status and body validation can fail separately. Start with a lesson fetch: the user needs readable lesson data, not merely a socket that opened."
+            "A browser action becomes a request with a destination, a transport, a protocol and an application meaning. Naming, connectivity, encryption, the HTTP status and body validation can each fail on their own. Start with a lesson fetch. The user needs readable lesson data, not just a socket that opened."
           ]
         },
         {
           "title": "Transport versus application success",
           "paragraphs": [
-            "A successful lower layer does not prove higher-layer success. A 200 response may carry malformed JSON; a correct JSON object may belong to the wrong user. Keep the stages visible in a diagnostic note so 'the network is broken' becomes a testable claim."
+            "Success at a lower layer does not prove success at a higher one. A 200 response may carry malformed JSON, and a correct JSON object may belong to the wrong user. Keep the stages visible in a diagnostic note, so that 'the network is broken' becomes a claim you can test."
           ],
           "example": "Name -> address -> connection -> TLS if HTTPS -> HTTP response -> validated lesson\nFailure after HTTP 200: malformed JSON is an application observation error"
         },
@@ -225,7 +225,7 @@
         {
           "title": "IETF RFC 9110: HTTP Semantics",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Sections 3.1–3.5: resources, representations, connections",
+          "section": "Sections 3.1 to 3.5: resources, representations, connections",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -246,7 +246,7 @@
         {
           "title": "Loopback listener failures",
           "paragraphs": [
-            "A listener on one port does not serve every URL. Connection refused often means no listener at that endpoint; a timeout can mean filtering, congestion or an unresponsive peer. Our lab only opens an ephemeral loopback listener and closes it through a context manager."
+            "A listener on one port does not serve every URL. Connection refused often means nothing is listening at that endpoint. A timeout can mean filtering, congestion or a peer that does not respond. Our lab only opens a temporary loopback listener and closes it through a context manager."
           ],
           "example": "Server binds ('127.0.0.1', 0)\nserver.server_port gives assigned port\nClient connects to that actual port\nNo fixed port 8000 collision required"
         }
@@ -268,13 +268,13 @@
           "192.0.2.1 as a public service"
         ],
         "correct": 1,
-        "explanation": "127.0.0.1 is IPv4 loopback; binding there limits this listener to the local host."
+        "explanation": "127.0.0.1 is IPv4 loopback. Binding there limits this listener to the local host."
       },
       "references": [
         {
           "title": "Python socket",
           "url": "https://docs.python.org/3/library/socket.html",
-          "section": "socket.bind; getsockname; create_connection",
+          "section": "socket.bind, getsockname, create_connection",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -284,13 +284,13 @@
       "id": "subnets-nat-routing",
       "title": "3. Divide addresses into subnets and follow NAT and routing",
       "stage": "foundation",
-      "takeaway": "A prefix length splits an address into network and host parts; routers forward by the longest matching prefix, and NAT rewrites private addresses at the edge.",
+      "takeaway": "A prefix length splits an address into a network part and a host part. Routers forward by the longest matching prefix, and NAT rewrites private addresses at the edge.",
       "sections": [
         {
           "title": "Prefixes, private ranges and IPv6",
           "paragraphs": [
-            "An IPv4 address is 32 bits. CIDR notation such as `10.20.0.0/16` says the first 16 bits name the network and the remaining 16 bits number hosts within it. A longer prefix is a smaller network: a `/24` has 256 addresses, of which 254 are usable for hosts because the first is the network address and the last is the broadcast address. Splitting a `/16` into `/24` subnets gives 256 of them.",
-            "Three IPv4 ranges are reserved for private networks: `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. They are not routed on the public internet, so many organisations reuse them; overlapping ranges become a problem when two private networks are later connected by a VPN or peering. `127.0.0.0/8` is loopback, and `169.254.0.0/16` is link-local, often a sign that automatic configuration failed.",
+            "An IPv4 address is 32 bits. CIDR notation such as `10.20.0.0/16` says that the first 16 bits name the network and the remaining 16 bits number the hosts within it. A longer prefix is a smaller network. A `/24` has 256 addresses, and 254 of them are usable for hosts, because the first is the network address and the last is the broadcast address. Splitting a `/16` into `/24` subnets gives 256 of them.",
+            "Three IPv4 ranges are reserved for private networks: `10.0.0.0/8`, `172.16.0.0/12` and `192.168.0.0/16`. They are not routed on the public internet, so many organisations reuse them. Overlapping ranges become a problem when two private networks are later connected by a VPN or by peering. `127.0.0.0/8` is loopback. `169.254.0.0/16` is link-local, and it is often a sign that automatic configuration failed.",
             "IPv6 addresses are 128 bits, written in hexadecimal groups with `::` for one run of zeros. A typical LAN is a `/64`, so address exhaustion is not a design constraint. `::1` is loopback, `fe80::/10` is link-local on every interface, and a documentation range (`2001:db8::/32`) is reserved for examples, like `192.0.2.0/24` in IPv4. Hosts usually have both kinds of address, and clients try both (Happy Eyeballs) and use whichever connects first."
           ]
         },
@@ -298,14 +298,14 @@
           "title": "Routing and NAT",
           "paragraphs": [
             "A router or host chooses where to send a packet by comparing the destination with its routing table and taking the most specific matching prefix. The default route `0.0.0.0/0` matches everything, so it is used only when nothing more specific does. The example below implements that rule with the standard library's `ipaddress` module.",
-            "Network address translation lets many private hosts share one public address. The NAT device rewrites the source address and port of outgoing connections and keeps a table to map replies back. Outside hosts cannot start a connection to a private host unless a port is forwarded, which is why inbound access to home and cloud-private machines needs a load balancer, a port forward or a tunnel. NAT is not a firewall policy, although it often behaves like one."
+            "Network address translation lets many private hosts share one public address. The NAT device rewrites the source address and port of outgoing connections, and it keeps a table to map replies back. Outside hosts cannot start a connection to a private host unless a port is forwarded. That is why inbound access to home machines and private cloud machines needs a load balancer, a port forward or a tunnel. NAT is not a firewall policy, although it often behaves like one."
           ],
           "example": "import ipaddress\n\noffice = ipaddress.ip_network('10.20.0.0/16')\nsubnets = list(office.subnets(new_prefix=24))\nprint(len(subnets), 'subnets, first', subnets[0], 'with', subnets[0].num_addresses - 2, 'usable hosts')\nprint(ipaddress.ip_address('10.20.7.9') in subnets[7], ipaddress.ip_address('172.31.0.5').is_private,\n      ipaddress.ip_address('8.8.8.8').is_private)\n\nroutes = {'0.0.0.0/0': 'internet gateway', '10.20.0.0/16': 'office VPN', '10.20.7.0/24': 'build servers'}\n\ndef next_hop(destination):\n    address = ipaddress.ip_address(destination)\n    matches = [ipaddress.ip_network(prefix) for prefix in routes if address in ipaddress.ip_network(prefix)]\n    best = max(matches, key=lambda network: network.prefixlen)       # longest prefix wins\n    return routes[str(best)]\n\nfor destination in ['10.20.7.9', '10.20.1.4', '93.184.215.14']:\n    print(destination, '->', next_hop(destination))\n\nv6 = ipaddress.ip_network('2001:db8:abcd::/48')\nprint(v6.num_addresses // 2**64, 'IPv6 /64 subnets in a /48;', ipaddress.ip_address('fe80::1').is_link_local)\n\n# Expected output:\n# 256 subnets, first 10.20.0.0/24 with 254 usable hosts\n# True True False\n# 10.20.7.9 -> build servers\n# 10.20.1.4 -> office VPN\n# 93.184.215.14 -> internet gateway\n# 65536 IPv6 /64 subnets in a /48; True"
         }
       ],
       "exercise": {
         "prompt": "A team plans a cloud network `10.0.0.0/16` and wants four equal subnets for two availability zones, each with a public and a private subnet. Give the four prefixes and the usable host count of each, then say what goes wrong if the office VPN already uses `10.0.128.0/20`.",
-        "solution": "Splitting 10.0.0.0/16 into four gives /18 subnets: 10.0.0.0/18, 10.0.64.0/18, 10.0.128.0/18 and 10.0.192.0/18, each with 16,384 addresses and 16,382 usable hosts (cloud providers often reserve a few more). The office range 10.0.128.0/20 lies inside 10.0.128.0/18, so once the VPN connects, traffic for those addresses is ambiguous: routes overlap and some hosts become unreachable from one side. Choose a non-overlapping range such as 10.1.0.0/16 before building.",
+        "solution": "Splitting 10.0.0.0/16 into four gives /18 subnets: 10.0.0.0/18, 10.0.64.0/18, 10.0.128.0/18 and 10.0.192.0/18. Each has 16,384 addresses and 16,382 usable hosts, and cloud providers often reserve a few more. The office range 10.0.128.0/20 lies inside 10.0.128.0/18. Once the VPN connects, traffic for those addresses is ambiguous. The routes overlap, and some hosts become unreachable from one side. Choose a range that does not overlap, such as 10.1.0.0/16, before you build.",
         "solutionFormat": "prose",
         "checks": [
           "Four /18 subnets with the correct starting addresses.",
@@ -358,25 +358,25 @@
       "id": "dns",
       "title": "4. Names, records and resolver roles",
       "stage": "foundation",
-      "takeaway": "DNS relates names to typed records; a name can have more than one address and resolution can involve caching and delegation.",
+      "takeaway": "DNS links names to typed records. A name can have more than one address, and resolution can involve caching and delegation.",
       "sections": [
         {
           "title": "DNS records and resolution",
           "paragraphs": [
-            "DNS relates names to typed records; a name can have more than one address and resolution can involve caching and delegation. An A record carries an IPv4 address, while AAAA carries IPv6. A DNS result is not a guarantee that the destination service is listening or authorized."
+            "DNS links names to typed records. A name can have more than one address, and resolution can involve caching and delegation. An A record carries an IPv4 address, and AAAA carries IPv6. A DNS result does not guarantee that the destination service is listening or that you are authorised."
           ]
         },
         {
           "title": "The offline cache model",
           "paragraphs": [
-            "Use the supplied `DnsCache` as an offline lifetime model only. Its example address comes from a documentation range, not a live host. Real resolution depends on a recursive resolver, record types, answers and errors; the model does not parse packets, validate DNSSEC or simulate delegation."
+            "Use the supplied `DnsCache` only as an offline model of record lifetimes. Its example address comes from a documentation range, not a live host. Real resolution depends on a recursive resolver, record types, answers and errors. The model does not parse packets, validate DNSSEC or simulate delegation."
           ],
           "example": "lessons.example -> A 192.0.2.10\nName resolution succeeds\nPort 443 can still refuse a connection\nThese are separate observations"
         }
       ],
       "exercise": {
         "prompt": "Which evidence would distinguish name failure from HTTP 404?",
-        "solution": "A resolver error happens before an HTTP response; 404 means a server responded to the request. Capture the stage and actual error category.",
+        "solution": "A resolver error happens before any HTTP response. A 404 means a server responded to the request. Record the stage and the actual category of error.",
         "solutionFormat": "prose",
         "checks": [
           "Provide the resolver and HTTP evidence needed for the comparison.",
@@ -397,7 +397,7 @@
         {
           "title": "IETF RFC 1035: DNS",
           "url": "https://www.rfc-editor.org/rfc/rfc1035.html",
-          "section": "Sections 3.2.1–3.2.2: resource record format and types",
+          "section": "Sections 3.2.1 to 3.2.2: resource record format and types",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -413,7 +413,7 @@
           "title": "Expiry and new resolution",
           "paragraphs": [
             "A TTL limits how long a DNS answer may be retained under the resolver's rules. Our simplified cache stores an expiry and returns no answer at or after it. An expired value needs a new resolution, which can produce a changed address or a failure.",
-            "In real DNS, a record with TTL 0 may still be used for the current transaction; it must not be reused from cache for later requests. This teaching cache models reuse only, so its immediate lookup returns no cached answer."
+            "In real DNS, a record with TTL 0 may still be used for the current transaction. It must not be reused from a cache for later requests. This teaching cache models reuse only, so its immediate lookup returns no cached answer."
           ]
         },
         {
@@ -441,7 +441,7 @@
           "Return the old address once more because expiry comparisons use greater-than only"
         ],
         "correct": 1,
-        "explanation": "This model expires the entry at now equal to its expiry; it does not keep stale data indefinitely."
+        "explanation": "This model expires the entry when now equals its expiry time. It does not keep stale data forever."
       },
       "references": [
         {
@@ -457,7 +457,7 @@
       "id": "transport",
       "title": "6. TCP streams and message boundaries",
       "stage": "foundation",
-      "takeaway": "TCP exposes an ordered byte stream while a connection is healthy; one write is not promised to equal one read.",
+      "takeaway": "TCP provides an ordered byte stream while a connection is healthy. One write is not promised to equal one read.",
       "sections": [
         {
           "title": "Byte streams and framing",
@@ -475,8 +475,8 @@
         {
           "title": "Frame bytes before decoding text",
           "paragraphs": [
-            "The word cafe with an accented final letter needs two UTF-8 bytes for that letter. A recv boundary can separate those bytes; decoding each chunk independently can therefore fail even though the complete message is valid. Accumulate bytes until the application delimiter arrives, enforce a size limit and only then decode the complete frame. A sendall call does not reserve a matching recv call.",
-            "`tcp_framing.py` uses a real loopback listener and deliberately small three-byte reads. One exchange splits a UTF-8 character across sends; another sends two newline-delimited frames together. Both must yield complete messages. EOF with remaining bytes is an incomplete frame, not a successful short message. This tiny newline protocol teaches TCP framing; it is not an HTTP parser."
+            "The word cafe with an accented final letter needs two UTF-8 bytes for that letter. A recv boundary can fall between those bytes. So decoding each chunk on its own can fail, even though the complete message is valid. Collect bytes until the application delimiter arrives, enforce a size limit, and only then decode the complete frame. A sendall call does not guarantee a matching recv call.",
+            "`tcp_framing.py` uses a real loopback listener and reads three bytes at a time on purpose. One exchange splits a UTF-8 character across sends. Another sends two frames, each ending in a newline, together. Both must produce complete messages. EOF with bytes left over is an incomplete frame, not a successful short message. This tiny newline protocol teaches TCP framing. It is not an HTTP parser."
           ],
           "example": "wire bytes: b'caf\\xc3' + b'\\xa9\\nsecond\\n'\nframes: ['café', 'second']\nwire bytes: b'incomplete' then EOF -> error, no completed frame",
           "exampleFormat": "prose"
@@ -485,10 +485,10 @@
       "exercise": {
         "prompt": "Run python tcp_framing.py. Change the malformed fixture from an incomplete frame to 65 bytes without a newline. Which boundary should reject it and why should more reads not be required?",
         "checks": [
-          "Both valid exchanges produce two messages regardless of send/read chunking.",
-          "The 65-byte frame exceeds the 64-byte limit; incomplete EOF is separately rejected."
+          "Both valid exchanges produce two messages, however the sends and reads are split.",
+          "The 65-byte frame exceeds the 64-byte limit. An incomplete frame at EOF is rejected separately."
         ],
-        "solution": "The pending-frame size check rejects the 65th byte before allowing unbounded accumulation. EOF with fewer bytes but no delimiter is a different error: the protocol frame never completed. Neither failure should publish a fabricated complete message. A decoder must bound memory as well as recognize message boundaries.",
+        "solution": "The size check on the pending frame rejects the 65th byte before the buffer can grow without limit. EOF with fewer bytes but no delimiter is a different error, because the protocol frame never completed. Neither failure should publish a made-up complete message. A decoder must limit memory as well as recognise where messages end.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -499,13 +499,13 @@
           "Receiving fewer bytes than requested always means the peer has finished its message"
         ],
         "correct": 0,
-        "explanation": "TCP is a stream: reads may split or combine application messages."
+        "explanation": "TCP is a stream, so reads may split or combine application messages."
       },
       "references": [
         {
           "title": "Python socket",
           "url": "https://docs.python.org/3/library/socket.html",
-          "section": "socket.recv; socket.sendall",
+          "section": "socket.recv, socket.sendall",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -515,27 +515,27 @@
       "id": "udp-and-tcp",
       "title": "7. Choose UDP or TCP for the job",
       "stage": "foundation",
-      "takeaway": "UDP delivers separate datagrams with no delivery or order guarantee; TCP delivers an ordered byte stream. Protocols built on UDP add only the guarantees they need.",
+      "takeaway": "UDP delivers separate datagrams with no guarantee of delivery or order. TCP delivers an ordered byte stream. Protocols built on UDP add only the guarantees they need.",
       "sections": [
         {
           "title": "Datagrams versus streams",
           "paragraphs": [
-            "TCP (lesson 6) sets up a connection with a handshake, then delivers an ordered, reliable byte stream: lost segments are resent, and the receiver sees bytes in order but must frame its own messages. UDP has no connection. Each `sendto` is one datagram that arrives whole or not at all, may arrive out of order or twice, and is never resent by the transport.",
-            "That makes UDP suitable when a late answer is useless or the application wants its own rules: DNS queries (one small question, one small answer, retried by the resolver), voice and video calls and games (a late frame is worse than a missing one), and service discovery on a local network. Large DNS answers and zone transfers switch to TCP.",
+            "TCP (lesson 6) sets up a connection with a handshake, then delivers an ordered, reliable byte stream. Lost segments are sent again, and the receiver sees bytes in order but must frame its own messages. UDP has no connection. Each `sendto` is one datagram. It arrives whole or not at all, it may arrive out of order or twice, and the transport never sends it again.",
+            "That makes UDP a good fit when a late answer is useless, or when the application wants its own rules. Examples are DNS queries (one small question and one small answer, retried by the resolver), voice and video calls and games (a late frame is worse than a missing one), and service discovery on a local network. Large DNS answers and zone transfers switch to TCP.",
             "QUIC, the transport under HTTP/3, runs over UDP and builds its own reliable, encrypted streams. Because each stream is independent, a lost packet delays only its stream, avoiding TCP's head-of-line blocking across everything on the connection. Running over UDP also lets QUIC be updated in applications rather than in operating-system kernels."
           ]
         },
         {
           "title": "Two datagrams on loopback",
           "paragraphs": [
-            "The example sends two short datagrams to a UDP socket bound to an ephemeral loopback port. Each `recvfrom` returns exactly one datagram, so the message boundaries survive. TCP would have delivered the same ten bytes as a stream that a single read might return together. On loopback nothing is lost, which is precisely why loopback tests cannot show UDP's loss and reordering; production code needs timeouts, retries and sequence numbers where they matter."
+            "The example sends two short datagrams to a UDP socket bound to a temporary loopback port. Each `recvfrom` returns exactly one datagram, so the message boundaries survive. TCP would have delivered the same ten bytes as a stream, and a single read might return them together. Nothing is lost on loopback, which is exactly why loopback tests cannot show UDP's loss and reordering. Production code needs timeouts, retries and sequence numbers where they matter."
           ],
           "example": "import socket\n\nreceiver = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nreceiver.bind(('127.0.0.1', 0))\nreceiver.settimeout(2)\nsender = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)\nfor message in (b'hello', b'world'):\n    sender.sendto(message, receiver.getsockname())\nfor _ in range(2):\n    data, _ = receiver.recvfrom(1024)\n    print(len(data), data)\nsender.close(); receiver.close()\n\n# Expected output:\n# 5 b'hello'\n# 5 b'world'"
         }
       ],
       "exercise": {
-        "prompt": "For each of these, choose UDP or TCP (or a protocol over one of them) and give the deciding reason: a bank transfer API, a multiplayer game's position updates, a DNS lookup for an A record, a large file download, a video call.",
-        "solution": "Bank transfer API: TCP (HTTPS), because every byte must arrive in order and the request must not be silently lost. Game positions: UDP, because the newest update replaces older ones and resending a stale position only adds delay. DNS A lookup: UDP, one small query and answer, with the resolver retrying or falling back to TCP for large answers. Large file download: TCP (HTTP/1.1 or HTTP/2) or QUIC (HTTP/3), both reliable; QUIC avoids head-of-line blocking across streams. Video call: UDP-based media (RTP over UDP), because a late frame is worse than a dropped one.",
+        "prompt": "For each of these, choose UDP or TCP, or a protocol over one of them, and give the deciding reason. The cases are a bank transfer API, position updates in a multiplayer game, a DNS lookup for an A record, a large file download and a video call.",
+        "solution": "Bank transfer API: TCP (HTTPS), because every byte must arrive in order and the request must not be lost without notice. Game positions: UDP, because the newest update replaces older ones, and resending a stale position only adds delay. DNS A lookup: UDP, with one small query and answer, and the resolver retries or falls back to TCP for large answers. Large file download: TCP (HTTP/1.1 or HTTP/2) or QUIC (HTTP/3), which are both reliable. QUIC avoids head-of-line blocking across streams. Video call: media over UDP (RTP over UDP), because a late frame is worse than a dropped one.",
         "solutionFormat": "prose",
         "checks": [
           "Uses reliability and ordering needs to pick TCP for transfers and downloads.",
@@ -594,7 +594,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Over TCP, the lesson's two messages `b'hello'` and `b'world'` may arrive from one read as `b'helloworld'`. Supply a framing that keeps them apart: each message is preceded by a 4-byte big-endian length. Which bytes are sent for `hello`, and how many bytes in total for both messages?",
+          "prompt": "Over TCP, the lesson's two messages `b'hello'` and `b'world'` may arrive from one read as `b'helloworld'`. Give a framing that keeps them apart, where each message starts with a 4-byte big-endian length. Which bytes are sent for `hello`, and how many bytes are sent in total for both messages?",
           "hints": [
             "`struct.pack('>I', 5)` produces the prefix."
           ],
@@ -639,7 +639,7 @@
           "hints": [
             "Is a late order worse than a lost one?"
           ],
-          "solution": "No. Orders must arrive exactly once and in order, so they would have to rebuild acknowledgements, resends, ordering, duplicate detection and congestion control. Measure first: if the cost is connection setup, reuse connections with keep-alive, or use HTTP/3, which already provides reliable streams over UDP.",
+          "solution": "No. Orders must arrive exactly once and in order, so they would have to rebuild acknowledgements, resends, ordering, duplicate detection and congestion control. Measure first. If the cost is connection setup, reuse connections with keep-alive, or use HTTP/3, which already provides reliable streams over UDP.",
           "solutionFormat": "prose",
           "checks": [
             "Names what UDP would make them rebuild.",
@@ -685,13 +685,13 @@
           "Changing the port"
         ],
         "correct": 2,
-        "explanation": "Origin includes scheme, host and port; changing only the path or fragment does not alter it."
+        "explanation": "An origin includes the scheme, host and port. Changing only the path or the fragment does not change it."
       },
       "references": [
         {
           "title": "Python urllib.parse",
           "url": "https://docs.python.org/3/library/urllib.parse.html",
-          "section": "urlsplit; URL parsing security",
+          "section": "urlsplit, URL parsing security",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -706,20 +706,20 @@
         {
           "title": "Bytes, text and JSON",
           "paragraphs": [
-            "A response body arrives as bytes. Text decoding and JSON parsing are separate transformations; content type tells the client how the representation is intended to be interpreted. RFC 8259 requires UTF-8 for JSON exchanged between systems outside a closed ecosystem, and malformed encodings must not quietly become valid-looking lesson content."
+            "A response body arrives as bytes. Decoding text and parsing JSON are separate steps. The content type tells the client how the representation is meant to be read. RFC 8259 requires UTF-8 for JSON exchanged between systems outside a closed ecosystem. Malformed encodings must not quietly turn into lesson content that looks valid."
           ]
         },
         {
           "title": "Decoding and byte length",
           "paragraphs": [
-            "The supplied decoder first decodes bytes as strict UTF-8, then passes the resulting text to Python's JSON reader. It rejects decoding and syntax failures. Passing bytes directly to `json.loads` would also accept UTF-16 and UTF-32, which is broader than this lab's wire contract. It also checks a strict schema after parsing. Do not measure Content-Length from characters: a non-ASCII lesson name can require more bytes. Compression and transfer framing are separate protocol concerns delegated to the chosen client stack."
+            "The supplied decoder first decodes the bytes as strict UTF-8, then passes the text to Python's JSON reader. It rejects failures in decoding and in syntax. Passing bytes directly to `json.loads` would also accept UTF-16 and UTF-32, which is wider than this lab's wire contract. The decoder also checks a strict schema after parsing. Do not measure Content-Length in characters, because a lesson name with non-ASCII characters can need more bytes. Compression and transfer framing are separate protocol concerns that the chosen client stack handles."
           ],
           "example": "Text lesson='café'\nUTF-8 bytes contain more octets than text characters\nWrong encoding or truncated bytes -> decoding failure\nCorrect bytes + wrong field types -> schema failure"
         },
         {
           "title": "Try bytes before the full decoder",
           "paragraphs": [
-            "Use a Python prompt for this first check. Encode the text cafe with an accented final letter, then decode those bytes back to text. The round trip is about encoding; it says nothing yet about JSON syntax or a lesson schema. body-contracts later connects all three checks."
+            "Use a Python prompt for this first check. Encode the text cafe with an accented final letter, then decode those bytes back to text. The round trip is about encoding. It says nothing yet about JSON syntax or a lesson schema. body-contracts later connects all three checks."
           ]
         }
       ],
@@ -740,7 +740,7 @@
           "A DNS cache miss"
         ],
         "correct": 1,
-        "explanation": "Invalid encoded content cannot be published as a valid lesson; the observation decoder rejects it."
+        "explanation": "Content with an invalid encoding cannot be published as a valid lesson. The observation decoder rejects it."
       },
       "references": [
         {
@@ -774,7 +774,7 @@
         {
           "title": "Content length and HEAD",
           "paragraphs": [
-            "Content-Length counts octets, not characters or JSON entries. HEAD describes the representation without sending its body; it is useful for metadata but does not validate a GET body. Our local reference uses the Python server/client libraries for framing, not a complete teaching implementation of HTTP parsing."
+            "Content-Length counts octets, not characters or JSON entries. HEAD describes the representation without sending its body. It is useful for metadata, but it does not validate a GET body. Our local reference uses the Python server and client libraries for framing. It is not a complete teaching implementation of HTTP parsing."
           ],
           "example": "GET /lesson -> 200, Content-Type application/json, body bytes\nHEAD /lesson -> 200, same representation length, empty body"
         }
@@ -823,14 +823,14 @@
         {
           "title": "Status and body handling",
           "paragraphs": [
-            "Separate status handling from body parsing. Retrying every 4xx can repeat a client mistake, while retrying 503 indefinitely can amplify an outage. The lab decoder accepts only the intended 200 lesson contract; that narrow decision is local application policy rather than a generic HTTP library rule."
+            "Keep status handling apart from body parsing. Retrying every 4xx can repeat a client mistake, and retrying a 503 forever can make an outage worse. The lab decoder accepts only the intended 200 lesson contract. That narrow decision is a local application policy, not a general rule of HTTP libraries."
           ],
           "example": "/lesson -> 200 lesson\n/private without cookie -> 401 synthetic denial\n/missing -> 404\n/unavailable -> 503\n/bad-json -> 200 but decoder rejects"
         }
       ],
       "exercise": {
         "prompt": "Does a 404 identify a DNS failure?",
-        "solution": "No. A 404 is an HTTP response from a server or intermediary, not a DNS error. Check the target or route and which component answered. It does not prove a fresh DNS lookup occurred: the client may use a literal IP address, a cached answer, an existing connection or a proxy.",
+        "solution": "No. A 404 is an HTTP response from a server or an intermediary, not a DNS error. Check the target or route, and which component answered. It does not prove that a fresh DNS lookup happened. The client may use a literal IP address, a cached answer, an existing connection or a proxy.",
         "solutionFormat": "prose",
         "checks": [
           "Identify the evidence supplied by the response and the layer that produced it.",
@@ -861,12 +861,12 @@
       "id": "methods-retries",
       "title": "12. Safety, idempotency and retry decisions",
       "stage": "intermediate",
-      "takeaway": "A safe method requests a read-oriented operation according to HTTP semantics; idempotency concerns the intended effect of repeating a request.",
+      "takeaway": "Under HTTP semantics, a safe method asks for an operation that only reads. Idempotency is about the intended effect of repeating a request.",
       "sections": [
         {
           "title": "Safety and repeated effects",
           "paragraphs": [
-            "A safe method requests a read-oriented operation according to HTTP semantics; idempotency concerns the intended effect of repeating a request. GET and HEAD are good candidates for a bounded read retry policy. That does not make a badly designed endpoint immune to effects or remove traffic costs."
+            "Under HTTP semantics, a safe method asks for an operation that only reads. Idempotency is about the intended effect of repeating a request. GET and HEAD are good candidates for a bounded retry policy for reads. That does not protect a badly designed endpoint from side effects, and it does not remove the cost of the traffic."
           ]
         },
         {
@@ -879,7 +879,7 @@
       ],
       "exercise": {
         "prompt": "How should a booking client handle a lost POST response?",
-        "solution": "Use the booking API's documented operation identity and reconciliation semantics; do not assume failure means no booking. The local read-only retry helper is insufficient.",
+        "solution": "Use the operation identity and reconciliation rules that the booking API documents. Do not assume that a failure means no booking was made. The local retry helper for reads is not enough.",
         "solutionFormat": "prose",
         "checks": [
           "List the possible server outcomes after the response is lost.",
@@ -887,20 +887,20 @@
         ]
       },
       "quiz": {
-        "question": "Which provides the missing duplicate-effect protection for retrying an uncertain POST, once retryability and attempt/time budgets are also satisfied?",
+        "question": "Which one provides the missing protection against a duplicate effect when you retry an uncertain POST, once the request is retryable and the attempt and time budgets allow it?",
         "options": [
           "A timeout after the request was sent",
           "A documented deduplication contract for that operation",
           "An HTTP 5xx response regardless of the endpoint contract"
         ],
         "correct": 1,
-        "explanation": "An uncertain POST needs its operation-specific deduplication contract; a timeout alone is insufficient."
+        "explanation": "An uncertain POST needs the deduplication contract for that operation. A timeout alone is not enough."
       },
       "references": [
         {
           "title": "IETF RFC 9110: HTTP Semantics",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Sections 9.2.1–9.2.2: safe and idempotent methods",
+          "section": "Sections 9.2.1 to 9.2.2: safe and idempotent methods",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -915,7 +915,7 @@
         {
           "title": "Transport protection",
           "paragraphs": [
-            "TLS authenticates peers under its configuration and protects transport confidentiality and integrity. HTTPS combines HTTP with TLS; it does not prove the application authorizes a resource or validates its own data. A trusted certificate must also match the requested server name for ordinary HTTPS identity checks."
+            "TLS authenticates peers according to its configuration, and it protects the confidentiality and integrity of the transport. HTTPS combines HTTP with TLS. It does not prove that the application authorises a resource or validates its own data. For ordinary HTTPS identity checks, a trusted certificate must also match the requested server name."
           ]
         },
         {
@@ -927,7 +927,7 @@
         }
       ],
       "exercise": {
-        "prompt": "What would a real local TLS extension require? Optional live drill: practice/browser-boundary-drill.md; record browser/TLS observations separately.",
+        "prompt": "What would a real local TLS extension need? The optional live drill is practice/browser-boundary-drill.md. Record browser and TLS observations separately.",
         "solution": "Create a test CA and server certificate, then configure client trust. Check that the matching host succeeds and that a wrong hostname or untrusted chain fails. Inspect the negotiated transport. Keep it separate from the current HTTP evidence.",
         "solutionFormat": "prose",
         "checks": [
@@ -951,7 +951,7 @@
           "The app has correct authorization"
         ],
         "correct": 1,
-        "explanation": "The test checks context settings only; no certificate or handshake was exchanged."
+        "explanation": "The test checks context settings only. No certificate or handshake was exchanged."
       },
       "references": [
         {
@@ -1008,7 +1008,7 @@
           "hints": [
             "What does the client stop checking?"
           ],
-          "solution": "Reject it: without verification anyone on the path can impersonate the service and read or change the traffic. Find the cause instead. Add the internal CA to the client's trust store, fix a hostname that does not match the certificate, or have the server send its full chain.",
+          "solution": "Reject it. Without verification, anyone on the path can pose as the service and read or change the traffic. Find the cause instead. Add the internal CA to the client's trust store, fix a hostname that does not match the certificate, or have the server send its full chain.",
           "solutionFormat": "prose",
           "checks": [
             "Explains the impersonation risk.",
@@ -1026,13 +1026,13 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "A certificate is a signed claim: this public key belongs to these names, for this period. A client accepts it only if three things hold: it can build a chain of signatures up to a root it already trusts, the current time falls inside every certificate's validity period, and one of the names matches the host it meant to reach."
+            "A certificate is a signed claim that this public key belongs to these names for this period. A client accepts it only if three things hold. It can build a chain of signatures up to a root it already trusts. The current time falls inside every certificate's validity period. One of the names matches the host it meant to reach."
           ]
         },
         {
           "title": "Trust roots and hostname checks",
           "paragraphs": [
-            "Certificate trust is configured by a client's trust roots and verification policy. Python's `create_default_context` enables certificate verification and hostname checking for a client-oriented context. Its supported protocol details also depend on the linked TLS library; record the runtime if testing real connections."
+            "A client's trust roots and verification policy set which certificates it trusts. Python's `create_default_context` turns on certificate verification and hostname checking for a client context. The protocol details it supports also depend on the linked TLS library. Record the runtime if you test real connections."
           ]
         },
         {
@@ -1060,7 +1060,7 @@
       ],
       "exercise": {
         "prompt": "What do these passing assertions establish?",
-        "solution": "The default context requires identity checks. No server certificate was presented and no encrypted session was established; a handshake test remains unexecuted.",
+        "solution": "The default context requires identity checks. No server certificate was presented, and no encrypted session was set up. A handshake test has still not been run.",
         "solutionFormat": "prose",
         "checks": [
           "Attach each proposed claim to a named executed assertion.",
@@ -1081,7 +1081,7 @@
         {
           "title": "Python ssl",
           "url": "https://docs.python.org/3/library/ssl.html",
-          "section": "create_default_context; security considerations",
+          "section": "create_default_context, security considerations",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1091,12 +1091,12 @@
       "id": "cookies",
       "title": "15. Cookies add state with explicit scope",
       "stage": "intermediate",
-      "takeaway": "A server uses Set-Cookie to ask a user agent to retain a name/value and attributes; later requests may send matching Cookie values.",
+      "takeaway": "A server uses Set-Cookie to ask a user agent to keep a name, a value and attributes. Later requests may send matching Cookie values.",
       "sections": [
         {
           "title": "Scoped browser state",
           "paragraphs": [
-            "A server uses Set-Cookie to ask a user agent to retain a name/value and attributes; later requests may send matching Cookie values. Cookies are scoped state, not proof of identity by themselves. The lab issues a visibly synthetic session token and checks it on one private route to demonstrate transport mechanics."
+            "A server uses Set-Cookie to ask a user agent to keep a name, a value and attributes. Later requests may send matching Cookie values. Cookies are scoped state. On their own they do not prove identity. The lab issues a session token that is clearly made up, and it checks the token on one private route to show the transport mechanics."
           ]
         },
         {
@@ -1124,13 +1124,13 @@
           "Every server-side authorization failure"
         ],
         "correct": 0,
-        "explanation": "HttpOnly restricts script access to a cookie; it is not general cross-site or authorization protection."
+        "explanation": "HttpOnly stops scripts from reading a cookie. It is not general protection against cross-site attacks, and it is not authorization."
       },
       "references": [
         {
           "title": "IETF RFC 6265: HTTP State Management",
           "url": "https://www.rfc-editor.org/rfc/rfc6265.html",
-          "section": "Sections 4.1.2.5–4.1.2.6: Secure and HttpOnly",
+          "section": "Sections 4.1.2.5 to 4.1.2.6: Secure and HttpOnly",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1145,7 +1145,7 @@
         {
           "title": "Cross-origin response access",
           "paragraphs": [
-            "An origin policy and CORS affect how browsers expose cross-origin responses to scripts. CORS is not a general network firewall: non-browser clients can send requests regardless of browser response-exposure rules. Server authorization must independently decide whether an actor can access a resource."
+            "The origin policy and CORS affect how browsers expose cross-origin responses to scripts. CORS is not a general network firewall. Clients other than browsers can send requests whatever the browser's rules for exposing responses say. Server authorization must decide on its own whether an actor can access a resource."
           ]
         },
         {
@@ -1157,8 +1157,8 @@
         }
       ],
       "exercise": {
-        "prompt": "Would adding Access-Control-Allow-Origin authorize a private booking? Optional live drill: practice/browser-boundary-drill.md; record browser/TLS observations separately.",
-        "solution": "No. It changes browser exposure policy; authentication and object-level authorization remain separate server checks. Specify them separately in tests.",
+        "prompt": "Would adding Access-Control-Allow-Origin authorise a private booking? The optional live drill is practice/browser-boundary-drill.md. Record browser and TLS observations separately.",
+        "solution": "No. It changes what the browser exposes. Authentication and authorization for each object stay separate server checks. Specify them separately in tests.",
         "solutionFormat": "prose",
         "checks": [
           "Identify the browser and server decisions involved in the request.",
@@ -1179,7 +1179,7 @@
         {
           "title": "WHATWG Fetch Standard",
           "url": "https://fetch.spec.whatwg.org/#http-cors-protocol",
-          "section": "HTTP CORS protocol; CORS-preflight fetch",
+          "section": "HTTP CORS protocol, CORS-preflight fetch",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1194,20 +1194,20 @@
         {
           "title": "Freshness and storage rules",
           "paragraphs": [
-            "An HTTP cache can store a response and decide when it is fresh enough to reuse under the applicable rules. max-age describes a freshness lifetime; no-store directs caches not to store, while unqualified private forbids a shared cache from storing the response but permits private-cache storage under the other applicable rules. Our `SharedCache` is a deliberately small offline model with an explicit private flag."
+            "An HTTP cache can store a response and decide when it is fresh enough to reuse under the rules that apply. max-age sets a freshness lifetime. no-store tells caches not to store the response. An unqualified private forbids a shared cache from storing the response, but allows a private cache to store it under the other rules that apply. Our `SharedCache` is a small offline model, kept small on purpose, with an explicit private flag."
           ]
         },
         {
           "title": "Shared-cache exclusions and limits",
           "paragraphs": [
-            "Do not infer cacheability from status alone. User-specific output and public lesson data require different keys and storage policy. The reference is not a parser for every Cache-Control directive; it demonstrates that private content stays out of the shared map and that expiry is tested with an injected time. The offline cache omits Vary, Age, revalidation and full directive parsing; those need separate protocol tests before it could be a real HTTP cache."
+            "Do not judge whether a response can be cached from its status alone. Output specific to one user and public lesson data need different keys and storage policies. The reference does not parse every Cache-Control directive. It shows that private content stays out of the shared map, and that expiry is tested with an injected time. The offline cache leaves out Vary, Age, revalidation and full directive parsing. Those would need their own protocol tests before it could be a real HTTP cache."
           ],
           "example": "Store public lesson at 10 with max_age 5\nget at 14 -> body\nget at 15 -> miss\nprivate=True -> nothing stored"
         }
       ],
       "exercise": {
         "prompt": "Why is a URL-only shared key unsafe for personalized output?",
-        "solution": "Different accounts may request the same URL and receive different representations. Prefer no-store for this exercise; real caching needs explicit partition and variation policy.",
+        "solution": "Different accounts may request the same URL and receive different representations. Prefer no-store for this exercise. Real caching needs an explicit policy for partitions and variation.",
         "solutionFormat": "prose",
         "checks": [
           "Provide two requests whose outputs differ under the same URL.",
@@ -1261,7 +1261,7 @@
           "hints": [
             "Compute the expiry first."
           ],
-          "solution": "`store_public` returns `True`: the entry is stored. `get` at time 100 returns `None`, because the expiry is 100 and 100 < 100 is false. It is stored but never fresh; a real cache would revalidate it before each reuse.",
+          "solution": "`store_public` returns `True`, so the entry is stored. `get` at time 100 returns `None`, because the expiry is 100 and 100 < 100 is false. It is stored but never fresh. A real cache would revalidate it before each reuse.",
           "solutionFormat": "prose",
           "checks": [
             "States the return values of both calls.",
@@ -1283,7 +1283,7 @@
         },
         {
           "kind": "decide",
-          "prompt": "To cut load, a team wants to put a CDN in front of `/me/progress`, which returns each user's progress as JSON, with `Cache-Control: max-age=60`. Do you approve?",
+          "prompt": "To cut load, a team wants to put a CDN in front of `/me/progress`, with `Cache-Control: max-age=60`. That route returns each user's progress as JSON. Do you approve?",
           "hints": [
             "Who else requests the same URL?"
           ],
@@ -1305,13 +1305,13 @@
         {
           "title": "Representation validators",
           "paragraphs": [
-            "A validator lets a client ask whether its stored representation still matches the server's current one. Our fixed lesson ETag and If-None-Match produce a 304 response when they match. The client must already have a suitable representation to reuse; 304 does not deliver a new lesson body."
+            "A validator lets a client ask whether its stored representation still matches the server's current one. Our fixed lesson ETag and If-None-Match produce a 304 response when they match. The client must already hold a suitable representation to reuse. A 304 does not deliver a new lesson body."
           ]
         },
         {
           "title": "Reusing a stored response",
           "paragraphs": [
-            "The lab's ETag is a teaching constant for an immutable sample. A changing application must update validators with the representation and respect variation and cache rules. Compare bytes and metadata deliberately; do not parse an empty 304 body as newly returned JSON."
+            "The lab's ETag is a teaching constant for a sample that never changes. An application whose data changes must update validators along with the representation, and follow the rules for variation and caching. Compare bytes and metadata on purpose. Do not parse an empty 304 body as newly returned JSON."
           ],
           "example": "First GET -> 200 with ETag '\"lesson-v1\"'\nConditional GET with same value -> 304, no body\nClient reuses its stored lesson"
         }
@@ -1359,7 +1359,7 @@
           "hints": [
             "Compare each header value with the lab's ETag."
           ],
-          "solution": "The first returns 304 with an empty body: the validator matches, so the client reuses its stored copy. The second returns 200 with the full body and ETag `\"lesson-v1\"`, because the client's validator does not match the current representation.",
+          "solution": "The first returns 304 with an empty body. The validator matches, so the client reuses its stored copy. The second returns 200 with the full body and ETag `\"lesson-v1\"`, because the client's validator does not match the current representation.",
           "solutionFormat": "prose",
           "checks": [
             "Gives both status codes.",
@@ -1411,14 +1411,14 @@
       "id": "websockets-and-sse",
       "title": "19. Keep connections open with WebSockets and server-sent events",
       "stage": "intermediate",
-      "takeaway": "Server-sent events stream text from server to browser over ordinary HTTP; WebSockets give both sides a message channel after an HTTP upgrade.",
+      "takeaway": "Server-sent events stream text from the server to the browser over ordinary HTTP. WebSockets give both sides a message channel after an HTTP upgrade.",
       "sections": [
         {
           "title": "Push without polling",
           "paragraphs": [
             "Polling asks the server every few seconds whether anything changed, which wastes requests and adds delay. Two standard browser mechanisms keep one connection open instead.",
-            "Server-sent events (SSE) are an ordinary HTTP response with `Content-Type: text/event-stream` that never ends. The server writes lines such as `event: price`, `data: 101.5` and `id: 42`, with a blank line ending each event. The browser's `EventSource` parses them, reconnects automatically after a drop and sends `Last-Event-ID` so the server can resume. SSE is one-way, text-only and works through most proxies because it is plain HTTP.",
-            "A WebSocket starts as an HTTP/1.1 request with `Upgrade: websocket` and a random `Sec-WebSocket-Key`. The server proves it understands the protocol by returning `101 Switching Protocols` and `Sec-WebSocket-Accept`: the base64 SHA-1 of the key joined to a fixed GUID. From then on, both sides send framed text or binary messages at any time. Use it for chat, collaborative editing or games, where the client also sends a stream of messages."
+            "Server-sent events (SSE) are an ordinary HTTP response with `Content-Type: text/event-stream` that never ends. The server writes lines such as `event: price`, `data: 101.5` and `id: 42`, and a blank line ends each event. The browser's `EventSource` parses them. It reconnects automatically after a drop and sends `Last-Event-ID`, so the server can resume. SSE is one-way and text-only. It works through most proxies because it is plain HTTP.",
+            "A WebSocket starts as an HTTP/1.1 request with `Upgrade: websocket` and a random `Sec-WebSocket-Key`. The server proves it understands the protocol by returning `101 Switching Protocols` and `Sec-WebSocket-Accept`. That value is the base64 SHA-1 of the key joined to a fixed GUID. From then on, both sides can send framed text or binary messages at any time. Use it for chat, shared editing or games, where the client also sends a stream of messages."
           ]
         },
         {
@@ -1431,14 +1431,14 @@
         {
           "title": "Operating long-lived connections",
           "paragraphs": [
-            "Each open connection holds memory and a file descriptor on every proxy and server along the path. Plan capacity in concurrent connections, not requests per second, and set idle timeouts on load balancers longer than your heartbeat interval, or send periodic pings or SSE comments so idle connections are not cut.",
+            "Each open connection holds memory and a file descriptor on every proxy and server along the path. Plan capacity in concurrent connections, not requests per second. Set idle timeouts on load balancers longer than your heartbeat interval, or send regular pings or SSE comments, so idle connections are not cut.",
             "Clients must reconnect with backoff and resume from a known position, because deploys, network changes and timeouts will drop connections. When servers scale out, a message published on one server must reach clients connected to the others, usually through a shared broker. Authenticate the initial HTTP request, check the `Origin` header for WebSockets because browsers do not apply CORS to them, and limit message size and rate."
           ]
         }
       ],
       "exercise": {
         "prompt": "A dashboard shows order counts that change a few times a minute, and users never send data back over the same channel. Choose between polling, SSE and WebSockets, and list three operational settings you would check.",
-        "solution": "Server-sent events: updates flow only from server to browser, are text, and EventSource reconnects and resumes with Last-Event-ID, all over ordinary HTTP. Polling every few seconds would waste requests; WebSockets add a two-way protocol that is not needed. Check: the load balancer and proxy idle timeouts against a heartbeat comment interval; response buffering disabled on proxies so events are not held back; and a resumable event id and a shared broker so a reconnect to another server still receives missed events.",
+        "solution": "Use server-sent events. Updates flow only from the server to the browser, they are text, and EventSource reconnects and resumes with Last-Event-ID, all over ordinary HTTP. Polling every few seconds would waste requests. WebSockets add a two-way protocol that is not needed. Check three things. Compare the idle timeouts on the load balancer and proxy with the interval of the heartbeat comments. Turn off response buffering on proxies, so events are not held back. Use a resumable event id and a shared broker, so a reconnect to another server still receives the missed events.",
         "solutionFormat": "prose",
         "checks": [
           "Chooses SSE because communication is one-way text.",
@@ -1484,12 +1484,12 @@
       "id": "redirects",
       "title": "20. Follow redirects with a policy",
       "stage": "advanced",
-      "takeaway": "A redirect describes another target; deciding to follow it belongs to the client's policy.",
+      "takeaway": "A redirect describes another target. Whether to follow it is the client's policy.",
       "sections": [
         {
           "title": "Redirect targets and methods",
           "paragraphs": [
-            "A redirect describes another target; deciding to follow it belongs to the client's policy. The lab observes a 307 and relative Location without automatically following. For 307, the method is preserved when a client redirects. Redirect chains still need bounds and destination validation."
+            "A redirect describes another target. Whether to follow it is the client's policy. The lab observes a 307 and a relative Location without following them automatically. For a 307, a client that follows the redirect keeps the method. Redirect chains still need limits and checks on the destination."
           ]
         },
         {
@@ -1517,7 +1517,7 @@
           "Transforms it into DNS failure"
         ],
         "correct": 0,
-        "explanation": "fetch returns the redirect status and Location; following requires a separate bounded policy."
+        "explanation": "fetch returns the redirect status and Location. Following it needs a separate, bounded policy."
       },
       "references": [
         {
@@ -1533,12 +1533,12 @@
       "id": "proxies",
       "title": "21. Forward proxies, reverse proxies and trust",
       "stage": "advanced",
-      "takeaway": "A forward proxy acts for clients; a reverse proxy or gateway faces clients on behalf of an origin service.",
+      "takeaway": "A forward proxy acts for clients. A reverse proxy or gateway faces clients for an origin service.",
       "sections": [
         {
           "title": "Proxy roles and metadata",
           "paragraphs": [
-            "A forward proxy acts for clients; a reverse proxy or gateway faces clients on behalf of an origin service. Each hop can alter routing, buffering, TLS termination and timeout behavior. An origin may receive a proxy's connection rather than the browser's, so forwarded metadata needs a trusted boundary."
+            "A forward proxy acts for clients. A reverse proxy or gateway faces clients for an origin service. Each hop can change routing, buffering, where TLS ends and timeout behaviour. An origin may receive the proxy's connection instead of the browser's, so forwarded metadata needs a trusted boundary."
           ]
         },
         {
@@ -1550,8 +1550,8 @@
         }
       ],
       "exercise": {
-        "prompt": "What should be verified for a forwarded client-IP policy? Optional live drill: practice/browser-boundary-drill.md; record browser/TLS observations separately.",
-        "solution": "Only configured proxies may supply authoritative forwarding metadata; direct client values are rejected or ignored. Test spoofed fields and document the connection trust boundary.",
+        "prompt": "What should you check for a policy based on a forwarded client IP? The optional live drill is practice/browser-boundary-drill.md. Record browser and TLS observations separately.",
+        "solution": "Only configured proxies may supply forwarding metadata that is trusted. Values sent directly by clients are rejected or ignored. Test spoofed fields and document the trust boundary of the connection.",
         "solutionFormat": "prose",
         "checks": [
           "Describe the trusted proxy boundary and the source of each forwarded value.",
@@ -1582,13 +1582,13 @@
       "id": "load-balancers-cdn",
       "title": "22. Spread load with balancers and serve from the edge",
       "stage": "advanced",
-      "takeaway": "A load balancer sends traffic only to healthy backends; a CDN answers from caches near the user, under the cache rules you send.",
+      "takeaway": "A load balancer sends traffic only to healthy backends. A CDN answers from caches near the user, under the cache rules you send.",
       "sections": [
         {
           "title": "Layer 4 and layer 7 balancing",
           "paragraphs": [
             "A load balancer is a reverse proxy (lesson 21) with several backends. A layer 4 balancer forwards TCP or UDP connections by address and port without reading HTTP, so it is fast and protocol-neutral. A layer 7 balancer terminates the connection, reads HTTP and can route by host name, path or header, add headers such as `X-Forwarded-For`, and retry idempotent requests.",
-            "Algorithms include round robin, least outstanding requests and hashing on a key such as client address. Health checks probe each backend; failing ones are removed until they recover. A readiness endpoint should report whether this instance can serve, not whether every dependency is perfect, or one slow database can take every backend out at once. Sticky sessions pin a user to one backend, which hides state problems and unbalances load; keep session state in a shared store instead.",
+            "Algorithms include round robin, fewest outstanding requests, and hashing on a key such as the client address. Health checks probe each backend, and failing ones are removed until they recover. A readiness endpoint should report whether this instance can serve. It should not report whether every dependency is perfect, or one slow database can take every backend out at once. Sticky sessions pin a user to one backend, which hides state problems and unbalances the load. Keep session state in a shared store instead.",
             "During a deploy, connection draining lets in-flight requests finish before a backend is removed. Long-lived connections (lesson 19) make draining and rebalancing slower."
           ],
           "example": "from itertools import cycle\n\nbackends = ['app-a', 'app-b', 'app-c']\nhealthy = {'app-a': True, 'app-b': False, 'app-c': True}    # app-b failed its last two health checks\nring = cycle(backends)\n\ndef choose():\n    for _ in backends:\n        candidate = next(ring)\n        if healthy[candidate]:\n            return candidate\n    raise RuntimeError('no healthy backend: return 503')\n\nprint([choose() for _ in range(4)])\nhealthy['app-b'] = True                                   # recovered\nprint([choose() for _ in range(3)])\n\n# Expected output:\n# ['app-a', 'app-c', 'app-a', 'app-c']\n# ['app-a', 'app-b', 'app-c']"
@@ -1596,15 +1596,15 @@
         {
           "title": "CDNs and edge caching",
           "paragraphs": [
-            "A content delivery network runs caches in many locations. Clients reach a nearby edge through DNS or anycast routing; the edge serves a stored copy or fetches it from your origin. This cuts latency and origin load, and absorbs traffic spikes and some attacks.",
-            "The CDN follows the HTTP caching rules from lesson 17. `s-maxage` sets freshness for shared caches and overrides `max-age` there, so `Cache-Control: public, max-age=60, s-maxage=600` lets browsers keep a copy for one minute and the CDN for ten. `private` or `no-store` keeps responses out of shared caches, which is essential for personalised pages. The cache key is normally the method and URL plus any headers named in `Vary`; unbounded query strings or `Vary: User-Agent` fragment the cache.",
+            "A content delivery network runs caches in many locations. Clients reach a nearby edge through DNS or anycast routing. The edge serves a stored copy or fetches one from your origin. This cuts latency and load on the origin, and it absorbs traffic spikes and some attacks.",
+            "The CDN follows the HTTP caching rules from lesson 17. `s-maxage` sets freshness for shared caches and overrides `max-age` there. So `Cache-Control: public, max-age=60, s-maxage=600` lets browsers keep a copy for one minute and the CDN for ten. `private` or `no-store` keeps responses out of shared caches, which is essential for personalised pages. The cache key is normally the method and URL, plus any headers named in `Vary`. Unbounded query strings or `Vary: User-Agent` break the cache into many small pieces.",
             "Version static file names (for example `app.3f9c2.js`) and cache them for a long time, so a deploy publishes new names instead of waiting for expiry. Purge or use short lifetimes for HTML that refers to them. Never let a CDN cache a response that set a cookie or depended on authorisation unless the key includes it."
           ]
         }
       ],
       "exercise": {
         "prompt": "An online shop serves product images, a JavaScript bundle, product pages that are the same for everyone, and a basket page per user. Write a Cache-Control header for each and say which a CDN should cache.",
-        "solution": "Images and the versioned JavaScript bundle (for example app.3f9c2.js): Cache-Control: public, max-age=31536000, immutable. The CDN and browsers cache them for a year; a new deploy uses new file names. Product pages: Cache-Control: public, max-age=60, s-maxage=300. Browsers recheck after a minute, the CDN after five; purge on price changes if five minutes is too stale. Basket page: Cache-Control: private, no-store. It must never be stored by the CDN because it is specific to one user.",
+        "solution": "Images and the versioned JavaScript bundle (for example app.3f9c2.js) get Cache-Control: public, max-age=31536000, immutable. The CDN and browsers cache them for a year, and a new deploy uses new file names. Product pages get Cache-Control: public, max-age=60, s-maxage=300. Browsers check again after a minute and the CDN after five. Purge on price changes if five minutes is too stale. The basket page gets Cache-Control: private, no-store. The CDN must never store it, because it is specific to one user.",
         "solutionFormat": "prose",
         "checks": [
           "Long-lived, immutable caching only for versioned static files.",
@@ -1650,18 +1650,18 @@
       "id": "timeouts",
       "title": "23. Distinguish waits and overall deadlines",
       "stage": "advanced",
-      "takeaway": "A timeout bounds a particular wait under a library's semantics; an overall deadline limits how long the application is willing to keep trying.",
+      "takeaway": "A timeout limits one particular wait, as the library defines it. An overall deadline limits how long the application is willing to keep trying.",
       "sections": [
         {
           "title": "Waits and overall deadlines",
           "paragraphs": [
-            "A timeout bounds a particular wait under a library's semantics; an overall deadline limits how long the application is willing to keep trying. DNS, connection, TLS, response headers and content reads may have different wait points. A caller timeout does not cancel remote effects automatically."
+            "A timeout limits one particular wait, as the library defines it. An overall deadline limits how long the application is willing to keep trying. DNS, connecting, TLS, response headers and reading the content can each be a separate wait. A caller's timeout does not cancel remote effects automatically."
           ]
         },
         {
           "title": "A controlled read timeout",
           "paragraphs": [
-            "The /stall endpoint waits on an Event before sending a response. A client with a short socket timeout should stop waiting; cleanup releases the server event afterward. This controlled local read timeout is real, while injected-clock retry tests model a separate policy. Avoid treating either as internet latency benchmarking."
+            "The /stall endpoint waits on an Event before it sends a response. A client with a short socket timeout should stop waiting, and cleanup releases the server event afterward. This controlled local read timeout is real. The retry tests with an injected clock model a separate policy. Do not treat either one as a benchmark of internet latency."
           ],
           "example": "Server signals request started\nClient waits for headers with timeout .15s\nClient gets TimeoutError\nCleanup releases server; request did reach it"
         },
@@ -1669,9 +1669,9 @@
           "title": "A read timeout can reset while the overall budget expires",
           "paragraphs": [
             "Suppose a server sends one byte every 80 ms and the socket timeout is 100 ms. Every individual read may succeed indefinitely. A two-second request deadline must instead use a monotonic start time and subtract elapsed time before each wait. Retrying with a fresh two-second budget on every attempt defeats the caller's total budget.",
-            "With a two-second budget, an initial attempt using 1.4 seconds and a planned 0.4-second backoff leave only 0.2 seconds. A second two-second attempt is inconsistent with that contract. Bound its wait by the remaining time or decline the retry. A timeout after a POST still leaves the outcome uncertain; deadline arithmetic does not provide idempotency or remotely undo a committed write."
+            "With a two-second budget, a first attempt that uses 1.4 seconds and a planned 0.4-second backoff leave only 0.2 seconds. A second two-second attempt breaks that contract. Limit its wait to the remaining time, or skip the retry. A timeout after a POST still leaves the outcome uncertain. Deadline arithmetic does not provide idempotency, and it cannot undo a write that the remote side committed."
           ],
-          "example": "total budget 2.0s - attempt 1.4s - backoff 0.4s = 0.2s remaining\nnext wait <= 0.2s; no fresh full budget\nreceived response prefix != complete application result",
+          "example": "total budget 2.0s − attempt 1.4s − backoff 0.4s = 0.2s remaining\nnext wait <= 0.2s; no fresh full budget\nreceived response prefix != complete application result",
           "exampleFormat": "prose"
         }
       ],
@@ -1681,7 +1681,7 @@
           "Per-read progress can keep avoiding the socket timeout while total duration grows.",
           "The next attempt has at most 0.2 seconds, and an uncertain earlier write must not be blindly repeated."
         ],
-        "solution": "The timeout bounds an individual blocking read, not the full exchange. Use one monotonic deadline across reads, backoff and attempts. Only 0.2 seconds remains; skip a retry that cannot usefully finish or cap its waits accordingly. For a mutating request also resolve idempotency/outcome uncertainty.",
+        "solution": "The timeout limits one blocking read, not the whole exchange. Use one monotonic deadline across reads, backoff and attempts. Only 0.2 seconds remains. Skip a retry that cannot usefully finish, or cap its waits to fit. For a request that changes data, also resolve the idempotency and the uncertain outcome.",
         "solutionFormat": "prose",
         "hints": [
           "Which timer resets every time a byte arrives?",
@@ -1700,13 +1700,13 @@
           "Remote work was forcibly rolled back"
         ],
         "correct": 1,
-        "explanation": "The caller stops waiting at the timed boundary; remote effects are not forcibly undone."
+        "explanation": "The caller stops waiting at the timed boundary. Remote effects are not forcibly undone."
       },
       "references": [
         {
           "title": "Python socket",
           "url": "https://docs.python.org/3/library/socket.html",
-          "section": "Timeout notes; socket.settimeout",
+          "section": "Timeout notes, socket.settimeout",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1775,13 +1775,13 @@
         {
           "title": "Retry load and budgets",
           "paragraphs": [
-            "Repeated reads can recover a transient failure, but every retry adds load. The advanced reference bounds GET attempts and checks an injected overall deadline before dispatch. It retries selected gateway/unavailable statuses and returns the final status with minimal attempt metadata."
+            "Repeated reads can recover from a transient failure, but every retry adds load. The advanced reference limits GET attempts and checks an injected overall deadline before each dispatch. It retries selected gateway and unavailable statuses, and it returns the final status with a minimum of attempt metadata."
           ]
         },
         {
           "title": "Bounding each callback",
           "paragraphs": [
-            "The reference call must itself be bounded by a transport timeout; the helper cannot preempt a blocked callback. It has no backoff or jitter and performs no real retries against a service by default. A deployment extension needs retry timing, per-attempt budget, cancellation and coordination with existing retry layers."
+            "The reference call must have its own transport timeout, because the helper cannot interrupt a blocked callback. It has no backoff or jitter, and by default it makes no real retries against a service. A deployment extension needs retry timing, a budget for each attempt, cancellation and coordination with any retry layers that already exist."
           ],
           "example": "503,503,503 with max_attempts=3 -> stop at three calls\nClock already beyond deadline -> zero new calls\n503 then 200 -> success on attempt two"
         }
@@ -1829,7 +1829,7 @@
           "hints": [
             "Trace the loop one attempt at a time."
           ],
-          "solution": "With `max_attempts=3` it returns 200 after 3 calls. With `max_attempts=2` it returns 503 after 2 calls: the second 503 is the last allowed attempt, so it is returned instead of retried.",
+          "solution": "With `max_attempts=3` it returns 200 after 3 calls. With `max_attempts=2` it returns 503 after 2 calls. The second 503 is the last attempt allowed, so it is returned instead of retried.",
           "solutionFormat": "prose",
           "checks": [
             "Gives the status and call count for both settings."
@@ -1837,7 +1837,7 @@
         },
         {
           "kind": "variation",
-          "prompt": "Two layers each allow 4 attempts; compare with three layers each allowing 2 attempts. What is the maximum number of deepest calls in each case?",
+          "prompt": "Two layers each allow 4 attempts. Compare that with three layers that each allow 2 attempts. What is the largest number of calls that can reach the deepest layer in each case?",
           "hints": [
             "Multiply the attempts per layer."
           ],
@@ -1867,7 +1867,7 @@
           "hints": [
             "How many layers already retry?"
           ],
-          "solution": "Don't add them: retries in both layers multiply calls to the overloaded database. Keep one retry owner, with backoff, jitter and a retry budget. The middle service should fail fast, returning 503, with `Retry-After` if useful.",
+          "solution": "Don't add them. Retries in both layers multiply the calls to the overloaded database. Keep one owner of retries, with backoff, jitter and a retry budget. The middle service should fail fast and return 503, with `Retry-After` if that helps.",
           "solutionFormat": "prose",
           "checks": [
             "Explains the multiplication.",
@@ -1891,7 +1891,7 @@
         {
           "title": "Malformed and oversized bodies",
           "paragraphs": [
-            "An error page can arrive with 200, and a valid JSON object can have incompatible fields. Preserve the distinction between HTTP errors and protocol/application observation errors. The reference's 4096-byte bound is a teaching limit chosen for this small representation; state it in the contract and test oversized input."
+            "An error page can arrive with a 200, and a valid JSON object can have incompatible fields. Keep HTTP errors apart from errors seen at the protocol or application level. The reference's 4096-byte limit is a teaching limit chosen for this small representation. State it in the contract and test input that is too large."
           ],
           "example": "200 + application/json + {broken -> ProtocolError\n200 + text/html + expected-looking bytes -> ProtocolError\n200 + {\"lesson\":\"http\",\"version\":true} -> ProtocolError"
         }
@@ -1913,13 +1913,13 @@
           "Retry indefinitely without classifying it"
         ],
         "correct": 1,
-        "explanation": "A malformed successful-status observation must fail schema/syntax validation before publication."
+        "explanation": "A malformed observation with a success status must fail schema or syntax validation before publication."
       },
       "references": [
         {
           "title": "IETF RFC 9110: HTTP Semantics",
           "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
-          "section": "Section 8.3: Content-Type; representation metadata",
+          "section": "Section 8.3: Content-Type, representation metadata",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1940,7 +1940,7 @@
         {
           "title": "Correlation without credentials",
           "paragraphs": [
-            "Use a controlled case to test a hypothesis before changing every timeout. The lab's trace contains attempt and status only; it is not distributed tracing. A real system must propagate safe correlation and distinguish proxy, origin and client events. Do not log credentials to make a reproduction easier."
+            "Use a controlled case to test a hypothesis before you change every timeout. The lab's trace holds only the attempt and the status. It is not distributed tracing. A real system must pass along a safe correlation ID and tell proxy, origin and client events apart. Do not log credentials to make a problem easier to reproduce."
           ],
           "example": "Client attempt 1 -> 503\nClient attempt 2 -> 200\nTrace: [{attempt:1,status:503},{attempt:2,status:200}]\nNo Cookie or private body retained"
         }
@@ -1968,7 +1968,7 @@
         {
           "title": "Google SRE monitoring",
           "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
-          "section": "White-box versus black-box monitoring; symptoms and causes",
+          "section": "White-box and black-box monitoring, symptoms and causes",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }
@@ -1983,7 +1983,7 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "Separate what is said from how it travels. The semantics, meaning the method, target, status, header fields and representation, are the letter. HTTP/1.1 writes the letter as text lines on a TCP connection. HTTP/2 cuts it into binary frames and interleaves many requests on one TCP connection. HTTP/3 uses similar frames over QUIC, which runs on UDP. The letter stays the same; only the envelope changes."
+            "Keep what is said apart from how it travels. The semantics are the letter: the method, target, status, header fields and representation. HTTP/1.1 writes the letter as text lines on a TCP connection. HTTP/2 cuts it into binary frames and interleaves many requests on one TCP connection. HTTP/3 uses similar frames over QUIC, which runs on UDP. The letter stays the same, and only the envelope changes."
           ]
         },
         {
@@ -1995,7 +1995,7 @@
         {
           "title": "HTTP/1.1 evidence limits",
           "paragraphs": [
-            "Do not call a local HTTP/1.1 result evidence for multiplexing, QUIC or proxy compatibility. Compare repeated representation outcomes when extending to another client/server stack, while measuring protocol-specific behavior separately. Header normalization and framing decisions belong to the actual protocol implementation."
+            "A local HTTP/1.1 result is not evidence for multiplexing, QUIC or proxy compatibility. When you extend to another client and server stack, compare the representations it returns over repeated runs. Measure behaviour that belongs to one protocol separately. Header normalisation and framing decisions belong to the actual protocol implementation."
           ],
           "example": "Same application contract: GET lesson -> 200 JSON\nCurrent lab: HTTP/1.1 over loopback TCP\nUnexecuted extension: same contract over HTTP/2 or HTTP/3"
         },
@@ -2032,7 +2032,7 @@
           "All browser transports"
         ],
         "correct": 0,
-        "explanation": "The actual server/client pair uses HTTP/1.1; other transport claims require other implementations."
+        "explanation": "The actual server and client pair uses HTTP/1.1. Claims about other transports need other implementations."
       },
       "references": [
         {
@@ -2087,7 +2087,7 @@
         {
           "title": "Python http.server",
           "url": "https://docs.python.org/3/library/http.server.html",
-          "section": "Security considerations; ThreadingHTTPServer",
+          "section": "Security considerations, ThreadingHTTPServer",
           "reviewed": "2026-09-27",
           "scope": "Network and HTTP concepts with Python 3.14+ examples. The practice guide separates local tests from browser and live-network checks."
         }

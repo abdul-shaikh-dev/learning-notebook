@@ -1,6 +1,6 @@
-# Networking & the Web practice
+# Networking and the web practice
 
-Python 3.14+, standard library only. Keep all files together.
+You need Python 3.14 or later, and only the standard library. Keep all the files together.
 
 ```text
 python network_foundation.py
@@ -11,29 +11,38 @@ python -m unittest -v test_network_labs.py
 
 Reference outputs
 
-- network_foundation.py: HTTPS origin tuple; address before TTL expiry and None at expiry.
-- network_http.py: 200 lesson, 307 redirect, 401 synthetic denial and malformed 200 body.
-- network_resilience.py: status 200 after two modeled attempts with minimal trace.
+- network_foundation.py: an HTTPS origin tuple, then the address before the TTL expires and None at expiry.
+- network_http.py: a 200 lesson, a 307 redirect, a made-up 401 denial and a malformed body in a 200.
+- network_resilience.py: status 200 after two modelled attempts, with a minimal trace.
 
 ## Limits and safe use
 
-The server binds only 127.0.0.1 and an ephemeral port. It exercises real local HTTP/1.1 and a controlled read timeout, not TLS, public DNS, CORS/browser enforcement, real authentication, HTTP/2/3 or proxy deployment. Cookies are fixed synthetic values. DNS/cache/retry utilities are deliberately incomplete offline models; the cache omits Vary, Age, revalidation and full directive parsing. TLS tests inspect configuration only. The retry callback must have its own bounded transport timeout; no backoff or jitter is supplied. No production reliability or security claim follows.
+The server binds only to 127.0.0.1, on a temporary port. It runs real local HTTP/1.1 and a controlled read timeout. It does not cover:
 
-The references implement all three stage baselines. Read project-workbook.md for requirements, rubrics and reference reasoning. Rebuild the small stages yourself, then compare outputs. Keep new exercises separate from supplied verification evidence.
+- TLS
+- public DNS
+- CORS or other browser enforcement
+- real authentication
+- HTTP/2 or HTTP/3
+- proxy deployment
 
-For an optional real-browser CORS failure/success, disposable HTTPS certificate and forwarded-header trust investigation, use `browser-boundary-drill.md`. Record actual browser and TLS observations separately from the offline suite.
+The cookies are fixed, made-up values. The DNS, cache and retry utilities are offline models that are incomplete on purpose. The cache leaves out Vary, Age, revalidation and full directive parsing. The TLS tests inspect the configuration only. The retry callback must have its own bounded transport timeout, and no backoff or jitter is supplied. None of this supports a claim about reliability or security in production.
 
-Primary source sections were reviewed on 2026-09-27. Local test results follow; these do not establish unexecuted internet or deployment behavior.
+The references implement all three stage baselines. Read project-workbook.md for the requirements, rubrics and reference reasoning. Rebuild the small stages yourself, then compare the outputs. Keep new exercises apart from the supplied verification evidence.
 
-Local verification on 2026-09-27: Python 3.14; 12 regression tests passed. Reference script commands also executed successfully.
+For an optional real-browser drill, use `browser-boundary-drill.md`. It covers a CORS failure and success, a throwaway HTTPS certificate, and how far to trust forwarded headers. Record the actual browser and TLS observations separately from the offline suite.
+
+The primary source sections were reviewed on 2026-09-27. Local test results follow. They say nothing about internet or deployment behaviour that was not run.
+
+Local verification on 2026-09-27: Python 3.14, and 12 regression tests passed. The reference script commands also ran successfully.
 
 ## Optional mechanism extension
 
-See [mechanism-lab.md](mechanism-lab.md) for `tcp_framing.py`: PASS covers valid split/coalesced UTF-8 frames, empty EOF, truncated EOF and the 64-byte frame limit.
+See [mechanism-lab.md](mechanism-lab.md) for `tcp_framing.py`. Its PASS covers valid UTF-8 frames that are split or combined, an empty EOF, a truncated EOF and the 64-byte frame limit.
 
-Requirements: Python 3.14+ standard library; permission to bind an ephemeral loopback TCP port.
+You need Python 3.14 or later with the standard library, and permission to bind a temporary loopback TCP port.
 
 
 ## Reference scope and verification limits
 
-Sources explain the named mechanisms; scenarios and lab rules are original teaching examples. Python labs require version 3.14 or later. Local test results are recorded separately from internet, browser and deployment observations.
+The sources explain the named mechanisms. The scenarios and lab rules are original teaching examples. The Python labs need version 3.14 or later. Local test results are recorded separately from internet, browser and deployment observations.
