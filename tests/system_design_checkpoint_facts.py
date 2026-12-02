@@ -141,7 +141,7 @@ def idempotency():
     with workshop(2) as path:
         first, second = booking.book(path, 'alice', 'K1'), booking.book(path, 'alice', 'K1')
         return pick((first[0] == second[0], first[1], second[1], remaining(path)),
-                    {(True, False, True, 1): 'The same booking ID both times, the second marked as a replay; 1 seat left'})
+                    {(True, False, True, 1): 'The same booking ID both times, with the second marked as a replay, and 1 seat left'})
 
 
 def backpressure():
@@ -157,7 +157,7 @@ def outbox():
 
 
 def design_review():
-    return pick(capacity.drain_seconds(1200, 100, 100), {None: 'None: the backlog never drains'})
+    return pick(capacity.drain_seconds(1200, 100, 100), {None: 'None, because the backlog never drains'})
 
 
 def foundation_peak():
@@ -337,7 +337,7 @@ def practice_worker():
 def practice_token_bucket():
     burst, rate, sent = 20, 10, 50
     now, later = min(burst, sent), min(sent, burst + rate * 1)
-    return [f'{now} are accepted immediately', f'about {later} after one second', f'remaining {sent - later} rejected']
+    return [f'{now} are accepted straight away', f'about {later} after one second', f'other {sent - later} rejected']
 
 
 def practice_relay_crashes():
@@ -356,7 +356,7 @@ def practice_relay_crashes():
             booking.relay_one(path, publish)  # the restarted relay
             counts.append(len(published))
     assert counts == [1, 2, 1], counts
-    return ['once after restart', 'Twice in total', '(3) Once']
+    return ['once after the restart', 'Twice in total', '(3) Once']
 
 
 def practice_stemming():

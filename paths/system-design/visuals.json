@@ -2,7 +2,7 @@
   "network": {
     "title": "Trace one HTTPS request",
     "intro": "Follow the request and distinguish transport success from a saved user operation.",
-    "scope": "Hypothetical progress API; timings are chosen examples, not measurements. Existing HTTPS connection, no DNS cache, 500 ms caller deadline.",
+    "scope": "A made-up progress API. The timings are chosen examples, not measurements. The HTTPS connection already exists, there is no DNS cache, and the caller has a 500 ms deadline.",
     "scenarios": [
       {
         "id": "saved",
@@ -10,12 +10,12 @@
         "steps": [
           {
             "title": "Resolve and connect",
-            "explanation": "DNS supplies an address; certificate validation authenticates the HTTPS endpoint. Neither proves this learner may write a progress record.",
+            "explanation": "DNS supplies an address. Certificate validation authenticates the HTTPS endpoint. Neither proves this learner may write a progress record.",
             "nodes": [
               {
                 "id": "client",
                 "label": "Browser",
-                "detail": "t=0 ms; deadline 500 ms",
+                "detail": "t=0 ms, with a deadline of 500 ms",
                 "tone": "active",
                 "x": 30,
                 "y": 35
@@ -31,7 +31,7 @@
               {
                 "id": "edge",
                 "label": "HTTPS endpoint",
-                "detail": "Certificate valid; request pending",
+                "detail": "Certificate valid, request pending",
                 "tone": "neutral",
                 "x": 750,
                 "y": 35
@@ -66,7 +66,7 @@
               {
                 "id": "client",
                 "label": "Browser",
-                "detail": "Waiting; 320 ms remain",
+                "detail": "Waiting, with 320 ms left",
                 "tone": "neutral",
                 "x": 30,
                 "y": 35
@@ -82,7 +82,7 @@
               {
                 "id": "db",
                 "label": "Database",
-                "detail": "Lesson done=true; version 8",
+                "detail": "Lesson done=true, version 8",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -142,7 +142,7 @@
               {
                 "from": "api",
                 "to": "client",
-                "label": "200; version 8"
+                "label": "200, version 8"
               }
             ]
           }
@@ -154,7 +154,7 @@
         "steps": [
           {
             "title": "Request accepted",
-            "explanation": "The same write starts with a 500 ms deadline. The server has received it; the browser cannot yet infer a commit.",
+            "explanation": "The same write starts with a 500 ms deadline. The server has received it, but the browser cannot yet infer a commit.",
             "nodes": [
               {
                 "id": "client",
@@ -167,7 +167,7 @@
               {
                 "id": "api",
                 "label": "API",
-                "detail": "Authorized; write in progress",
+                "detail": "Authorized, write in progress",
                 "tone": "active",
                 "x": 390,
                 "y": 35
@@ -245,7 +245,7 @@
             "focus": [
               "browser"
             ],
-            "explanation": "At 500 ms stop waiting. An authorized follow-up read returns version 8; conflicting edits still require version checks. No blind claim that the write failed.",
+            "explanation": "At 500 ms, stop waiting. An authorized follow-up read returns version 8. Conflicting edits still need version checks. Do not claim blindly that the write failed.",
             "nodes": [
               {
                 "id": "client",
@@ -266,7 +266,7 @@
               {
                 "id": "db",
                 "label": "Database",
-                "detail": "Version 8; done=true",
+                "detail": "Version 8, done=true",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -303,7 +303,7 @@
   "queues": {
     "title": "Acknowledge only after durable work",
     "intro": "Compare a completed export with a worker crash after its effect.",
-    "scope": "Hypothetical at-least-once queue; job J42 has a stable identity. Job status and output reference share one transaction; output generation must be safely repeatable.",
+    "scope": "A made-up at-least-once queue. Job J42 has a stable identity. The job status and the output reference share one transaction. Generating the output must be safe to repeat.",
     "scenarios": [
       {
         "id": "ack",
@@ -311,12 +311,12 @@
         "steps": [
           {
             "title": "Deliver J42",
-            "explanation": "A durable queue delivers J42; an unacknowledged delivery may be sent again after the visibility window.",
+            "explanation": "A durable queue delivers J42. A delivery that is not acknowledged may be sent again after the visibility window.",
             "nodes": [
               {
                 "id": "queue",
                 "label": "Queue",
-                "detail": "J42 delivered; not acknowledged",
+                "detail": "J42 delivered, not acknowledged",
                 "tone": "active",
                 "x": 30,
                 "y": 35
@@ -332,7 +332,7 @@
               {
                 "id": "store",
                 "label": "Job store",
-                "detail": "J42 pending; outputs=0",
+                "detail": "J42 pending, outputs=0",
                 "tone": "neutral",
                 "x": 750,
                 "y": 35
@@ -372,7 +372,7 @@
               {
                 "id": "store",
                 "label": "Job store",
-                "detail": "J42 complete; outputs=1",
+                "detail": "J42 complete, outputs=1",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -412,7 +412,7 @@
               {
                 "id": "store",
                 "label": "Job store",
-                "detail": "J42 complete; outputs=1",
+                "detail": "J42 complete, outputs=1",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -460,7 +460,7 @@
               {
                 "id": "store",
                 "label": "Job store",
-                "detail": "J42 complete; outputs=1",
+                "detail": "J42 complete, outputs=1",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -526,7 +526,7 @@
               "queue-lane",
               "worker-lane"
             ],
-            "explanation": "The worker reuses the existing result and acknowledges. Unique identity plus atomic state prevents a second result in this model; it does not promise exactly-once external effects.",
+            "explanation": "The worker reuses the existing result and acknowledges. In this model, a unique identity plus atomic state prevents a second result. It does not promise exactly-once external effects.",
             "nodes": [
               {
                 "id": "queue",
@@ -578,8 +578,8 @@
   },
   "resilience": {
     "title": "Spend a finite retry budget",
-    "intro": "A transient error can recover; persistent failure must stop consuming capacity.",
-    "scope": "Chosen model: 600 ms end-to-end deadline, at most 3 attempts, each capped at 150 ms, waits 50 ms then 100 ms. Retry only safe operations; connection/setup time must fit the same deadline.",
+    "intro": "A brief error can recover. A lasting failure must stop using up capacity.",
+    "scope": "The chosen model has a 600 ms deadline from end to end and at most 3 attempts, each capped at 150 ms. The waits are 50 ms, then 100 ms. Retry only safe operations. Connection and setup time must fit the same deadline.",
     "scenarios": [
       {
         "id": "recovered",
@@ -587,7 +587,7 @@
         "steps": [
           {
             "title": "First attempt fails",
-            "explanation": "The API is the only retry owner. The dependency returns a retryable failure at 150 ms; the browser does not independently multiply attempts.",
+            "explanation": "The API is the only owner of retries. The dependency returns a failure that can be retried at 150 ms. The browser does not add its own attempts on top.",
             "nodes": [
               {
                 "id": "client",
@@ -600,7 +600,7 @@
               {
                 "id": "api",
                 "label": "API retry owner",
-                "detail": "Attempt 1/3; t=150 ms",
+                "detail": "Attempt 1 of 3, at t=150 ms",
                 "tone": "warning",
                 "x": 390,
                 "y": 35
@@ -673,7 +673,7 @@
               "caller",
               "dependency"
             ],
-            "explanation": "Attempt 2 completes in 80 ms. Total modeled elapsed time is 280 ms; no third attempt is needed.",
+            "explanation": "Attempt 2 completes in 80 ms. The total modelled time is 280 ms, so no third attempt is needed.",
             "nodes": [
               {
                 "id": "client",
@@ -721,7 +721,7 @@
         "steps": [
           {
             "title": "Two failures",
-            "explanation": "Attempt 1 uses 150 ms, then wait 50 ms; attempt 2 uses 150 ms. At t=350 ms there are 250 ms left.",
+            "explanation": "Attempt 1 uses 150 ms, then there is a 50 ms wait. Attempt 2 uses 150 ms. At t=350 ms there are 250 ms left.",
             "nodes": [
               {
                 "id": "client",
@@ -802,7 +802,7 @@
               "caller",
               "retry-owner"
             ],
-            "explanation": "At 600 ms the final attempt times out. Return a controlled failure and release the concurrency slot; cancellation cannot guarantee the dependency never applied an effect.",
+            "explanation": "At 600 ms the final attempt times out. Return a controlled failure and release the concurrency slot. Cancelling cannot guarantee the dependency never applied an effect.",
             "nodes": [
               {
                 "id": "client",
@@ -833,7 +833,7 @@
               {
                 "from": "api",
                 "to": "client",
-                "label": "failure; no retry"
+                "label": "Failure, with no retry"
               }
             ],
             "tables": [

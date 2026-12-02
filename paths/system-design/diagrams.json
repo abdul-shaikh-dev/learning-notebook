@@ -1,12 +1,12 @@
 {
   "idempotency": {
-    "title": "The reply disappeared; booking B9 did not",
-    "summary": "One booking intent: learner-17 / reserve / request-abc with workshop=42. Assume durable coordination of the key/result and booking effect, and a retry within the documented retention window.",
+    "title": "The reply disappeared, but booking B9 did not",
+    "summary": "One booking intent, learner-17 / reserve / request-abc with workshop=42. Assume the key, its result and the booking effect are coordinated durably, and that the retry falls within the documented retention window.",
     "nodes": [
       {
         "id": "caller",
         "label": "Caller · same key and payload",
-        "description": "Sends the scoped key and workshop 42; after a timeout it retries that same intent."
+        "description": "Sends the scoped key and workshop 42. After a timeout, it retries that same intent."
       },
       {
         "id": "service",
@@ -16,7 +16,7 @@
       {
         "id": "commit",
         "label": "Durable committed outcome · B9",
-        "description": "Booking B9 and the key → B9 result are stored in a consistent boundary."
+        "description": "Booking B9, and the key's result pointing to B9, are stored within one consistent boundary."
       },
       {
         "id": "lost",
@@ -103,7 +103,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "The caller times out. Silence does not prove rollback; the booking and durable result already exist."
+        "explanation": "The caller times out. Silence does not prove a rollback, because the booking and the durable result already exist."
       },
       {
         "title": "Retry the same intent",
@@ -129,7 +129,7 @@
           5,
           6
         ],
-        "explanation": "The caller receives B9. Changed payloads must conflict; an expired key or an external side effect needs its own documented policy."
+        "explanation": "The caller receives B9. Changed payloads must conflict. An expired key or an external side effect needs its own documented policy."
       }
     ],
     "textExampleSections": [
@@ -138,12 +138,12 @@
   },
   "cache": {
     "title": "Cache-aside read and origin-load fallback",
-    "summary": "Public versioned lesson content can tolerate an explicit freshness policy; booking authority cannot rely on a cached seat count.",
+    "summary": "Public versioned lesson content can tolerate an explicit freshness policy. Booking authority cannot rely on a cached seat count.",
     "nodes": [
       {
         "id": "n0",
         "label": "Public lesson read",
-        "description": "Use a lesson/version key; private data requires its own scope."
+        "description": "Use a key made of the lesson and version. Private data needs its own scope."
       },
       {
         "id": "n1",
@@ -203,7 +203,7 @@
       },
       {
         "title": "Separate hit and miss",
-        "explanation": "At 1,000 reads/s and 90% hits, modeled origin reads are 100/s; full cache loss can send 1,000/s.",
+        "explanation": "At 1,000 reads/s and 90% hits, modelled origin reads are 100/s. Losing the whole cache can send 1,000/s.",
         "activeNodes": [
           "n1",
           "n2",
@@ -216,7 +216,7 @@
       },
       {
         "title": "Define freshness and recovery",
-        "explanation": "TTL alone does not solve write/reader races; choose versioned keys or a deliberate consistency policy.",
+        "explanation": "A TTL alone does not solve races between writers and readers. Choose versioned keys or a deliberate consistency policy.",
         "activeNodes": [
           "n3",
           "n4"
@@ -229,7 +229,7 @@
   },
   "replication": {
     "title": "A follower can read an older saved version",
-    "summary": "Timeline from the asynchronous replication example; exact guarantees depend on the database configuration.",
+    "summary": "Timeline from the asynchronous replication example. The exact guarantees depend on the database configuration.",
     "nodes": [
       {
         "id": "n0",
@@ -249,7 +249,7 @@
       {
         "id": "n3",
         "label": "Follower reaches version 9",
-        "description": "Replication catches up; a version-token or leader-read policy can handle the earlier interval."
+        "description": "Replication catches up. A version-token or leader-read policy can handle the earlier interval."
       }
     ],
     "edges": [
@@ -293,7 +293,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Replication catches up; a version-token or leader-read policy can handle the earlier interval.",
+        "explanation": "Replication catches up. A version-token or leader-read policy can handle the earlier interval.",
         "activeNodes": [
           "n2",
           "n3"
@@ -310,7 +310,7 @@
   },
   "transactions": {
     "title": "Reserve the final seat in one atomic unit",
-    "summary": "Conceptual SQL needs chosen-engine concurrency verification; application checks alone do not establish exclusivity.",
+    "summary": "Conceptual SQL needs a concurrency check on the chosen engine. Checks in the application alone do not make access exclusive.",
     "nodes": [
       {
         "id": "n0",
@@ -320,7 +320,7 @@
       {
         "id": "n1",
         "label": "Conditional decrement",
-        "description": "Update only while remaining > 0; verify exactly one affected row."
+        "description": "Update only while remaining > 0. Check that exactly one row was affected."
       },
       {
         "id": "n2",
@@ -361,7 +361,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Update only while remaining > 0; verify exactly one affected row. If this insert fails, rollback must restore the decrement.",
+        "explanation": "Update only while remaining > 0. Check that exactly one row was affected. If this insert fails, the rollback must undo the decrement.",
         "activeNodes": [
           "n0",
           "n1",
@@ -387,7 +387,7 @@
   },
   "outbox": {
     "title": "Local transaction, relay and duplicate delivery",
-    "summary": "The outbox closes the domain-change/event-record atomicity gap; it does not establish exactly-once external effects.",
+    "summary": "The outbox closes the gap in atomicity between the domain change and the event record. It does not give exactly-once external effects.",
     "nodes": [
       {
         "id": "n0",
@@ -424,7 +424,7 @@
       {
         "from": "n1",
         "to": "n2",
-        "label": "publish succeeded; receipt absent"
+        "label": "Publish succeeded, receipt missing"
       },
       {
         "from": "n2",
@@ -469,7 +469,7 @@
       },
       {
         "title": "Handle duplicate effects",
-        "explanation": "An email already sent cannot be undone by database rollback; consumer crash windows remain a separate contract.",
+        "explanation": "A database rollback cannot undo an email already sent. The windows where a consumer can crash remain a separate contract.",
         "activeNodes": [
           "n3",
           "n4"
@@ -486,7 +486,7 @@
   },
   "recovery": {
     "title": "Measure recovery point and service restoration separately",
-    "summary": "Toy timeline: RPO target 15 minutes fits; RTO target 30 minutes is missed by 5.",
+    "summary": "A toy timeline. The RPO target of 15 minutes is met. The RTO target of 30 minutes is missed by 5.",
     "nodes": [
       {
         "id": "n0",
@@ -506,7 +506,7 @@
       {
         "id": "n3",
         "label": "Validated service at 10:47",
-        "description": "Recovery duration is 35 minutes; the RPO interval fits but RTO misses by 5 minutes."
+        "description": "Recovery takes 35 minutes. The RPO interval is met, but the RTO is missed by 5 minutes."
       }
     ],
     "edges": [
@@ -550,7 +550,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Recovery duration is 35 minutes; the RPO interval fits but RTO misses by 5 minutes.",
+        "explanation": "Recovery takes 35 minutes. The RPO interval is met, but the RTO is missed by 5 minutes.",
         "activeNodes": [
           "n2",
           "n3"
@@ -584,7 +584,7 @@
       {
         "id": "n3",
         "label": "Deny unauthorized private access",
-        "description": "Do not return private data; record approved audit fields without access tokens."
+        "description": "Do not return private data. Record the approved audit fields, without access tokens."
       }
     ],
     "edges": [
@@ -628,7 +628,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "Do not return private data; record approved audit fields without access tokens.",
+        "explanation": "Do not return private data. Record the approved audit fields, without access tokens.",
         "activeNodes": [
           "n2",
           "n3"

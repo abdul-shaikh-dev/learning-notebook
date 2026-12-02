@@ -9,15 +9,15 @@ python capacity_calculator.py
 python -m unittest -v test_capacity_calculator.py
 ```
 
-On some systems the executable is py or python3. The scripts use only the standard library. Import calculator functions into a separate scratch script to vary assumptions; no arguments or files are modified by the default run.
+On some systems the executable is py or python3. The scripts use only the standard library. Import calculator functions into a separate scratch script to vary assumptions. The default run changes no arguments or files.
 
-The reference functions cover daily/peak traffic, payload bandwidth, average in-flight work, retained bytes, instance arithmetic, fluid backlog/drain and request-based SLO budgets. Finite numeric inputs and domain bounds are validated. Fractional arithmetic uses ordinary floating point; tiny rounding residue in an error budget is possible. Extremely large values are outside the intended human-scale teaching scenarios.
+The reference functions cover daily and peak traffic, payload bandwidth, average work in flight, retained bytes, instance arithmetic, fluid backlog and drain, and SLO budgets based on requests. Finite numeric inputs and domain bounds are validated. Fractional arithmetic uses ordinary floating point, so an error budget may show tiny rounding leftovers. Extremely large values are outside the intended human-scale teaching scenarios.
 
-Important boundaries:
+These boundaries matter:
 
-- Decimal GB = 1,000,000,000 bytes; not GiB.
-- Little's Law calculation uses consistent long-run means in a stable system; not p99 or a benchmark.
-- Instance calculations assume identical independent capacity and uniform load; shared bottlenecks and burst variance are excluded.
+- A decimal GB is 1,000,000,000 bytes, not a GiB.
+- The Little's Law calculation uses consistent long-run means in a stable system. It is not a p99 or a benchmark.
+- Instance calculations assume identical, independent capacity and even load. Shared bottlenecks and bursts are left out.
 - Backlog arithmetic assumes constant rates. None means a positive backlog cannot drain under the supplied rates.
 - Storage excludes backups, transaction logs, compression and temporary space unless modeled separately.
 - Error budget counts eligible requests, not downtime minutes.
@@ -26,7 +26,7 @@ Important boundaries:
 
 ## Threat-model extension
 
-Complete `threat-model-worksheet.md` for the booking design. Record planned versus executed tests and repeat after trust-boundary changes.
+Complete `threat-model-worksheet.md` for the booking design. Record which tests were planned and which were run, and repeat it after trust boundaries change.
 
 ## Optional booking lab
 
@@ -35,4 +35,4 @@ Complete `threat-model-worksheet.md` for the booking design. Record planned vers
 
 ## Reference scope and verification limits
 
-The sources explain the cited mechanisms. Examples and design advice are original to this notebook. The review checked that each reference applies to its lesson; it did not execute every source example or verify a production or live-provider integration.
+The sources explain the cited mechanisms. Examples and design advice are original to this notebook. The review checked that each reference applies to its lesson. It did not run every source example, or check an integration with production or a live provider.
