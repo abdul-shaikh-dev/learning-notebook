@@ -47,7 +47,7 @@
       "id": "ci-example-yaml",
       "href": "paths/delivery-operations/practice/ci-example.yaml",
       "role": "reference",
-      "description": "Opt-in CI example for review and adaptation; separate from the notebook publishing workflow."
+      "description": "An opt-in CI example to review and adapt. It is separate from the notebook's publishing workflow."
     },
     {
       "id": "integration-runbook-md",
@@ -114,13 +114,13 @@
         "Record source identity, runtime version and file digest.",
         "Observe /version,/live,/ready and a synthetic note create/read.",
         "Explain image/container/volume lifetime and inspect the Dockerfile without claiming it executed.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work."
+        "Compare the packet with the stage rubric. Keep the checks that ran apart from work that was only reviewed or planned."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py",
-          "expected": "16 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "16 named local tests pass. This does not run a Docker daemon or a cluster."
         }
       ],
       "prerequisites": [
@@ -131,7 +131,7 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "The Docker, cluster and full-stack exercises are explicit opt-in learner work. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes."
       ]
     },
@@ -161,19 +161,19 @@
         "Run offline checks and record actual runtime/results.",
         "If opted in, build/inspect the local Docker image and record user/health/digest.",
         "Create a genuine changed v2 artifact separately from a configured version-label simulation.",
-        "Optional full-stack track: use integration-runbook.md after completing React/.NET/SQL prerequisites.",
+        "Optional full-stack track: use integration-runbook.md after you complete the React, .NET and SQL prerequisites.",
         "For that optional track, specify API persistence/auth integration and SQL migration permissions.",
         "Write candidate health/user gates and compatible rollback steps.",
         "Review ci-example.yaml permissions and current action pinning before enabling it in a separate repository.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work.",
+        "Compare the packet with the stage rubric. Keep the checks that ran apart from work that was only reviewed or planned.",
         "Run distinct_artifact_drill.py and record two source hashes, v2 readiness gate, eligible read SLI and v1 rollback state.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Optional: read mechanism-lab.md, and run the real mechanism drill if you have its prerequisites."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py",
-          "expected": "16 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "16 named local tests pass. This does not run a Docker daemon or a cluster."
         },
         {
           "label": "Offline request-budget arithmetic",
@@ -199,9 +199,9 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "The Docker, cluster and full-stack exercises are explicit opt-in learner work. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and limits on what it verifies. See mechanism-lab.md."
       ]
     },
     {
@@ -234,14 +234,14 @@
         "Distinguish the SQL Server recovery plan from SQLite test evidence.",
         "Simulate the readiness gate, record impact/recovery and assign a follow-up.",
         "List real production proxy/identity/telemetry/data/failure-domain gaps.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Compare the packet with the stage rubric. Keep the checks that ran apart from work that was only reviewed or planned.",
+        "Optional: read mechanism-lab.md, and run the real mechanism drill if you have its prerequisites."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py",
-          "expected": "16 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "16 named local tests pass. This does not run a Docker daemon or a cluster."
         },
         {
           "label": "Offline request-budget arithmetic",
@@ -262,9 +262,9 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "The Docker, cluster and full-stack exercises are explicit opt-in learner work. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and limits on what it verifies. See mechanism-lab.md."
       ]
     }
   ],

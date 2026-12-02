@@ -126,7 +126,7 @@ def source_release():
     with TemporaryDirectory() as a, TemporaryDirectory() as b:
         copies = [shutil.copy(PRACTICE / 'release_app.py', folder) for folder in (a, b)]
         return pick(release_tools.digest(copies[0]) == release_tools.digest(copies[1]),
-                    {True: 'Yes: the digest depends only on the bytes'})
+                    {True: 'Yes, because the digest depends only on the bytes'})
 
 
 def test_gates():

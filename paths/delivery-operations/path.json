@@ -4,10 +4,10 @@
   "category": "Infrastructure & operations",
   "status": "ready",
   "description": "Practise releasing and recovering a service across 27 lessons. Use the local service to test health checks, schema compatibility and telemetry. The integration runbook applies those decisions to React, .NET and SQL Server.",
-  "level": "Foundations → intermediate practice with optional systems labs",
+  "level": "Foundations, then intermediate practice, with optional systems labs",
   "prerequisites": [
     "Basic HTTP, Python and terminal use for the local note-service track. {path:react|React}, {path:dotnet|C#/.NET} and {path:sql-server|SQL Server} are needed only for the optional full-stack integration runbook.",
-    "Python 3.14+ and basic terminal use for the independent local lab; Docker is optional, no cloud account required."
+    "Python 3.14 or later and basic terminal use for the independent local lab. Docker is optional, and no cloud account is needed."
   ],
   "outcomes": [
     "Name source/artifact/config/schema identities and user release invariants.",
@@ -18,16 +18,16 @@
     "Verify independent restoration and coordinate a synthetic incident with recorded limits."
   ],
   "setup": [
-    "Extract the complete kit; run python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py.",
-    "Start release_app.py only on loopback for manual synthetic checks; http.server is not a production server.",
-    "Read integration-runbook.md for the learner-built React/.NET/SQL release walkthrough; the immediate runtime is a separate Python/SQLite stand-in.",
-    "Docker and ci-example.yaml are opt-in exercises requiring their tools/review; neither was executed or enabled by opening the kit."
+    "Extract the complete kit, then run python -m unittest -v test_release_app.py test_release_tools.py test_distinct_artifact_drill.py.",
+    "Start release_app.py only on loopback, for manual checks with made-up data. http.server is not a production server.",
+    "Read integration-runbook.md for the release walkthrough of the React, .NET and SQL app you build. The runtime you can run straight away is a separate Python and SQLite stand-in.",
+    "Docker and ci-example.yaml are opt-in exercises that need their own tools and review. Opening the kit neither runs nor turns on either of them."
   ],
   "nextSteps": [
     "Implement and verify the integration runbook with your actual React adapter, persistent/authenticated .NET API and SQL Server database.",
     "Add real TLS, trusted proxy configuration, telemetry exporters and staging token/provider checks before exposure.",
     "Study {path:kubernetes|Kubernetes} after understanding image, process, data and release boundaries.",
-    "Repeat a provider-specific restore and compatible deployment drill; keep recorded execution distinct from conceptual review."
+    "Repeat a restore drill for your provider and a compatible deployment drill. Keep the record of what ran apart from the conceptual review."
   ],
   "sources": [
     {
@@ -122,14 +122,14 @@
         {
           "title": "The bundled service and integration runbook",
           "paragraphs": [
-            "The executable download is a Python/SQLite stand-in. A separate integration runbook maps the same decisions onto a React static build, .NET API and SQL Server. Their actual artifacts and credentials must be supplied by the learner; no complete three-service stack is bundled."
+            "The download you can run is a Python and SQLite stand-in. A separate integration runbook maps the same decisions onto a React static build, a .NET API and SQL Server. You must supply their real artifacts and credentials, because no complete stack of all three services is bundled."
           ],
           "example": "Source commit → tests → immutable artifact → target config → readiness → smoke → observe\nUser contract: existing notes remain readable across v1 → v2."
         }
       ],
       "exercise": {
         "prompt": "Write a release contract for adding a notes label without losing old notes.",
-        "solution": "Preserve old reads/writes during mixed versions; record artifact ID, schema version, allowed config and smoke checks. Stop rollout on readiness failure or data corruption, and retain v1 plus a compatible schema.",
+        "solution": "Keep old reads and writes working while versions are mixed. Record the artifact ID, the schema version, the allowed config and the smoke checks. Stop the rollout if readiness fails or data is corrupted, and keep v1 plus a compatible schema.",
         "checks": [
           "Separate build success from service success.",
           "Name one invariant and a stop condition."
@@ -144,7 +144,7 @@
           "The commit message says ready"
         ],
         "correct": 1,
-        "explanation": "Existing notes can be read after deploying the candidate. Preserve old reads/writes during mixed versions; record artifact ID, schema version, allowed config and smoke checks. Stop rollout on readiness failure or data corruption, and retain v1 plus a compatible schema."
+        "explanation": "Existing notes can be read after the candidate is deployed. Keep old reads and writes working while versions are mixed. Record the artifact ID, the schema version, the allowed config and the smoke checks. Stop the rollout if readiness fails or data is corrupted, and keep v1 plus a compatible schema."
       },
       "references": [
         {
@@ -152,7 +152,7 @@
           "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
           "section": "Monitoring symptoms versus causes",
           "reviewed": "2026-09-27",
-          "scope": "Service monitoring principles; numeric examples are local teaching scenarios. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Service monitoring principles. The numeric examples are local teaching scenarios. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -171,7 +171,7 @@
         {
           "title": "Temporary tests and retained practice data",
           "paragraphs": [
-            "The test suite allocates and deletes its own temporary directory. Manual commands create `notes.db` in the selected practice folder and preserve it. Container commands bind the host port to 127.0.0.1; container listening on 0.0.0.0 is necessary for port forwarding and is a different boundary."
+            "The test suite creates and deletes its own temporary directory. Manual commands create `notes.db` in the chosen practice folder and keep it. Container commands bind the host port to 127.0.0.1. The container must listen on 0.0.0.0 for port forwarding to work, and that is a different boundary."
           ],
           "example": "Tests: random loopback port + temporary notes.db\nLocal manual app: 127.0.0.1:8080\nStaging: separate database + least-privilege identity"
         }
@@ -193,7 +193,7 @@
           "The build compiler"
         ],
         "correct": 1,
-        "explanation": "The staging request/data boundary. Use temporary fixtures in tests, synthetic staging data and a production-only runtime identity. Never infer database identity from the frontend URL; inspect the server configuration without printing credentials."
+        "explanation": "The boundary for staging requests and data. Use temporary fixtures in tests, made-up data in staging, and a runtime identity that only production uses. Never work out the database identity from the frontend URL. Inspect the server configuration without printing credentials."
       },
       "references": [
         {
@@ -201,7 +201,7 @@
           "url": "https://docs.github.com/en/actions/reference/security/secure-use",
           "section": "Principle of least privilege",
           "reviewed": "2026-09-27",
-          "scope": "GitHub Actions current security guidance; example workflow is opt-in and contains no deployment credentials. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Current GitHub Actions security guidance. The example workflow is opt-in and holds no deployment credentials. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -227,7 +227,7 @@
       ],
       "exercise": {
         "prompt": "Create a release record and explain which values a hostile process could forge.",
-        "solution": "Store source commit, artifact checksum, builder provenance, config revision and schema compatibility in the reviewed record. A self-reported version is only one signal; verify artifact identity independently before promotion.",
+        "solution": "Store the source commit, the artifact checksum, the builder's provenance, the config revision and the schema compatibility in the reviewed record. A version the app reports about itself is only one signal. Check the artifact's identity independently before promotion.",
         "checks": [
           "Distinguish labels from digests.",
           "Tie deployment to approved bytes."
@@ -242,7 +242,7 @@
           "The application has no bugs"
         ],
         "correct": 1,
-        "explanation": "The bytes match the recorded digest. Store source commit, artifact checksum, builder provenance, config revision and schema compatibility in the reviewed record. A self-reported version is only one signal; verify artifact identity independently before promotion."
+        "explanation": "The bytes match the recorded digest. Store the source commit, the artifact checksum, the builder's provenance, the config revision and the schema compatibility in the reviewed record. A version the app reports about itself is only one signal. Check the artifact's identity independently before promotion."
       },
       "references": [
         {
@@ -250,7 +250,7 @@
           "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
           "section": "Validating artifacts",
           "reviewed": "2026-09-27",
-          "scope": "Current Actions artifact lifecycle; local byte hashing is separately tested. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "The current lifecycle of Actions artifacts. Local byte hashing is tested separately. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -263,20 +263,20 @@
         {
           "title": "Build inputs and dependency locks",
           "paragraphs": [
-            "A repeatable build controls source, runtime, dependency graph and build inputs. A lockfile narrows dependency resolution; it does not freeze the operating system or prove all packages are safe. The standard-library Python service has no package restore, while React needs its npm lockfile and .NET needs reviewed restore inputs. Record tool versions and base-image identity alongside test results."
+            "A repeatable build controls the source, the runtime, the dependency graph and the build inputs. A lockfile narrows how dependencies resolve. It does not freeze the operating system or prove that every package is safe. The Python service uses only the standard library, so it has no package restore. React needs its npm lockfile, and .NET needs reviewed restore inputs. Record the tool versions and the base image's identity together with the test results."
           ]
         },
         {
           "title": "Pinning a verified image digest",
           "paragraphs": [
-            "The downloadable Dockerfile deliberately uses the readable `python:3.14-slim` tag. Tags can change. As an assessed extension, resolve its current digest, replace both `FROM` references with that digest and record an upgrade process; do not invent or paste an unverified digest from a tutorial."
+            "The downloadable Dockerfile uses the readable `python:3.14-slim` tag on purpose. Tags can change. As an assessed extension, look up its current digest, replace both `FROM` references with that digest, and record a process for upgrades. Do not invent a digest, or paste one from a tutorial that you have not checked."
           ],
           "example": "React: npm ci; npm test; npm run build\n.NET: dotnet restore; dotnet test -c Release; dotnet publish -c Release\nPython: python --version; python -m unittest -v"
         }
       ],
       "exercise": {
         "prompt": "Explain why two builds from one commit might produce different images.",
-        "solution": "A mutable base tag or unlocked transitive dependency can change inputs. Record a known base digest and dependency lock, then rebuild deliberately when applying security updates; reproducibility must not mean ignoring patches.",
+        "solution": "A base tag that can change, or a transitive dependency that is not locked, can change the inputs. Record a known base digest and a dependency lock. Then rebuild on purpose when you apply security updates. Reproducible builds must not mean ignoring patches.",
         "checks": [
           "Record runtime and dependency inputs.",
           "Explain how patches enter the process."
@@ -291,7 +291,7 @@
           "Every future browser version"
         ],
         "correct": 1,
-        "explanation": "Installation against the recorded npm lockfile. A mutable base tag or unlocked transitive dependency can change inputs. Record a known base digest and dependency lock, then rebuild deliberately when applying security updates; reproducibility must not mean ignoring patches."
+        "explanation": "Installing against the recorded npm lockfile. A base tag that can change, or a transitive dependency that is not locked, can change the inputs. Record a known base digest and a dependency lock. Then rebuild on purpose when you apply security updates. Reproducible builds must not mean ignoring patches."
       },
       "references": [
         {
@@ -299,7 +299,7 @@
           "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci",
           "section": "Description",
           "reviewed": "2026-09-27",
-          "scope": "npm 11; applies to the existing React kit, not the package-free Python lab. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "npm 11. This applies to the existing React kit, not to the package-free Python lab. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -331,7 +331,7 @@
       ],
       "exercise": {
         "prompt": "Choose a test for each of build, deployment and recovery.",
-        "solution": "Type-check/build the actual source; smoke-check deployed /version and readiness; restore a snapshot into a separate database and assert record values. Mark unexecuted Docker or staging checks as planned.",
+        "solution": "Type-check and build the real source. Smoke-check the deployed /version and readiness. Restore a snapshot into a separate database and assert the record values. Mark Docker or staging checks that did not run as planned.",
         "checks": [
           "State an observable assertion per gate.",
           "Separate executed and planned evidence."
@@ -346,7 +346,7 @@
           "Counting test filenames"
         ],
         "correct": 1,
-        "explanation": "Reading expected records from a separately restored database. Type-check/build the actual source; smoke-check deployed /version and readiness; restore a snapshot into a separate database and assert record values. Mark unexecuted Docker or staging checks as planned."
+        "explanation": "Reading the expected records from a database restored separately. Type-check and build the real source. Smoke-check the deployed /version and readiness. Restore a snapshot into a separate database and assert the record values. Mark Docker or staging checks that did not run as planned."
       },
       "references": [
         {
@@ -354,7 +354,7 @@
           "url": "https://docs.python.org/3/library/http.server.html",
           "section": "Security considerations",
           "reviewed": "2026-09-27",
-          "scope": "Python 3.14+ learning-only HTTP service; official docs exclude production use. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "An HTTP service for learning only, on Python 3.14 or later. The official docs say not to use it in production. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -367,13 +367,13 @@
         {
           "title": "Image, process and storage lifetimes",
           "paragraphs": [
-            "An image is a packaged filesystem and launch configuration. A container is a running instance with its own process and writable layer. Removing a container can discard data in that layer; a volume has a separate lifecycle. Port publication forwards traffic but EXPOSE is metadata. Start with one process and one loopback-published port before adding orchestration."
+            "An image is a packaged filesystem plus launch configuration. A container is a running instance with its own process and writable layer. Removing a container can throw away the data in that layer, while a volume has its own separate lifecycle. Publishing a port forwards traffic, but EXPOSE is only metadata. Start with one process and one port published on loopback before you add orchestration."
           ]
         },
         {
           "title": "Disposable data and persistent volumes",
           "paragraphs": [
-            "The lab writes to /tmp so a non-root container can run without a host data mount. This is intentionally disposable. Persisted data requires a reviewed volume path and permissions; bind-mounting an arbitrary folder does not make its contents a consistent database backup."
+            "The lab writes to /tmp, so a container that does not run as root can work without a host data mount. Its data is meant to be thrown away. Keeping data needs a reviewed volume path and permissions. Bind-mounting any folder does not turn its contents into a consistent database backup."
           ],
           "example": "docker build -t notebook-release:v1 .\ndocker run --rm -p 127.0.0.1:8080:8080 notebook-release:v1\n# Temporary /tmp/notes.db is lost when the container is removed."
         }
@@ -395,7 +395,7 @@
           "Creates a TLS certificate"
         ],
         "correct": 1,
-        "explanation": "EXPOSE documents a container port. Publishing a host port requires a separate runtime mapping; this instruction creates neither a mapping nor TLS."
+        "explanation": "EXPOSE documents a container port. Publishing a host port needs a separate runtime mapping. This instruction creates neither a mapping nor TLS."
       },
       "references": [
         {
@@ -403,7 +403,7 @@
           "url": "https://docs.docker.com/build/concepts/overview/",
           "section": "Images and containers",
           "reviewed": "2026-09-27",
-          "scope": "Linux containers/BuildKit; local Python 3.14 image lab, not a production hardening certification. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Linux containers and BuildKit. A local Python 3.14 image lab, not a certificate of production hardening. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -422,7 +422,7 @@
         {
           "title": "Image permissions and build context",
           "paragraphs": [
-            "The `.dockerignore` file permits only the Dockerfile and two named Python sources. The numeric runtime user can write `/tmp`; it cannot write arbitrary `/app` files. Verify the final image user and filesystem with `docker inspect`, rather than assuming a small image is hardened or vulnerability-free."
+            "The `.dockerignore` file lets through only the Dockerfile and two named Python sources. The numeric runtime user can write to `/tmp`, but it cannot write to any file in `/app`. Check the final image's user and filesystem with `docker inspect`. Do not assume that a small image is hardened or free of vulnerabilities."
           ],
           "example": "FROM python:3.14-slim AS test\nCOPY release_app.py test_release_app.py ./\nRUN python -m unittest -v test_release_app.py\n# Runtime copies only release_app.py from the test stage."
         }
@@ -452,7 +452,7 @@
           "url": "https://docs.docker.com/build/building/multi-stage/",
           "section": "Use multi-stage builds",
           "reviewed": "2026-09-27",
-          "scope": "BuildKit multi-stage mechanism; supplied Dockerfile reviewed, daemon exercise optional. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "The BuildKit multi-stage mechanism. The supplied Dockerfile was reviewed, and running it with the daemon is optional. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -460,12 +460,12 @@
     {
       "id": "runtime-configuration",
       "title": "8. Inject configuration and handle process shutdown",
-      "takeaway": "Build configuration affects produced bytes; runtime configuration supplies deployment values such as bind address and release label.",
+      "takeaway": "Build configuration affects the bytes that are produced. Runtime configuration supplies deployment values such as the bind address and the release label.",
       "sections": [
         {
           "title": "Configuration and shutdown",
           "paragraphs": [
-            "Build configuration affects produced bytes; runtime configuration supplies deployment values such as bind address and release label. Validate values before serving. Exec-form CMD makes Python the container process so it receives termination signals. On SIGTERM, the app stops accepting and serving work and closes its server. This lab does not implement a production shutdown protocol that bounds the time allowed for in-flight requests."
+            "Build configuration affects the bytes that are produced. Runtime configuration supplies deployment values such as the bind address and the release label. Validate the values before serving. The exec form of CMD makes Python the container's process, so it receives termination signals. On SIGTERM, the app stops accepting and serving work and closes its server. This lab does not implement a production shutdown protocol that limits the time allowed for requests in flight."
           ]
         },
         {
@@ -499,9 +499,9 @@
         {
           "title": "Dockerfile reference",
           "url": "https://docs.docker.com/reference/dockerfile/",
-          "section": "Shell and exec form; CMD",
+          "section": "Shell and exec form, CMD",
           "reviewed": "2026-09-27",
-          "scope": "Dockerfile stable instructions; runtime and build behavior reviewed, daemon execution remains optional. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "The stable Dockerfile instructions. Runtime and build behaviour were reviewed, and running with the daemon is still optional. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "foundation"
@@ -510,27 +510,27 @@
       "id": "docker-compose",
       "title": "9. Run the whole stack locally with Docker Compose",
       "stage": "foundation",
-      "takeaway": "A Compose file declares the services, networks, volumes and start order of a local stack, so one command reproduces it; it is a development tool, not a production deployment.",
+      "takeaway": "A Compose file declares the services, networks, volumes and start order of a local stack, so one command can reproduce it. It is a development tool, not a production deployment.",
       "sections": [
         {
           "title": "Services, networks and start order",
           "paragraphs": [
             "Running React, a .NET API and SQL Server by hand means three terminals, remembered ports and an install of SQL Server. Docker Compose describes them in one `compose.yaml`: each service names an image or a build context, its environment, published ports and volumes. `docker compose up` creates a private network on which services reach each other by service name, so the API connects to `db`, not `localhost` (lesson 2's boundaries, lesson 11's topology).",
-            "`depends_on` controls start order only. A started database container may still be initialising, so give the database a health check and make the API wait for `condition: service_healthy`. The API should still retry its first connection, because a database can restart later too (lesson 15).",
-            "Named volumes keep data across `docker compose down` and `up`; `docker compose down -v` deletes them, which is useful for a clean slate and destructive for anything you wanted to keep (lesson 6). Variables such as the database password come from the shell or an uncommitted `.env` file; the `${NAME:?message}` form stops with an error when a value is missing instead of starting with an empty secret (lesson 10)."
+            "`depends_on` controls start order only. A database container that has started may still be initialising. So give the database a health check, and make the API wait for `condition: service_healthy`. The API should still retry its first connection, because a database can restart later too (lesson 15).",
+            "Named volumes keep data across `docker compose down` and `up`. `docker compose down -v` deletes them. That is useful for a clean slate, and destructive for anything you wanted to keep (lesson 6). Variables such as the database password come from the shell or from an uncommitted `.env` file. The `${NAME:?message}` form stops with an error when a value is missing, instead of starting with an empty secret (lesson 10)."
           ]
         },
         {
           "title": "A local stack for the integration runbook",
           "paragraphs": [
-            "`docker compose config` validated this file: without `.env` it stops with the message, and with the variable set it prints the resolved configuration. Ports bind to 127.0.0.1 so the stack is not exposed to the network. The API uses the administrator login only because this database is a disposable local copy; staging and production use a least-privilege login (lesson 10)."
+            "`docker compose config` validated this file. Without `.env` it stops with the message, and with the variable set it prints the resolved configuration. Ports bind to 127.0.0.1, so the stack is not exposed to the network. The API uses the administrator login only because this database is a local copy you can throw away. Staging and production use a login with the least privilege needed (lesson 10)."
           ],
           "example": "# compose.yaml - local development only; ports bind to 127.0.0.1\nservices:\n  db:\n    image: mcr.microsoft.com/mssql/server:2022-latest\n    environment:\n      ACCEPT_EULA: \"Y\"\n      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD:?set MSSQL_SA_PASSWORD in .env}\n    ports: [\"127.0.0.1:14333:1433\"]\n    volumes: [\"sqldata:/var/opt/mssql\"]\n    healthcheck:\n      test: [\"CMD-SHELL\", \"/opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P \\\"$$MSSQL_SA_PASSWORD\\\" -C -b -Q 'SELECT 1'\"]\n      interval: 10s\n      timeout: 5s\n      retries: 10\n      start_period: 30s\n  api:\n    build: ./api\n    environment:\n      ConnectionStrings__Notebook: \"Server=db;Database=Notebook;User Id=sa;Password=${MSSQL_SA_PASSWORD};TrustServerCertificate=True\"\n    depends_on:\n      db:\n        condition: service_healthy\n    ports: [\"127.0.0.1:8080:8080\"]\n  web:\n    build: ./web\n    depends_on: [api]\n    ports: [\"127.0.0.1:5173:80\"]\nvolumes:\n  sqldata:"
         }
       ],
       "exercise": {
         "prompt": "A teammate's Compose stack fails on the first `up`: the API logs \"cannot connect to localhost:1433\", and on retry it connects but every run starts with an empty database. Diagnose both problems and give the fixes in the Compose file.",
-        "solution": "First, inside the Compose network localhost is the API container itself; the connection string must use the service name db (port 1433, not the published host port). The API also starts before SQL Server is ready, so add a database health check and depends_on with condition service_healthy, plus a connection retry in the API. Second, the empty database means data is in the container's writable layer or the stack is being removed with down -v: mount a named volume at /var/opt/mssql and use docker compose down without -v when the data should be kept.",
+        "solution": "First, inside the Compose network, localhost is the API container itself. The connection string must use the service name db, on port 1433, not the published host port. The API also starts before SQL Server is ready. So add a database health check and depends_on with condition service_healthy, plus a connection retry in the API. Second, the empty database means the data lives in the container's writable layer, or the stack is being removed with down -v. Mount a named volume at /var/opt/mssql, and use docker compose down without -v when the data should be kept.",
         "solutionFormat": "prose",
         "checks": [
           "Explains that service names, not localhost, address other containers.",
@@ -554,21 +554,21 @@
           "url": "https://docs.docker.com/compose/how-tos/startup-order/",
           "section": "Control startup",
           "reviewed": "2026-11-08",
-          "scope": "Docker Compose v2 behaviour, validated locally with docker compose config; the stack was not started in the course checks."
+          "scope": "Docker Compose v2 behaviour, validated locally with docker compose config. The stack was not started in the course checks."
         },
         {
           "title": "Docker Docs: Variable interpolation",
           "url": "https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/",
           "section": "Interpolation syntax",
           "reviewed": "2026-11-08",
-          "scope": "Docker Compose v2 behaviour; the .env file holds local development values only."
+          "scope": "Docker Compose v2 behaviour. The .env file holds local development values only."
         },
         {
           "title": "Microsoft Learn: Run SQL Server Linux container images with Docker",
           "url": "https://learn.microsoft.com/en-us/sql/linux/quickstart-install-connect-docker",
-          "section": "Pull and run the container image; connect to SQL Server",
+          "section": "Pull and run the container image, then connect to SQL Server",
           "reviewed": "2026-11-08",
-          "scope": "SQL Server 2022 container image; tool paths and image tags can change between releases."
+          "scope": "The SQL Server 2022 container image. Tool paths and image tags can change between releases."
         }
       ]
     },
@@ -586,14 +586,14 @@
         {
           "title": "Runtime and migration identities",
           "paragraphs": [
-            "The toy service is unauthenticated and belongs on loopback or a dedicated local cluster. Adding a fake token to its config would not supply real authorization. When integrating SQL Server, use a narrowly scoped runtime identity and a separate migration identity; rotate leaked credentials even if later logs are hidden."
+            "The toy service has no authentication, and it belongs on loopback or on a local cluster kept for it. Adding a fake token to its config would not supply real authorization. When you integrate SQL Server, use a runtime identity with narrow permissions and a separate identity for migrations. Rotate leaked credentials even if later logs are hidden."
           ],
           "example": "Bad: COPY .env /app/.env\nBad: ARG DATABASE_PASSWORD=real-value\nBetter: a runtime reference to a secret managed outside source and image\nLab: no credentials or token validation supplied."
         }
       ],
       "exercise": {
         "prompt": "Explain how to handle a connection string accidentally uploaded as an artifact.",
-        "solution": "Stop distribution, revoke/rotate the credential, remove affected artifacts according to incident policy and review exposure. Rebuild clean bytes; deleting the current source line alone does not erase old image layers or downloads.",
+        "solution": "Stop distribution, revoke or rotate the credential, remove affected artifacts as the incident policy says, and review the exposure. Rebuild clean bytes. Deleting the current source line alone does not erase old image layers or downloads.",
         "checks": [
           "Identify historic artifact exposure.",
           "Include credential rotation."
@@ -608,7 +608,7 @@
           "No rotation is needed"
         ],
         "correct": 0,
-        "explanation": "Earlier layers may still contain it. Stop distribution, revoke/rotate the credential, remove affected artifacts according to incident policy and review exposure. Rebuild clean bytes; deleting the current source line alone does not erase old image layers or downloads."
+        "explanation": "Earlier layers may still contain it. Stop distribution, revoke or rotate the credential, remove affected artifacts as the incident policy says, and review the exposure. Rebuild clean bytes. Deleting the current source line alone does not erase old image layers or downloads."
       },
       "references": [
         {
@@ -616,7 +616,7 @@
           "url": "https://docs.github.com/en/actions/reference/security/secure-use",
           "section": "Use secrets for sensitive information",
           "reviewed": "2026-09-27",
-          "scope": "GitHub Actions current security guidance; example workflow is opt-in and contains no deployment credentials. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Current GitHub Actions security guidance. The example workflow is opt-in and holds no deployment credentials. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -624,18 +624,18 @@
     {
       "id": "web-topology",
       "title": "11. Connect React, .NET and SQL across explicit boundaries",
-      "takeaway": "A browser downloads React static assets and sends API requests; the API authenticates the caller and accesses SQL with its own identity.",
+      "takeaway": "A browser downloads React static assets and sends API requests. The API authenticates the caller and reaches SQL with its own identity.",
       "sections": [
         {
           "title": "Browser, API and database",
           "paragraphs": [
-            "A browser downloads React static assets and sends API requests; the API authenticates the caller and accesses SQL with its own identity. The database should not be directly reachable from the browser. Choose same-origin reverse proxy routing or a deliberately scoped cross-origin policy. Browser build-time configuration is public, so a frontend API URL is acceptable while a database password is not."
+            "A browser downloads React static assets and sends API requests. The API authenticates the caller and reaches SQL with its own identity. The browser should not be able to reach the database directly. Choose same-origin routing through a reverse proxy, or a cross-origin policy scoped on purpose. Configuration built into the browser bundle is public. So a frontend API URL is fine there, while a database password is not."
           ]
         },
         {
           "title": "Routing the real integration",
           "paragraphs": [
-            "`integration-runbook.md` gives concrete build and release steps using the existing React/.NET/SQL kits. The Python runtime does not contain those components. A static host needs an intentional deep-link fallback; an API 404 must not be rewritten to `index.html`. Test cookie/token assumptions and CORS with the actual staging origin."
+            "`integration-runbook.md` gives concrete build and release steps with the existing React, .NET and SQL kits. The Python runtime does not contain those components. A static host needs a fallback for deep links, set up on purpose. An API 404 must not be rewritten to `index.html`. Test your assumptions about cookies and tokens, and CORS, with the real staging origin."
           ],
           "example": "Browser HTTPS → / assets (React dist)\n                 → /api/* reverse proxy → .NET :8080\n.NET → private SQL Server TCP1433\nMigration runner → SQL with separate schema permission"
         }
@@ -665,7 +665,7 @@
           "url": "https://learn.microsoft.com/en-us/aspnet/core/host-and-deploy/proxy-load-balancer?view=aspnetcore-10.0",
           "section": "Forwarded Headers Middleware",
           "reviewed": "2026-09-27",
-          "scope": "ASP.NET Core 10 behind a trusted proxy; integration design rather than a supplied full stack. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "ASP.NET Core 10 behind a trusted proxy. This is an integration design, not a supplied full stack. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -684,7 +684,7 @@
         {
           "title": "The unchanged-schema lab",
           "paragraphs": [
-            "Both the release-label test and `distinct_artifact_drill.py` use an unchanged SQLite schema. The latter runs different v1/v2 source artifacts, verifies their hashes and retains notes through rollback; neither tests a schema migration. The runbook asks the .NET/SQL learner to generate and inspect migrations for SQL Server; SQLite does not support the same idempotent migration-script facilities."
+            "The release-label test and `distinct_artifact_drill.py` both use an unchanged SQLite schema. The drill runs separate v1 and v2 source artifacts, checks their hashes and keeps the notes through a rollback. Neither one tests a schema migration. The runbook asks the .NET and SQL learner to generate and inspect migrations for SQL Server. SQLite does not support the same idempotent migration-script features."
           ],
           "example": "v1 reads title\nMigration adds nullable label\nv2 reads title + optional label\nBackfill in bounded batches\nRemove old representation only after old consumers disappear."
         },
@@ -702,7 +702,7 @@
         "prompt": "Run python schema_coexistence.py. Why is zero missing labels immediately after the first backfill insufficient to authorize dropping title?",
         "checks": [
           "A late old writer produces another NULL label, which the new reader handles via fallback.",
-          "After contraction the old query fails despite an intact database; binary rollback is not sufficient."
+          "After the contract step, the old query fails even though the database is intact. Rolling back the binary is not enough."
         ],
         "solution": "The invariant is unstable while old writers remain. Confirm they are retired, run a final reconciliation, verify new reads/writes and make the rollback boundary explicit before dropping the old column. The observed old-reader failure after DROP is a compatibility failure, not database corruption.",
         "solutionFormat": "prose"
@@ -721,9 +721,9 @@
         {
           "title": "EF Core applying migrations",
           "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying",
-          "section": "SQL scripts; production deployment",
+          "section": "SQL scripts, production deployment",
           "reviewed": "2026-09-27",
-          "scope": "EF Core 10/SQL Server integration exercise; bundled runtime uses SQLite, not SQL Server. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "An EF Core 10 and SQL Server integration exercise. The bundled runtime uses SQLite, not SQL Server. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         },
         {
           "title": "SQLite ALTER TABLE",
@@ -743,7 +743,7 @@
         {
           "title": "Runner authority and promotion",
           "paragraphs": [
-            "CI runs code from contributors and third-party actions with runner permissions. Keep pull-request checks free of deployment secrets, minimize token permissions and review actions as dependencies. Separate testing from promotion; a successful untrusted branch must not automatically publish privileged artifacts. The downloadable workflow template checks the local lab only and never installs itself into the notebook repository."
+            "CI runs code from contributors and from third-party actions with the runner's permissions. Keep deployment secrets out of pull-request checks, give tokens as few permissions as possible, and review actions as you would dependencies. Keep testing apart from promotion. A successful run on an untrusted branch must not publish privileged artifacts automatically. The downloadable workflow template checks the local lab only, and it never installs itself into the notebook repository."
           ]
         },
         {
@@ -771,15 +771,15 @@
           "They skip authentication entirely"
         ],
         "correct": 1,
-        "explanation": "Read-only PR tokens restrict the changes malicious test code can make with that token. They do not prove source safety; credentials and deployment effects need separate protected boundaries."
+        "explanation": "Read-only PR tokens limit the changes that malicious test code can make with that token. They do not prove that the source is safe. Credentials and deployment effects need their own protected boundaries."
       },
       "references": [
         {
           "title": "GitHub Actions secure use",
           "url": "https://docs.github.com/en/actions/reference/security/secure-use",
-          "section": "Mitigating risks of untrusted code checkout; third-party actions",
+          "section": "Reducing the risks of checking out untrusted code, third-party actions",
           "reviewed": "2026-09-27",
-          "scope": "GitHub Actions current security guidance; example workflow is opt-in and contains no deployment credentials. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Current GitHub Actions security guidance. The example workflow is opt-in and holds no deployment credentials. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -798,14 +798,14 @@
         {
           "title": "Files, registry digests and attestations",
           "paragraphs": [
-            "The lab hashes a file, not a registry image or signed attestation. For Docker use a verified registry digest after push. The workflow artifact validates transfer integrity according to the Actions mechanism; production provenance and signing require an explicit verification policy and trusted builder."
+            "The lab hashes a file, not a registry image or a signed attestation. For Docker, use a checked registry digest after the push. The workflow artifact checks transfer integrity as the Actions mechanism defines it. Production provenance and signing need an explicit verification policy and a trusted builder."
           ],
           "example": "python release_tools.py digest release_app.py\nRecord SHA256 with commit and test result\nPromotion selects that approved artifact, not latest\nRetain v1 until v2 verification and rollback window close."
         }
       ],
       "exercise": {
         "prompt": "An artifact is recreated after tests with different base inputs. Can it be promoted? Run distinct_artifact_drill.py for the separate v1/v2 source-artifact and rollback evidence.",
-        "solution": "Treat it as a new candidate and run the required checks; do not attach the old test result to new bytes. Promotion records should point to immutable identity and independent provenance checks where required.",
+        "solution": "Treat it as a new candidate and run the required checks. Do not attach the old test result to new bytes. Promotion records should point to a fixed identity, and to independent provenance checks where those are required.",
         "checks": [
           "Tie evidence to exact bytes.",
           "Define retention and verification."
@@ -826,9 +826,9 @@
         {
           "title": "GitHub workflow artifacts",
           "url": "https://docs.github.com/en/actions/tutorials/store-and-share-data",
-          "section": "Passing artifacts between jobs; validating artifacts",
+          "section": "Passing artifacts between jobs, validating artifacts",
           "reviewed": "2026-09-27",
-          "scope": "Current Actions artifact lifecycle; local byte hashing is separately tested. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "The current lifecycle of Actions artifacts. Local byte hashing is tested separately. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -836,25 +836,25 @@
     {
       "id": "health-contracts",
       "title": "15. Split liveness, readiness and user smoke checks",
-      "takeaway": "Liveness asks whether the process should continue running; readiness asks whether it can accept the intended work.",
+      "takeaway": "Liveness asks whether the process should keep running. Readiness asks whether it can accept the intended work.",
       "sections": [
         {
           "title": "Liveness, readiness and smoke tests",
           "paragraphs": [
-            "Liveness asks whether the process should continue running; readiness asks whether it can accept the intended work. A dependency failure should normally remove traffic without blindly restarting every healthy process. A smoke check exercises a user operation after readiness. The lab /ready checks the local schema and a synthetic gate file; /live simply confirms the HTTP process responds."
+            "Liveness asks whether the process should keep running. Readiness asks whether it can accept the intended work. A dependency failure should normally take the instance out of traffic, without blindly restarting every healthy process. A smoke check runs a user operation after the instance is ready. The lab's /ready checks the local schema and a made-up gate file. /live just confirms that the HTTP process responds."
           ]
         },
         {
           "title": "Readiness beyond SELECT 1",
           "paragraphs": [
-            "A query such as `SELECT 1` alone may work even if required tables are absent; the lab readiness queries the notes table. This still does not prove write permissions, downstream identity or the complete user path. Do not classify every database outage as a process deadlock."
+            "A query such as `SELECT 1` alone may work even if the required tables are missing, so the lab's readiness check queries the notes table. That still does not prove write permissions, the identity used downstream or the whole user path. Do not treat every database outage as a deadlocked process."
           ],
           "example": "Create NOT_READY_FILE → /ready returns503, /live returns200\nRemove file → /ready returns200\nReadiness success → write/read a synthetic note → inspect /version"
         }
       ],
       "exercise": {
         "prompt": "During SQL maintenance, should every API be restarted by liveness?",
-        "solution": "Keep process liveness independent where possible, mark readiness false if required work is unavailable, and use bounded retries/backpressure. Resume routing after dependency recovery and smoke validation; restart only when there is evidence the process itself cannot recover.",
+        "solution": "Keep the process's liveness independent where you can. Mark readiness false if the required work is unavailable, and use bounded retries and backpressure. Resume routing after the dependency recovers and the smoke checks pass. Restart only when there is evidence that the process itself cannot recover.",
         "checks": [
           "Show distinct HTTP outcomes.",
           "Include a user smoke operation."
@@ -869,7 +869,7 @@
           "Declare every request successful"
         ],
         "correct": 1,
-        "explanation": "Stop normal routing while retaining a recoverable process. Keep process liveness independent where possible, mark readiness false if required work is unavailable, and use bounded retries/backpressure. Resume routing after dependency recovery and smoke validation; restart only when there is evidence the process itself cannot recover."
+        "explanation": "Stop normal routing, but keep a process that can recover. Keep the process's liveness independent where you can. Mark readiness false if the required work is unavailable, and use bounded retries and backpressure. Resume routing after the dependency recovers and the smoke checks pass. Restart only when there is evidence that the process itself cannot recover."
       },
       "references": [
         {
@@ -877,7 +877,7 @@
           "url": "https://kubernetes.io/docs/concepts/workloads/pods/probes/",
           "section": "Liveness, readiness and startup probes",
           "reviewed": "2026-09-27",
-          "scope": "Probe decision model reused for container/service operations; no cluster required for local tests. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "The probe decision model, reused for container and service operations. The local tests need no cluster. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -890,7 +890,7 @@
         {
           "title": "Rolling, blue/green and canary",
           "paragraphs": [
-            "A rolling deployment mixes old and new instances, blue/green keeps two environments, and a canary exposes a smaller population to a candidate. Each requires data compatibility and an explicit traffic decision. For one local service the learner can compare two loopback ports manually; this is a deployment exercise, not automated production canary infrastructure. Write stop conditions before observing results."
+            "A rolling deployment mixes old and new instances. Blue-green keeps two environments. A canary shows a candidate to a smaller group of users. Each one needs compatible data and an explicit decision about traffic. For one local service, you can compare two loopback ports by hand. This is a deployment exercise, not automated canary infrastructure for production. Write the stop conditions before you look at the results."
           ]
         },
         {
@@ -926,7 +926,7 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
           "section": "Issues and considerations",
           "reviewed": "2026-09-27",
-          "scope": "General deployment isolation strategy; local two-port comparison is a teaching simulation. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "A general strategy for isolating deployments. The local comparison of two ports is a teaching simulation. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -935,27 +935,27 @@
       "id": "feature-flags",
       "title": "17. Separate deployment from release with feature flags",
       "stage": "intermediate",
-      "takeaway": "A feature flag lets you deploy code switched off and release it later to chosen users; every flag needs a safe default, an owner and a removal date.",
+      "takeaway": "A feature flag lets you deploy code switched off and release it later to chosen users. Every flag needs a safe default, an owner and a removal date.",
       "sections": [
         {
           "title": "Deploy is not release",
           "paragraphs": [
-            "A deployment puts a new artifact into an environment; a release exposes behaviour to users. Feature flags separate them: the new export runs in production but stays off until you turn it on for staff, then 10% of learners, then everyone. Turning it off is a configuration change measured in seconds, faster and narrower than rolling back the artifact (lesson 18).",
+            "A deployment puts a new artifact into an environment. A release exposes behaviour to users. Feature flags separate the two. The new export runs in production but stays off until you turn it on for staff, then for 10% of learners, then for everyone. Turning it off is a configuration change that takes seconds. That is faster and narrower than rolling back the artifact (lesson 18).",
             "Flags differ by purpose and lifetime. Release flags hide unfinished work and should be removed within weeks. Operational flags (kill switches) disable an expensive or risky path during an incident and may live long. Experiment flags split traffic to compare outcomes. Permission flags gate features by plan or role and are really product configuration.",
-            "Flags do not remove compatibility work. Both code paths run against the same database, so a flag cannot hide a breaking schema change: the expand-and-contract steps of lesson 12 still apply. Every flag combination is a code path to test, which is why old flags must be deleted."
+            "Flags do not remove the need for compatibility work. Both code paths run against the same database, so a flag cannot hide a breaking schema change, and the expand-and-contract steps of lesson 12 still apply. Every combination of flags is a code path to test, which is why old flags must be deleted."
           ]
         },
         {
           "title": "Stable percentage rollouts",
           "paragraphs": [
-            "Hashing the flag name with the user ID gives each user a stable bucket, so a learner does not flip between old and new behaviour on each request, and raising the percentage only adds users. When the flag service is unreachable, the code falls back to the safe default instead of failing the request."
+            "Hashing the flag name with the user ID gives each user a stable bucket. So a learner does not flip between old and new behaviour on each request, and raising the percentage only adds users. When the flag service cannot be reached, the code falls back to the safe default instead of failing the request."
           ],
           "example": "import hashlib\n\ndef bucket(flag, user_id):                 # stable 0-99 position for this user and flag\n    digest = hashlib.sha256(f'{flag}:{user_id}'.encode()).hexdigest()\n    return int(digest[:8], 16) % 100\n\ndef enabled(flag, user_id, percent, flags_available=True):\n    if not flags_available:                # flag service down: use the safe default\n        return False\n    return bucket(flag, user_id) < percent\n\nusers = [f'learner-{i}' for i in range(2000)]\nat_10 = {u for u in users if enabled('new-export', u, 10)}\nat_25 = {u for u in users if enabled('new-export', u, 25)}\nprint(len(at_10), len(at_25), at_10 <= at_25)   # raising the percentage keeps earlier users in\nprint(enabled('new-export', users[0], 100, flags_available=False))\n\n# Expected output:\n# 227 499 True\n# False"
         }
       ],
       "exercise": {
         "prompt": "The new export path is behind a release flag at 25% when its error rate rises. Describe what you do in the first five minutes, what you check before raising the percentage again, and when and how the flag is removed.",
-        "solution": "Turn the flag to 0% (or off) to stop exposure without redeploying, confirm the error rate returns to its baseline, and record the time and change in the incident log. Investigate with logs and metrics tagged by flag state. Before raising again: fix and deploy, test both flag states, roll back out to staff then a small percentage while comparing error rate and latency between flag-on and flag-off users. Once at 100% and stable for an agreed period, delete the flag and the old code path in a normal change, because the flag owner and removal date were recorded when it was created.",
+        "solution": "Turn the flag to 0%, or off, to stop the exposure without redeploying. Confirm that the error rate returns to its baseline, and record the time and the change in the incident log. Investigate with logs and metrics tagged by flag state. Before you raise it again, fix and deploy, and test both flag states. Then roll out again, to staff first and then a small percentage, while you compare the error rate and latency of users with the flag on and off. Once it has been at 100% and stable for an agreed period, delete the flag and the old code path in a normal change. The flag's owner and removal date were recorded when it was created, which makes this step easy to track.",
         "solutionFormat": "prose",
         "checks": [
           "Turns the flag off rather than redeploying first.",
@@ -977,16 +977,16 @@
         {
           "title": "Martin Fowler: Feature Toggles",
           "url": "https://martinfowler.com/articles/feature-toggles.html",
-          "section": "Categories of toggles; managing the carrying cost of toggles",
+          "section": "Categories of toggles, managing the carrying cost of toggles",
           "reviewed": "2026-11-08",
-          "scope": "Author article (Pete Hodgson) used for flag categories; the export example is original."
+          "scope": "An article by Pete Hodgson, used for the flag categories. The export example is original."
         },
         {
           "title": "OpenFeature: Introduction",
           "url": "https://openfeature.dev/docs/reference/intro",
           "section": "What is OpenFeature",
           "reviewed": "2026-11-08",
-          "scope": "Vendor-neutral flag API specification, named for context; the lesson's code does not use an SDK."
+          "scope": "A vendor-neutral specification for flag APIs, named for context. The lesson's code does not use an SDK."
         }
       ]
     },
@@ -1027,7 +1027,7 @@
           "Distributed failover without data loss"
         ],
         "correct": 1,
-        "explanation": "The supplied test restarts v1, v2 and v1 release labels using the same application code and compatible SQLite schema, then reads the retained note. It supports that bounded host-replacement case; it does not test destructive migrations or distributed failover."
+        "explanation": "The supplied test restarts with the release labels v1, v2 and v1, using the same application code and a compatible SQLite schema, then reads the note that was kept. It supports that limited case of replacing a host. It does not test destructive migrations or distributed failover."
       },
       "references": [
         {
@@ -1035,7 +1035,7 @@
           "url": "https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/applying",
           "section": "Rollback scripts and potential data loss",
           "reviewed": "2026-09-27",
-          "scope": "EF Core 10/SQL Server integration exercise; bundled runtime uses SQLite, not SQL Server. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "An EF Core 10 and SQL Server integration exercise. The bundled runtime uses SQLite, not SQL Server. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "intermediate"
@@ -1043,25 +1043,25 @@
     {
       "id": "structured-logs",
       "title": "19. Log events without leaking payloads",
-      "takeaway": "Logs explain a specific event; metrics aggregate behavior.",
+      "takeaway": "Logs explain a specific event. Metrics aggregate behaviour.",
       "sections": [
         {
           "title": "Event fields and privacy",
           "paragraphs": [
-            "Logs explain a specific event; metrics aggregate behavior. Record timestamp, release identity, stable route, result and a correlation identifier where useful. Do not log request bodies or authorization headers by default. The supplied JSON logs intentionally exclude note titles and query strings. They are printed to stdout so the runtime can collect them without an application-specific file location."
+            "Logs explain a specific event. Metrics aggregate behaviour. Record the timestamp, the release identity, a stable route, the result and a correlation identifier where it helps. Do not log request bodies or authorization headers by default. The supplied JSON logs leave out note titles and query strings on purpose. They go to stdout, so the runtime can collect them without a file location specific to the application."
           ]
         },
         {
           "title": "Retention and bounded route labels",
           "paragraphs": [
-            "A production logging contract also needs access controls, retention, clock consistency and bounded cardinality. The lab does not ship a collector or tracing backend. Unknown request paths should be normalized before indexing; otherwise user-supplied identifiers can create expensive indexes or expose private data."
+            "A logging contract for production also needs access controls, retention, consistent clocks and limited cardinality. The lab ships no collector and no tracing backend. Normalise unknown request paths before indexing them. Otherwise identifiers that users supply can create expensive indexes or expose private data."
           ],
           "example": "{\"route\":\"/ready\",\"status\":503,\"release\":\"v2\"}\n{\"route\":\"/notes\",\"status\":201,\"release\":\"v2\"}\n# Note title and credentials are omitted."
         }
       ],
       "exercise": {
         "prompt": "Define a useful event for failed API authorization without recording its token.",
-        "solution": "Log stable operation, status, release and a request ID. Store only an approved subject identifier if policy allows it; never serialize raw bearer tokens. Verify logs under a denied request and review retention/access separately.",
+        "solution": "Log a stable operation, the status, the release and a request ID. Store only an approved subject identifier, and only if policy allows it. Never serialise raw bearer tokens. Check the logs for a denied request, and review retention and access separately.",
         "checks": [
           "Omit bodies and credentials.",
           "Explain retention and correlation."
@@ -1076,7 +1076,7 @@
           "The full user-written note"
         ],
         "correct": 1,
-        "explanation": "A stable route template such as /tasks/{id}. Log stable operation, status, release and a request ID. Store only an approved subject identifier if policy allows it; never serialize raw bearer tokens. Verify logs under a denied request and review retention/access separately."
+        "explanation": "A stable route template such as /tasks/{id}. Log a stable operation, the status, the release and a request ID. Store only an approved subject identifier, and only if policy allows it. Never serialise raw bearer tokens. Check the logs for a denied request, and review retention and access separately."
       },
       "references": [
         {
@@ -1084,7 +1084,7 @@
           "url": "https://opentelemetry.io/docs/concepts/signals/logs/",
           "section": "Logs",
           "reviewed": "2026-09-27",
-          "scope": "OpenTelemetry signal concepts; bundled stdout JSON is not an OTLP exporter. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "OpenTelemetry signal concepts. The bundled JSON on stdout is not an OTLP exporter. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1097,13 +1097,13 @@
         {
           "title": "Counters, gauges and histograms",
           "paragraphs": [
-            "Counters measure cumulative events, gauges describe a current level, and histograms retain a distribution useful for latency. Interpret a counter through a rate over a window, including resets after restart. Monitor user symptoms and resource saturation together. The lab /metrics exposes simple JSON request/error totals; it deliberately supplies neither Prometheus exposition nor latency histograms."
+            "Counters measure events that add up over time. Gauges describe a current level. Histograms keep a distribution, which is useful for latency. Read a counter as a rate over a window, and allow for resets after a restart. Monitor user symptoms and resource saturation together. The lab's /metrics exposes simple JSON totals for requests and errors. On purpose, it supplies neither the Prometheus format nor latency histograms."
           ]
         },
         {
           "title": "Eligible requests and aggregation",
           "paragraphs": [
-            "The JSON totals include probes and instrumentation requests, so they are not an eligible-user-request SLI. A production exporter should distinguish user operations, classify errors and avoid per-user labels. Two replicas require correct aggregation; averaging percentages without their denominators can distort the result."
+            "The JSON totals include probes and requests to the instrumentation itself, so they are not an SLI of eligible user requests. A production exporter should tell user operations apart, classify errors and avoid labels for each user. Two replicas need correct aggregation. Averaging percentages without their denominators can distort the result."
           ],
           "example": "before: requests=100, errors=2\nafter60s: requests=220, errors=5\nrequest rate=120/60=2 per second\n5xx fraction for interval=3/120=2.5%"
         }
@@ -1133,7 +1133,7 @@
           "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
           "section": "The four golden signals",
           "reviewed": "2026-09-27",
-          "scope": "Service monitoring principles; numeric examples are local teaching scenarios. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Service monitoring principles. The numeric examples are local teaching scenarios. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1141,18 +1141,18 @@
     {
       "id": "slos",
       "title": "21. Turn a user SLI into an error budget",
-      "takeaway": "An SLI is a measured fraction or distribution; an SLO is its target over a defined window.",
+      "takeaway": "An SLI is a measured fraction or distribution. An SLO is its target over a defined window.",
       "sections": [
         {
           "title": "Indicators, objectives and budgets",
           "paragraphs": [
-            "An SLI is a measured fraction or distribution; an SLO is its target over a defined window. Specify eligible requests, successful outcomes and exclusions before calculating a budget. At 99.9% success over 10,000 eligible requests, 10 bad requests are allowed; 12 consumes 120% of that budget. A negative remaining budget should affect release decisions, not be hidden by rounding."
+            "An SLI is a measured fraction or distribution. An SLO is its target over a defined window. Specify the eligible requests, the successful outcomes and the exclusions before you calculate a budget. At 99.9% success over 10,000 eligible requests, 10 bad requests are allowed, so 12 uses 120% of that budget. A negative remaining budget should affect release decisions. Do not hide it by rounding."
           ]
         },
         {
           "title": "Arithmetic versus alert policy",
           "paragraphs": [
-            "The helper computes arithmetic on supplied counts. It does not gather telemetry or implement multiwindow burn alerts. A short fast-burning window should be considered alongside a longer window; a single failure fraction from a tiny sample can be noisy. Error-budget policy is an agreed operational choice."
+            "The helper does arithmetic on the counts you give it. It does not gather telemetry or implement burn alerts across several windows. Look at a short, fast-burning window together with a longer one. One failure fraction from a tiny sample can be noisy. Error-budget policy is an operational choice the team agrees."
           ],
           "example": "python release_tools.py slo --total 10000 --errors 12 --target 0.999\nallowed_bad=10; remaining=-2; burn_rate≈1.2"
         }
@@ -1180,9 +1180,9 @@
         {
           "title": "Google SRE implementing SLOs",
           "url": "https://sre.google/workbook/implementing-slos/",
-          "section": "Choosing an appropriate time window; error budgets",
+          "section": "Choosing a suitable time window, error budgets",
           "reviewed": "2026-09-27",
-          "scope": "Request-based SLO scenario; no observed production reliability claim. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "A request-based SLO scenario. It makes no claim about observed production reliability. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1191,28 +1191,28 @@
       "id": "versioning-and-delivery-metrics",
       "title": "22. Version releases and measure delivery",
       "stage": "advanced",
-      "takeaway": "Semantic versions tell consumers what a release may break; changelogs tell people what changed; DORA's delivery metrics tell the team whether its delivery is getting faster and safer.",
+      "takeaway": "Semantic versions tell consumers what a release may break. Changelogs tell people what changed. DORA's delivery metrics tell the team whether its delivery is getting faster and safer.",
       "sections": [
         {
           "title": "Semantic versioning and changelogs",
           "paragraphs": [
             "Semantic Versioning (SemVer) numbers a release `MAJOR.MINOR.PATCH` for software with a declared public API: increment MAJOR for incompatible changes, MINOR for backwards-compatible features and PATCH for backwards-compatible fixes. Pre-release versions such as `1.10.0-rc.2` sort before `1.10.0`, and their numeric parts compare as numbers. Build metadata after `+` is ignored for precedence. Version 0.y.z promises nothing about stability.",
-            "The version names the artifact (lesson 3) and must be immutable: never republish different bytes under a released version. A changelog groups changes for humans (Added, Changed, Deprecated, Removed, Fixed, Security) under each version, so a consumer can decide whether to upgrade without reading commits. A deprecation in a MINOR release gives notice before the removal in the next MAJOR."
+            "The version names the artifact (lesson 3), and it must never change. Never republish different bytes under a released version. A changelog groups changes for people under each version (Added, Changed, Deprecated, Removed, Fixed, Security), so a consumer can decide whether to upgrade without reading commits. A deprecation in a MINOR release gives notice before the removal in the next MAJOR."
           ]
         },
         {
           "title": "Delivery metrics",
           "paragraphs": [
-            "DORA measures software delivery with throughput and instability metrics: change lead time (commit to running in production), deployment frequency, failed deployment recovery time, change fail rate (deployments that need immediate intervention such as a rollback or hotfix) and deployment rework rate (unplanned deployments caused by production incidents). Its research finds that speed and stability tend to improve together rather than trade off.",
-            "Use the metrics to see trends for one service and to find bottlenecks, not to rank teams or individuals: a target on deployment count invites splitting changes artificially. Define each metric precisely from deployment and incident records (lessons 14 and 26), and read them beside user-facing reliability such as the SLOs of lesson 21.",
+            "DORA measures software delivery with metrics for throughput and instability. Change lead time runs from commit to running in production. Deployment frequency counts deployments. Failed deployment recovery time measures recovery. Change fail rate counts deployments that need immediate action such as a rollback or hotfix. Deployment rework rate counts unplanned deployments caused by production incidents. Its research finds that speed and stability tend to improve together, instead of one costing the other.",
+            "Use the metrics to see trends for one service and to find bottlenecks. Do not use them to rank teams or people, because a target on the number of deployments invites splitting changes artificially. Define each metric precisely from deployment and incident records (lessons 14 and 26). Read them next to user-facing reliability, such as the SLOs of lesson 21.",
             "The sketch sorts versions by SemVer precedence and computes four metrics from a week's deployment log."
           ],
           "example": "import re\nfrom datetime import datetime\nfrom statistics import median\n\ndef semver_key(version):                   # SemVer 2.0.0 precedence, build metadata ignored\n    core, _, pre = version.split('+')[0].partition('-')\n    major, minor, patch = map(int, core.split('.'))\n    parts = [(0, int(p), '') if p.isdigit() else (1, 0, p) for p in pre.split('.')] if pre else []\n    return (major, minor, patch, 0 if pre else 1, parts)\n\nprint(sorted(['1.10.0', '1.2.0', '1.10.0-rc.10', '1.10.0-rc.2', '2.0.0-alpha'], key=semver_key))\n\nt = lambda s: datetime.fromisoformat(s)\ndeploys = [  # commit time, deploy time, needed immediate intervention, recovery minutes\n    ('2026-11-02T09:00', '2026-11-02T15:00', False, 0),\n    ('2026-11-03T10:00', '2026-11-04T10:00', True, 45),\n    ('2026-11-04T11:00', '2026-11-04T13:00', False, 0),\n    ('2026-11-05T08:00', '2026-11-06T08:00', False, 0),\n]\nlead_hours = [(t(d) - t(c)).total_seconds() / 3600 for c, d, _, _ in deploys]\nfailed = [m for *_, bad, m in deploys if bad]\nprint('deployments per week:', len(deploys))\nprint('median change lead time (h):', median(lead_hours))\nprint('change fail rate:', f'{len(failed) / len(deploys):.0%}')\nprint('failed deployment recovery time (min):', median(failed))\n\n# Expected output:\n# ['1.2.0', '1.10.0-rc.2', '1.10.0-rc.10', '1.10.0', '2.0.0-alpha']\n# deployments per week: 4\n# median change lead time (h): 15.0\n# change fail rate: 25%\n# failed deployment recovery time (min): 45"
         }
       ],
       "exercise": {
-        "prompt": "The notebook API is at 2.3.1. Assign the next version for each change and justify it: (a) a new optional query parameter; (b) a fix to a wrong total; (c) removing a field that clients read; (d) a release candidate of (c). Then name two DORA metrics you would watch after (c) ships and why.",
-        "solution": "(a) 2.4.0: a backwards-compatible feature. (b) 2.3.2 if released alone, or included in 2.4.0: a backwards-compatible fix. (c) 3.0.0: removing a field consumers read is incompatible; deprecate it in a 2.x release and changelog first. (d) 3.0.0-rc.1, which sorts before 3.0.0. After 3.0.0: change fail rate, because breaking changes are more likely to need a rollback or hotfix, and failed deployment recovery time, to confirm rollback works; also watch client error rates against the SLO.",
+        "prompt": "The notebook API is at 2.3.1. Give the next version for each change and justify it. The changes are (a) a new optional query parameter, (b) a fix to a wrong total, (c) removing a field that clients read, and (d) a release candidate of (c). Then name two DORA metrics you would watch after (c) ships, and say why.",
+        "solution": "(a) 2.4.0, because it is a backwards-compatible feature. (b) 2.3.2 if released alone, or included in 2.4.0, because it is a backwards-compatible fix. (c) 3.0.0, because removing a field that consumers read is incompatible. Deprecate it in a 2.x release and the changelog first. (d) 3.0.0-rc.1, which sorts before 3.0.0. After 3.0.0, watch the change fail rate, because breaking changes are more likely to need a rollback or hotfix. Watch the failed deployment recovery time too, to confirm that rollback works. Also watch client error rates against the SLO.",
         "solutionFormat": "prose",
         "checks": [
           "Applies MAJOR, MINOR and PATCH according to compatibility.",
@@ -1236,7 +1236,7 @@
           "url": "https://semver.org/",
           "section": "Semantic Versioning Specification, items 2-11",
           "reviewed": "2026-11-08",
-          "scope": "Specification text; how a project defines its public API remains a project decision."
+          "scope": "Specification text. How a project defines its public API is still that project's decision."
         },
         {
           "title": "Keep a Changelog 1.1.0",
@@ -1250,7 +1250,7 @@
           "url": "https://dora.dev/guides/dora-metrics/",
           "section": "Throughput and instability",
           "reviewed": "2026-11-08",
-          "scope": "DORA research guidance; the deployment log in the example is invented."
+          "scope": "DORA research guidance. The deployment log in the example is invented."
         }
       ]
     },
@@ -1262,13 +1262,13 @@
         {
           "title": "Workload and offered traffic",
           "paragraphs": [
-            "A load result belongs to its workload, environment and dataset. Sequential closed-loop clients wait for each response and reduce offered traffic when the server slows; an arrival-rate generator asks a different overload question. Record error rate and tail latency as well as throughput. The local helper caps requests at 200 and accepts only loopback HTTP URLs."
+            "A load result belongs to its workload, environment and dataset. Sequential closed-loop clients wait for each response, so they send less traffic when the server slows. A generator with a fixed arrival rate asks a different question about overload. Record the error rate and tail latency as well as throughput. The local helper caps requests at 200 and accepts only loopback HTTP URLs."
           ]
         },
         {
           "title": "The bounded timing helper",
           "paragraphs": [
-            "This helper measures a small batch of requests with concurrency 1. It does not establish service capacity. Record Python/runtime, hardware, warmup, payload and sample count. A p95 from 50 samples describes few tail observations and is unstable; no speed target is guaranteed by the supplied code."
+            "This helper times a small batch of requests, one at a time. It does not establish the service's capacity. Record the Python runtime, hardware, warmup, payload and sample count. A p95 from 50 samples rests on few observations in the tail, so it is unstable. The supplied code guarantees no speed target."
           ],
           "example": "python release_tools.py load http://127.0.0.1:8080/version --count 50\nOutput: model, request count, errors, p50_ms, p95_ms\nCompare v1 and v2 under the same synthetic workload."
         }
@@ -1298,7 +1298,7 @@
           "url": "https://sre.google/sre-book/handling-overload/",
           "section": "The pitfalls of queries per second",
           "reviewed": "2026-09-27",
-          "scope": "General overload behavior; local helper is bounded sequential timing, not a production load generator. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "General overload behaviour. The local helper times requests one after another, within a limit. It is not a production load generator. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1311,13 +1311,13 @@
         {
           "title": "Consistent snapshots and RPO",
           "paragraphs": [
-            "A backup is a recoverable copy, not simply a file that exists. A database can have active transactions and sidecar journal/WAL state, so copying one live file can be inconsistent. Use the database-supported mechanism. The helper uses SQLite `Connection.backup` into a new destination and refuses to overwrite an existing snapshot; SQL Server needs its own backup chain and permissions."
+            "A backup is a copy you can recover from, not just a file that exists. A database can have active transactions and journal or WAL state in side files, so copying one live file can give an inconsistent copy. Use the mechanism the database supports. The helper uses SQLite `Connection.backup` into a new destination, and it refuses to overwrite an existing snapshot. SQL Server needs its own backup chain and permissions."
           ]
         },
         {
           "title": "Independent recovery and off-host copies",
           "paragraphs": [
-            "Recovery point objective describes acceptable lost data age, while recovery time objective describes acceptable time to restore service. Backup frequency contributes to RPO but successful independent restoration determines recoverability. Retain off-host copies under appropriate access controls; a disk loss can destroy both local source and local snapshot."
+            "The recovery point objective is how old the lost data may be. The recovery time objective is how long restoring the service may take. Backup frequency affects the RPO, but only a successful independent restore shows that you can recover. Keep copies on another host, with suitable access controls. Losing a disk can destroy both the local source and the local snapshot."
           ],
           "example": "python release_tools.py backup notes.db snapshot-1.db\nSnapshot contains notes committed before the backup snapshot\nA write afterward is intentionally absent from that snapshot."
         }
@@ -1339,7 +1339,7 @@
           "A checksum automatically fixes missing WAL data"
         ],
         "correct": 1,
-        "explanation": "A live database may depend on journal or WAL state while transactions change its files. A naive file copy can omit required state or capture inconsistent pieces; use the supported backup mechanism and test restoration."
+        "explanation": "A live database may depend on journal or WAL state while transactions change its files. A simple file copy can leave out state it needs, or capture pieces that do not match. Use the supported backup mechanism and test the restore."
       },
       "references": [
         {
@@ -1347,7 +1347,7 @@
           "url": "https://docs.python.org/3/library/sqlite3.html",
           "section": "Connection.backup",
           "reviewed": "2026-09-27",
-          "scope": "Python sqlite3 Connection.backup; synthetic local SQLite data only. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Python sqlite3 Connection.backup, with made-up local SQLite data only. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1373,8 +1373,8 @@
         {
           "title": "A healthy restore can contain the wrong business point in time",
           "paragraphs": [
-            "A snapshot contains note A; note B commits afterward. An isolated restore can pass `integrity_check` and correctly return A only. That is a successful restoration of the chosen snapshot with known data loss, not proof of zero RPO. If the selected snapshot was supposed to contain B, the same row count is instead evidence of the wrong backup or an incomplete recovery chain.",
-            "Measure recovery from the agreed incident start to the point the restored application can safely serve the required data. Copy duration alone omits identity, configuration, verification and traffic cutover. The local drill has no external clients, but a real cutover must also fence the old writer; otherwise recovered and old databases can both accept divergent changes."
+            "A snapshot contains note A, and note B commits afterward. An isolated restore can pass `integrity_check` and correctly return only A. That is a successful restore of the chosen snapshot, with a known loss of data. It does not prove an RPO of zero. If the chosen snapshot was meant to contain B, the same row count is instead evidence of the wrong backup or an incomplete recovery chain.",
+            "Measure recovery from the agreed start of the incident to the point where the restored application can safely serve the required data. The copy time alone leaves out identity, configuration, checks and moving the traffic. The local drill has no external clients. But a real cutover must also fence off the old writer. Otherwise the recovered database and the old one can both accept changes that diverge."
           ],
           "example": "snapshot S: A\nsource after S: A + B\nrestore S: A, integrity ok\nknown gap: B; reconcile or accept under RPO\nthen fence old writers before cutover",
           "exampleFormat": "prose"
@@ -1397,7 +1397,7 @@
           "The restore command was typed"
         ],
         "correct": 1,
-        "explanation": "An isolated restored application returns expected records and passes integrity checks. Verify backup identity, restore in isolation, run integrity/schema checks, compare known notes/counts and check the compatible app. Measure time and lost-data interval; only then plan a controlled writer stop and traffic cutover."
+        "explanation": "An isolated restored application returns the expected records and passes integrity checks. Check the backup's identity, restore it in isolation, run integrity and schema checks, compare known notes and counts, and check the compatible app. Measure the time and the interval of lost data. Only then plan a controlled stop of writers and the move of traffic."
       },
       "references": [
         {
@@ -1405,7 +1405,7 @@
           "url": "https://learn.microsoft.com/en-us/sql/relational-databases/backup-restore/restore-and-recovery-overview-sql-server?view=sql-server-ver17",
           "section": "Restore and recovery overview",
           "reviewed": "2026-09-27",
-          "scope": "SQL Server restore/recovery planning; local executable proof uses SQLite only. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "SQL Server restore and recovery planning. The local runnable proof uses SQLite only. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1454,7 +1454,7 @@
           "url": "https://sre.google/sre-book/managing-incidents/",
           "section": "Elements of incident management",
           "reviewed": "2026-09-27",
-          "scope": "Incident coordination principles; local readiness drill is a synthetic exercise. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Incident coordination principles. The local readiness drill is a made-up exercise. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1491,11 +1491,11 @@
         "question": "Which release claim do the tests support?",
         "options": [
           "All deployment risks are solved because unit tests pass",
-          "The named local behaviors passed; staging and production boundaries have separate evidence",
+          "The named local behaviours passed. Staging and production boundaries have their own evidence",
           "A review date certifies current runtime safety"
         ],
         "correct": 1,
-        "explanation": "The named local behaviors passed; staging and production boundaries have separate evidence. The test shows that a simulated release-label rollback preserves existing notes while the schema stays unchanged. It starts the same code with the v1 label, restarts it with v2, then returns to v1 against the same temporary database and reads the record. It does not test a destructive migration or SQL Server failover. For each major release claim, state the behavior, the test that supports it and what remains untested."
+        "explanation": "The named local behaviours passed. Staging and production boundaries have their own evidence. The test shows that a simulated rollback of the release label keeps existing notes while the schema stays the same. It starts the same code with the v1 label, restarts it with v2, then goes back to v1 against the same temporary database and reads the record. It does not test a destructive migration or SQL Server failover. For each major claim about a release, state the behaviour, the test that supports it and what is still untested."
       },
       "references": [
         {
@@ -1503,7 +1503,7 @@
           "url": "https://sre.google/sre-book/release-engineering/",
           "section": "Build and release methodology",
           "reviewed": "2026-09-27",
-          "scope": "Release reproducibility and process principles; course uses a bounded local stand-in. Review date records source/lesson applicability; local execution evidence is listed separately in the kit README."
+          "scope": "Principles for reproducible releases and release process. The course uses a limited local stand-in. The review date records whether the source applies to the lesson. Local run evidence is listed separately in the kit README."
         }
       ],
       "stage": "advanced"
@@ -1535,7 +1535,7 @@
           "Labels and digests are distinguished.",
           "The learning-only HTTP server scope is explicit."
         ],
-        "solution": "Use a fresh extracted folder, Python 3.14+ and temporary test fixtures. The packet maps existing-note readability to tested restart persistence and backup values. Record the file digest and v1 label separately; /ready 503 with /live 200 is a recoverable routing condition, not process failure. Docker build/run stays reviewed-only unless actually executed."
+        "solution": "Use a freshly extracted folder, Python 3.14 or later, and temporary test fixtures. The packet links the readability of existing notes to the tested persistence across restarts and to the backup values. Record the file digest and the v1 label separately. /ready returning 503 while /live returns 200 is a routing condition you can recover from, not a process failure. The Docker build and run are only reviewed unless you actually run them."
       }
     },
     {
@@ -1553,7 +1553,7 @@
         "requirements": [
           "If opted in, build/inspect the local Docker image and record user/health/digest.",
           "Create a genuine changed v2 artifact separately from a configured version-label simulation.",
-          "Optional full-stack track: use integration-runbook.md after completing React/.NET/SQL prerequisites.",
+          "Optional full-stack track: use integration-runbook.md after you complete the React, .NET and SQL prerequisites.",
           "For that optional track, specify API persistence/auth integration and SQL migration permissions.",
           "Write candidate health/user gates and compatible rollback steps.",
           "Review ci-example.yaml permissions and current action pinning before enabling it in a separate repository."
@@ -1564,7 +1564,7 @@
           "Schema rollback/data recovery limits are explicit.",
           "No build or runtime credential is embedded in public assets."
         ],
-        "solution": "Build the local Dockerfile only with an opted-in daemon, implement a small backward-compatible v2 change in a separate copy and retain v1 identity. The full-stack packet follows browser→proxy→API→private SQL with a separate migration identity; it requires learner-built adapters/store/auth and actual staging checks. Promote the checked artifact, not a fresh untested rebuild."
+        "solution": "Build the local Dockerfile only with a daemon you have opted in to. Make a small backward-compatible v2 change in a separate copy, and keep the v1 identity. The full-stack packet follows the request from the browser to the proxy, then the API, then private SQL, with a separate identity for migrations. It needs adapters, a store and authentication that you build, and real staging checks. Promote the artifact you checked, not a fresh rebuild that has not been tested."
       }
     },
     {
