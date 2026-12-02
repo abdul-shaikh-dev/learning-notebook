@@ -19,6 +19,7 @@ const CLEAN = [
   'data-structures-algorithms',
   'networking-web',
   'git-team-workflows',
+  'weekly-planning-journey',
 ];
 
 const FILES = [
