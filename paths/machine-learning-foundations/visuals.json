@@ -215,7 +215,7 @@
               "ticket-V3",
               "cost"
             ],
-            "explanation": "At 0.3, V3 is caught as well. Lowering the threshold cannot reduce recall on these rows; here it removes the costly miss, so cost = 4 × 0 + 1 = 1, the lowest of the three.",
+            "explanation": "At 0.3, V3 is caught as well. Lowering the threshold cannot reduce recall on these rows. Here it removes the costly miss, so cost = 4 × 0 + 1 = 1, the lowest of the three.",
             "nodes": [
               {
                 "id": "set",
@@ -311,7 +311,7 @@
               "ticket-T2",
               "cost"
             ],
-            "explanation": "The rule is fixed at 0.3 before the test is opened. On four test tickets it flags T1 and T3 and misses T2, so cost = 5, worse than validation's 1. Report it: it estimates how the frozen rule may do on new tickets.",
+            "explanation": "The rule is fixed at 0.3 before the test is opened. On four test tickets it flags T1 and T3 and misses T2, so cost = 5, worse than validation's 1. Report it, because it estimates how the frozen rule may do on new tickets.",
             "nodes": [
               {
                 "id": "set",
@@ -500,7 +500,7 @@
             ]
           },
           {
-            "title": "Wrong: lower it after seeing the test",
+            "title": "Wrong. Lower it after seeing the test",
             "focus": [
               "threshold",
               "ticket-T2",

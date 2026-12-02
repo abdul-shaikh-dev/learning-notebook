@@ -107,7 +107,7 @@
           "url": "https://scikit-learn.org/stable/getting_started.html",
           "section": "Fitting and predicting: estimator basics",
           "reviewed": "2026-10-02",
-          "scope": "scikit-learn 1.9.1. fictional ticket examples illustrate fitting and predicting: estimator basics."
+          "scope": "scikit-learn 1.9.1. Made-up ticket examples show the basics of fitting and predicting with estimators."
         }
       ]
     },
@@ -121,7 +121,7 @@
           "title": "How it works",
           "paragraphs": [
             "A feature is an input supplied to a model. The target is the outcome it learns to predict. A column name does not establish availability. A priority column edited after escalation may contain future information even though a priority column recorded at intake is valid.",
-            "Our dataset records channel, intake priority, initial team and `customer_messages` at intake. The last value counts messages in the submitted intake packet, not the lifetime conversation. `ticket_id` and `customer_id` identify records and groups; the reference model does not use them as predictors."
+            "Our dataset records the channel, the priority at intake, the first team and `customer_messages` at intake. The last value counts messages in the submitted intake packet, not over the whole conversation. `ticket_id` and `customer_id` identify records and groups. The reference model does not use them as predictors."
           ]
         },
         {
@@ -134,7 +134,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "An input allowlist prevents accidental columns from entering this lab. Real feature availability still requires timestamp and data-pipeline checks; an allowlist cannot detect a mislabeled historical snapshot."
+            "An allowlist of inputs stops stray columns entering this lab. Whether a feature is really available still needs checks on timestamps and the data pipeline. An allowlist cannot spot a historical snapshot with the wrong label."
           ]
         }
       ],
@@ -161,7 +161,7 @@
         {
           "title": "Common pitfalls",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html",
-          "section": "Inconsistent preprocessing; data leakage; controlling randomness",
+          "section": "Inconsistent preprocessing, data leakage and controlling randomness",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Data leakage and feature availability. Fictional examples do not establish real-service performance."
         }
@@ -217,9 +217,9 @@
         {
           "title": "DummyClassifier",
           "url": "https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyClassifier.html",
-          "section": "Parameters: strategy; fit; predict",
+          "section": "Parameters, including strategy, fit and predict",
           "reviewed": "2026-10-02",
-          "scope": "scikit-learn 1.9.1. Dummy classification baseline strategies; the fictional scores do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1. Strategies for a dummy classification baseline. The made-up scores do not show how a real service performs."
         },
         {
           "title": "scikit-learn DummyRegressor",
@@ -246,7 +246,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "For 240 chronological rows, the lab assigns the first 144 to training, the next 48 to validation and the final 48 to testing. Only training data fit the model; validation selects a threshold. The test labels do not enter either step."
+            "For 240 rows in date order, the lab gives the first 144 to training, the next 48 to validation and the last 48 to testing. Only the training data fit the model, and validation picks a threshold. The test labels enter neither step."
           ],
           "example": "train = rows[:144]\nvalidation = rows[144:192]\ntest = rows[192:]"
         },
@@ -288,7 +288,7 @@
         {
           "title": "Cross-validation",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "section": "Computing cross-validated metrics; grouped data; time series split",
+          "section": "Computing cross-validated metrics, grouped data and time series splits",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Training, validation and test separation. Fictional examples do not establish real-service performance."
         }
@@ -296,7 +296,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "The lab's chronological splitter cuts at 60% and 80%. Finish the split for 500 rows: how many rows go to training, validation and test, and which rows are in the test set?",
+          "prompt": "The lab's chronological splitter cuts at 60% and 80%. Finish the split for 500 rows. How many rows go to training, validation and test, and which rows are in the test set?",
           "hints": [
             "Multiply 500 by 0.6 and by 0.8 to find the cut points."
           ],
@@ -313,7 +313,7 @@
           "hints": [
             "The more options you compare, the more one of them can win by luck."
           ],
-          "solution": "0.86 is optimistic: picking the best of 20 noisy scores favours settings that got lucky on those validation rows. It is evidence for the choice, not an estimate of future performance. Freeze the chosen setting and evaluate it once on the untouched test set; that score estimates the whole procedure.",
+          "solution": "0.86 is optimistic. Picking the best of 20 noisy scores favours settings that got lucky on those validation rows. It is evidence for the choice, not an estimate of future performance. Freeze the chosen setting and evaluate it once on the untouched test set. That score estimates the whole procedure.",
           "solutionFormat": "prose",
           "checks": [
             "Explains selection bias from choosing the maximum.",
@@ -326,7 +326,7 @@
           "hints": [
             "Each fold holds out one quarter of the rows."
           ],
-          "solution": "Each fold validates on 144 / 4 = 36 rows and trains on the other 108. Every training row is used for validation once, so the average score uses all 144 rows and the spread across folds shows how noisy it is. Shuffled folds still assume exchangeable rows; with dated tickets, use forward-chaining folds instead.",
+          "solution": "Each fold validates on 144 / 4 = 36 rows and trains on the other 108. Every training row is used for validation once, so the average score uses all 144 rows, and the spread across folds shows how noisy it is. Shuffled folds still assume the rows are interchangeable. With dated tickets, use folds that move forward in time instead.",
           "solutionFormat": "prose",
           "checks": [
             "Computes the fold sizes.",
@@ -353,13 +353,13 @@
       "id": "classification-metrics",
       "title": "5. Count the classification mistakes",
       "stage": "foundation",
-      "takeaway": "Precision asks how many flags are correct; recall asks how many actual positives are found.",
+      "takeaway": "Precision asks how many flags are correct. Recall asks how many of the real positives are found.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
             "Choose the positive class explicitly. Here it is breach. A true positive is a correctly flagged breach. A false positive flags a ticket that resolves within the limit. A false negative misses a breach. A true negative correctly leaves a non-breach unflagged.",
-            "Precision divides true positives by all predicted positives. Recall divides true positives by all actual positives. Report counts with ratios, especially on small samples. When a denominator is zero, the ratio is undefined; the standard-library lab returns `None` instead of silently claiming success."
+            "Precision divides true positives by all predicted positives. Recall divides true positives by all real positives. Report the counts with the ratios, especially on small samples. When a denominator is zero, the ratio is undefined. The standard-library lab returns `None`, instead of quietly claiming success."
           ]
         },
         {
@@ -372,7 +372,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Two models can have the same accuracy but different operational costs. False positives consume review time; false negatives leave breaches unflagged. Neither metric specifies what staff should do without that context."
+            "Two models can have the same accuracy but different costs in practice. False positives use up review time. False negatives leave breaches unflagged. Neither metric says what staff should do without that context."
           ]
         }
       ],
@@ -386,7 +386,7 @@
         ],
         "hints": [
           "Compare each prediction with its truth and put it in one of four boxes.",
-          "Precision looks along the predicted positives; recall looks along the actual positives."
+          "Precision looks across the predicted positives. Recall looks across the real positives."
         ],
         "pitfalls": [
           "Swapping the denominators of precision and recall.",
@@ -401,13 +401,13 @@
           "Equal to accuracy"
         ],
         "correct": 1,
-        "explanation": "Precision divides by the number of positive predictions. That denominator is zero; document any numeric replacement."
+        "explanation": "Precision divides by the number of positive predictions. That denominator is zero, so document any number you put in its place."
       },
       "references": [
         {
           "title": "Metrics and scoring",
           "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
-          "section": "Classification metrics; regression metrics; dummy estimators",
+          "section": "Classification metrics, regression metrics and dummy estimators",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Confusion counts, precision and recall. Fictional examples do not establish real-service performance."
         }
@@ -446,7 +446,7 @@
           "hints": [
             "Which tickets form the denominator?"
           ],
-          "solution": "False positive rate = 2 / (2 + 9) = 0.182: about 18% of non-breaching tickets are flagged. Precision says how many flags are right; the false positive rate says how much of the normal workload gets disturbed. With the same model, a rise in the number of normal tickets raises false alarms even if precision on a fixed sample looked fine.",
+          "solution": "False positive rate = 2 / (2 + 9) = 0.182, so about 18% of tickets that do not breach are flagged. Precision says how many flags are right. The false positive rate says how much of the normal workload gets disturbed. With the same model, more normal tickets means more false alarms, even if precision on a fixed sample looked fine.",
           "solutionFormat": "prose",
           "checks": [
             "Uses actual negatives as the denominator.",
@@ -472,7 +472,7 @@
       "id": "regression-metrics",
       "title": "6. Measure errors in meaningful units",
       "stage": "foundation",
-      "takeaway": "Absolute error keeps the target unit; squared error gives larger misses more weight.",
+      "takeaway": "Absolute error keeps the target's unit. Squared error gives larger misses more weight.",
       "sections": [
         {
           "title": "How it works",
@@ -518,7 +518,7 @@
         {
           "title": "Metrics and scoring",
           "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
-          "section": "Classification metrics; regression metrics; dummy estimators",
+          "section": "Classification metrics, regression metrics and dummy estimators",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. MAE, MSE, RMSE and R-squared. Fictional examples do not establish real-service performance."
         }
@@ -547,7 +547,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Class weighting changes the training objective; it does not create new independent examples. Oversampling before splitting can duplicate cases across partitions. Any resampling must happen only inside the training side of each fit."
+            "Class weighting changes the training objective. It does not create new independent examples. Oversampling before the split can copy cases into more than one partition. Any resampling must happen only inside the training side of each fit."
           ]
         }
       ],
@@ -574,7 +574,7 @@
         {
           "title": "Cross-validation",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "section": "Computing cross-validated metrics; grouped data; time series split",
+          "section": "Computing cross-validated metrics, grouped data and time series splits",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Stratification and its limits. Fictional examples do not establish real-service performance."
         }
@@ -596,7 +596,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "The invented rule hours = 5 + 2*messages predicts 11 hours for 3 messages. If the actual result is 15 hours, its residual is 4 hours. This arithmetic demonstrates prediction; it is not a fitted claim about support work."
+            "The invented rule hours = 5 + 2*messages predicts 11 hours for 3 messages. If the real result is 15 hours, its residual is 4 hours. This arithmetic shows how a prediction works. It is not a fitted claim about support work."
           ],
           "example": "predicted = 5 + 2 * 3  # 11\nresidual = 15 - predicted  # 4"
         },
@@ -609,7 +609,7 @@
       ],
       "exercise": {
         "prompt": "A fitted model predicts hours = 6 + 1.5*messages. Predict for 4 messages and explain why reducing messages is not proven to reduce resolution time.",
-        "solution": "The prediction is 12 hours. The coefficient is an association in the fitted model; difficult cases may cause both more messages and longer resolution. An intervention needs separate evidence.",
+        "solution": "The prediction is 12 hours. The coefficient is an association in the fitted model. Difficult cases may cause both more messages and a longer time to resolve. An intervention needs separate evidence.",
         "solutionFormat": "prose",
         "checks": [
           "Calculate 12 hours.",
@@ -630,7 +630,7 @@
         {
           "title": "Linear models",
           "url": "https://scikit-learn.org/stable/modules/linear_model.html",
-          "section": "Ordinary least squares; ridge regression; logistic regression",
+          "section": "Ordinary least squares, ridge regression and logistic regression",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Ordinary least squares. Fictional examples do not establish real-service performance."
         }
@@ -686,7 +686,7 @@
         {
           "title": "Linear models",
           "url": "https://scikit-learn.org/stable/modules/linear_model.html",
-          "section": "Ordinary least squares; ridge regression; logistic regression",
+          "section": "Ordinary least squares, ridge regression and logistic regression",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Binary logistic regression and thresholds. Fictional examples do not establish real-service performance."
         }
@@ -701,7 +701,7 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "Numerical models need a representation of category strings. One-hot encoding gives each known category its own indicator. For three or more unordered categories, consecutive integer codes can impose an unsupported order and spacing in a linear model. A single binary indicator is a valid representation for two categories. Unknown categories need an explicit policy; the lab encodes them with zeros for the relevant category group.",
+            "Numerical models need a way to represent category strings. One-hot encoding gives each known category its own indicator. For three or more unordered categories, consecutive integer codes can impose an order and spacing that a linear model has no grounds for. A single binary indicator is a valid way to represent two categories. Unknown categories need an explicit policy. The lab encodes them as zeros for the relevant group of categories.",
             "Scaling centers a numeric feature using a training mean and divides by its training standard deviation. Imputation fills missing values using a training statistic or rule. Fit these quantities on training rows and reuse them unchanged for validation and prediction."
           ]
         },
@@ -742,7 +742,7 @@
         {
           "title": "Pipelines and composite estimators",
           "url": "https://scikit-learn.org/stable/modules/compose.html",
-          "section": "Pipeline; ColumnTransformer",
+          "section": "Pipeline and ColumnTransformer",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. ColumnTransformer and categorical/numeric preprocessing. Fictional examples do not establish real-service performance."
         },
@@ -805,7 +805,7 @@
         {
           "title": "Pipelines and composite estimators",
           "url": "https://scikit-learn.org/stable/modules/compose.html",
-          "section": "Pipeline; ColumnTransformer",
+          "section": "Pipeline and ColumnTransformer",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Pipeline fitting within cross-validation. Fictional examples do not establish real-service performance."
         }
@@ -827,7 +827,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Recall scores 0.5, 0.75 and 1.0 average to 0.75. That does not mean every period achieved 0.75. Report fold sizes and class counts too; a fold with very few breaches gives an unstable recall estimate."
+            "Recall scores of 0.5, 0.75 and 1.0 average to 0.75. That does not mean every period reached 0.75. Report the fold sizes and class counts too. A fold with very few breaches gives an unstable estimate of recall."
           ],
           "example": "mean recall = (0.5 + 0.75 + 1.0) / 3 = 0.75\n# Fold results still matter."
         },
@@ -861,7 +861,7 @@
         {
           "title": "Cross-validation",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "section": "Computing cross-validated metrics; grouped data; time series split",
+          "section": "Computing cross-validated metrics, grouped data and time series splits",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. TimeSeriesSplit and development evaluation. Fictional examples do not establish real-service performance."
         }
@@ -917,7 +917,7 @@
         {
           "title": "Linear models",
           "url": "https://scikit-learn.org/stable/modules/linear_model.html",
-          "section": "Ordinary least squares; ridge regression; logistic regression",
+          "section": "Ordinary least squares, ridge regression and logistic regression",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Logistic regression regularization. Fictional examples do not establish real-service performance."
         },
@@ -925,7 +925,7 @@
           "title": "scikit-learn LogisticRegression",
           "url": "https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html",
           "section": "C parameter",
-          "scope": "Smaller C means stronger regularisation in LogisticRegression; scikit-learn 1.9.1 was used for local checks.",
+          "scope": "In LogisticRegression, a smaller C means stronger regularisation. scikit-learn 1.9.1 was used for the local checks.",
           "reviewed": "2026-10-02"
         }
       ]
@@ -934,14 +934,14 @@
       "id": "trees-and-ensembles",
       "title": "14. Split on features with trees and ensembles",
       "stage": "intermediate",
-      "takeaway": "One deep tree memorises; averaging many trees or adding small trees step by step generalises better, if you limit their capacity.",
+      "takeaway": "One deep tree memorises. Averaging many trees, or adding small trees one step at a time, generalises better if you limit their capacity.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
             "A decision tree asks a sequence of yes/no questions about single features, such as `priority = high` or `customer_messages > 3`. Each split is chosen to make the two groups purer in the target. Prediction follows the questions to a leaf and returns that leaf's majority class or mean value. Trees need no scaling, handle mixed feature types and capture interactions and non-linear boundaries that a linear model cannot.",
             "A tree grown until every leaf is pure fits the training rows perfectly, including their noise. Depth limits (`max_depth`), a minimum leaf size (`min_samples_leaf`) and pruning control that capacity, just as `C` did for logistic regression in lesson 13.",
-            "A random forest trains many deep trees, each on a bootstrap sample of rows and considering a random subset of features at each split, then averages their votes. Averaging reduces variance. Gradient boosting instead adds small trees one at a time, each fitted to the errors the current ensemble still makes, scaled down by a learning rate. Boosting is often the strongest choice for tabular data, but it can overfit if it runs too many steps, so use early stopping or choose the number of steps by cross-validation."
+            "A random forest trains many deep trees. Each one uses a bootstrap sample of rows, and considers a random subset of features at each split. The forest then averages their votes, which reduces variance. Gradient boosting instead adds small trees one at a time. Each is fitted to the errors the current ensemble still makes, scaled down by a learning rate. Boosting is often the strongest choice for tabular data. It can overfit if it runs for too many steps, so use early stopping, or choose the number of steps by cross-validation."
           ]
         },
         {
@@ -955,14 +955,14 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Trees split on thresholds, so they cannot extrapolate: a regression tree never predicts beyond the range of training targets. If future values may exceed anything seen, check that limit before choosing one.",
+            "Trees split on thresholds, so they cannot extrapolate. A regression tree never predicts outside the range of the training targets. If future values may go beyond anything seen, check that limit before you choose one.",
             "Ensembles cost more to train, store and explain than one linear model. Start with the simple baseline and a regularised linear model, and adopt an ensemble when validation evidence shows a gain that matters for the decision. Tree-based models still need the same leakage and time-split discipline as any other model."
           ]
         }
       ],
       "exercise": {
         "prompt": "A random forest scores 1.00 accuracy on training rows and 0.81 on validation rows. A depth-limited tree scores 0.84 and 0.82. Which do you prefer, and what would you check before deciding?",
-        "solution": "The training score of a forest of deep trees is expected to be near 1.00 and is not by itself evidence of harmful overfitting; compare validation results. The two validation scores differ by 0.01, which may be within the noise of the validation set. Compare them with cross-validation on training data, look at the confusion counts and costs that matter, and prefer the simpler tree if the evidence does not separate them, because it is cheaper and easier to explain.",
+        "solution": "The training score of a forest of deep trees is expected to be near 1.00. On its own, that is not evidence of harmful overfitting, so compare the validation results. The two validation scores differ by 0.01, which may be within the noise of the validation set. Compare them with cross-validation on the training data, and look at the confusion counts and the costs that matter. If the evidence does not separate them, prefer the simpler tree, because it is cheaper and easier to explain.",
         "solutionFormat": "prose",
         "checks": [
           "Judges the models on validation or cross-validated results, not training accuracy.",
@@ -986,7 +986,7 @@
           "It fits one tree and prunes it"
         ],
         "correct": 1,
-        "explanation": "Boosting is sequential: each new tree corrects what the current ensemble still gets wrong, scaled by the learning rate. Random forests average independent trees."
+        "explanation": "Boosting works in sequence. Each new tree corrects what the current ensemble still gets wrong, scaled by the learning rate. Random forests average independent trees."
       },
       "references": [
         {
@@ -994,24 +994,24 @@
           "url": "https://scikit-learn.org/stable/modules/tree.html",
           "section": "Tips on practical use",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         },
         {
           "title": "scikit-learn: Ensembles",
           "url": "https://scikit-learn.org/stable/modules/ensemble.html",
           "section": "Random forests and histogram-based gradient boosting",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "On the lesson's 180 test rows, the depth-4 tree scores 0.883 and logistic regression 0.844. Supply the missing step: how many test rows does that difference represent?",
+          "prompt": "On the lesson's 180 test rows, the depth-4 tree scores 0.883 and logistic regression scores 0.844. Supply the missing step. How many test rows does that difference represent?",
           "hints": [
             "Divide the difference by the value of one row."
           ],
-          "solution": "One row is 1 / 180 = 0.0056 of accuracy. The difference 0.883 − 0.844 = 0.039 is about 7 rows. That is a handful of predictions, so confirm the ranking with cross-validation on training data before choosing; do not pick the winner on test score.",
+          "solution": "One row is 1 / 180 = 0.0056 of accuracy. The difference 0.883 − 0.844 = 0.039 is about 7 rows. That is only a handful of predictions, so confirm the ranking with cross-validation on the training data before you choose. Do not pick the winner on the test score.",
           "solutionFormat": "prose",
           "checks": [
             "Converts accuracy differences to rows.",
@@ -1037,7 +1037,7 @@
           "hints": [
             "Each tree takes a step scaled by the learning rate."
           ],
-          "solution": "Roughly twice as many, about 200, because each tree corrects half as much. Do not guess: use early stopping on a validation split or choose the number of iterations by cross-validation. Smaller rates often generalise slightly better at the cost of training time.",
+          "solution": "Roughly twice as many, about 200, because each tree corrects half as much. Do not guess. Use early stopping on a validation split, or choose the number of iterations by cross-validation. Smaller rates often generalise slightly better, at the cost of training time.",
           "solutionFormat": "prose",
           "checks": [
             "Relates learning rate to iteration count.",
@@ -1050,7 +1050,7 @@
           "hints": [
             "What does each option cost to explain?"
           ],
-          "solution": "No. Start with a regularised logistic or linear regression: it suits a linear relationship and small data, and its coefficients explain predictions directly. Try an ensemble only if cross-validation shows a gain that matters for the decision, and then budget for explaining it.",
+          "solution": "No. Start with a regularised logistic or linear regression. It suits a linear relationship and small data, and its coefficients explain predictions directly. Try an ensemble only if cross-validation shows a gain that matters for the decision, and then plan the effort of explaining it.",
           "solutionFormat": "prose",
           "checks": [
             "Matches model complexity to data size and shape.",
@@ -1109,7 +1109,7 @@
         {
           "title": "Cross-validation",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "section": "Computing cross-validated metrics; grouped data; time series split",
+          "section": "Computing cross-validated metrics, grouped data and time series splits",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Training-size diagnostics with fixed evaluation data. Fictional examples do not establish real-service performance."
         },
@@ -1126,21 +1126,21 @@
       "id": "distance-and-clustering",
       "title": "16. Predict from neighbours and find groups without labels",
       "stage": "intermediate",
-      "takeaway": "Distance-based methods depend on feature scale; clusters are a description to check, not a discovered truth.",
+      "takeaway": "Methods based on distance depend on the scale of the features. Clusters are a description to check, not a truth you have discovered.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
-            "k-nearest neighbours stores the training rows. To predict, it finds the k rows closest to the new one and takes their majority class or mean value. There is no fitted formula, so prediction cost grows with the training set. Small k follows noise; large k smooths the boundary.",
+            "k-nearest neighbours stores the training rows. To predict, it finds the k rows closest to the new one, and takes their majority class or mean value. There is no fitted formula, so the cost of predicting grows with the training set. A small k follows noise, and a large k smooths the boundary.",
             "Every distance-based method compares features in their own units. A column measured in thousands dominates one measured in units, whatever its predictive value. Scale features inside the pipeline (lesson 11), so the scaler learns its means and spreads from training rows only. Distances also become less informative as the number of features grows.",
-            "Clustering is unsupervised: there is no target. k-means chooses k centres and assigns each row to its nearest centre, then moves each centre to the mean of its rows, repeating until assignments stop changing. It favours compact, similarly sized, round groups. Because it starts from random centres, run several starts (`n_init`) and fix `random_state` for reproducibility."
+            "Clustering is unsupervised, so there is no target. k-means chooses k centres and assigns each row to its nearest centre. It then moves each centre to the mean of its rows, and repeats until the assignments stop changing. It favours compact, round groups of similar size. Because it starts from random centres, run several starts (`n_init`) and fix `random_state` so the result can be reproduced."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
             "The classification data have two informative columns and one uninformative column multiplied by 1000. Unscaled k-NN mostly measures that column and scores 0.564 in cross-validation, close to guessing. Scaling inside the pipeline restores 0.924.",
-            "The clustering data were generated as three groups, yet the silhouette score, which rewards tight, well-separated clusters, prefers two. Two of the generated groups sit close together. Two k-means runs with different seeds give the same grouping with different label numbers: the adjusted Rand index of 1.0 shows the partitions match exactly."
+            "The clustering data were generated as three groups. Yet the silhouette score, which rewards tight, well-separated clusters, prefers two. Two of the generated groups sit close together. Two k-means runs with different seeds give the same grouping with different label numbers. The adjusted Rand index of 1.0 shows the partitions match exactly."
           ],
           "example": "from sklearn.datasets import make_classification\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.neighbors import KNeighborsClassifier\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\n\nX, y = make_classification(n_samples=500, n_features=4, n_informative=2, n_redundant=0, random_state=1)\nX[:, 2] *= 1000          # an uninformative column recorded in much larger units\nfor name, model in [('k-NN, raw units', KNeighborsClassifier(n_neighbors=15)),\n                    ('k-NN, scaled', make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=15)))]:\n    print(f'{name:16} CV accuracy {cross_val_score(model, X, y, cv=5).mean():.3f}')\n\n# Output:\n# k-NN, raw units  CV accuracy 0.564\n# k-NN, scaled     CV accuracy 0.924\n\nfrom sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score, adjusted_rand_score\n\nX, _ = make_blobs(n_samples=300, centers=3, cluster_std=1.0, random_state=4)   # generated as 3 groups\nfor k in range(2, 6):\n    labels = KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(X)\n    print(f'k={k} silhouette {silhouette_score(X, labels):.3f}')\na = KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)\nb = KMeans(n_clusters=3, n_init=10, random_state=1).fit_predict(X)\nprint('first labels', a[:6], b[:6])\nprint('same grouping (adjusted Rand index):', round(adjusted_rand_score(a, b), 3))\n\n# Output:\n# k=2 silhouette 0.749\n# k=3 silhouette 0.631\n# k=4 silhouette 0.538\n# k=5 silhouette 0.387\n# first labels [0 1 1 2 2 1] [1 0 0 2 2 0]\n# same grouping (adjusted Rand index): 1.0"
         },
@@ -1148,13 +1148,13 @@
           "title": "Check the assumption",
           "paragraphs": [
             "Cluster numbers are arbitrary names. Compare clusterings with a label-free measure such as the adjusted Rand index, and describe each cluster by its feature averages before giving it a business meaning.",
-            "There is no ground truth to score against, so judge a clustering by stability (do the groups survive a different seed or sample?) and usefulness (does treating the groups differently help a decision?). A silhouette score is a guide to compactness, not proof that the groups are real. Density-based methods such as DBSCAN suit irregular shapes and can label rows as noise; k-means cannot."
+            "There is no ground truth to score against. So judge a clustering by whether it is stable (do the groups survive a different seed or sample?) and useful (does treating the groups differently help a decision?). A silhouette score is a guide to how compact the groups are, not proof that they are real. Methods based on density, such as DBSCAN, suit irregular shapes and can label rows as noise. k-means cannot."
           ]
         }
       ],
       "exercise": {
-        "prompt": "A colleague clusters customers with k-means on annual spend (in currency units, up to 50,000) and number of support tickets (0 to 20), and reports that tickets do not matter to the clusters. What went wrong, and how would you redo the analysis?",
-        "solution": "Spend is on a scale thousands of times larger, so Euclidean distance is almost entirely spend and the ticket count barely moves any row between clusters. Scale both features (for example with StandardScaler in a pipeline), rerun k-means with several starts and a fixed seed, compare several values of k with silhouette and stability across seeds or resamples, and describe each cluster by its average spend and tickets before interpreting it.",
+        "prompt": "A colleague clusters customers with k-means on annual spend (in currency units, up to 50,000) and the number of support tickets (0 to 20). They report that tickets do not matter to the clusters. What went wrong, and how would you redo the analysis?",
+        "solution": "Spend is on a scale thousands of times larger, so Euclidean distance is almost all spend, and the ticket count barely moves any row between clusters. Scale both features, for example with StandardScaler in a pipeline. Rerun k-means with several starts and a fixed seed. Compare several values of k using silhouette, and stability across seeds or resamples. Describe each cluster by its average spend and tickets before you interpret it.",
         "solutionFormat": "prose",
         "checks": [
           "Identifies feature scale as the cause.",
@@ -1179,14 +1179,14 @@
           "url": "https://scikit-learn.org/stable/modules/neighbors.html",
           "section": "Nearest neighbors classification",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         },
         {
           "title": "scikit-learn: Clustering",
           "url": "https://scikit-learn.org/stable/modules/clustering.html",
           "section": "K-means and clustering performance evaluation",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         }
       ]
     },
@@ -1227,7 +1227,7 @@
         ],
         "hints": [
           "For each new feature, ask when its value is written compared with when you predict.",
-          "Perfect scores have two common causes: a proxy for the label, and the same case on both sides of the split."
+          "Perfect scores have two common causes. One is a stand-in for the label. The other is the same case on both sides of the split."
         ],
         "pitfalls": [
           "Trusting a perfect score without checking feature timing.",
@@ -1248,7 +1248,7 @@
         {
           "title": "Common pitfalls",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html",
-          "section": "Inconsistent preprocessing; data leakage; controlling randomness",
+          "section": "Inconsistent preprocessing, data leakage and controlling randomness",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Target leakage and split contamination. Fictional examples do not establish real-service performance."
         }
@@ -1256,7 +1256,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Predictions happen at ticket intake. Finish the audit table: for `priority`, `assigned_team`, `resolution_hours` and `last_updated_status`, say whether each is known at intake and may be used.",
+          "prompt": "Predictions happen at ticket intake. Finish the audit table. For `priority`, `assigned_team`, `resolution_hours` and `last_updated_status`, say whether each is known at intake and may be used.",
           "hints": [
             "Write down when each value is first written."
           ],
@@ -1287,7 +1287,7 @@
           "hints": [
             "Which rows' labels went into the average?"
           ],
-          "solution": "The average includes the test rows' own labels, so test predictions contain information from the answers. Compute the encoding from training rows only and apply it to validation and test rows; inside cross-validation, recompute it within each training fold. For customers with few rows, shrink towards the overall rate.",
+          "solution": "The average includes the test rows' own labels, so the test predictions carry information from the answers. Compute the encoding from training rows only, and apply it to the validation and test rows. Inside cross-validation, compute it again within each training fold. For customers with few rows, pull the value towards the overall rate.",
           "solutionFormat": "prose",
           "checks": [
             "Explains that test labels enter the feature.",
@@ -1326,7 +1326,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Customer A has tickets in January and March; B has February and April. A date cutoff after February separates time but keeps both customers on both sides. Holding out B separates customers but can mix earlier and later dates."
+            "Customer A has tickets in January and March, and B has February and April. A date cutoff after February separates time, but keeps both customers on both sides. Holding out B separates customers, but can mix earlier and later dates."
           ],
           "example": "time question: train Jan/Feb, evaluate Mar/Apr\nnew-customer question: train customer A, evaluate customer B"
         },
@@ -1346,7 +1346,7 @@
           "Keep timing as a separate requirement."
         ],
         "hints": [
-          "There are two separate requirements: unseen companies and later dates.",
+          "There are two separate requirements, which are unseen companies and later dates.",
           "Check each split against each requirement in turn."
         ],
         "pitfalls": [
@@ -1368,7 +1368,7 @@
         {
           "title": "Cross-validation",
           "url": "https://scikit-learn.org/stable/modules/cross_validation.html",
-          "section": "Computing cross-validated metrics; grouped data; time series split",
+          "section": "Computing cross-validated metrics, grouped data and time series splits",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Grouped and chronological splitting. Fictional examples do not establish real-service performance."
         }
@@ -1376,11 +1376,11 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Customer A has tickets in January and March; customer B has tickets in February and April. With a cutoff after February, finish the split: which tickets train and evaluate, and which customers appear on both sides?",
+          "prompt": "Customer A has tickets in January and March. Customer B has tickets in February and April. With a cutoff after February, finish the split. Which tickets train and which evaluate, and which customers appear on both sides?",
           "hints": [
             "Sort the four tickets by month first."
           ],
-          "solution": "Training holds A's January ticket and B's February ticket; evaluation holds A's March and B's April tickets. Both A and B appear on both sides, so the split answers 'how do we do on later tickets from known customers', not 'on new customers'.",
+          "solution": "Training holds A's January ticket and B's February ticket. Evaluation holds A's March ticket and B's April ticket. Both A and B appear on both sides. So the split answers 'how do we do on later tickets from known customers', not 'on new customers'.",
           "solutionFormat": "prose",
           "checks": [
             "Places each ticket by date.",
@@ -1393,7 +1393,7 @@
           "hints": [
             "Compare the evaluation dates with the latest training date."
           ],
-          "solution": "Training holds A's January and March tickets; evaluation holds B's February and April tickets. B's February ticket is earlier than A's March training ticket, so the model was fitted on data from after one of its test cases. For a deployment that predicts new customers in the future, you need both: hold out customers and evaluate only on dates after the training period.",
+          "solution": "Training holds A's January and March tickets. Evaluation holds B's February and April tickets. B's February ticket is earlier than A's March training ticket, so the model was fitted on data from after one of its test cases. For a deployment that predicts new customers in the future, you need both. Hold out customers, and evaluate only on dates after the training period.",
           "solutionFormat": "prose",
           "checks": [
             "Places each ticket by customer.",
@@ -1421,7 +1421,7 @@
           "hints": [
             "Will production emails come from senders the model has seen?"
           ],
-          "solution": "Mostly yes for that question: the model will see known senders in production, so having the same sender on both sides matches use. If it must also handle new senders, add a group split by sender to measure that separately, and in any case check for near-identical emails across the split, which inflate scores.",
+          "solution": "Mostly yes, for that question. The model will see known senders in production, so having the same sender on both sides matches how it is used. If it must also handle new senders, add a group split by sender to measure that separately. Either way, check for near-identical emails across the split, which inflate scores.",
           "solutionFormat": "prose",
           "checks": [
             "Matches the split to the deployment question.",
@@ -1446,7 +1446,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Suppose validation recall is 8/10 for email and 1/2 for chat. Overall recall is 9/12 = 0.75. The chat estimate is 0.5 based on only two positives; one additional correct prediction would change it to 1.0."
+            "Suppose validation recall is 8/10 for email and 1/2 for chat. Overall recall is 9/12 = 0.75. The chat estimate of 0.5 rests on only two positives. One more correct prediction would change it to 1.0."
           ],
           "example": "email: TP=8, FN=2\nchat: TP=1, FN=1\noverall recall = 9 / 12"
         },
@@ -1480,7 +1480,7 @@
         {
           "title": "Metrics and scoring",
           "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
-          "section": "Classification metrics; regression metrics; dummy estimators",
+          "section": "Classification metrics, regression metrics and dummy estimators",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Classification metrics and subgroup denominators. Fictional examples do not establish real-service performance."
         }
@@ -1490,12 +1490,12 @@
       "id": "explain-a-model",
       "title": "20. Explain which features a model relies on",
       "stage": "advanced",
-      "takeaway": "Permutation importance on held-out rows shows what a fitted model uses; it does not show cause, and correlated features share or hide credit.",
+      "takeaway": "Permutation importance on held-out rows shows what a fitted model uses. It does not show cause, and correlated features share or hide credit.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
-            "Permutation importance asks: how much worse does the fitted model score if one feature's values are shuffled among the rows? Shuffling breaks that feature's relationship with the target while keeping its distribution. A large drop means the model relies on the feature; a drop near zero means it does not. Repeat the shuffle several times and report the spread.",
+            "Permutation importance asks how much worse the fitted model scores if one feature's values are shuffled among the rows. Shuffling breaks that feature's link with the target, while keeping its distribution. A large drop means the model relies on the feature. A drop near zero means it does not. Repeat the shuffle several times and report the spread.",
             "Compute it on held-out rows with the metric you care about. On training rows it can reward features the model merely memorised. It works for any model, including pipelines, because it only needs predictions.",
             "Tree ensembles also report impurity-based importance (`feature_importances_`), computed from training splits. It is fast but biased toward continuous or many-valued features, and it can credit a feature that only helped the model fit noise. Coefficients of a linear model are another view, meaningful only when features share a scale."
           ]
@@ -1504,21 +1504,21 @@
           "title": "Worked example",
           "paragraphs": [
             "The forest sees two informative features and one column of random noise. Impurity importance gives the noise 0.098, close to the weaker real signal at 0.129, because the trees split on it to fit training rows. Permutation importance on test rows gives the noise -0.008 ± 0.008: shuffling it changes nothing, and the small negative value is chance.",
-            "Adding a near-copy of `signal_a` splits its credit: 0.403 for one column falls to about 0.19 and 0.21 for the pair, because when one is shuffled the model can use the other. A reader who saw only one of the pair would underrate that information."
+            "Adding a near-copy of `signal_a` splits its credit. The 0.403 for one column falls to about 0.19 and 0.21 for the pair, because when one is shuffled the model can use the other. A reader who saw only one of the pair would underrate that information."
           ],
           "example": "import numpy as np\nfrom sklearn.datasets import make_classification\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.ensemble import RandomForestClassifier\nfrom sklearn.inspection import permutation_importance\n\nX, y = make_classification(n_samples=1000, n_features=3, n_informative=2, n_redundant=0,\n                           n_clusters_per_class=1, random_state=0)\nnoise = np.random.default_rng(0).normal(size=len(X))\nX = np.column_stack([X[:, :2], noise])                     # signal_a, signal_b, pure noise\nX_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=0, stratify=y)\nmodel = RandomForestClassifier(n_estimators=200, random_state=0).fit(X_train, y_train)\nresult = permutation_importance(model, X_test, y_test, n_repeats=20, random_state=0)\nfor name, impurity, mean, std in zip(['signal_a', 'signal_b', 'noise'], model.feature_importances_,\n                                     result.importances_mean, result.importances_std):\n    print(f'{name:9} impurity {impurity:.3f}  permutation {mean:.3f} ± {std:.3f}')\n\ncopy = X[:, 0] + np.random.default_rng(1).normal(scale=0.05, size=len(X))   # a near-copy of signal_a\nX2_train, X2_test, _, _ = train_test_split(np.column_stack([X[:, :2], copy]), y, test_size=0.3, random_state=0, stratify=y)\nmodel2 = RandomForestClassifier(n_estimators=200, random_state=0).fit(X2_train, y_train)\nprint('with a near-copy of signal_a:',\n      np.round(permutation_importance(model2, X2_test, y_test, n_repeats=20, random_state=0).importances_mean, 3))\n\n# Output:\n# signal_a  impurity 0.772  permutation 0.403 ± 0.028\n# signal_b  impurity 0.129  permutation 0.011 ± 0.008\n# noise     impurity 0.098  permutation -0.008 ± 0.008\n# with a near-copy of signal_a: [0.186 0.027 0.209]"
         },
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Importance describes the model, not the world. A feature can matter to the model because it leaks the answer (lesson 17) or because of a data-collection quirk, and a feature the model ignores may still cause the outcome. Do not present importance as an effect of changing the feature; that needs an experiment or causal analysis.",
+            "Importance describes the model, not the world. A feature can matter to the model because it leaks the answer (lesson 17), or because of a quirk in how the data were collected. A feature the model ignores may still cause the outcome. Do not present importance as the effect of changing the feature. That needs an experiment or a causal analysis.",
             "Group correlated features and permute them together, or report them as a block, so their shared contribution is visible. Pair global importance with case-level error analysis (lesson 19) and, where needed, partial dependence plots that show how predictions change across a feature's values."
           ]
         }
       ],
       "exercise": {
         "prompt": "In the ticket-breach model, permutation importance on validation rows ranks `customer_messages` highest. A manager concludes that asking customers to send fewer messages would reduce breaches. Write a response.",
-        "solution": "Permutation importance shows that the fitted model relies on customer_messages to predict breaches on these validation rows. It does not show that messages cause breaches: difficult tickets may both attract more messages and take longer to resolve, so reducing messages could leave resolution time unchanged. Check whether the count is known at prediction time (it may grow while the ticket is open, which would be leakage), whether correlated features share its credit, and treat any intervention as a hypothesis to test with an experiment.",
+        "solution": "Permutation importance shows that the fitted model relies on customer_messages to predict breaches on these validation rows. It does not show that messages cause breaches. Difficult tickets may both attract more messages and take longer to resolve, so cutting messages could leave the time to resolve unchanged. Check whether the count is known at prediction time. It may grow while the ticket is open, which would be leakage. Check whether correlated features share its credit. Treat any intervention as a hypothesis to test with an experiment.",
         "solutionFormat": "prose",
         "checks": [
           "Separates model reliance from cause and effect.",
@@ -1541,16 +1541,16 @@
         {
           "title": "scikit-learn: Permutation feature importance",
           "url": "https://scikit-learn.org/stable/modules/permutation_importance.html",
-          "section": "Relation to impurity-based importance; misleading values on strongly correlated features",
+          "section": "How it relates to impurity-based importance, and misleading values on strongly correlated features",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         },
         {
           "title": "scikit-learn: Partial dependence and individual conditional expectation",
           "url": "https://scikit-learn.org/stable/modules/partial_dependence.html",
           "section": "Partial dependence plots",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         }
       ]
     },
@@ -1577,7 +1577,7 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "A cost formula may omit review capacity, harms from actions or changing prevalence. Expected-cost threshold formulas based on probabilities require calibration and their stated assumptions; validation search still needs representative data."
+            "A cost formula may leave out review capacity, harms caused by actions, or a changing prevalence. Threshold formulas for expected cost that use probabilities need calibration, and their stated assumptions to hold. Searching on validation data still needs data that represents real use."
           ]
         }
       ],
@@ -1612,7 +1612,7 @@
         {
           "title": "Metrics and scoring",
           "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
-          "section": "Classification metrics; regression metrics; dummy estimators",
+          "section": "Classification metrics, regression metrics and dummy estimators",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Decision threshold selection on validation data. Fictional examples do not establish real-service performance."
         }
@@ -1620,7 +1620,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Same validation data: truth [1, 0, 1, 0] and probabilities [0.8, 0.6, 0.4, 0.2]. The cost changes to FN + FP, with ties going to the higher threshold. Finish the table for 0.3, 0.5 and 0.7 and choose a threshold.",
+          "prompt": "Use the same validation data, with truth [1, 0, 1, 0] and probabilities [0.8, 0.6, 0.4, 0.2]. The cost changes to FN + FP, with ties going to the higher threshold. Finish the table for 0.3, 0.5 and 0.7, and choose a threshold.",
           "hints": [
             "Classify with probability ≥ threshold."
           ],
@@ -1665,7 +1665,7 @@
           "hints": [
             "What is the test set for?"
           ],
-          "solution": "No. Changing the threshold because of the test score turns the test set into validation, and the reported score becomes optimistic. Keep 0.5 for this evaluation and record the observation; if you want to revisit the threshold, do it with new validation data and then a fresh test.",
+          "solution": "No. Changing the threshold because of the test score turns the test set into validation, and the reported score becomes optimistic. Keep 0.5 for this evaluation and record what you noticed. If you want to revisit the threshold, do it with new validation data, and then a fresh test.",
           "solutionFormat": "prose",
           "checks": [
             "Recognises test-set reuse.",
@@ -1683,7 +1683,7 @@
         {
           "title": "How it works",
           "paragraphs": [
-            "A random seed controls particular random operations; it does not freeze changing files, library versions or row ordering. Record a data checksum and stable partition IDs along with the feature allowlist, estimator settings, threshold policy and package versions.",
+            "A random seed controls particular random operations. It does not freeze changing files, library versions or the order of rows. Record a checksum of the data and stable partition IDs, along with the feature allowlist, the estimator settings, the threshold policy and the package versions.",
             "The lab prints a SHA-256 of its generated records, partition sizes, chosen threshold and scikit-learn version. Its generator uses a local seeded random instance, so unrelated calls to random do not change its fixture. Tests check repeatability within the tested environment."
           ]
         },
@@ -1724,7 +1724,7 @@
         {
           "title": "Common pitfalls",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html",
-          "section": "Inconsistent preprocessing; data leakage; controlling randomness",
+          "section": "Inconsistent preprocessing, data leakage and controlling randomness",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Randomness and reproducibility. Fictional examples do not establish real-service performance."
         }
@@ -1759,7 +1759,7 @@
       ],
       "exercise": {
         "prompt": "A new portal category appears and the fraction of flagged tickets doubles. What can you conclude now, and what must wait?",
-        "solution": "You can conclude the input mix and workload changed. Check the encoding and intake contract immediately. Wait for mature labels to assess precision, recall and cost; a higher flag count alone does not establish better or worse prediction.",
+        "solution": "You can conclude that the mix of inputs and the workload changed. Check the encoding and the intake contract straight away. Wait for mature labels before you judge precision, recall and cost. A higher count of flags alone does not show better or worse prediction.",
         "solutionFormat": "prose",
         "checks": [
           "Separate input/workload evidence from error evidence.",
@@ -1770,7 +1770,7 @@
         "question": "An input distribution shift proves:",
         "options": [
           "The model is now inaccurate",
-          "The data mix changed; performance needs separate evidence",
+          "The mix of data changed. Performance needs separate evidence",
           "Retraining will improve the score"
         ],
         "correct": 1,
@@ -1780,7 +1780,7 @@
         {
           "title": "Common pitfalls",
           "url": "https://scikit-learn.org/stable/common_pitfalls.html",
-          "section": "Inconsistent preprocessing; data leakage; controlling randomness",
+          "section": "Inconsistent preprocessing, data leakage and controlling randomness",
           "reviewed": "2026-10-02",
           "scope": "scikit-learn 1.9.1. Input changes and separately measured prediction error. Fictional examples do not establish real-service performance."
         },
@@ -1797,14 +1797,14 @@
       "id": "neural-networks",
       "title": "24. Know what a neural network adds and what it costs",
       "stage": "advanced",
-      "takeaway": "Neural networks learn their own features from raw signals; on modest tabular data they rarely beat simpler models and cost more to run and explain.",
+      "takeaway": "Neural networks learn their own features from raw signals. On modest tabular data, they rarely beat simpler models, and they cost more to run and explain.",
       "sections": [
         {
           "title": "How it works",
           "paragraphs": [
             "A neural network is a chain of layers. Each unit computes a weighted sum of its inputs plus a bias, then applies a non-linear activation such as ReLU, which replaces negative values with zero. Without the activation, stacked layers would collapse into one linear model. The last layer turns the result into a prediction, such as a probability through the logistic function used in lesson 9.",
-            "Training starts from random weights. For a batch of rows, the network predicts, a loss measures the error, backpropagation computes how each weight affects the loss, and gradient descent moves every weight a small step (the learning rate) downhill. One pass over the training data is an epoch. Regularisation uses weight penalties (`alpha` in scikit-learn), dropout or early stopping on a validation split.",
-            "Specialised architectures build in knowledge about the data: convolutional networks for images, and transformers for text and other sequences. Their strength is learning useful features from raw pixels, audio or tokens, which hand-made features struggle to match. Large pretrained models can be adapted with little labelled data, which is often the practical route."
+            "Training starts from random weights. For a batch of rows, the network predicts, and a loss measures the error. Backpropagation works out how each weight affects the loss, and gradient descent moves every weight a small step (the learning rate) downhill. One pass over the training data is an epoch. Regularisation uses weight penalties (`alpha` in scikit-learn), dropout or early stopping on a validation split.",
+            "Specialised architectures build in knowledge about the data. Convolutional networks suit images, and transformers suit text and other sequences. Their strength is learning useful features from raw pixels, audio or tokens, which hand-made features struggle to match. Large pretrained models can be adapted with little labelled data, which is often the practical route."
           ]
         },
         {
@@ -1818,14 +1818,14 @@
         {
           "title": "Check the assumption",
           "paragraphs": [
-            "Consider a neural network when the inputs are images, audio, free text or other raw signals, when there is a lot of labelled data or a suitable pretrained model, and when the accuracy gain is worth the cost. For tabular business data of modest size, gradient-boosted trees (lesson 14) are usually as accurate, faster to train and easier to inspect.",
-            "Networks are sensitive to feature scaling, random initialisation and learning-rate choices, so fix seeds, scale inside the pipeline, and compare against the simple baseline and a regularised linear model under the same splits. They also need more compute, and their decisions are harder to explain, which matters for reviews such as the one in lesson 25."
+            "Consider a neural network when the inputs are images, audio, free text or other raw signals. There should also be a lot of labelled data or a suitable pretrained model, and the gain in accuracy should be worth the cost. For tabular business data of modest size, gradient-boosted trees (lesson 14) are usually as accurate, faster to train and easier to inspect.",
+            "Networks are sensitive to feature scaling, random initialisation and the choice of learning rate. So fix seeds, scale inside the pipeline, and compare against the simple baseline and a regularised linear model on the same splits. They also need more compute, and their decisions are harder to explain, which matters for reviews such as the one in lesson 25."
           ]
         }
       ],
       "exercise": {
         "prompt": "A team proposes replacing the ticket-breach logistic regression with a deep neural network. The data has 4 features and 2,400 labelled rows. Write the evidence you would require before agreeing.",
-        "solution": "Require a comparison on the same time-based splits and threshold policy: the dummy baseline, the current logistic regression, a gradient-boosted tree model and the network, each tuned only on training data with cross-validation. Report validation confusion counts and the cost measure, with variation across folds or seeds. Ask for training and inference cost, how failures will be explained to reviewers, and how the model will be monitored. With four tabular features and a few thousand rows, expect little gain; adopt the network only if its validated improvement is larger than the noise and worth those costs.",
+        "solution": "Require a comparison on the same time-based splits and threshold policy. Compare the dummy baseline, the current logistic regression, a gradient-boosted tree model and the network, each tuned only on training data with cross-validation. Report the validation confusion counts and the cost measure, with the variation across folds or seeds. Ask for the cost of training and inference, how failures will be explained to reviewers, and how the model will be monitored. With four tabular features and a few thousand rows, expect little gain. Adopt the network only if its validated improvement is larger than the noise and worth those costs.",
         "solutionFormat": "prose",
         "checks": [
           "Compares against the baseline, the current model and a tree ensemble on identical splits.",
@@ -1849,14 +1849,14 @@
           "url": "https://scikit-learn.org/stable/modules/neural_networks_supervised.html",
           "section": "Multi-layer perceptron and tips on practical use",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         },
         {
           "title": "scikit-learn: MLPClassifier",
           "url": "https://scikit-learn.org/stable/modules/generated/sklearn.neural_network.MLPClassifier.html",
           "section": "Parameters",
           "reviewed": "2026-11-08",
-          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Synthetic examples illustrate behaviour; they do not establish real-service performance."
+          "scope": "scikit-learn 1.9.1 with NumPy 2.5.3 on CPU. Made-up examples show the behaviour. They do not show how a real service performs."
         }
       ]
     },
@@ -1889,7 +1889,7 @@
       ],
       "exercise": {
         "prompt": "Complete the advanced project. Explain one result, one failure case and the smallest next evaluation you would run before considering real use.",
-        "solution": "Freeze the model and threshold choices, then run python ml_lab.py --final. Record the data hash and threshold, compare test cost with the dummy cost, and inspect channel counts. Name a mistaken validation ticket if present; the report lists validation mistakes, not individual test mistakes. Propose a later real-data pilot with permission, mature outcomes and human review; do not treat generated accuracy as deployment evidence.",
+        "solution": "Freeze the model and threshold choices, then run python ml_lab.py --final. Record the data hash and the threshold, compare the test cost with the dummy cost, and inspect the counts by channel. Name a mistaken validation ticket if there is one. The report lists validation mistakes, not individual test mistakes. Propose a later pilot on real data, with permission, mature outcomes and human review. Do not treat accuracy on generated data as evidence for deployment.",
         "solutionFormat": "prose",
         "checks": [
           "Report the baseline and model on identical test rows.",
@@ -1913,7 +1913,7 @@
           "url": "https://scikit-learn.org/stable/getting_started.html",
           "section": "Fitting and predicting: estimator basics",
           "reviewed": "2026-10-02",
-          "scope": "scikit-learn 1.9.1. fictional ticket examples illustrate fitting and predicting: estimator basics."
+          "scope": "scikit-learn 1.9.1. Made-up ticket examples show the basics of fitting and predicting with estimators."
         }
       ]
     }
@@ -1976,7 +1976,7 @@
           "Compare the fitted model with a training-fitted majority baseline.",
           "Explain why the fictional score is not a real-support estimate."
         ],
-        "solution": "Use ColumnTransformer for numeric imputation/scaling and one-hot category encoding, followed by LogisticRegression. Pass the whole Pipeline to cross_val_score with TimeSeriesSplit. Compare candidates using development results, then freeze one procedure; do not select C by repeatedly checking the final test.",
+        "solution": "Use ColumnTransformer to impute and scale the numeric columns and one-hot encode the categories, followed by LogisticRegression. Pass the whole Pipeline to cross_val_score with TimeSeriesSplit. Compare candidates using the development results, then freeze one procedure. Do not choose C by checking the final test again and again.",
         "solutionFormat": "prose"
       }
     },
@@ -2011,7 +2011,7 @@
           "Trace validation mistakes to IDs and report slice denominators.",
           "State the next real-data evidence needed and a limit of the fictional generator."
         ],
-        "solution": "The reference uses 144 training, 48 validation and 48 test rows. It selects among thresholds 0.3, 0.5 and 0.7 on validation cost only, with a higher-threshold tie break. The group example holds whole customer IDs out but does not claim chronological separation. Report actual run values and any failure cases; never replace them with an expected flattering score.",
+        "solution": "The reference uses 144 training, 48 validation and 48 test rows. It chooses among thresholds 0.3, 0.5 and 0.7 on validation cost only, breaking ties towards the higher threshold. The group example holds out whole customer IDs, but does not claim to separate by date. Report the values from your real run and any failure cases. Never replace them with a flattering score you expected.",
         "solutionFormat": "prose"
       }
     }

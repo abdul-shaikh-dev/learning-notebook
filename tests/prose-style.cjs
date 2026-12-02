@@ -33,6 +33,7 @@ const CLEAN = [
   'kubernetes',
   'learning-how-to-learn',
   'linux-operating-systems',
+  'machine-learning-foundations',
 ];
 
 const FILES = [
