@@ -1,12 +1,12 @@
 # Notice what pulls attention: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-An interruption can be external, self-initiated or necessary. The cost includes finding the previous context again, not simply message-reading time. Research describes particular computing environments; it does not establish a universal number of minutes lost for every person and interruption.
+An interruption can come from outside, from yourself, or from a real need. The cost includes finding your place again, not just the time spent reading a message. Research describes particular computing settings. It does not set a universal number of minutes lost for every person and interruption.
 
-A return cue is a short note that lets you restart: name the file or page, the last checked step and the next action. For example: draft.md, paragraph two checked; next verify the date in paragraph three against the booking email. Save it before an interruption when feasible. The later return-cue lesson develops this into a handoff for longer gaps.
+A return cue is a short note that lets you restart. It names the file or page, the last checked step and the next action. For example, "draft.md, paragraph two checked. Next, check the date in paragraph three against the booking email." Save it before an interruption when you can. The later lesson on return cues turns this into a handoff for longer gaps.
 
 ## Try before reading the answer
 
@@ -26,4 +26,4 @@ Six minutes of messages plus eight minutes of resumption equals 14 minutes. Ther
 
 ## Source and scope
 
-[Iqbal and Horvitz: Disruption and Recovery of Computing Tasks](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/CHI_2007_Iqbal_Horvitz-1.pdf) — Field study of suspension and resumption; context-specific evidence. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Iqbal and Horvitz: Disruption and Recovery of Computing Tasks](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/CHI_2007_Iqbal_Horvitz-1.pdf). A field study of pausing and resuming work. The evidence depends on its context. Reviewed 2026-09-30. Original synthetic exercise and worked example.

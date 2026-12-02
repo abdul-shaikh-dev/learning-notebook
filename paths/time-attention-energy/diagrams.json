@@ -1,7 +1,7 @@
 {
   "capacity": {
     "title": "A 240-minute window becomes a feasible plan",
-    "summary": "Subtract the scenario’s essential commitments before allocating study outcomes. The three allocations total the remaining 150 minutes.",
+    "summary": "Subtract the scenario's essential commitments before sharing out time for study outcomes. The three allocations add up to the remaining 150 minutes.",
     "direction": "LR",
     "nodes": [
       {
@@ -22,7 +22,7 @@
       {
         "id": "3",
         "label": "90-minute checked draft",
-        "description": "Allocate 90 minutes to drafting and checking the essential section; define the accepted state before starting."
+        "description": "Give 90 minutes to drafting and checking the essential section. Define the accepted state before starting."
       },
       {
         "id": "4",
@@ -99,7 +99,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Allocate 90 minutes to drafting and checking the essential section; define the accepted state before starting."
+        "explanation": "Give 90 minutes to drafting and checking the essential section. Define the accepted state before starting."
       },
       {
         "title": "30-minute practice",
@@ -125,7 +125,7 @@
   },
   "attention-context": {
     "title": "Leave and recover a specific working state",
-    "summary": "An urgent interruption requires a reachable response. A return cue preserves the next unfinished check; optional alerts can wait.",
+    "summary": "An urgent interruption needs a response from someone who can be reached. A return cue keeps the next unfinished check. Optional alerts can wait.",
     "direction": "LR",
     "nodes": [
       {
@@ -147,7 +147,7 @@
       {
         "id": "3",
         "label": "Respond to urgent input",
-        "description": "Address the necessary call or message; record its actual duration rather than assuming every interruption has the same cost."
+        "description": "Deal with the necessary call or message. Record how long it actually took, rather than assuming every interruption costs the same."
       },
       {
         "id": "4",
@@ -237,7 +237,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Address the necessary call or message; record its actual duration rather than assuming every interruption has the same cost."
+        "explanation": "Deal with the necessary call or message. Record how long it actually took, rather than assuming every interruption costs the same."
       },
       {
         "title": "Resume named check",
@@ -279,7 +279,7 @@
       },
       {
         "id": "2",
-        "label": "Provisional 70–110 range",
+        "label": "Provisional range of 70 to 110",
         "description": "Use the observed range as a planning starting point. Three examples do not establish a reliable percentile or confidence interval."
       },
       {
@@ -341,7 +341,7 @@
         "explanation": "Check source familiarity, length and review scope. Similar-looking titles alone do not establish comparable work."
       },
       {
-        "title": "Provisional 70–110 range",
+        "title": "Provisional range of 70 to 110",
         "activeNodes": [
           "2"
         ],
@@ -385,7 +385,7 @@
       {
         "id": "1",
         "label": "Two ordinary sessions",
-        "description": "Observe two sessions with the learner’s usual message handling, keeping the focus window and draft size reasonably similar."
+        "description": "Observe two sessions with the learner's usual way of handling messages, keeping the focus window and the size of the draft reasonably similar."
       },
       {
         "id": "2",
@@ -400,7 +400,7 @@
       {
         "id": "4",
         "label": "Keep, adjust or repeat",
-        "description": "Choose a provisional routine if the benefit exceeds its cost; repeat a more comparable trial if the result is ambiguous. Do not claim universal causation."
+        "description": "Choose a provisional routine if the benefit is greater than its cost. Repeat a more comparable trial if the result is unclear. Do not claim it causes results in general."
       }
     ],
     "edges": [
@@ -454,7 +454,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Observe two sessions with the learner’s usual message handling, keeping the focus window and draft size reasonably similar."
+        "explanation": "Observe two sessions with the learner's usual way of handling messages, keeping the focus window and the size of the draft reasonably similar."
       },
       {
         "title": "Two batching sessions",
@@ -485,7 +485,7 @@
         "activeEdges": [
           4
         ],
-        "explanation": "Choose a provisional routine if the benefit exceeds its cost; repeat a more comparable trial if the result is ambiguous. Do not claim universal causation."
+        "explanation": "Choose a provisional routine if the benefit is greater than its cost. Repeat a more comparable trial if the result is unclear. Do not claim it causes results in general."
       }
     ]
   },
@@ -497,7 +497,7 @@
       {
         "id": "0",
         "label": "Collect seven unresolved options",
-        "description": "Archive the two finished items; bring together three carried commitments and four new proposals without silently accepting all of them."
+        "description": "Archive the two finished items. Bring together three carried-over commitments and four new proposals, without quietly accepting all of them."
       },
       {
         "id": "1",
@@ -561,7 +561,7 @@
         "activeEdges": [
           5
         ],
-        "explanation": "Archive the two finished items; bring together three carried commitments and four new proposals without silently accepting all of them."
+        "explanation": "Archive the two finished items. Bring together three carried-over commitments and four new proposals, without quietly accepting all of them."
       },
       {
         "title": "Check two available windows",

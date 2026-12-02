@@ -51,7 +51,7 @@ def correct_answers():
 
 def drafts():
     observed = [70, 90, 110]
-    return f'{min(observed)}–{max(observed)} minutes, middle {median(observed)}'
+    return f'{min(observed)} to {max(observed)} minutes, middle {median(observed)}'
 
 
 def request():
@@ -78,29 +78,25 @@ FACTS = {
 }
 
 SOURCED = {
-    'outcomes/2': ('outcomes', 'Stop when those items exist; reading the next chapter belongs to another session.'),
-    'priorities/2': ('priorities', 'use an explicit tie-break such as dependency, reversibility or effort'),
-    'small-start/2': ('small-start', 'If the chapter is unavailable, obtaining the file becomes the next action'),
+    'outcomes/2': ('outcomes', 'Stop when those items exist. Reading the next chapter belongs to another session.'),
+    'priorities/2': ('priorities', 'use an explicit tie-break, such as dependency, reversibility or effort'),
+    'small-start/2': ('small-start', 'If the chapter is unavailable, getting the file becomes the next action'),
     'blocks/2': ('blocks', 'A movable block can have a latest finish or a fallback outcome'),
     'notifications/2': ('notifications', 'A communication agreement should explain what urgent means and how to use '
                         'the urgent route.'),
     'resume/2': ('resume', 'On return, read the cue and inspect the actual file because another person may have '
                  'changed it.'),
-    'energy-patterns/2': ('energy-patterns', 'If the morning window belongs to essential care or travel, test a '
-                          'different feasible window instead of displacing that responsibility.'),
-    'overload/2': ('overload', 'clarification can reduce reconstruction, but it cannot create hours'),
+    'energy-patterns/2': ('energy-patterns', 'If the morning window belongs to essential care or travel, test a different window that works, instead of pushing that responsibility aside.'),
+    'overload/2': ('overload', 'Clarifying can cut down rebuilding, but it cannot create hours'),
     'shared-time/2': ('shared-time', 'If no reply arrives by the agreed time, use the agreed fallback rather than '
                       'silently changing the deadline.'),
-    'sustainable-system/2': ('sustainable-system', 'Build a minimum version for disrupted days: capture the essential '
-                             'commitment, choose one next action and leave a return cue.'),
+    'sustainable-system/2': ('sustainable-system', 'Build a minimum version for disrupted days. Capture the essential commitment, choose one next action and leave a return cue.'),
     'evidence-review/2': ('evidence-review', 'The increase cannot be attributed to the new routine alone.'),
     'stage/foundation/2': ('stage:foundation', 'Optional formatting moves to another day.'),
-    'stage/foundation/3': ('stage:foundation', 'Return cue: draft.md, paragraph two checked; next verify paragraph '
-                           'three against the booking email'),
+    'stage/foundation/3': ('stage:foundation', 'The return cue is "draft.md, paragraph two checked. Next, check paragraph three against the booking email."'),
     'stage/intermediate/2': ('stage:intermediate', 'A lighter workload could explain the improvement.'),
     'stage/intermediate/3': ('stage:intermediate', 'These sessions alone cannot show that batching caused it.'),
-    'stage/advanced/1': ('stage:advanced', 'For a 90-minute request with 30 minutes available, offer a partial result '
-                         'today or a full result Thursday.'),
+    'stage/advanced/1': ('stage:advanced', 'For a 90-minute request with 30 minutes available, offer a partial result today or a full result on Thursday.'),
     'stage/advanced/3': ('stage:advanced', 'Keep one commitment list, a daily capacity check and a weekly review.'),
 }
 

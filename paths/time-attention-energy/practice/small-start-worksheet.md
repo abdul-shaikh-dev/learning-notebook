@@ -1,10 +1,10 @@
 # Make starting concrete: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-Starting is harder when the first action is unclear or a needed file is missing. Prepare the file, question and small action before the planned start. A two-minute start is an optional heuristic; it does not solve lack of resources, conflicting demands or health constraints.
+Starting is harder when the first action is unclear or a file you need is missing. Prepare the file, the question and a small action before the planned start. A two-minute start is an optional rule of thumb. It does not fix a lack of resources, competing demands or health constraints.
 
 ## Try before reading the answer
 
@@ -24,4 +24,4 @@ Open the chapter and rewrite the first unclear heading as a question it answers.
 
 ## Source and scope
 
-[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066) — Discussion and limitations; associations are not individual guarantees. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066). Discussion and limitations. Associations are not guarantees for any one person. Reviewed 2026-09-30. Original synthetic exercise and worked example.

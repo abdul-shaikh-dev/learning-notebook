@@ -1,6 +1,6 @@
 # Design a reachable focus period: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -14,7 +14,7 @@ Your focus plan and urgent-call arrangement: ________________________________
 
 ## Worked example
 
-Keep that person’s calls audible, silence optional application alerts and check messages after the block. Tell collaborators the response window if needed. Record interruptions and outcome after the trial.
+Keep that person's calls audible, silence optional app alerts and check messages after the block. Tell collaborators the response window if needed. Record the interruptions and the outcome after the trial.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ Keep that person’s calls audible, silence optional application alerts and chec
 
 ## Source and scope
 
-[Iqbal and Horvitz: Disruption and Recovery of Computing Tasks](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/CHI_2007_Iqbal_Horvitz-1.pdf) — Field study of suspension and resumption; context-specific evidence. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Iqbal and Horvitz: Disruption and Recovery of Computing Tasks](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/11/CHI_2007_Iqbal_Horvitz-1.pdf). A field study of pausing and resuming work. The evidence depends on its context. Reviewed 2026-09-30. Original synthetic exercise and worked example.

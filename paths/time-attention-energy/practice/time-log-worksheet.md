@@ -1,6 +1,6 @@
 # Observe a day without grading it: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -14,7 +14,7 @@ Activity groups and totals: ________________________________
 
 ## Worked example
 
-There are 100 observed minutes: 65 task minutes, 20 communication and 15 delay. Messages may be essential; ask whether their timing was flexible before changing them. Keep uncertainty if the log is approximate.
+There are 100 observed minutes, with 65 task minutes, 20 of communication and 15 of delay. Messages may be essential, so ask whether their timing was flexible before changing them. Keep the uncertainty if the log is approximate.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ There are 100 observed minutes: 65 task minutes, 20 communication and 15 delay. 
 
 ## Source and scope
 
-[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066) — Discussion and limitations; associations are not individual guarantees. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[Does time management work? Original meta-analysis](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0245066). Discussion and limitations. Associations are not guarantees for any one person. Reviewed 2026-09-30. Original synthetic exercise and worked example.
