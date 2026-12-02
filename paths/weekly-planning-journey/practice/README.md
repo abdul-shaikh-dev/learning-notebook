@@ -1,28 +1,35 @@
 # Plan and Review Your Week: printable journey
 
-No technical knowledge, account or installed app is required. Use paper or any text viewer. Extract the bundle and keep its files together. Sam's week and every filled record are synthetic examples; they are not your personal evidence.
+You need no technical knowledge, account or installed app. Use paper or any text viewer. Extract the bundle and keep its files together. Sam's week and every filled record are made-up examples. They are not evidence about you.
 
-Suggested task order:
+Suggested order:
 
-1. Read lessons 1–6. Complete the five numbered tasks in foundation-kit.md using the blank week-planner.md before viewing the filled plan.
-2. Read lessons 7–11. Complete the five tasks in intermediate-kit.md. Keep both original and revised plans.
-3. Read lessons 12–15. Use the short task in advanced-kit.md: one next-week plan and one reason for a change. The longer worksheet and portfolio are optional.
-4. Use the project criteria as optional prompts to check your reasoning. No score or completed paperwork is required to continue reading.
+1. Read lessons 1 to 6. Complete the five numbered tasks in foundation-kit.md with the blank week-planner.md before you look at the filled plan.
+2. Read lessons 7 to 11. Complete the five tasks in intermediate-kit.md. Keep both the original and the revised plans.
+3. Read lessons 12 to 15. Do the short task in advanced-kit.md: one plan for next week and one reason for a change. The longer worksheet and the portfolio are optional.
+4. Use the project criteria as optional prompts to check your reasoning. You do not need a score or completed paperwork to keep reading.
 
-Files: foundation-kit.md supplies the full scenario and constraints; intermediate-kit.md supplies disruptions and decision-owner agreement; advanced-kit.md supplies actual synthetic outcomes and a worked review; week-planner.md and review-and-next-week.md include blank sheets plus filled examples; companion-map.md links five optional companion paths and explains their concrete contributions; research-and-limits.md gives source boundaries.
+Files:
 
-The journey can be completed entirely with the fictional week. If adapting it to your life, check real commitments, keep private details private, and use actual evidence. A future experiment is a proposal until you perform it. No automated score can establish personal improvement from these worksheets alone.
+- foundation-kit.md gives the full scenario and its constraints.
+- intermediate-kit.md gives the disruptions and the decision owner's agreement.
+- advanced-kit.md gives the made-up actual outcomes and a worked review.
+- week-planner.md and review-and-next-week.md hold blank sheets plus filled examples.
+- companion-map.md links the five optional companion paths and explains what each one adds.
+- research-and-limits.md sets out the limits of the sources.
+
+You can complete the whole journey with the fictional week. If you adapt it to your own life, check your real commitments, keep private details private, and use real evidence. A future experiment is only a proposal until you carry it out. No automated score can show personal improvement from these worksheets alone.
 
 ## Interactive practice studio
 
-Open `lab.html` in a browser with `lab.js`, `lab-model.js` and `lab.css` beside it. No installation, account or external service is required. Use the five activity buttons for capacity planning, a keyboard-accessible task board, a habit experiment, a recall card and a conversation scenario.
+Open `lab.html` in a browser, with `lab.js`, `lab-model.js` and `lab.css` next to it. You need no installation, account or external service. The five activity buttons cover capacity planning, a task board you can use with the keyboard, a habit experiment, a recall card and a conversation scenario.
 
-These are educational models: the capacity sketch does not schedule overlapping appointments; a chosen review date does not create a reminder; a conversation opening cannot guarantee agreement. All entries stay in page memory and reload clears them. Use **Export my practice** to keep a private JSON copy. **Restore an exported practice file** validates and previews it before you choose **Replace page entries**. This restores all five activities without a server or automatic sync. Older exports restore an equivalent capacity result, but you should review the reconstructed buffer percentage and disruption input. The notebook backlink works in the hosted site; from an extracted kit it may not resolve, and you can return to the notebook using your own bookmark.
+These are teaching models. The capacity sketch does not schedule overlapping appointments. Choosing a review date does not create a reminder. A conversation opening cannot guarantee agreement. All entries stay in the page's memory, and reloading clears them. Use **Export my practice** to keep a private JSON copy. **Restore an exported practice file** checks the file and shows a preview before you choose **Replace page entries**. This restores all five activities without a server or automatic sync. Older exports restore an equivalent capacity result, but you should review the rebuilt buffer percentage and the disruption input. The link back to the notebook works on the hosted site. From an extracted kit it may not work, so use your own bookmark to return to the notebook.
 
 ## Optional connected case
 
-These lessons follow one evolving situation. Read the worked case first; try a changed case aloud or in your own tools when useful. No extra worksheet or written submission is required. These fictional cases provide reasoning practice, not a validated assessment.
+These lessons follow one situation as it changes. Read the worked case first. When it helps, try a changed case aloud or in your own tools. You need no extra worksheet and no written submission. These fictional cases give you practice in reasoning. They are not a validated assessment.
 
-- **8. Replan when the week changes** (`midweek-disruption`): Reconcile what remains before moving blocks.
-- **9. Communicate a concrete trade-off** (`communicate-tradeoffs`): Change the message when the constraint changes.
-- **14. Change one thing next week** (`choose-next-experiment`): Choose a change and check whether it helps.
+- **8. Replan when the week changes** (`midweek-disruption`): reconcile what remains before you move blocks.
+- **9. Communicate a concrete trade-off** (`communicate-tradeoffs`): change the message when the constraint changes.
+- **14. Change one thing next week** (`choose-next-experiment`): choose a change and check whether it helps.

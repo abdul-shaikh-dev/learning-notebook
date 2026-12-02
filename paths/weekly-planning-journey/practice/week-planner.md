@@ -22,12 +22,12 @@ Learning target / attempt / later check: ___________
 Assumptions / who must agree to a change: __________
 Budget check / deferred work: _____________________
 
-## Filled synthetic baseline
+## Filled example baseline
 
-Purpose: checked Friday event pack. Working hours 35 after five lunches. Fixed 12; routine 12; event eight; reserve three. Monday event two/reserve one, Tuesday event two, Wednesday reserve one, Thursday event two, Friday event two/reserve one. See foundation-kit.md for the complete daily ledger.
+Purpose: a checked event pack on Friday. There are 35 working hours after five lunches. Fixed 12, routine 12, event eight and reserve three. Monday has two event hours and one reserve hour. Tuesday has two event hours. Wednesday has one reserve hour. Thursday has two event hours. Friday has two event hours and one reserve hour. See foundation-kit.md for the full ledger for each day.
 
-Accepted: event pack, normal service and duties, Thursday appointment. Park: four-hour noticeboard redesign. Waiting: Lee's names, request Monday, follow-up Tuesday. Fallback: if names late, ask owner to accept a simpler pack or adjust deadline; do not invent names. Wednesday evening care time unavailable.
+Accepted: the event pack, normal service and duties, and the Thursday appointment. Park: the four-hour noticeboard redesign. Waiting: Lee's names, requested on Monday with a follow-up on Tuesday. Fallback: if the names are late, ask the owner to accept a simpler pack or move the deadline. Do not invent names. Wednesday evening is care time, so it is not available.
 
-Habit: after desk close, three-minute waiting note; fallback one item. Learning: Tuesday initial attempt, optional Thursday review, next Monday check. These occasions require actual availability and are separate from work-hour capacity.
+Habit: after the desk closes, a three-minute waiting note, with one item as the fallback. Learning: a first attempt on Tuesday, an optional review on Thursday, and a check next Monday. These slots need real free time, and they are separate from work-hour capacity.
 
-Assumptions: eight event hours and 12 routine hours are estimates; day budgets do not specify exact meeting times. Reserve before an issue occurs can be unusable if its day has already passed. Recheck temporal capacity when revising.
+Assumptions: the eight event hours and 12 routine hours are estimates. The day budgets do not give exact meeting times. Reserve time can be unusable if its day has already passed before an issue happens. Check capacity over time again when you revise.

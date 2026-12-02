@@ -68,12 +68,12 @@ def week_context():
 
 def priorities_capacity():
     shortfall = 8 + 2 + 3 - 11
-    return pick(shortfall, {0: 'None: it fits', 1: 'One hour', 2: 'Two hours'})
+    return pick(shortfall, {0: 'None, because it fits', 1: 'One hour', 2: 'Two hours'})
 
 
 def midweek_disruption():
     left, event = 11 - 4 - 2, 8 - 4
-    return pick((left, event, left - event), {(5, 4, 1): 'Five hours: four for event work and one uncommitted'})
+    return pick((left, event, left - event), {(5, 4, 1): 'Five hours, four for event work and one not committed'})
 
 
 def communicate_tradeoffs():
@@ -126,19 +126,19 @@ FACTS = {
 
 SOURCED = {
     'capture-week/2': ('capture-week', 'The noticeboard is an optional idea, not an agreed Friday obligation.'),
-    'outcomes-next-actions/2': ('outcomes-next-actions', 'Formatting a final list before names arrive risks rework'),
+    'outcomes-next-actions/2': ('outcomes-next-actions', 'Formatting a final list before the names arrive risks rework'),
     'calendar-energy/2': ('calendar-energy', 'Low-energy time is not automatically spare time'),
     'baseline-plan-project/2': ('baseline-plan-project', 'Friday delivery assumes the list arrives by Thursday morning.'),
     'learning-in-week/2': ('learning-in-week', 'The optional Friday question is not counted as completed until it occurs.'),
     'revised-plan-project/2': ('revised-plan-project', "Because Monday's spare hour cannot be reused, the service "
                                'owner agrees to defer one noncritical routine hour.'),
-    'review-without-blame/2': ('review-without-blame', 'Avoid I am always disorganised; it is too broad to test or repair.'),
+    'review-without-blame/2': ('review-without-blame', 'Avoid "I am always disorganised", because it is too broad to test or fix.'),
     'choose-next-experiment/2': ('choose-next-experiment',
                                  'The observation is whether a usable answer arrives before the decision point.'),
     'next-week-portfolio/2': ('next-week-portfolio', 'Confirm carried work is not already included in the new '
                               'routine estimate before subtracting it twice.'),
     'stage/foundation/3': ('stage:foundation', 'It defers the four-hour noticeboard idea'),
-    'stage/intermediate/3': ('stage:intermediate', 'cancels Thursday learning and retains Monday’s check'),
+    'stage/intermediate/3': ('stage:intermediate', "the Thursday learning is cancelled, and Monday's check is kept"),
     'stage/advanced/2': ('stage:advanced', 'Choose the accepted four-hour task and three hours of reserve'),
     'stage/advanced/3': ('stage:advanced', 'The larger review worksheet and five-topic portfolio are optional.'),
 }

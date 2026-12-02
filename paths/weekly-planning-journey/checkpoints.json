@@ -1,16 +1,16 @@
 {
   "lessons": {
     "week-context": [
-      {"question": "Sam works 09:00–17:00 with a one-hour lunch, five days a week. How many working hours is that?", "options": ["40", "35", "30"], "correct": 1, "explanation": "Each day is eight hours at work minus a one-hour lunch, so seven working hours, and five days make 35."}
+      {"question": "Sam works 09:00 to 17:00 with a one-hour lunch, five days a week. How many working hours is that?", "options": ["40", "35", "30"], "correct": 1, "explanation": "Each day is eight hours at work minus a one-hour lunch, so seven working hours, and five days make 35."}
     ],
     "capture-week": [
-      {"question": "Sam captures redesign noticeboard alongside the event pack. Is the noticeboard a Friday obligation?", "options": ["No: it is an optional idea, not an agreed obligation", "Yes: everything captured is scheduled this week", "Yes: it shares the event pack's deadline"], "correct": 0, "explanation": "Capturing an item does not make it a commitment. The event pack has a recipient and a deadline; the noticeboard has neither."}
+      {"question": "Sam captures redesign noticeboard alongside the event pack. Is the noticeboard a Friday obligation?", "options": ["No. It is an optional idea, not an agreed obligation", "Yes, because everything captured is scheduled this week", "Yes, because it shares the event pack's deadline"], "correct": 0, "explanation": "Capturing an item does not make it a commitment. The event pack has a recipient and a deadline. The noticeboard has neither."}
     ],
     "outcomes-next-actions": [
       {"question": "Which event-pack action should wait until Lee sends the attendee names?", "options": ["Preparing the cover sheet", "Checking the venue details", "Formatting the final list"], "correct": 2, "explanation": "The final list depends on the names, so formatting it early risks rework. The cover sheet and venue check can go ahead while Sam waits."}
     ],
     "priorities-capacity": [
-      {"question": "Sam has 11 hours, with eight planned for the event pack and three reserved. A second agreed task needs two hours. What is the shortfall?", "options": ["None: it fits", "One hour", "Two hours"], "correct": 2, "explanation": "8 + 2 + 3 = 13 hours against 11. Sam has to cut scope, move a deadline or knowingly use the reserve; putting all 13 on the calendar does not create time."}
+      {"question": "Sam has 11 hours, with eight planned for the event pack and three reserved. A second agreed task needs two hours. What is the shortfall?", "options": ["None, because it fits", "One hour", "Two hours"], "correct": 2, "explanation": "8 + 2 + 3 = 13 hours against 11. Sam has to cut scope, move a deadline or use the reserve knowingly. Putting all 13 on the calendar does not create time."}
     ],
     "calendar-energy": [
       {"question": "What does the lesson say about low-energy time?", "options": ["It is not automatically spare time", "It counts the same as rested time", "It is the best time for demanding drafting"], "correct": 0, "explanation": "Time on the calendar and the attention available in it are different. Demanding work goes in a window where both are available."}
@@ -22,7 +22,7 @@
       {"question": "In the practice studio's habit activity, the cue is I close the service desk, the action is update the waiting list and the fallback is note the most important waiting request. What plan does it write?", "options": ["When I close the service desk, I will update the waiting list. If that is not feasible, I will note the most important waiting request.", "I will update the waiting list every day, and catch up on missed days.", "If I close the service desk, I might update the waiting list."], "correct": 0, "explanation": "The studio joins the three parts into one if-then plan with its fallback, so a late close still has a smaller action instead of a catch-up routine."}
     ],
     "midweek-disruption": [
-      {"question": "Sam began with 11 project hours. By Wednesday four event hours are done, and an essential meeting removes two more. What is left to plan with?", "options": ["Eleven hours, as in the original plan", "Seven hours: four for event work and three reserve", "Five hours: four for event work and one uncommitted"], "correct": 2, "explanation": "11 − 4 − 2 = 5 hours remain, and the event pack needs 8 − 4 = 4 of them. The revision starts from what is left, not from the original total."}
+      {"question": "Sam began with 11 project hours. By Wednesday four event hours are done, and an essential meeting removes two more. What is left to plan with?", "options": ["Eleven hours, as in the original plan", "Seven hours, four for event work and three reserve", "Five hours, four for event work and one not committed"], "correct": 2, "explanation": "11 − 4 − 2 = 5 hours remain, and the event pack needs 8 − 4 = 4 of them. The revision starts from what is left, not from the original total."}
     ],
     "communicate-tradeoffs": [
       {"question": "The alternative venue needs a one-hour map revision and a half-hour proofread on top of four hours of original work. Sam has five hours. What is the position?", "options": ["It fits, with half an hour spare", "Half an hour short", "One and a half hours short"], "correct": 1, "explanation": "4 + 1 + 0.5 = 5.5 hours against five. Sam first checks whether the venue change removes any original work, then agrees a real choice with the decision owner."}
