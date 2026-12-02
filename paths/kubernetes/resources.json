@@ -65,7 +65,7 @@
       "id": "network-policy-json",
       "href": "paths/kubernetes/practice/network-policy.json",
       "role": "reference",
-      "description": "Optional ingress policy; requires a network plugin that actually enforces NetworkPolicy."
+      "description": "Optional ingress policy. It needs a network plugin that really enforces NetworkPolicy."
     },
     {
       "id": "rbac-json",
@@ -83,7 +83,7 @@
       "id": "hpa-json",
       "href": "paths/kubernetes/practice/hpa.json",
       "role": "reference",
-      "description": "Optional CPU autoscaler; requires a working resource metrics API."
+      "description": "Optional CPU autoscaler. It needs a working resource metrics API."
     },
     {
       "id": "disruption-budget-json",
@@ -107,7 +107,7 @@
       "id": "test_lab_guard-ps1",
       "href": "paths/kubernetes/practice/test_lab_guard.ps1",
       "role": "test",
-      "description": "Seven offline command-guard tests using a fake kubectl function; no cluster access."
+      "description": "Seven offline tests of the command guard, using a fake kubectl function. No cluster access."
     },
     {
       "id": "optional-enforcement-track-md",
@@ -166,22 +166,22 @@
         "Read README.md and the workbook before any optional Docker/cluster command.",
         "Run offline checks and record actual runtime/results.",
         "Run the 8 service and 4 offline manifest-contract checks.",
-        "Draw API→Deployment→ReplicaSet→Pod and Service→EndpointSlices.",
+        "Draw the chain from the API to the Deployment, the ReplicaSet and the Pod, and from the Service to its EndpointSlices.",
         "Compare labels, selectors, ports and config lifecycle.",
         "If opted in, create the named kind cluster, build/load image, Bootstrap namespace, server dry-run then Apply.",
         "Capture desired/current/available counts and local health/version results.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work."
+        "Compare the packet with the stage rubric. Keep the checks you ran apart from work you only reviewed or planned."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py check_manifests.py",
-          "expected": "12 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "12 named local tests pass. This does not run a Docker daemon or a cluster."
         },
         {
           "label": "Optional local lab · after context review and namespace Bootstrap",
           "command": "./lab.ps1 -Action Validate",
-          "expected": "Dedicated loopback kind API admits the workload in server dry-run; no workload is persisted by Validate."
+          "expected": "The dedicated loopback kind API admits the workload in a server dry-run. Validate persists no workload."
         }
       ],
       "prerequisites": [
@@ -192,7 +192,7 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "Docker, cluster and full-stack exercises are work you explicitly opt in to. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes."
       ]
     },
@@ -234,24 +234,24 @@
         "Review viewer RBAC and paired allowed/denied identity checks.",
         "Only claim network isolation after verifying an enforcing CNI and both clients.",
         "Review restricted non-root/read-only settings and necessary writable paths.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Compare the packet with the stage rubric. Keep the checks you ran apart from work you only reviewed or planned.",
+        "Optional. Read mechanism-lab.md, and run the real mechanism drill if its prerequisites are available."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py check_manifests.py",
-          "expected": "12 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "12 named local tests pass. This does not run a Docker daemon or a cluster."
         },
         {
           "label": "Optional local lab · after context review and namespace Bootstrap",
           "command": "./lab.ps1 -Action Validate",
-          "expected": "Dedicated loopback kind API admits the workload in server dry-run; no workload is persisted by Validate."
+          "expected": "The dedicated loopback kind API admits the workload in a server dry-run. Validate persists no workload."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
           "command": "python readiness_drill.py",
-          "expected": "PASS reports same Pod UID, endpoint unready and unchanged restart count; RESTORED reports Ready again. No cluster is created by this script."
+          "expected": "PASS reports the same Pod UID, an unready endpoint and an unchanged restart count. RESTORED reports Ready again. This script creates no cluster."
         }
       ],
       "prerequisites": [
@@ -262,9 +262,9 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "Docker, cluster and full-stack exercises are work you explicitly opt in to. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and verification limits. See mechanism-lab.md."
       ]
     },
     {
@@ -301,30 +301,30 @@
         "Run offline checks and record actual runtime/results.",
         "Check storage class/access/reclaim assumptions and synthetic file retention after Pod replacement if opted in.",
         "Run bounded Job and capture completion/logs before TTL if opted in.",
-        "Review HPA metrics/requests and bounded 2..4 scaling; mark unavailable metrics honestly.",
+        "Review the HPA metrics and requests, and the scaling bounds of 2 to 4. Mark unavailable metrics honestly.",
         "Explain voluntary eviction versus node outage and rollout constraints.",
         "Render a learner-generated Helm chart and compare to known workload contracts.",
         "Draw GitOps drift/revert timeline without installing a controller.",
         "Inventory Git/Secrets/etcd/PVC/external SQL backup/restore separately.",
-        "Compare the packet against the stage rubric; separate executed checks from reviewed or planned work.",
-        "Optionally follow optional-enforcement-track.md in an authorized local environment; mark unexecuted checks explicitly.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Compare the packet with the stage rubric. Keep the checks you ran apart from work you only reviewed or planned.",
+        "If you choose, follow optional-enforcement-track.md in an authorised local environment. Mark checks you did not run explicitly.",
+        "Optional. Read mechanism-lab.md, and run the real mechanism drill if its prerequisites are available."
       ],
       "commands": [
         {
           "label": "Extracted kit root · offline Python checks",
           "command": "python -m unittest -v test_release_app.py check_manifests.py",
-          "expected": "12 named local tests pass; this does not execute a Docker daemon or cluster."
+          "expected": "12 named local tests pass. This does not run a Docker daemon or a cluster."
         },
         {
           "label": "Optional local lab · after context review and namespace Bootstrap",
           "command": "./lab.ps1 -Action Validate",
-          "expected": "Dedicated loopback kind API admits the workload in server dry-run; no workload is persisted by Validate."
+          "expected": "The dedicated loopback kind API admits the workload in a server dry-run. Validate persists no workload."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
           "command": "python readiness_drill.py",
-          "expected": "PASS reports same Pod UID, endpoint unready and unchanged restart count; RESTORED reports Ready again. No cluster is created by this script."
+          "expected": "PASS reports the same Pod UID, an unready endpoint and an unchanged restart count. RESTORED reports Ready again. This script creates no cluster."
         }
       ],
       "prerequisites": [
@@ -335,9 +335,9 @@
       ],
       "notes": [
         "Only the supplied local Python checks are immediately runnable without extra infrastructure.",
-        "Docker/cluster/full-stack exercises are explicit opt-in learner work; no cloud provisioning or production deployment is performed by opening this kit.",
+        "Docker, cluster and full-stack exercises are work you explicitly opt in to. Opening this kit provisions nothing in the cloud and deploys nothing to production.",
         "Build the stage project and test your changes.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and verification limits. See mechanism-lab.md."
       ]
     }
   ],

@@ -7,10 +7,10 @@
       {"question": "kubectl apply of a Deployment succeeds, but no node has capacity for its Pods. What state are the Pods in?", "options": ["Pending", "Running", "Failed"], "correct": 0, "explanation": "The API server accepted the desired state, but the scheduler could not assign the Pods to a node. Inspect status and events."}
     ],
     "local-context": [
-      {"question": "readiness_drill.py finds that the kind-notebook-lab context points at a non-loopback API server. What does it do?", "options": ["Exits: Refusing: named kind context must use a loopback API", "Continues, because the context name matches", "Switches to a loopback context"], "correct": 0, "explanation": "A context name is only a label. The drill checks where it actually points before mutating anything."}
+      {"question": "readiness_drill.py finds that the kind-notebook-lab context points at a non-loopback API server. What does it do?", "options": ["Exits with \"Refusing: named kind context must use a loopback API\"", "Continues, because the context name matches", "Switches to a loopback context"], "correct": 0, "explanation": "A context name is only a label. The drill checks where it actually points before mutating anything."}
     ],
     "objects-labels": [
-      {"question": "The Pod template's label is changed to app: release-demo-v2, and the Service selector is unchanged. Does the Service still select the Pods?", "options": ["No: the selector no longer matches the Pod labels", "Yes: the Deployment name still matches", "Yes: the Service follows its Deployment"], "correct": 0, "explanation": "A Service finds Pods only through its label selector. Names and ownership do not take part."}
+      {"question": "The Pod template's label is changed to app: release-demo-v2, and the Service selector stays the same. Does the Service still select the Pods?", "options": ["No. The selector no longer matches the Pod labels", "Yes. The Deployment name still matches", "Yes. The Service follows its Deployment"], "correct": 0, "explanation": "A Service finds Pods only through its label selector. Names and ownership do not take part."}
     ],
     "pods": [
       {"question": "release-demo has a read-only root filesystem. Where does it keep its SQLite file?", "options": ["Under /tmp, on an emptyDir volume", "On the image's root filesystem", "On the PersistentVolumeClaim"], "correct": 0, "explanation": "RELEASE_DB points at /tmp, which is mounted from an emptyDir scratch volume. Its data lasts as long as the Pod."}
@@ -25,13 +25,13 @@
       {"question": "release_app.py is started with RELEASE_VERSION=v2 in its environment. What does /version return?", "options": ["{\"release\": \"v2\"}", "{\"release\": \"v1\"}", "An error, because v2 is not deployed"], "correct": 0, "explanation": "The process reads the value once at startup. envFrom supplies it that way, which is why a later ConfigMap change needs a restart."}
     ],
     "secrets": [
-      {"question": "A user may not get Secrets, but may create Pods in the namespace. Can they read a Secret's value?", "options": ["Possibly: a Pod they create can mount it", "No: get permission is required", "Only if the Secret is base64 encoded"], "correct": 0, "explanation": "Creating a Pod that mounts a Secret is indirect access. Review who can create workloads in the namespace."}
+      {"question": "A user may not get Secrets, but may create Pods in the namespace. Can they read a Secret's value?", "options": ["Possibly. A Pod they create can mount it", "No. Get permission is required", "Only if the Secret is base64 encoded"], "correct": 0, "explanation": "Creating a Pod that mounts a Secret is indirect access. Review who can create workloads in the namespace."}
     ],
     "probes": [
       {"question": "The release_app ready gate file exists. What do /live and /ready return?", "options": ["/live 200 and /ready 503", "/live 503 and /ready 503", "/live 200 and /ready 200"], "correct": 0, "explanation": "Readiness reports a temporary inability to serve, which removes the Pod from endpoints. Liveness stays healthy, so the container is not restarted."}
     ],
     "resources": [
-      {"question": "What CPU do the two release-demo replicas request in total?", "options": ["200m, a fifth of a CPU", "1000m, from the limits", "100m"], "correct": 0, "explanation": "Each replica requests 100m. The scheduler plans with requests; the 500m limit caps use."}
+      {"question": "What CPU do the two release-demo replicas request in total?", "options": ["200m, a fifth of a CPU", "1000m, from the limits", "100m"], "correct": 0, "explanation": "Each replica requests 100m. The scheduler plans with requests, and the 500m limit caps use."}
     ],
     "rolling-updates": [
       {"question": "release-demo has 2 replicas, maxSurge 1 and maxUnavailable 0. During a rollout, what are the most Pods and the fewest available?", "options": ["At most 3 Pods, never fewer than 2 available", "At most 4 Pods, at least 1 available", "Exactly 2 Pods throughout"], "correct": 0, "explanation": "One extra Pod may be surged, and none of the desired two may be unavailable, so a new Pod must be ready before an old one goes."}
@@ -58,7 +58,7 @@
       {"question": "version-check has backoffLimit 1 and restartPolicy Never. How many Pods can it create before the Job fails, ignoring the deadline?", "options": ["2", "1", "Unlimited"], "correct": 0, "explanation": "The first attempt plus one retry. The 60-second activeDeadlineSeconds can end it sooner."}
     ],
     "workload-types": [
-      {"question": "A StatefulSet named queue with 3 replicas is scaled down to 1. What happens to the PersistentVolumeClaims of queue-1 and queue-2 by default?", "options": ["They are deleted with the Pods", "They are kept, so data and storage cost remain until removed", "They are moved to queue-0"], "correct": 1, "explanation": "By default StatefulSet claims are retained on scale-down and deletion; a retention policy must be set to remove them."}
+      {"question": "A StatefulSet named queue with 3 replicas is scaled down to 1. What happens to the PersistentVolumeClaims of queue-1 and queue-2 by default?", "options": ["They are deleted with the Pods", "They are kept, so data and storage cost remain until removed", "They are moved to queue-0"], "correct": 1, "explanation": "By default, a StatefulSet's claims are kept on scale-down and deletion. A retention policy must be set to remove them."}
     ],
     "autoscaling": [
       {"question": "The HPA targets 60% average CPU utilization. With a 100m request per Pod, what average CPU per Pod is the target?", "options": ["60m", "300m, 60% of the limit", "600m"], "correct": 0, "explanation": "Utilization is measured against requests, not limits, which is why CPU-percentage autoscaling needs requests set."}
@@ -67,7 +67,7 @@
       {"question": "The release-demo PDB has minAvailable 1, and both replicas are ready. How many Pods can a voluntary disruption evict at once?", "options": ["1", "2", "0"], "correct": 0, "explanation": "One Pod must stay available. A PDB limits voluntary evictions such as drains, not node crashes."}
     ],
     "helm": [
-      {"question": "A chart renders a Deployment whose selector does not match its Pod labels. Does installing it with Helm fix that?", "options": ["No: a chart does not make invalid objects correct", "Yes: Helm repairs selectors", "Yes, if the values file is valid"], "correct": 0, "explanation": "Render first and compare the output with the known contract. Packaging does not change what the objects mean."}
+      {"question": "A chart renders a Deployment whose selector does not match its Pod labels. Does installing it with Helm fix that?", "options": ["No. A chart does not make invalid objects correct", "Yes: Helm repairs selectors", "Yes, if the values file is valid"], "correct": 0, "explanation": "Render first and compare the output with the known contract. Packaging does not change what the objects mean."}
     ],
     "gitops": [
       {"question": "Someone fixes a GitOps-managed Deployment with kubectl edit. What can happen next?", "options": ["The controller overwrites it on reconciliation", "Git is updated to match", "The controller stops managing it"], "correct": 0, "explanation": "The source of truth is the reviewed desired state. A durable change goes there."}
@@ -94,9 +94,9 @@
       {"question": "A Role is changed to include secrets in its resources. Which check in check_manifests.py fails?", "options": ["test_optional_boundaries", "test_selectors_ports_and_security", "None of them"], "correct": 0, "explanation": "The boundary check rejects secrets and wildcard verbs in the lab Role, so a widened permission fails offline before any apply."}
     ],
     "advanced": [
-      {"question": "One note is saved, then release_app.backup() copies the database to a new file. What does the backup contain?", "options": ["The note", "An empty notes table", "Nothing: the source was opened read-only"], "correct": 0, "explanation": "The source is read through a read-only connection and copied with SQLite's backup API, so the data arrives without risking the source."},
-      {"question": "How long is the HPA's scale-down stabilization window?", "options": ["120 seconds", "60 seconds", "None: it scales down at once"], "correct": 0, "explanation": "The HPA uses the highest recommendation from the last 120 seconds, which avoids removing Pods on a brief dip."},
-      {"question": "readiness_drill.py finds that namespace notebook-lab lacks the training-owner=notebook label. What does it do?", "options": ["Exits: Refusing: namespace must have training-owner=notebook", "Adds the label and continues", "Continues, because the namespace name matches"], "correct": 0, "explanation": "The drill only mutates a namespace marked as the lab's own, so a same-named namespace elsewhere is left alone."}
+      {"question": "One note is saved, then release_app.backup() copies the database to a new file. What does the backup contain?", "options": ["The note", "An empty notes table", "Nothing, because the source was opened read-only"], "correct": 0, "explanation": "The source is read through a read-only connection and copied with SQLite's backup API, so the data arrives without risking the source."},
+      {"question": "How long is the HPA's scale-down stabilization window?", "options": ["120 seconds", "60 seconds", "None. It scales down at once"], "correct": 0, "explanation": "The HPA uses the highest recommendation from the last 120 seconds, which avoids removing Pods on a brief dip."},
+      {"question": "readiness_drill.py finds that namespace notebook-lab lacks the training-owner=notebook label. What does it do?", "options": ["Exits with \"Refusing: namespace must have training-owner=notebook\"", "Adds the label and continues", "Continues, because the namespace name matches"], "correct": 0, "explanation": "The drill only mutates a namespace marked as the lab's own, so a same-named namespace elsewhere is left alone."}
     ]
   }
 }

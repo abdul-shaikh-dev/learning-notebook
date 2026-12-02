@@ -33,6 +33,6 @@ assert.ok(references>=40,'course references: '+references);
 ctx.location.hash='#path/kubernetes';vm.runInContext('renderCatalog()',ctx);
 const overview=node('main').innerHTML;
 assert.ok(overview.includes('<nav class="course-relations" aria-label="Related courses"><p><span class="course-relations-label">Recommended before</span><a class="course-chip" href="#path/delivery-operations">Delivery &amp; Operations</a>'),'Kubernetes recommends Delivery & Operations first');
-assert.ok(overview.includes('first; <a href="#path/react">React</a>, <a href="#path/dotnet">.NET</a>'),'References render as links with their labels');
+assert.ok(overview.includes('first. <a href="#path/react">React</a>, <a href="#path/dotnet">.NET</a>'),'References render as links with their labels');
 assert.ok(!overview.includes('{path:'),'No reference marker reaches the page');
 console.log(`PASS: ${references} course references link to real courses. ${pages} rendered/search/static entries, ${links} links, ${search.length} search destinations, ${financeHashes.size} finance targets; no missing local/published files, invalid routes, duplicate IDs or missing jump targets.`);
