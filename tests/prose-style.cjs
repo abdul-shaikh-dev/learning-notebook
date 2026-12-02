@@ -35,6 +35,7 @@ const CLEAN = [
   'linux-operating-systems',
   'machine-learning-foundations',
   'messaging-events',
+  'observability-performance',
 ];
 
 const FILES = [

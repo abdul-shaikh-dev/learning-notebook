@@ -87,15 +87,15 @@
         "mechanism-lab-guide"
       ],
       "steps": [
-        "Extract the bundle; all files are flat inside the named practice folder.",
+        "Extract the bundle. All the files sit flat inside the named practice folder.",
         "Read README.md and run the baseline commands.",
         "Define measurement boundaries and units.",
         "Classify counters, gauges and distributions.",
         "Calculate nearest-rank percentiles.",
         "Write safe structured log fields.",
         "Interpret golden signals and nested spans.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Record the real outputs and compare them with the rubric. Do not claim checks you did not run.",
+        "Optional. Read mechanism-lab.md, and run the real mechanism drill if its prerequisites are available."
       ],
       "commands": [
         {
@@ -118,7 +118,7 @@
       "notes": [
         "Test your changes separately from the reference. Deployment needs its own checks.",
         "No credentials, external providers or paid services are required for the baseline.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and verification limits. See mechanism-lab.md."
       ]
     },
     {
@@ -137,7 +137,7 @@
         "verification"
       ],
       "steps": [
-        "Extract the bundle; all files are flat inside the named practice folder.",
+        "Extract the bundle. All the files sit flat inside the named practice folder.",
         "Read README.md and run the baseline commands.",
         "Run healthy, slow and fail profiles.",
         "Compare counts, errors and latency.",
@@ -145,13 +145,13 @@
         "Calculate error budget and burn rate.",
         "Design bounded labels and sampling policy.",
         "Benchmark equivalent lookup implementations.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks."
+        "Record the real outputs and compare them with the rubric. Do not claim checks you did not run."
       ],
       "commands": [
         {
           "label": "Run local reference checks",
           "command": "python telemetry.test.py\npython integration.test.py\npython benchmark.py",
-          "expected": "Seven analysis checks and real loopback HTTP integration pass; equivalent lookup implementations report repeated actual timings. Port 8891 must be free for integration.test.py."
+          "expected": "Seven analysis checks and a real loopback HTTP integration test pass. The equivalent lookup versions report repeated real timings. Port 8891 must be free for integration.test.py."
         },
         {
           "label": "Terminal 1: start the local service",
@@ -161,7 +161,7 @@
         {
           "label": "Terminal 2: compare the three profiles",
           "command": "python load.py --profile healthy\npython load.py --profile slow\npython load.py --profile fail",
-          "expected": "Each command finishes after 20 requests. Fail reports four HTTP failures. Slow adds delay to every fifth response; actual timing varies. Stop terminal 1 with Ctrl+C afterward."
+          "expected": "Each command finishes after 20 requests. fail reports four HTTP failures. slow adds delay to every fifth response, and the real timing varies. Stop terminal 1 with Ctrl+C afterwards."
         }
       ],
       "prerequisites": [
@@ -193,7 +193,7 @@
         "mechanism-lab-guide"
       ],
       "steps": [
-        "Extract the bundle; all files are flat inside the named practice folder.",
+        "Extract the bundle. All the files sit flat inside the named practice folder.",
         "Read README.md and run the baseline commands.",
         "Profile a representative workload.",
         "Measure one change while preserving correctness.",
@@ -201,14 +201,14 @@
         "Explain load-generator limitations.",
         "Write recovery and retest steps.",
         "Create a telemetry release/security evidence matrix.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Record the real outputs and compare them with the rubric. Do not claim checks you did not run.",
+        "Optional. Read mechanism-lab.md, and run the real mechanism drill if its prerequisites are available."
       ],
       "commands": [
         {
           "label": "Run local reference checks",
           "command": "python telemetry.test.py\npython integration.test.py\npython benchmark.py",
-          "expected": "Seven analysis checks and real loopback HTTP integration pass; equivalent lookup implementations report repeated actual timings. Port 8891 must be free for integration.test.py."
+          "expected": "Seven analysis checks and a real loopback HTTP integration test pass. The equivalent lookup versions report repeated real timings. Port 8891 must be free for integration.test.py."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
@@ -225,7 +225,7 @@
       "notes": [
         "Test your changes separately from the reference. Deployment needs its own checks.",
         "No credentials, external providers or paid services are required for the baseline.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and verification limits. See mechanism-lab.md."
       ]
     }
   ],

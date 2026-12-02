@@ -2,30 +2,30 @@
 
 Read the worked lesson, then use this optional lab to try the mechanism yourself.
 
-Requirements: Python 3.14+ standard library.
+The requirement is the Python 3.14 or later standard library.
 
-From the extracted practice folder:
+From the extracted practice folder, run:
 
 ```
 python trace_investigation.py
 ```
 
-Expected: Two measured JSON timelines, one success and one error, followed by PASS for timeline bounds and error evidence. Timings vary.
+Expected result: two measured JSON timelines, one success and one error, followed by PASS for the timeline bounds and the error evidence. Timings vary.
 
-Read `trace_investigation.py` to follow the assertion sequence. An assertion failure is evidence
-to investigate, not a prompt to weaken the expected outcome. Use the changed case
+Read `trace_investigation.py` to follow the sequence of assertions. A failed assertion is evidence
+to investigate. It is not a reason to weaken the expected outcome. Use the changed case
 in the linked lesson to explain why the outcome follows.
 
 ## Cleanup and scope
 
-Worker threads finish and no service or files remain. The two synthetic dependency operations sleep rather than contact external systems. Manual monotonic spans demonstrate overlap and error evidence; no collector, cross-process tracing or production benchmark is claimed.
+The worker threads finish, and no service or files remain. The two made-up dependency operations sleep instead of contacting external systems. Spans timed by hand with a monotonic clock show overlap and error evidence. The lab claims no collector, no tracing across processes and no production benchmark.
 
 ## Primary references
 
-Mechanism documentation checked 2026-10-02; execution evidence is separate.
+The mechanism documentation was checked on 2026-10-02. Evidence from running it is kept separately.
 
 - https://docs.python.org/3/library/time.html
 
 ## Execution evidence
 
-Executed on Windows with Python 3.14 on 2026-10-02: every bundled assertion passed. This establishes the described local mechanism, not a production deployment.
+Run on Windows with Python 3.14 on 2026-10-02, and every bundled assertion passed. This shows the local mechanism described, not a production deployment.

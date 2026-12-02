@@ -97,7 +97,7 @@ def latency_percentiles():
 
 def golden_signals():
     result = summary([row(500, 1)])
-    return pick((result['good'], result['bad']), {(0, 1): 'Bad: a fast failure is still an error'})
+    return pick((result['good'], result['bad']), {(0, 1): 'Bad, because a fast failure is still an error'})
 
 
 def trace_spans():
@@ -111,7 +111,7 @@ def context_propagation():
 
 def histogram_buckets():
     on, over = summary([row(200, 100)], 100)['good'], summary([row(200, 101)], 100)['good']
-    return pick((on, over), {(1, 0): '100 ms is good; 101 ms is bad', (1, 1): 'Both are good', (0, 0): 'Both are bad'})
+    return pick((on, over), {(1, 0): '100 ms is good, and 101 ms is bad', (1, 1): 'Both are good', (0, 0): 'Both are bad'})
 
 
 def sli_slo_budget():
@@ -132,7 +132,7 @@ def benchmark_design():
 def profiling():
     result = trace_investigation.experiment()
     return pick(result['process_cpu'] < result['parent_wall'] / 2,
-                {True: 'Much smaller: sleeping is waiting, not CPU work'})
+                {True: 'Much smaller, because sleeping is waiting, not CPU work'})
 
 
 def incident_runbook():
