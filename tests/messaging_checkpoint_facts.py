@@ -172,7 +172,7 @@ def foundation_type():
 
 def intermediate_limit():
     return pick(json.dumps(retry_decision(3, True), sort_keys=True), {
-        '{"action": "quarantine", "delay": 0}': 'Quarantine: the attempt budget is used up',
+        '{"action": "quarantine", "delay": 0}': 'Quarantine, because the attempt budget is used up',
         '{"action": "retry", "delay": 4}': 'Retry after 4 seconds',
     })
 
@@ -207,7 +207,7 @@ def advanced_rebuild():
         consume(db, 'projection', event())
         rebuilt = consume(db, 'projection-v2', event())
         totals = (total(db, 'projection-v2', 'j-4'), total(db, 'projection', 'j-4'))
-    return pick((rebuilt, totals), {(True, (7, 7)): 'It returns True; projection-v2 totals 7 and projection is unchanged'})
+    return pick((rebuilt, totals), {(True, (7, 7)): 'It returns True. projection-v2 totals 7, and projection is unchanged'})
 
 
 def advanced_same_job():
@@ -225,7 +225,7 @@ def event_sourcing():
             results.append('ok')
         else:
             results.append('conflict')
-    return pick(tuple(results), {('ok', 'conflict'): 'The first succeeds; the second is rejected as a concurrency conflict'})
+    return pick(tuple(results), {('ok', 'conflict'): 'The first succeeds, and the second is rejected as a concurrency conflict'})
 
 
 FACTS = {
@@ -259,7 +259,7 @@ def practice_inbox_pruned():
         with db:
             db.execute("DELETE FROM inbox WHERE consumer='audit' AND id='e-17'")  # retention pruned the key
         assert consume(db, 'audit', event()) is True
-        return [f'the total becomes {total(db, "audit", "j-4")}']
+        return [f'The total becomes {total(db, "audit", "j-4")}']
 
 
 def practice_last_value():
@@ -328,7 +328,7 @@ def practice_cqrs_query():
     events = [10, -3, 5]
     position = len(events)
     projected = sum(events[:2])
-    return [f'returns position {position}', f'position 2 with a balance of 10 − 3 = {projected}',
+    return [f'returns position {position}', f'position 2, with a balance of 10 − 3 = {projected}',
             f"'stale (projection at 2, need {position})'", f'the balance is {sum(events)}']
 
 

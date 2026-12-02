@@ -61,12 +61,12 @@
         {
           "label": "Run local demonstration",
           "command": "python event_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Deterministic JSON teaching results. No network access, and no external resources are created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_event_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is used."
         }
       ],
       "prerequisites": [],
@@ -94,18 +94,18 @@
         "Inject a failure before consumer commit.",
         "Write finite retry and quarantine policies.",
         "Compare your findings with workbook.md and the stage rubric.",
-        "Optional: read mechanism-lab.md and run the real mechanism drill if its prerequisites are available."
+        "Optional. Read mechanism-lab.md, and run the real mechanism drill if its prerequisites are available."
       ],
       "commands": [
         {
           "label": "Run local demonstration",
           "command": "python event_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Deterministic JSON teaching results. No network access, and no external resources are created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_event_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is used."
         },
         {
           "label": "Optional mechanism drill (read its guide first)",
@@ -117,7 +117,7 @@
       "notes": [
         "Python 3.14+ and standard library only.",
         "Optional external tools are separately documented and not included in the local verification claim.",
-        "The optional mechanism lab has separate prerequisites and verification limits; see mechanism-lab.md."
+        "The optional mechanism lab has its own prerequisites and verification limits. See mechanism-lab.md."
       ]
     },
     {
@@ -142,12 +142,12 @@
         {
           "label": "Run local demonstration",
           "command": "python event_lab.py",
-          "expected": "Deterministic JSON teaching results; no network or external resource creation."
+          "expected": "Deterministic JSON teaching results. No network access, and no external resources are created."
         },
         {
           "label": "Run local tests",
           "command": "python -m unittest -v test_event_lab.py",
-          "expected": "All supplied unittest cases pass; no broker, cloud or identity provider is exercised."
+          "expected": "All the supplied unittest cases pass. No broker, cloud or identity provider is used."
         }
       ],
       "prerequisites": [],
