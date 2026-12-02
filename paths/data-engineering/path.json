@@ -4,11 +4,11 @@
   "category": "Data & AI",
   "status": "ready",
   "description": "Follow 24 lessons from data grain, CSV contracts, UTC time and exact amounts to transactional imports, replay, watermarks, CDC, dimensional models, dbt transformation layers and recovery. Includes a tested SQLite pipeline and an optional SQL Server integration brief.",
-  "level": "Foundations → intermediate batch pipelines → selected extensions",
+  "level": "Foundations, then intermediate batch pipelines, then selected extensions",
   "prerequisites": [
     "Comfort creating files and opening a terminal.",
-    "Python 3.14+ for the portable practice kit; no external packages.",
-    "Basic Python functions and SQL SELECT are helpful; introductory lessons explain the data vocabulary."
+    "Python 3.14 or later for the portable practice kit. You need no external packages.",
+    "Basic Python functions and SQL SELECT help. The first lessons explain the data vocabulary."
   ],
   "outcomes": [
     "Define row grain, quality, time and money before loading.",
@@ -155,7 +155,7 @@
       ],
       "exercise": {
         "prompt": "Choose where to reject malformed timestamps in ETL and ELT and explain how rejected evidence is retained safely.",
-        "solution": "ETL can reject before loading curated data; ELT can land governed raw data then quarantine invalid rows before publishing. Both need explicit error evidence and access policy.",
+        "solution": "ETL can reject data before loading curated data. ELT can land governed raw data, then quarantine invalid rows before publishing. Both need explicit evidence of errors, and an access policy.",
         "checks": [
           "Place timestamp rejection before curated publication in both ETL and ELT.",
           "Retain rejection evidence with an explicit access policy."
@@ -167,7 +167,7 @@
         "options": [
           "Before publishing curated results, with governed rejection evidence",
           "Only after consumers report incorrect totals",
-          "At ingestion only; later transformations need no checks"
+          "At ingestion only, because later transformations need no checks"
         ],
         "correct": 0,
         "explanation": "ELT can store raw rows before transforming them, but malformed timestamps must be rejected or quarantined before curated results are published. Keep the rejection records under the same access controls as the source data."
@@ -176,9 +176,9 @@
         {
           "title": "Microsoft ETL architecture guide",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/etl",
-          "section": "Extract, transform and load; ELT",
+          "section": "Extract, transform and load, and ELT",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "Tutorial and transactions",
@@ -198,7 +198,7 @@
         {
           "title": "CSV structure and encoding",
           "paragraphs": [
-            "CSV permits quoted delimiters and embedded newlines, so `split(\",\")` is not a general parser. Agree encoding, delimiter, headers and newline handling with the producer. Python `csv.DictReader` maps named fields; `open(..., newline=\"\", encoding=\"utf-8\")` supports its newline handling."
+            "CSV allows quoted delimiters and newlines inside fields, so `split(\",\")` is not a general parser. Agree the encoding, delimiter, headers and newline handling with the producer. Python's `csv.DictReader` maps named fields. `open(..., newline=\"\", encoding=\"utf-8\")` supports the way it handles newlines."
           ]
         },
         {
@@ -211,20 +211,20 @@
         {
           "title": "Byte-order marks and malformed files",
           "paragraphs": [
-            "A byte-order mark can affect the first header; choose utf-8-sig only when it is part of the producer contract. Malformed encoding and extra fields should fail visibly, not turn into silent replacement characters."
+            "A byte-order mark can affect the first header. Choose utf-8-sig only when the producer's contract includes one. Malformed encoding and extra fields should fail visibly, not turn quietly into replacement characters."
           ]
         },
         {
           "title": "Bound the input before parsing",
           "paragraphs": [
-            "The foundation parser has a 256 KiB byte limit. Read one extra byte to tell an exactly full file from an oversized one. Decode only after that check. A separate row counter stops at record 1001. Bytes and rows limit different kinds of input; a file with one enormous field can violate the byte limit while containing one row."
+            "The foundation parser has a byte limit of 256 KiB. Read one extra byte, to tell an exactly full file apart from an oversized one. Decode only after that check. A separate row counter stops at record 1001. Bytes and rows limit different kinds of input. A file with one enormous field can break the byte limit while holding a single row."
           ],
           "example": "from pathlib import Path\nwith Path(\"sample_orders.csv\").open(\"rb\") as stream:\n    raw = stream.read(262144 + 1)\nif len(raw) > 262144:\n    raise ValueError(\"batch exceeds byte limit\")\ntext = raw.decode(\"utf-8\")"
         }
       ],
       "exercise": {
         "prompt": "Give three reasons a CSV importer should reject a file before writing the destination.",
-        "solution": "Reject incompatible headers, invalid encoding or an exceeded size/row limit before the transaction; preserve prior curated state.",
+        "solution": "Reject incompatible headers, invalid encoding, or a size or row limit that is exceeded, before the transaction. Keep the earlier curated state.",
         "checks": [
           "Name incompatible headers, invalid encoding and exceeded size or row limits as rejection reasons.",
           "Reject before destination writes so existing curated data remains intact."
@@ -239,7 +239,7 @@
           "Parse the quoted value but silently discard the unexpected field"
         ],
         "correct": 0,
-        "explanation": "A CSV parser handles the quoted comma as part of one field. The strict header contract still rejects the unexpected column before writing the destination; parsing correctly does not waive schema validation."
+        "explanation": "A CSV parser treats the quoted comma as part of one field. The strict header contract still rejects the unexpected column before writing to the destination. Parsing correctly does not excuse the data from schema validation."
       },
       "references": [
         {
@@ -266,7 +266,7 @@
         {
           "title": "Integer cents and UTC fields",
           "paragraphs": [
-            "`amount_cents=\"1250\"` becomes integer 1250; \"12.50\" violates this cents contract. `customer_id` must be a nonblank bounded identifier. Timestamps must be aware UTC values in this reference. Reject duplicate headers and extra columns."
+            "`amount_cents=\"1250\"` becomes the integer 1250, and \"12.50\" breaks this cents contract. `customer_id` must be a bounded identifier that is not blank. In this reference, timestamps must be UTC values that carry their time zone. Reject duplicate headers and extra columns."
           ],
           "example": "def cents(value):\n    if not value.isascii() or not value.isdigit():\n        raise ValueError(\"expected nonnegative integer cents\")\n    return int(value)\nprint(cents(\"1250\"))\n# Expected 1250; cents(\"12.50\") raises ValueError."
         },
@@ -281,7 +281,7 @@
         "prompt": "May the customer ID be blank under this contract, and what should happen to a missing amount?",
         "solution": "Require a nonblank identifier that matches the documented syntax and a present integer amount. The lab does not check whether the customer exists in another table. Missing amounts reject the batch rather than inventing zero revenue.",
         "checks": [
-          "Require a nonblank customer identifier with valid syntax and a present integer amount; distinguish syntax validation from a customer lookup.",
+          "Require a customer identifier that is not blank and has valid syntax, and an integer amount that is present. Keep checking the syntax separate from looking up the customer.",
           "Reject a missing amount rather than converting it to zero."
         ],
         "solutionFormat": "prose"
@@ -334,7 +334,7 @@
       ],
       "exercise": {
         "prompt": "Compare all-or-nothing and partial-success import for a financial total.",
-        "solution": "All-or-nothing preserves a coherent snapshot but delays availability; partial success can improve availability only if missing/rejected contributions are explicit and reconciled.",
+        "solution": "All or nothing keeps a coherent snapshot, but delays availability. Partial success can improve availability, but only if missing or rejected parts are explicit and reconciled.",
         "checks": [
           "Explain that whole-batch rejection preserves a coherent snapshot but delays availability.",
           "Make rejected contributions and completeness visible if partial results are published."
@@ -365,7 +365,7 @@
       "id": "time-and-business-days",
       "title": "6. Event time, ingestion time and UTC",
       "stage": "foundation",
-      "takeaway": "Event time records when an event occurred; ingestion time records when your system received it.",
+      "takeaway": "Event time records when an event happened. Ingestion time records when your system received it.",
       "sections": [
         {
           "title": "Event time and business calendars",
@@ -376,7 +376,7 @@
         {
           "title": "UTC-day grouping",
           "paragraphs": [
-            "An order at 23:30 UTC can belong to the next calendar day in another timezone. Our reference groups UTC days and requires a Z suffix; it does not imply every business should use UTC-day reporting. The choice belongs in the data contract."
+            "An order at 23:30 UTC can belong to the next calendar day in another time zone. Our reference groups by UTC day, and requires a Z suffix. That does not mean every business should report by UTC day. The choice belongs in the data contract."
           ],
           "example": "from datetime import datetime, timezone\ninstant = datetime.fromisoformat(\"2026-09-01T23:30:00+00:00\")\nprint(instant.astimezone(timezone.utc).date())\n# Expected: 2026-09-01"
         },
@@ -404,7 +404,7 @@
           "A valid timestamp always has the same calendar date in every timezone"
         ],
         "correct": 0,
-        "explanation": "The order occurred on September 1 but arrived on September 3. Grouping by event date puts it on the first day; grouping by ingestion date puts it on the third. Label which date the report uses."
+        "explanation": "The order happened on September 1, but arrived on September 3. Grouping by event date puts it on the first day. Grouping by ingestion date puts it on the third. Label which date the report uses."
       },
       "references": [
         {
@@ -425,7 +425,7 @@
         {
           "title": "Currency, cents and rounding",
           "paragraphs": [
-            "Money requires a unit, currency and rounding policy. Binary floating point does not represent every decimal fraction exactly. The small lab stores nonnegative integer cents for a single fictional currency; other domains may require Decimal and currency-specific scale."
+            "Money needs a unit, a currency and a rounding policy. Binary floating point does not represent every decimal fraction exactly. The small lab stores integer cents that are not negative, for a single made-up currency. Other domains may need Decimal, and a scale specific to each currency."
           ]
         },
         {
@@ -438,7 +438,7 @@
         {
           "title": "Refund and scale limits",
           "paragraphs": [
-            "Integer cents do not support every currency or financial instrument. Refunds and adjustments need a signed-event contract or separate model; this reference deliberately rejects negative input amounts."
+            "Integer cents do not suit every currency or financial instrument. Refunds and adjustments need a contract for signed events, or a separate model. This reference rejects negative input amounts on purpose."
           ]
         }
       ],
@@ -467,7 +467,7 @@
           "url": "https://docs.python.org/3/library/decimal.html",
           "section": "Decimal arithmetic and exact representation",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "Python integer binding",
@@ -494,7 +494,7 @@
           "title": "Rollback after a uniqueness conflict",
           "paragraphs": [
             "The reference inserts two orders and a run identity together. A uniqueness conflict on a later row rolls back earlier writes and the run marker. Queries after failure should find the prior data unchanged. The connection is explicitly closed in finally.",
-            "This snippet assumes the reference connection's default legacy transaction control: `INSERT` opens a transaction. The connection context commits or rolls back an open transaction; it does not itself begin one. With `autocommit=True`, the context does not make these writes atomic. Set the transaction policy deliberately."
+            "This snippet assumes the reference connection's default, older transaction control, where `INSERT` opens a transaction. The connection context commits or rolls back an open transaction. It does not begin one itself. With `autocommit=True`, the context does not make these writes atomic. Set the transaction policy on purpose."
           ],
           "example": "with connection:\n    connection.executemany(\n        \"INSERT INTO orders VALUES (?, ?, ?, ?)\", rows)\n# Assumes transaction-enabled connection; INSERT opens the transaction.\n# Context commits or rolls back that open transaction.\n# close the connection separately; context does not close it."
         },
@@ -507,7 +507,7 @@
         {
           "title": "Bind rows before adding replay logic",
           "paragraphs": [
-            "The parser returns tuples in this order: `order_id`, `customer_id`, `occurred_at`, `amount_cents`. The four question marks in the `INSERT` stand for four values, supplied separately as tuples. They are not string-formatting slots. The table must already exist. In `pipeline_lab.py`, `SCHEMA` defines orders and runs; schema setup is separate from the data transaction.",
+            "The parser returns tuples in this order: `order_id`, `customer_id`, `occurred_at`, `amount_cents`. The four question marks in the `INSERT` stand for four values, supplied separately as tuples. They are not slots for string formatting. The table must already exist. In `pipeline_lab.py`, `SCHEMA` defines orders and runs. Setting up the schema is separate from the data transaction.",
             "Start by importing one valid batch into a disposable database. Next add a batch with a new order followed by a duplicate existing order. Verify the new order is absent after failure. Add the run marker only after this rollback behavior makes sense. The next lesson adds the identity check that decides whether to write at all."
           ]
         }
@@ -516,7 +516,7 @@
         "prompt": "Why must the run marker and data writes share the same transaction?",
         "solution": "Otherwise a crash can record completed without data or store data without a marker, breaking replay detection. One boundary coordinates both effects.",
         "checks": [
-          "Describe both crash gaps: a marker without data and data without a marker.",
+          "Describe both crash gaps, a marker with no data and data with no marker.",
           "Place the run marker and its data writes in the same transaction."
         ],
         "solutionFormat": "prose"
@@ -550,7 +550,7 @@
         {
           "title": "Batch identity and fingerprints",
           "paragraphs": [
-            "An idempotent operation can be repeated without an additional intended effect. Scope a batch identity and bind it to a payload fingerprint. Repeating the same ID and same payload can reuse the prior result; repeating the ID with different content should conflict."
+            "An idempotent operation can be repeated without any extra intended effect. Give each batch a scoped identity, and tie it to a fingerprint of the payload. Repeating the same ID with the same payload can reuse the earlier result. Repeating the ID with different content should be a conflict."
           ]
         },
         {
@@ -563,14 +563,14 @@
         {
           "title": "Canonicalization and retention",
           "paragraphs": [
-            "The sample hashes exact bytes: equivalent CSV formatting produces a different fingerprint. A production canonicalization policy may differ and must be stable/versioned. Retention and concurrency must be considered when using replay keys."
+            "The sample hashes the exact bytes, so CSV with equivalent formatting produces a different fingerprint. A production policy for putting data in a standard form may differ, and must be stable and versioned. Think about retention and concurrency when you use replay keys."
           ]
         },
         {
           "title": "Trace the two parts of batch identity",
           "paragraphs": [
-            "The caller chooses `batch_id`. The parser computes a fingerprint from the original file bytes. Store both. First import: the ID is absent, so insert the orders and run row together. Second import with the same ID and bytes: the stored fingerprint matches, so return replay. Same ID with changed bytes: reject the conflict before inserting anything.",
-            "For an independent case, change only a CSV line ending in a copy of the sample. Its parsed values can remain equal while its exact-byte fingerprint changes. Predict conflict under the same batch ID. A new batch ID is not a workaround for duplicate business order IDs; those remain unique too."
+            "The caller chooses `batch_id`. The parser computes a fingerprint from the original file bytes. Store both. On the first import, the ID is absent, so insert the orders and the run row together. On a second import with the same ID and bytes, the stored fingerprint matches, so return a replay. With the same ID and changed bytes, reject the conflict before inserting anything.",
+            "For a separate case, change only one CSV line ending in a copy of the sample. Its parsed values can stay equal while its fingerprint of the exact bytes changes. Predict a conflict under the same batch ID. A new batch ID does not get around duplicate business order IDs, which must stay unique too."
           ]
         }
       ],
@@ -631,9 +631,9 @@
         {
           "title": "Work through a missed row",
           "paragraphs": [
-            "An extractor stores the largest `occurred_at` it has seen: 10:05. A source row arriving at 10:08 describes an event at 09:59. The next query `WHERE occurred_at > 10:05` will never retrieve it. Sorting the returned rows cannot repair an exclusion that happened before sorting. Event time describes the business event; a reliable extraction cursor describes source changes.",
-            "One alternative is a source-controlled increasing change sequence. Read changes after sequence 41, apply sequences 42–45 and advance the cursor to 45 in the same target transaction. If applying 44 fails, the target must retain both its earlier data and cursor 41. A lookback window plus idempotent application is another design, but it covers only lateness within that window and needs a stated correction policy.",
-            "Try the `revision_lab.py` exercise in the practice files. It deliberately processes a newer revision before an older one. The stale record must not replace the new value. Change the event order and compare the final projection; this is a local change-feed model, not a connector to a production CDC system."
+            "An extractor stores the largest `occurred_at` it has seen, 10:05. A source row that arrives at 10:08 describes an event at 09:59. The next query, `WHERE occurred_at > 10:05`, will never fetch it. Sorting the returned rows cannot fix a row that was left out before sorting. Event time describes the business event. A reliable extraction cursor describes changes in the source.",
+            "One alternative is a change sequence that the source controls and that only increases. Read the changes after sequence 41, apply sequences 42 to 45, and move the cursor to 45 in the same target transaction. If applying 44 fails, the target must keep both its earlier data and cursor 41. A lookback window plus idempotent application is another design. It covers lateness only within that window, and needs a stated policy for corrections.",
+            "Try the `revision_lab.py` exercise in the practice files. It processes a newer revision before an older one, on purpose. The stale record must not replace the new value. Change the event order, and compare the final projection. This is a local model of a change feed, not a connector to a production CDC system."
           ]
         }
       ],
@@ -646,7 +646,7 @@
         ],
         "solutionFormat": "prose",
         "hints": [
-          "Ask what the target holds after the failure: half a batch, or nothing?",
+          "Ask what the target holds after the failure. Is it half a batch, or nothing?",
           "The watermark is a promise that everything before it is safely loaded. Is that true yet?"
         ],
         "pitfalls": [
@@ -670,7 +670,7 @@
           "url": "https://learn.microsoft.com/en-us/azure/data-factory/tutorial-incremental-copy-overview",
           "section": "Delta data loading and watermark",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "Commit and rollback",
@@ -683,7 +683,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "The cursor is `last = ('10:00', 'o1')`. The source now holds `('10:00', 'o1')`, `('10:00', 'o2')` and `('10:01', 'o0')`. Finish the comparison: which rows does `row > last` return with the composite cursor, and which with a timestamp-only cursor `updated_at > '10:00'`?",
+          "prompt": "The cursor is `last = ('10:00', 'o1')`. The source now holds `('10:00', 'o1')`, `('10:00', 'o2')` and `('10:01', 'o0')`. Finish the comparison. Which rows does `row > last` return with the composite cursor, and which with a cursor on the timestamp only, `updated_at > '10:00'`?",
           "hints": [
             "Python compares tuples element by element, left to right."
           ],
@@ -715,7 +715,7 @@
           "hints": [
             "Subtract the window from the cursor first."
           ],
-          "solution": "The next run reads from 10:05 minus 10 minutes, 09:55, so it picks up the 09:59 row; the upsert makes the overlap with already loaded rows harmless. The 09:40 row is 25 minutes before the cursor, outside the 10-minute window, and is missed. A lookback covers only lateness within its window; rows later than that need a change sequence or periodic reconciliation, and the window should be sized from measured lateness.",
+          "solution": "The next run reads from 10:05 minus 10 minutes, which is 09:55, so it picks up the 09:59 row. The upsert makes the overlap with rows already loaded harmless. The 09:40 row is 25 minutes before the cursor, outside the 10-minute window, so it is missed. A lookback covers lateness only within its window. Rows later than that need a change sequence or a regular reconciliation. Size the window from the lateness you measure.",
           "solutionFormat": "prose",
           "checks": [
             "Computes the lookback start.",
@@ -748,7 +748,7 @@
         {
           "title": "Change operations and positions",
           "paragraphs": [
-            "CDC exposes changes rather than only current rows. Consumers need operation type, ordering boundary, retention and a schema. A deletion is a meaningful change; a snapshot-only append importer cannot infer it from an absent row without a defined comparison policy."
+            "CDC exposes changes, not only the current rows. Consumers need the operation type, an ordering boundary, retention and a schema. A deletion is a meaningful change. An importer that only appends snapshots cannot work out a deletion from a missing row, unless it has a defined policy for comparing snapshots."
           ]
         },
         {
@@ -767,7 +767,7 @@
       ],
       "exercise": {
         "prompt": "Explain what a consumer should do when its checkpoint predates the retained change range.",
-        "solution": "Stop claiming completeness, obtain a consistent rebaseline/snapshot and reconcile according to the source-specific protocol; do not silently skip the gap.",
+        "solution": "Stop claiming the data is complete. Get a consistent fresh baseline or snapshot, and reconcile according to the source's own protocol. Do not quietly skip the gap.",
         "checks": [
           "Identify the gap between the checkpoint and retained changes as missing completeness evidence.",
           "Rebaseline with a consistent snapshot and reconcile using the source protocol."
@@ -804,11 +804,11 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "A consumer reads changes 1040 to 1045, including a delete of `o1` at 1042. Supply the missing rule: where and when should it store the checkpoint 1045?",
+          "prompt": "A consumer reads changes 1040 to 1045, including a delete of `o1` at 1042. Supply the missing rule. Where and when should it store the checkpoint 1045?",
           "hints": [
             "What happens to each order of writes if the process crashes between them?"
           ],
-          "solution": "In the same target transaction as the applied changes, including the delete. If the process crashes before that commit, neither the changes nor the checkpoint survive, and the consumer re-reads from 1039. If the checkpoint were stored first, a crash would skip changes; if it were stored after a separate commit, a crash would reapply them, which is safe only with idempotent writes.",
+          "solution": "In the same target transaction as the applied changes, including the delete. If the process crashes before that commit, neither the changes nor the checkpoint survive, and the consumer reads again from 1039. If the checkpoint were stored first, a crash would skip changes. If it were stored after a separate commit, a crash would apply them again, which is safe only with idempotent writes.",
           "solutionFormat": "prose",
           "checks": [
             "Commits the checkpoint with the changes.",
@@ -817,7 +817,7 @@
         },
         {
           "kind": "variation",
-          "prompt": "Without CDC, a nightly import compares snapshots. Yesterday's snapshot held orders `o1`, `o2` and `o3`; today's holds `o1` and `o3`. What can the importer conclude, and what must be true for that conclusion to hold?",
+          "prompt": "Without CDC, a nightly import compares snapshots. Yesterday's snapshot held orders `o1`, `o2` and `o3`, and today's holds `o1` and `o3`. What can the importer conclude, and what must be true for that conclusion to hold?",
           "hints": [
             "A missing row can mean deleted or not extracted."
           ],
@@ -831,7 +831,7 @@
         },
         {
           "kind": "transfer",
-          "prompt": "One source soft-deletes rows by setting `is_deleted = 1` and updating `updated_at`; another hard-deletes them. Which deletions can a watermark extractor see?",
+          "prompt": "One source soft-deletes rows by setting `is_deleted = 1` and updating `updated_at`. Another hard-deletes them. Which deletions can a watermark extractor see?",
           "hints": [
             "What row does the extractor read after each kind of delete?"
           ],
@@ -849,7 +849,7 @@
           "hints": [
             "Is the checkpoint still inside the retained range?"
           ],
-          "solution": "No rebaseline is needed: the checkpoint is still within the retained range, so the consumer can catch up. The margin was only half a day, though. Alert when consumer lag approaches the retention window, for example at 50%, and consider longer retention if outages of that length are expected. A missed alert is cheaper than a full rebaseline.",
+          "solution": "No fresh baseline is needed. The checkpoint is still within the retained range, so the consumer can catch up. The margin was only half a day, though. Alert when consumer lag gets close to the retention window, for example at 50%. Consider longer retention if outages that long are expected. A missed alert costs less than a full fresh baseline.",
           "solutionFormat": "prose",
           "checks": [
             "Compares the outage with retention.",
@@ -862,18 +862,18 @@
       "id": "joins-and-dimensional-models",
       "title": "12. Facts, dimensions and join cardinality",
       "stage": "intermediate",
-      "takeaway": "A fact table represents a measurable event at a stated grain; a dimension provides descriptive context.",
+      "takeaway": "A fact table represents a measurable event at a stated grain. A dimension gives descriptive context.",
       "sections": [
         {
           "title": "Fact grain and join cardinality",
           "paragraphs": [
-            "A fact table represents a measurable event at a stated grain; a dimension provides descriptive context. Joins can change row counts when a key is not unique. Test uniqueness and unmatched references before aggregating a joined dataset."
+            "A fact table represents a measurable event at a stated grain. A dimension gives descriptive context. Joins can change row counts when a key is not unique. Test for uniqueness and for references with no match before you aggregate a joined dataset."
           ]
         },
         {
           "title": "A join that doubles revenue",
           "paragraphs": [
-            "Two orders total 2000 cents. If customer c1 occurs twice in a dimension, joining both orders to both customer rows yields four rows and 4000 apparent cents. The source amount has not changed; the join multiplied it."
+            "Two orders total 2000 cents. If customer c1 appears twice in a dimension, joining both orders to both customer rows gives four rows and an apparent 4000 cents. The source amount has not changed. The join multiplied it."
           ],
           "example": "SELECT SUM(o.amount_cents)\nFROM orders AS o\nJOIN customers AS c ON c.customer_id = o.customer_id;\n-- Correct only when this join cardinality matches the declared grain."
         },
@@ -909,7 +909,7 @@
           "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
           "section": "Dimension keys and relationships",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "SQL Server CREATE TABLE constraints",
@@ -929,7 +929,7 @@
         {
           "title": "Current and historical attributes",
           "paragraphs": [
-            "A slowly changing dimension models descriptive changes over time. Type 1 overwrites an attribute; Type 2 stores distinct historical versions with effective intervals. Choose based on whether consumers need current context or context at event time."
+            "A slowly changing dimension models descriptive changes over time. Type 1 overwrites an attribute. Type 2 stores separate past versions, each with the interval when it applied. Choose by whether consumers need the current context, or the context at the time of the event."
           ]
         },
         {
@@ -949,8 +949,8 @@
           "title": "Choose the historical join before writing SQL",
           "paragraphs": [
             "Customer C belonged to region North before April 1 and South from April 1. Order A happened March 31 and order B happened April 2. Joining both orders to the current customer row assigns both to South. That is correct for a current-region report and incorrect for a region-at-order-time report. The same SQL join can be syntactically valid and answer the wrong question.",
-            "For the historical question, store nonoverlapping validity intervals and match `valid_from <= order_time < valid_to`. A timestamp exactly on April 1 belongs to the new interval. Before summing amounts, verify each order matches exactly one dimension version. An overlap duplicates money; a gap silently drops orders in an inner join.",
-            "Changed case: the April 1 region change is corrected to March 30. Identify the affected order IDs before recalculating aggregates. Rebuild their historical matches and compare counts and totals, rather than treating the correction as one additional customer row."
+            "For the historical question, store validity intervals that do not overlap, and match `valid_from <= order_time < valid_to`. A timestamp exactly on April 1 belongs to the new interval. Before summing amounts, check that each order matches exactly one version of the dimension. An overlap duplicates money. A gap quietly drops orders in an inner join.",
+            "Changed case: the April 1 region change is corrected to March 30. Find the affected order IDs before you recalculate aggregates. Rebuild their historical matches, and compare counts and totals, instead of treating the correction as one more customer row."
           ]
         }
       ],
@@ -987,7 +987,7 @@
           "url": "https://learn.microsoft.com/en-us/fabric/data-warehouse/dimensional-modeling-dimension-tables",
           "section": "Slowly changing dimension types",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "SQL Server table constraints",
@@ -1000,7 +1000,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Customer C is North for `[.., 1 April)` and South for `[1 April, ∞)`. Orders: A on 31 March for 100, B on 1 April for 50 and C2 on 2 April for 70. Finish the region-at-order-time report: what are the North and South totals?",
+          "prompt": "Customer C is North for `[.., 1 April)` and South for `[1 April, ∞)`. The orders are A on 31 March for 100, B on 1 April for 50 and C2 on 2 April for 70. Finish the report of region at order time. What are the North and South totals?",
           "hints": [
             "Check each order date against `valid_from <= date < valid_to`."
           ],
@@ -1018,7 +1018,7 @@
           "hints": [
             "Which order dates fall between the old and corrected change dates?"
           ],
-          "solution": "Only order A, dated 31 March, changes interval: it moves from North to South. North becomes 0 and South becomes 100 + 50 + 70 = 220. Find the affected orders first, those dated between the old and new change dates, and rebuild only their matches, then compare counts and totals before and after.",
+          "solution": "Only order A, dated 31 March, changes interval, moving from North to South. North becomes 0 and South becomes 100 + 50 + 70 = 220. First find the affected orders, which are those dated between the old and new change dates. Rebuild only their matches, then compare counts and totals before and after.",
           "solutionFormat": "prose",
           "checks": [
             "Identifies the affected order.",
@@ -1032,7 +1032,7 @@
           "hints": [
             "How many versions does a 1 April order match now?"
           ],
-          "solution": "Orders dated 1 April match both versions, so order B is counted twice: the joined total is 100 + 50 + 50 + 70 = 270 instead of 220. A test that counts matches per fact and fails when any fact has more or fewer than one catches it, as does a test that intervals for one customer do not overlap.",
+          "solution": "Orders dated 1 April match both versions, so order B is counted twice. The joined total is 100 + 50 + 50 + 70 = 270 instead of 220. A test that counts the matches for each fact catches it, by failing when any fact has more or fewer than one. So does a test that one customer's intervals do not overlap.",
           "solutionFormat": "prose",
           "checks": [
             "Shows the duplicated fact and the inflated total.",
@@ -1069,14 +1069,14 @@
         {
           "title": "Reconcile before publish",
           "paragraphs": [
-            "Extract feeds validate; validate feeds load; load feeds reconcile and publish. Publish must depend on successful reconciliation. A failed optional notification should not necessarily roll back already committed data, but its failure must be visible."
+            "Extract feeds validate. Validate feeds load. Load feeds reconcile and publish. Publishing must depend on a successful reconciliation. A failed optional notification should not always roll back data already committed, but its failure must be visible."
           ],
           "example": "# Dependency contract:\nextract -> validate -> load -> reconcile -> publish\n# A separate notification task observes published status."
         },
         {
           "title": "Idempotent orchestration retries",
           "paragraphs": [
-            "Retries can rerun tasks, so each task needs idempotent or compensatable effects. Airflow has version-specific APIs and deployment requirements; no orchestrator is installed or executed by this local bundle."
+            "Retries can run tasks again, so each task needs effects that are idempotent or can be compensated. Airflow has APIs and deployment requirements that depend on the version. This local bundle installs and runs no orchestrator."
           ]
         }
       ],
@@ -1092,12 +1092,12 @@
       "quiz": {
         "question": "Data commits successfully, but the optional email task fails. What follows from the DAG alone?",
         "options": [
-          "Dependencies do not undo the commit; notification needs its own failure policy",
+          "Dependencies do not undo the commit, so the notification needs its own failure policy",
           "The DAG automatically rolls back the earlier database task",
           "Rerunning the whole DAG cannot duplicate any external effect"
         ],
         "correct": 0,
-        "explanation": "A dependency graph determines task order; it does not reverse an earlier database commit. Handle the email failure separately, for example with a retry policy that does not rerun the committed import."
+        "explanation": "A dependency graph decides the order of tasks. It does not reverse an earlier database commit. Handle the email failure separately, for example with a retry policy that does not run the committed import again."
       },
       "references": [
         {
@@ -1113,27 +1113,27 @@
       "id": "sql-transformation-layer",
       "title": "15. Build SQL transformation layers with dbt",
       "stage": "intermediate",
-      "takeaway": "In an ELT pipeline the transformations are SQL `SELECT` statements kept in version control; a tool such as dbt turns them into views and tables in dependency order, so the warehouse logic is reviewed, tested and rebuilt like code.",
+      "takeaway": "In an ELT pipeline, the transformations are SQL `SELECT` statements kept in version control. A tool such as dbt turns them into views and tables in dependency order. The warehouse logic is then reviewed, tested and rebuilt like code.",
       "sections": [
         {
           "title": "Models, layers and references",
           "paragraphs": [
-            "Lesson 2 separated loading raw data from transforming it. dbt manages the transform step: each model is one file containing a `SELECT`, and dbt creates the corresponding view or table in the warehouse. A model refers to another with `ref('stg_orders')` instead of a hard-coded table name, so dbt knows the dependency, builds models in the right order (the DAG of lesson 14) and can point the same code at a development or production schema.",
+            "Lesson 2 separated loading raw data from transforming it. dbt manages the transform step. Each model is one file containing a `SELECT`, and dbt creates the matching view or table in the warehouse. A model refers to another with `ref('stg_orders')` instead of a hard-coded table name. So dbt knows the dependency, and builds models in the right order (the DAG from lesson 14). It can also point the same code at a development or production schema.",
             "Organise models in layers. Staging models map one-to-one to raw sources and only rename, cast and clean values (trim, lowercase, cents as integers), so every later model starts from consistent columns. Intermediate models combine and reshape. Mart models are the facts and dimensions consumers read (lesson 12), each with a stated grain (lesson 1). Keep business rules in one layer so a definition such as \"paid revenue\" is written once."
           ]
         },
         {
           "title": "Materializations and a worked build",
           "paragraphs": [
-            "A materialization decides what the `SELECT` becomes: a view (always current, computed on read), a table (rebuilt each run, fast to read), an incremental table (only new or changed rows are processed) or an ephemeral model (inlined into its dependants). Staging models are often views and marts tables. `dbt build` runs seeds, models and tests together in dependency order.",
-            "The staging model normalises `Paid` and `paid ` to `paid`; the mart joins customers and keeps the grain of one row per day and region. These files ran unchanged under dbt Core 1.12 with DuckDB, giving the rows in the final comment."
+            "A materialization decides what the `SELECT` becomes. A view is always current, and is computed on read. A table is rebuilt on each run, and is fast to read. An incremental table processes only new or changed rows. An ephemeral model is inlined into the models that depend on it. Staging models are often views, and marts are often tables. `dbt build` runs seeds, models and tests together, in dependency order.",
+            "The staging model normalises `Paid` and `paid ` to `paid`. The mart joins customers, and keeps the grain of one row per day and region. These files ran unchanged under dbt Core 1.12 with DuckDB, giving the rows in the final comment."
           ],
           "example": "-- models/staging/stg_orders.sql: one row per order, cleaned names and types\nselect\n    cast(order_id as integer)    as order_id,\n    cast(customer_id as integer) as customer_id,\n    cast(amount_cents as bigint) as amount_cents,\n    lower(trim(status))          as status,\n    cast(order_date as date)     as order_date\nfrom {{ ref('raw_orders') }}\n\n-- models/marts/fct_daily_revenue.sql: one row per day and region\nselect\n    o.order_date,\n    c.region,\n    count(*)            as paid_orders,\n    sum(o.amount_cents) as revenue_cents\nfrom {{ ref('stg_orders') }} as o\njoin {{ ref('stg_customers') }} as c using (customer_id)\nwhere o.status = 'paid'\ngroup by o.order_date, c.region\n\n-- dbt build ran: 2 seeds, 2 staging views, 2 mart tables, 5 tests, in dependency order.\n-- fct_daily_revenue: (2026-09-01, north, 1, 2500), (2026-09-02, north, 1, 4000), (2026-09-02, south, 1, 800)"
         }
       ],
       "exercise": {
-        "prompt": "Three dashboards each compute paid revenue with their own SQL, and they disagree. Plan a dbt project that removes the disagreement: name the models in each layer, where the paid-revenue rule lives, and how a change to that rule reaches every dashboard.",
-        "solution": "Staging: stg_orders and stg_customers, one per raw table, casting types, trimming and lowercasing status, amounts in integer cents. Intermediate (optional): int_paid_orders filters status = 'paid' and excludes refunds according to the agreed definition. Mart: fct_daily_revenue at one row per day and region built with ref() from the paid-orders model; dashboards read only this mart. The rule lives in a single model, so a change is a reviewed pull request to that file; dbt build rebuilds the dependants in order and the tests and reconciliation run before publication. Document the definition and grain in the model's YAML.",
+        "prompt": "Three dashboards each compute paid revenue with their own SQL, and they disagree. Plan a dbt project that removes the disagreement. Name the models in each layer, where the paid-revenue rule lives, and how a change to that rule reaches every dashboard.",
+        "solution": "Staging: stg_orders and stg_customers, one per raw table. They cast types, trim and lowercase the status, and hold amounts in integer cents.\nIntermediate (optional): int_paid_orders filters status = 'paid', and leaves out refunds according to the agreed definition.\nMart: fct_daily_revenue, at one row per day and region, built with ref() from the paid-orders model. Dashboards read only this mart.\nThe rule lives in a single model, so a change is a reviewed pull request to that file. dbt build rebuilds the models that depend on it in order, and the tests and reconciliation run before publishing. Document the definition and the grain in the model's YAML.",
         "solutionFormat": "prose",
         "checks": [
           "Separates staging, intermediate and mart models with stated purposes.",
@@ -1157,21 +1157,21 @@
           "url": "https://docs.getdbt.com/best-practices/how-we-structure/1-guide-overview",
           "section": "Staging, intermediate and marts layers",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         },
         {
           "title": "dbt: Materializations",
           "url": "https://docs.getdbt.com/docs/build/materializations",
           "section": "View, table, incremental, ephemeral",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         },
         {
           "title": "dbt: About the ref function",
           "url": "https://docs.getdbt.com/reference/dbt-jinja-functions/ref",
           "section": "ref",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         }
       ]
     },
@@ -1179,27 +1179,27 @@
       "id": "dbt-tests-and-incremental-models",
       "title": "16. Test models and build them incrementally",
       "stage": "intermediate",
-      "takeaway": "Data tests stop a bad batch before it reaches consumers; incremental models save work by processing recent rows, but need a unique key, a look-back window for late changes and a full rebuild when the logic changes.",
+      "takeaway": "Data tests stop a bad batch before it reaches consumers. Incremental models save work by processing recent rows. They need a unique key, a look-back window for late changes, and a full rebuild when the logic changes.",
       "sections": [
         {
           "title": "Data tests that block publication",
           "paragraphs": [
             "dbt data tests are queries that return failing rows. Generic tests are declared in YAML: `unique`, `not_null`, `accepted_values` and `relationships` (every `customer_id` exists in the customer model). Singular tests are SQL files for rules specific to the project, such as the reconciliation of lesson 20: the mart's revenue must equal the paid amounts in staging.",
-            "Because `dbt build` runs tests in dependency order, a failing test on a staging model skips every model that depends on it. Consumers keep reading the last good tables instead of a duplicated or broken batch, the same reconcile-before-publish rule as lesson 14. Choose severity deliberately: some checks should warn rather than block."
+            "`dbt build` runs tests in dependency order, so a failing test on a staging model skips every model that depends on it. Consumers keep reading the last good tables, instead of a duplicated or broken batch. This is the same reconcile-before-publish rule as in lesson 14. Choose the severity on purpose, because some checks should warn instead of block."
           ]
         },
         {
           "title": "Incremental models and snapshots",
           "paragraphs": [
-            "An incremental model inserts or merges only rows selected by its `is_incremental()` filter. With `unique_key`, changed rows replace their earlier version. Filtering on \"newer than the latest loaded row\" misses late arrivals and corrections (lesson 17), so reprocess a window, here from the latest loaded day, or longer if corrections arrive later. Run `dbt build --full-refresh` when the model's logic changes, because old rows were built with the old logic.",
-            "dbt snapshots record how a source row changes over time with validity intervals, which implements the slowly changing dimension history of lesson 13. The example ran three times: a clean build, a correction plus a new order, and a duplicated order that the unique test caught."
+            "An incremental model inserts or merges only the rows that its `is_incremental()` filter selects. With `unique_key`, changed rows replace their earlier version. Filtering on \"newer than the latest loaded row\" misses late arrivals and corrections (lesson 17). So process a window again, here from the latest loaded day, or longer if corrections arrive later. Run `dbt build --full-refresh` when the model's logic changes, because the old rows were built with the old logic.",
+            "dbt snapshots record how a source row changes over time, with validity intervals. This implements the slowly changing dimension history from lesson 13. The example ran three times: a clean build, then a correction plus a new order, then a duplicated order that the unique test caught."
           ],
           "example": "version: 2\nmodels:\n  - name: stg_orders\n    columns:\n      - name: order_id\n        data_tests: [unique, not_null]\n      - name: status\n        data_tests:\n          - accepted_values:\n              arguments:\n                values: ['paid', 'refunded']\n      - name: customer_id\n        data_tests:\n          - relationships:\n              arguments:\n                to: ref('stg_customers')\n                field: customer_id\n\n-- tests/daily_revenue_reconciles.sql: returns a row (a failure) if the mart and its source disagree\nselect mart.total as mart_total, source.total as source_total\nfrom (select sum(revenue_cents) as total from {{ ref('fct_daily_revenue') }}) as mart\ncross join (select sum(amount_cents) as total from {{ ref('stg_orders') }} where status = 'paid') as source\nwhere mart.total <> source.total\n\n-- models/marts/fct_orders.sql\n{{ config(materialized='incremental', unique_key='order_id') }}\n\nselect order_id, customer_id, amount_cents, status, order_date\nfrom {{ ref('stg_orders') }}\n{% if is_incremental() %}\n-- reprocess from the latest loaded day, so late or corrected rows on that day are merged\nwhere order_date >= (select max(order_date) from {{ this }})\n{% endif %}\n\n-- Run 2 (order 4 refunded on its original day, order 5 arrives on 2026-09-03):\n--   fct_orders merges order 4 as refunded and inserts order 5; all 5 tests pass.\n-- Run 3 (order 3 appears twice in the raw file):\n--   FAIL 1 unique_stg_orders_order_id\n--   SKIP fct_daily_revenue, fct_orders and daily_revenue_reconciles; dbt exits with status 1."
         }
       ],
       "exercise": {
         "prompt": "An incremental `fct_orders` model filters `where updated_at > (select max(updated_at) from {{ this }})`. Refunds are sometimes recorded up to three days after an order, with the original order's timestamp, and the finance team reports totals that never decrease. Explain the defect and fix the model and its tests.",
-        "solution": "Refunds keep the original timestamp, so after newer orders have loaded they are never greater than the maximum and are skipped; finance totals never include them. Set unique_key='order_id' so changed rows merge, and filter with a look-back window, for example rows with updated_at at or after the maximum minus three days, or better, filter on an ingestion or change timestamp that moves when the row changes. Add tests: unique and not_null on order_id, accepted_values on status, a singular reconciliation of mart totals against staging, and run a full refresh once after deploying the fix to repair rows already missed.",
+        "solution": "Refunds keep the original timestamp. Once newer orders have loaded, refunds are never greater than the maximum, so they are skipped, and finance totals never include them. Set unique_key='order_id', so that changed rows merge. Filter with a look-back window, for example rows with updated_at at or after the maximum minus three days. Better still, filter on an ingestion or change timestamp that moves when the row changes. Add tests: unique and not_null on order_id, accepted_values on status, and a single reconciliation of mart totals against staging. Run a full refresh once after deploying the fix, to repair the rows already missed.",
         "solutionFormat": "prose",
         "checks": [
           "Explains why a strict greater-than filter skips late corrections.",
@@ -1208,7 +1208,7 @@
         ],
         "hints": [
           "A refund keeps its original timestamp. Compare it with the maximum already loaded.",
-          "Two parts to the fix: how changed rows are merged, and which rows are selected.",
+          "The fix has two parts: how changed rows are merged, and which rows are selected.",
           "What repairs the rows that were already missed?"
         ],
         "pitfalls": [
@@ -1232,28 +1232,28 @@
           "url": "https://docs.getdbt.com/docs/build/data-tests",
           "section": "Generic and singular data tests",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         },
         {
           "title": "dbt: Configure incremental models",
           "url": "https://docs.getdbt.com/docs/build/incremental-models",
-          "section": "Filtering rows on an incremental run; defining a unique key",
+          "section": "Filtering rows on an incremental run, and defining a unique key",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         },
         {
           "title": "dbt: About dbt build command",
           "url": "https://docs.getdbt.com/reference/commands/build",
           "section": "Tests and skipping downstream resources",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         },
         {
           "title": "dbt: Add snapshots to your DAG",
           "url": "https://docs.getdbt.com/docs/build/snapshots",
           "section": "Snapshot meta-fields",
           "reviewed": "2026-11-08",
-          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09; the course's SQLite lab does not use dbt."
+          "scope": "dbt Core 1.12 with the dbt-duckdb adapter, run on a scratch project on 2026-11-09. The course's SQLite lab does not use dbt."
         }
       ],
       "practice": [
@@ -1263,7 +1263,7 @@
           "hints": [
             "How far back can a refund's order date be from the newest row?"
           ],
-          "solution": "Reprocess from the latest loaded day minus three days: `order_date >= max(order_date) - 3 days`, here 2026-08-31. Together with `unique_key='order_id'`, corrected rows on those days replace their earlier versions instead of being missed or duplicated. Size the window from the longest observed correction delay and monitor it.",
+          "solution": "Process again from the latest loaded day minus three days, `order_date >= max(order_date) - 3 days`, here 2026-08-31. Together with `unique_key='order_id'`, corrected rows on those days replace their earlier versions, instead of being missed or duplicated. Size the window from the longest correction delay you have seen, and monitor it.",
           "solutionFormat": "prose",
           "checks": [
             "Subtracts the correction delay from the latest loaded date.",
@@ -1385,17 +1385,17 @@
           "url": "https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data",
           "section": "Beam watermarks and late data",
           "reviewed": "2026-10-02",
-          "scope": "Concept and type behavior checked against primary documentation; the local lab does not execute the external platform."
+          "scope": "The concept and how the types behave were checked against primary documentation. The local lab does not run the external platform."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "The revision lab applies these events to order A in turn: revision 1 at 100 cents, revision 2 at 150, revision 1 again, revision 3 as a tombstone, and revision 2 again. Finish the trace: what does `apply` return for each, and what are the day totals at the end?",
+          "prompt": "The revision lab applies these events to order A in turn: revision 1 at 100 cents, revision 2 at 150, revision 1 again, revision 3 as a tombstone, and revision 2 again. Finish the trace. What does `apply` return for each, and what are the day totals at the end?",
           "hints": [
             "Each event is compared with the stored revision for order A."
           ],
-          "solution": "applied, applied, stale, applied, stale. The totals go from 100 to 150, stay at 150 after the stale revision 1, and become empty after the tombstone; the late revision 2 is rejected as stale, so it cannot bring the deleted order back. The final totals are `{}`. The tombstone keeps revision 3, which is what lets the projection reject revision 2.",
+          "solution": "applied, applied, stale, applied, stale. The totals go from 100 to 150, stay at 150 after the stale revision 1, and become empty after the tombstone. The late revision 2 is rejected as stale, so it cannot bring the deleted order back. The final totals are `{}`. The tombstone keeps revision 3, which is what lets the projection reject revision 2.",
           "solutionFormat": "prose",
           "checks": [
             "Gives each return value.",
@@ -1405,7 +1405,7 @@
         },
         {
           "kind": "variation",
-          "prompt": "Change the order: revision 1 at 100 cents on 2026-09-28, revision 2 at 150 on 2026-09-28, then revision 3 at 150 moved to 2026-09-29, then revision 2 again. What are the totals after each event?",
+          "prompt": "Change the order. First revision 1 at 100 cents on 2026-09-28, then revision 2 at 150 on 2026-09-28, then revision 3 at 150 moved to 2026-09-29, then revision 2 again. What are the totals after each event?",
           "hints": [
             "When a revision changes the day, two totals are affected."
           ],
@@ -1437,7 +1437,7 @@
           "hints": [
             "What decision does someone make from this chart?"
           ],
-          "solution": "Not necessarily. Its purpose is to spot sudden drops quickly, so counting by arrival minute is acceptable and simpler, as long as the chart says so. Finance reporting needs event-time accounting and revisions; an operational signal often does not. Choose per use, and label which time the chart uses.",
+          "solution": "Not always. Its purpose is to spot sudden drops quickly, so counting by the minute of arrival is acceptable and simpler, as long as the chart says so. Finance reporting needs accounting by event time, and revisions. An operational signal often does not. Choose for each use, and label which time the chart uses.",
           "solutionFormat": "prose",
           "checks": [
             "Ties the choice to the dashboard's purpose.",
@@ -1455,13 +1455,13 @@
         {
           "title": "Selective partitions and formats",
           "paragraphs": [
-            "Partitioning organizes data by a useful key, often event date, so consumers can scan relevant subsets. CSV is portable text; columnar formats support different compression and projection patterns. Choose based on access patterns and ecosystem support, not a universal best format."
+            "Partitioning organizes data by a useful key, often the event date, so consumers can scan only the subsets they need. CSV is portable text. Columnar formats support other patterns of compression and of reading only some columns. Choose by how the data is accessed and what the ecosystem supports. There is no best format for everything."
           ]
         },
         {
           "title": "Selecting one date partition",
           "paragraphs": [
-            "A daily report for September 1 can select that date partition rather than scan an entire year. Too many tiny files add metadata overhead; too few enormous partitions reduce selective reads. A changed partition scheme requires migration and consumer compatibility."
+            "A daily report for September 1 can select that date's partition instead of scanning a whole year. Too many tiny files add metadata overhead. Too few huge partitions make selective reads worse. Changing the partition scheme needs a migration, and consumers must stay compatible."
           ],
           "example": "MAX_BYTES = 262144\nwith open(\"sample_orders.csv\", \"rb\") as stream:\n    raw = stream.read(MAX_BYTES + 1)\nif len(raw) > MAX_BYTES:\n    raise ValueError(\"batch exceeds byte limit\")"
         },
@@ -1504,7 +1504,7 @@
           "url": "https://parquet.apache.org/docs/overview/",
           "section": "Apache Parquet overview",
           "reviewed": "2026-10-02",
-          "scope": "Concept and type behavior checked against primary documentation; the local lab does not execute the external platform."
+          "scope": "The concept and how the types behave were checked against primary documentation. The local lab does not run the external platform."
         }
       ]
     },
@@ -1517,7 +1517,7 @@
         {
           "title": "Producer and consumer compatibility",
           "paragraphs": [
-            "A compatible change preserves existing consumers under a stated contract. Adding a nullable field can still break strict header validation; renaming or changing units is often a breaking change. Version producers and consumers and test representative old/new payloads."
+            "A compatible change keeps existing consumers working under a stated contract. Adding a nullable field can still break strict header validation. Renaming a field or changing its units is often a breaking change. Version producers and consumers, and test representative old and new payloads."
           ]
         },
         {
@@ -1578,7 +1578,7 @@
         {
           "title": "Checking IDs and amounts",
           "paragraphs": [
-            "For two input orders, expect two stored order IDs and 2000 total cents. Count alone misses changed amounts; sum alone can hide offsetting errors. Compare identifiers and field-level evidence when correctness requires it."
+            "For two input orders, expect two stored order IDs and 2000 cents in total. A count alone misses changed amounts. A sum alone can hide errors that cancel out. Compare identifiers and evidence for each field when correctness requires it."
           ],
           "example": "SELECT COUNT(*), SUM(amount_cents) FROM orders;\n-- Sample expected: 2, 2000\nSELECT order_id FROM orders ORDER BY order_id;\n-- Sample expected: o1, o2"
         },
@@ -1591,7 +1591,7 @@
       ],
       "exercise": {
         "prompt": "Give a pair of errors that preserve a total but change the result incorrectly.",
-        "solution": "Changing one order +100 and another -100 preserves the sum. Swapping IDs or dropping/duplicating equal amounts can preserve totals too; check keys and values.",
+        "solution": "Changing one order by +100 and another by −100 keeps the sum. Swapping IDs, or dropping or duplicating equal amounts, can keep totals too. Check the keys and the values.",
         "checks": [
           "Give offsetting errors, such as +100 and -100, that preserve a total.",
           "Identify a key or field-level comparison that detects the incorrect rows."
@@ -1669,7 +1669,7 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/security/security-get-started",
           "section": "Security design and identity",
           "reviewed": "2026-09-30",
-          "scope": "Concept source inspected on the review date. Fictional worked cases and Python 3.14+ SQLite reference are original teaching examples; cloud services and integrations were not executed."
+          "scope": "The concept source was checked on the review date. The made-up worked cases and the SQLite reference for Python 3.14 or later are original teaching examples. Cloud services and integrations were not run."
         },
         {
           "title": "SQL Server CDC capture and cleanup roles",
@@ -1689,20 +1689,20 @@
         {
           "title": "SQLite versus SQL Server",
           "paragraphs": [
-            "SQLite makes the baseline runnable with the Python standard library. SQL Server uses different type rules, drivers, transactions and operational configuration. Porting requires an explicit target contract and actual integration tests; equivalent-looking SQL is not execution evidence."
+            "SQLite lets the baseline run with the Python standard library. SQL Server uses different type rules, drivers, transactions and operational configuration. Porting needs an explicit target contract and real integration tests. SQL that looks the same is not evidence that it runs."
           ]
         },
         {
           "title": "The optional T-SQL schema",
           "paragraphs": [
-            "The bundle includes an optional T-SQL table definition with primary keys, BIGINT cents and DATETIME2 UTC-by-contract values. Use an isolated notebook database only after reviewing the script. An external driver and connection configuration are learner prerequisites; no credentials are embedded."
+            "The bundle includes an optional T-SQL table definition, with primary keys, BIGINT cents, and DATETIME2 values that are UTC by contract. Use an isolated notebook database, and only after reviewing the script. An external driver and connection configuration are prerequisites the learner supplies. No credentials are embedded."
           ],
           "example": "-- Illustrative target constraint:\namount_cents BIGINT NOT NULL CHECK (amount_cents >= 0)\n-- Parameterize inserts using the chosen driver.\n-- Coordinate run marker and orders in one target transaction."
         },
         {
           "title": "UTC and unexecuted integration",
           "paragraphs": [
-            "DATETIME2 has no timezone offset; the application must normalize and enforce UTC or choose DATETIMEOFFSET intentionally. The SQL script is a design companion; the bundled tests do not execute it against SQL Server."
+            "DATETIME2 has no time zone offset. The application must normalize to UTC and enforce it, or choose DATETIMEOFFSET on purpose. The SQL script goes with the design. The bundled tests do not run it against SQL Server."
           ]
         }
       ],
@@ -1738,7 +1738,7 @@
           "url": "https://learn.microsoft.com/en-us/sql/t-sql/data-types/datetime2-transact-sql?view=sql-server-ver17",
           "section": "SQL Server datetime2",
           "reviewed": "2026-10-02",
-          "scope": "Concept and type behavior checked against primary documentation; the local lab does not execute the external platform."
+          "scope": "The concept and how the types behave were checked against primary documentation. The local lab does not run the external platform."
         }
       ]
     },
@@ -1751,13 +1751,13 @@
         {
           "title": "Retryable failure and backfill",
           "paragraphs": [
-            "Classify failures before retrying. Invalid schema is usually permanent until corrected; a transient connection failure may be retryable within a bounded policy. Backfill processes historical data and can change published results, so isolate its scope and reconcile effects."
+            "Classify failures before retrying. An invalid schema usually stays broken until someone fixes it. A connection failure that passes may be worth retrying, within a bounded policy. A backfill processes historical data and can change published results, so isolate its scope and reconcile its effects."
           ]
         },
         {
           "title": "Conflicting and transient batches",
           "paragraphs": [
-            "A batch conflict cannot be repaired by repeated retries under the same ID. Inspect payload identity and run metadata. After a transient failure, replay the same intended batch; atomic commit and deduplication should prevent duplicated effects."
+            "Retrying many times under the same ID cannot fix a batch conflict. Inspect the payload's identity and the run metadata. After a failure that passes, replay the same intended batch. An atomic commit and deduplication should stop effects from being repeated."
           ],
           "example": "# Recovery decision:\ninvalid contract -> fix source, new reviewed attempt\nunknown commit -> query run identity, then safe replay\nbackfill -> declared range, reconciliation, publish revision"
         },
@@ -1812,7 +1812,7 @@
         {
           "title": "The demo and extension tests",
           "paragraphs": [
-            "Run the demo: two orders commit, the same batch replays, and the total remains 2000 cents. Run the suite to exercise malformed schema, byte limits, duplicate orders, conflicting payloads and rollback. Then add a late-data revision or versioned currency contract with new tests."
+            "Run the demo. Two orders commit, the same batch replays, and the total stays at 2000 cents. Run the suite to exercise a malformed schema, byte limits, duplicate orders, conflicting payloads and rollback. Then add a revision for late data, or a versioned currency contract, with new tests."
           ],
           "example": "python pipeline_lab.py --demo\npython -m unittest -v test_pipeline_lab.py\n# Expected demo: committed, replay, orders=2 total_cents=2000."
         },
@@ -1925,7 +1925,7 @@
       ],
       "project": {
         "title": "Reconciliation and recovery portfolio",
-        "brief": "Extend the baseline with one independently implemented policy: late-event revisions, currency-version migration or historical dimension matching. Reconcile the extension and document a recovery procedure.",
+        "brief": "Extend the baseline with one policy you implement yourself: revisions for late events, a migration between currency versions, or matching historical dimensions. Reconcile the extension, and document a recovery procedure.",
         "requirements": [
           "Compare input/stored keys, counts and exact sums, including an offsetting-error case.",
           "Specify event-time versus ingestion-time meaning and a late-data policy.",

@@ -101,7 +101,7 @@
   },
   "idempotency-and-replay": {
     "title": "One batch identity, one intended effect",
-    "summary": "Same ID plus same byte fingerprint reuses the completed result; changed payload conflicts. Marker and orders commit together.",
+    "summary": "The same ID plus the same byte fingerprint reuses the completed result. A changed payload is a conflict. The marker and the orders commit together.",
     "nodes": [
       {
         "id": "batch",

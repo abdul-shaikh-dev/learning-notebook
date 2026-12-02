@@ -1,8 +1,8 @@
 {
  "idempotency-and-replay": {
   "title": "Re-running an import without a second effect",
-  "intro": "Run the same two-order import twice: once with a stored batch identity, and once with a loader that only appends.",
-  "scope": "The lab’s import_csv on sample_orders.csv (orders o1 and o2, 1,250 and 750 cents) with SQLite. Fingerprint F1 stands for the hash of the file’s exact bytes; F2 is the hash of a copy with one changed line ending. The append-only loader is a counter-example, not part of the lab.",
+  "intro": "Run the same two-order import twice. Once with a stored batch identity, and once with a loader that only appends.",
+  "scope": "The lab's import_csv on sample_orders.csv, with SQLite. The file holds orders o1 and o2, for 1,250 and 750 cents. Fingerprint F1 stands for the hash of the file's exact bytes. F2 is the hash of a copy with one changed line ending. The append-only loader is a counter-example, not part of the lab.",
   "sources": [
    {
     "title": "Python sqlite3: Transaction control",
@@ -370,7 +370,7 @@
        "replay-result"
       ],
       "focusLabel": "Compare",
-      "explanation": "The source has 2 orders worth 2,000 cents; the table has 4 worth 4,000. A stored batch ID and fingerprint, committed with the rows, and unique order IDs prevent this.",
+      "explanation": "The source has 2 orders worth 2,000 cents, and the table has 4 worth 4,000. A stored batch ID and fingerprint, committed with the rows, and unique order IDs prevent this.",
       "nodes": [
        {
         "id": "source",
@@ -391,7 +391,7 @@
        {
         "id": "orders",
         "label": "orders table",
-        "detail": "4 rows: each order twice",
+        "detail": "4 rows, with each order twice",
         "tone": "warning",
         "x": 510,
         "y": 35
