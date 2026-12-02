@@ -80,13 +80,13 @@ def action(plan, resource_id):
 def azure_scope():
     variable = TEMPLATE['variable']['subscription_id']
     uses = TEMPLATE['provider']['azurerm']['subscription_id'] == '${var.subscription_id}'
-    return pick(('default' in variable, uses), {(False, True): 'None: the variable has no default and must be supplied'})
+    return pick(('default' in variable, uses), {(False, True): 'None, because the variable has no default and must be supplied'})
 
 
 def networking():
     private_endpoints = [k for k in TEMPLATE['resource'] if 'private_endpoint' in k]
     return pick((STORAGE['public_network_access_enabled'], len(private_endpoints)),
-                {(False, 0): 'No: public access is disabled and no private endpoint exists'})
+                {(False, 0): 'No. Public access is turned off, and no private endpoint exists'})
 
 
 def identity():
@@ -127,7 +127,7 @@ def policy():
 
 def secrets():
     keys_output = tuple(k for k in TEMPLATE.get('output', {}) if 'key' in k.lower())
-    return pick((STORAGE['shared_access_key_enabled'], keys_output), {(False, ()):'No: shared_access_key_enabled is false'})
+    return pick((STORAGE['shared_access_key_enabled'], keys_output), {(False, ()):'No. shared_access_key_enabled is false'})
 
 
 def cost_control():

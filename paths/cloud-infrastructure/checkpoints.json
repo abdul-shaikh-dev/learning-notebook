@@ -1,22 +1,22 @@
 {
   "lessons": {
     "cloud-contract": [
-      {"question": "A notes API moves to a managed compute service. Who decides which users may read each note?", "options": ["The application owner", "The cloud provider", "Nobody: managed compute enforces it"], "correct": 0, "explanation": "Managed compute changes the operating work, not application authorization, data protection or backups."}
+      {"question": "A notes API moves to a managed compute service. Who decides which users may read each note?", "options": ["The application owner", "The cloud provider", "Nobody, because managed compute enforces it"], "correct": 0, "explanation": "Managed compute changes the operating work, not application authorization, data protection or backups."}
     ],
     "azure-scope": [
-      {"question": "The optional template is planned without a subscription_id. Which subscription does the configuration fall back to?", "options": ["None: the variable has no default and must be supplied", "The Azure CLI's current default", "The first subscription the account can see"], "correct": 0, "explanation": "Requiring an explicit subscription ID stops a familiar resource-group name in the wrong subscription from being targeted by accident."}
+      {"question": "The optional template is planned without a subscription_id. Which subscription does the configuration fall back to?", "options": ["None, because the variable has no default and must be supplied", "The Azure CLI's current default", "The first subscription the account can see"], "correct": 0, "explanation": "Requiring an explicit subscription ID stops a familiar resource-group name in the wrong subscription from being targeted by accident."}
     ],
     "requirements": [
       {"question": "The ADR exercise chose managed application compute for 20 learners. Which new requirement is a stated reason to reconsider?", "options": ["A custom operating-system component", "Ten more learners", "A second lesson topic"], "correct": 0, "explanation": "Managed compute fits because no custom OS packages are needed. A requirement that breaks that assumption reopens the decision."}
     ],
     "compute-choices": [
-      {"question": "Moving from App Service to self-managed Virtual Machines, which responsibility moves to your team?", "options": ["Operating-system patching and hardening", "Writing application code", "Choosing a region"], "correct": 0, "explanation": "On a VM the operating system is yours to patch, harden and scale; the platform handles that on App Service."}
+      {"question": "Moving from App Service to self-managed Virtual Machines, which responsibility moves to your team?", "options": ["Operating-system patching and hardening", "Writing application code", "Choosing a region"], "correct": 0, "explanation": "On a VM, patching, hardening and scaling the operating system is your job. On App Service, the platform handles that."}
     ],
     "managed-data": [
-      {"question": "Using the lesson's invented rates, which tier is cheapest for 1,000 GB of exports read at 2,000 GB a month?", "options": ["hot", "cool", "archive"], "correct": 0, "explanation": "Hot costs 20.00 with free reads; cool costs 30.00 and archive 41.00 once read charges are added."}
+      {"question": "Using the lesson's invented rates, which tier is cheapest for 1,000 GB of exports read at 2,000 GB a month?", "options": ["hot", "cool", "archive"], "correct": 0, "explanation": "Hot costs 20.00 with free reads. Cool costs 30.00 and archive 41.00 once read charges are added."}
     ],
     "networking": [
-      {"question": "Can an application reach the template's storage account over the network as supplied?", "options": ["No: public access is disabled and no private endpoint exists", "Yes, over its public endpoint", "Yes, through the resource group's network"], "correct": 0, "explanation": "public_network_access_enabled is false and the template defines no private endpoint, so it is deliberately not a usable backend."}
+      {"question": "Can an application reach the template's storage account over the network as supplied?", "options": ["No. Public access is turned off, and no private endpoint exists", "Yes, over its public endpoint", "Yes, through the resource group's network"], "correct": 0, "explanation": "public_network_access_enabled is false and the template defines no private endpoint, so it is deliberately not a usable backend."}
     ],
     "identity": [
       {"question": "What does infra_lab.validate do with a resource whose role is '*'?", "options": ["Raises ValueError: overbroad training role", "Accepts it, because tags are present", "Narrows it to Reader"], "correct": 0, "explanation": "The training policy refuses wildcard and Owner roles. Separate narrow identities are expected instead."}
@@ -43,7 +43,7 @@
       {"question": "infra_lab.plan compares the topology with a copy where the store's name changed. What action does it give the store?", "options": ["replace", "update", "no-op"], "correct": 0, "explanation": "A name is part of the store's teaching identity, so changing it means a new resource. Its data does not move by itself."}
     ],
     "modules": [
-      {"question": "Production gets its own Terraform workspace. Does that isolate production's credentials?", "options": ["No: workspaces separate state, not credentials or access", "Yes: each workspace has its own identity", "Yes, if the workspace is named prod"], "correct": 0, "explanation": "Distinct environments need separate state, access and lifecycle policies. A workspace name provides only the first."}
+      {"question": "Production gets its own Terraform workspace. Does that isolate production's credentials?", "options": ["No. Workspaces separate state, not credentials or access", "Yes. Each workspace has its own identity", "Yes, if the workspace is named prod"], "correct": 0, "explanation": "Distinct environments need separate state, access and lifecycle policies. A workspace name provides only the first."}
     ],
     "drift-import": [
       {"question": "Configuration says public_access=false, but an operator switched the live account to true. What does a normal plan propose?", "options": ["Setting it back to false", "Keeping it true", "Nothing, until state is refreshed by hand"], "correct": 0, "explanation": "Refresh reads the live value, and the plan proposes the configured one. The security owner decides whether to revert or codify."}
@@ -52,7 +52,7 @@
       {"question": "What does infra_lab.validate do with a storage resource that has public_network true?", "options": ["Raises ValueError: public storage forbidden by training policy", "Accepts it with a warning", "Sets public_network to false"], "correct": 0, "explanation": "The static check rejects the topology. It still says nothing about what a real tenant enforces."}
     ],
     "secrets": [
-      {"question": "Can clients use the template's storage account through shared access keys?", "options": ["No: shared_access_key_enabled is false", "Yes, through the account's output", "Yes: keys are always enabled"], "correct": 0, "explanation": "Disabling shared keys pushes access towards scoped identities, and the template outputs no keys."}
+      {"question": "Can clients use the template's storage account through shared access keys?", "options": ["No. shared_access_key_enabled is false", "Yes, through the account's output", "Yes. Keys are always enabled"], "correct": 0, "explanation": "Disabling shared keys pushes access towards scoped identities, and the template outputs no keys."}
     ],
     "cost-control": [
       {"question": "What does infra_lab.estimate(2, 10, 0.5, 8) return?", "options": ["24", "20", "4"], "correct": 0, "explanation": "2 units per hour for 10 hours plus 0.5 units per GB-month for 8 GB. These are invented teaching rates, not Azure prices."}
@@ -61,13 +61,13 @@
       {"question": "In the lesson's simulation (target 60% CPU, minimum 2, maximum 10), the service has 2 replicas when CPU reaches 95%. How many replicas does it scale to?", "options": ["3", "4", "10"], "correct": 1, "explanation": "2 × 95 / 60 is about 3.2, rounded up to 4."}
     ],
     "deployment-pipeline": [
-      {"question": "A pull request runs validation checks. Should those checks receive deployment credentials?", "options": ["No: pull-request code may be untrusted", "Yes, so the plan can be accurate", "Yes, if the job is short"], "correct": 0, "explanation": "Run offline checks without cloud identity. A trusted release job obtains scoped credentials later."}
+      {"question": "A pull request runs validation checks. Should those checks receive deployment credentials?", "options": ["No. Pull request code may be untrusted", "Yes, so the plan can be accurate", "Yes, if the job is short"], "correct": 0, "explanation": "Run offline checks without cloud identity. A trusted release job obtains scoped credentials later."}
     ],
     "infra-tests": [
       {"question": "simulate_apply applies the topology, then plan() compares the result with the topology again. What does it report?", "options": ["no-op for both resources", "update for both resources", "create for both resources"], "correct": 0, "explanation": "A second plan after a successful model apply should find nothing to change. The model makes no network call."}
     ],
     "resilience": [
-      {"question": "An export storage account is lost, and Terraform recreates it from code. What happens to its files?", "options": ["They are not restored: data needs its own backup", "They are restored from state", "They are restored from the configuration"], "correct": 0, "explanation": "Reconstruction recreates infrastructure identity. Restoring data is a separate, rehearsed step."}
+      {"question": "An export storage account is lost, and Terraform recreates it from code. What happens to its files?", "options": ["They are not restored, because data needs its own backup", "They are restored from state", "They are restored from the configuration"], "correct": 0, "explanation": "Reconstruction recreates infrastructure identity. Restoring data is a separate, rehearsed step."}
     ],
     "cleanup": [
       {"question": "simulate_apply runs with allow_destroy=True and crash=True. What happens to the source inventory?", "options": ["RuntimeError, and the source inventory is unchanged", "It is destroyed", "It matches the desired inventory"], "correct": 0, "explanation": "A failed apply must not be read as completed. Check what actually remains afterwards."}

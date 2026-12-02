@@ -1,6 +1,6 @@
-# Cloud practice: no resources are provisioned by this kit
+# Cloud practice: this kit creates no resources
 
-Extract all flat files together. Offline baseline requires Python 3.14+ only, with no pip packages, network, Azure identity, Terraform or billing account.
+Extract all the flat files together. The offline baseline needs only Python 3.14 or later. It needs no pip packages, network, Azure identity, Terraform or billing account.
 
 ```text
 python --version
@@ -8,11 +8,11 @@ python infra_lab.py
 python -m unittest -v test_infra_lab.py
 ```
 
-Expected demo: two create operations, two no-op rechecks, fictional_cost_units=24 and network_calls=0. Expected suite: 13 passing tests. Prices are invented arithmetic units, not current Azure rates. The planner models inventory/policy; it is not Terraform, a cloud SDK, a deployment engine or an Azure authorization system. Its replace rule is a teaching rule and must not be generalized to every provider property.
+The demo should show two create operations, two no-op rechecks, fictional_cost_units=24 and network_calls=0. The suite should show 13 passing tests. The prices are made-up units for arithmetic, not current Azure rates. The planner models an inventory and a policy. It is not Terraform, a cloud SDK, a deployment engine or an Azure authorization system. Its replace rule is a teaching rule, and must not be applied to every provider property.
 
 ## Optional provider schema check (no apply)
 
-Requires Terraform >=1.6 and <2 plus internet access or an approved provider mirror. Create a separate empty folder, copy ONLY main.tf.json, and run:
+This needs Terraform >=1.6 and <2, plus internet access or an approved provider mirror. Create a separate empty folder, copy ONLY main.tf.json into it, and run:
 
 ```text
 terraform version
@@ -20,22 +20,31 @@ terraform init -backend=false
 terraform validate
 ```
 
-init downloads the compatible AzureRM provider (~>4.0); it does not provision cloud resources. validate examines configuration/provider schema and does not establish account permissions, name availability, networking, cost or successful deployment. Record actual versions and retain your generated .terraform.lock.hcl privately/in your own project as appropriate. These commands were not included in the local Python execution evidence unless explicitly recorded as separately run. A valid result is expected but not claimed here without the provider-backed run.
+init downloads the compatible AzureRM provider (~>4.0). It does not create cloud resources. validate checks the configuration against the provider schema. It does not show account permissions, whether a name is free, networking, cost or a successful deployment. Record the real versions. Keep the .terraform.lock.hcl it generates privately, or in your own project if that suits. These commands were not part of the local Python run evidence, unless a separate run is recorded. A valid result is expected, but it is not claimed here without that run against the provider.
 
-The template is a minimal Azure resource group plus storage account. It disables public networking, shared keys and anonymous nested items. It includes NO private endpoint, DNS, application compute, container or runtime identity. Consequently it is intentionally NOT a complete accessible application backend. It grants no real roles and includes no credentials. It requires explicit subscription_id, globally unique storage_name and expires inputs for any separately chosen plan/apply; an expires tag is not automatic deletion. LRS is local redundancy, not cross-region recovery. Private networking and identity integration are learner extensions requiring their own cost/security review.
+The template is a minimal Azure resource group plus a storage account. It turns off public networking, shared keys and anonymous nested items. It includes NO private endpoint, DNS, application compute, container or runtime identity. So, on purpose, it is NOT a complete backend that an application can reach. It grants no real roles and includes no credentials. Any plan or apply you choose to run needs explicit subscription_id, storage_name (unique across Azure) and expires inputs. An expires tag does not delete anything automatically. LRS is local redundancy, not recovery across regions. Private networking and identity integration are extensions for the learner, and each needs its own review of cost and security.
 
-## Optional real deployment: separate decision, not an automated exercise
+## Optional real deployment: a separate decision, not an automated exercise
 
-Use only a disposable subscription/resource group you own; never use shared work infrastructure. Before ANY plan/apply confirm tenant and subscription, regional service availability, current storage/transaction costs, least-privilege identity, data retention and cleanup ownership. Consult current Azure/HashiCorp docs; no supplied script calls Azure or applies cloud resources. The optional terraform_plan_drill.py applies only built-in terraform_data in its own disposable local state directory. Budget alerts are not spending caps. Terraform plan may query cloud APIs. Applying this template would create real billable storage and must not be called an offline check.
+Use only a throwaway subscription or resource group that you own. Never use shared work infrastructure. Before ANY plan or apply, confirm:
 
-If you independently choose real provisioning, review every planned operation, record actual state and cloud results, and protect state/plan artifacts. Before cleanup review terraform plan -destroy against the exact isolated scope, preserve only needed synthetic data, then deliberately run terraform destroy. Verify resources and any externally created related objects are gone; account for soft deletion and delayed cost reporting. Do not delete a group that contains anything you did not create for this lab.
+- the tenant and subscription
+- that the services are available in the region
+- current storage and transaction costs
+- an identity with the least privilege it needs
+- data retention
+- who owns cleanup
+
+Read the current Azure and HashiCorp docs. No supplied script calls Azure or applies cloud resources. The optional terraform_plan_drill.py applies only the built-in terraform_data, in its own throwaway local state folder. Budget alerts are not spending caps. Terraform plan may query cloud APIs. Applying this template would create real storage that you pay for, and must not be called an offline check.
+
+If you choose real provisioning yourself, review every planned operation. Record the real state and cloud results, and protect state and plan artifacts. Before cleanup, review terraform plan -destroy against the exact isolated scope. Keep only the made-up data you need, then run terraform destroy on purpose. Check that the resources, and any related objects created outside Terraform, are gone. Allow for soft deletion and for cost reports that arrive late. Do not delete a group that contains anything you did not create for this lab.
 
 ## Cleanup and confidentiality
 
-Offline scripts mutate only copied in-memory inventories and leave no resource/state files. Remove the explicitly created optional validation folder when finished after checking it contains no needed data. Do not commit .terraform/, *.tfstate*, saved plans, credentials or provider login caches. No secrets are supplied by the kit.
+The offline scripts change only copied inventories in memory, and leave no resource or state files. When you finish, check that the optional validation folder you created holds no data you need, then remove it. Do not commit .terraform/, *.tfstate*, saved plans, credentials or provider login caches. The kit supplies no secrets.
 
 ## Optional mechanism extension
 
-See [mechanism-lab.md](mechanism-lab.md) for `terraform_plan_drill.py`: Four PASS plan lines: create/2, no-op/0, update/2, delete-create/2. Only initial built-in local state is applied; no cloud provider runs.
+See [mechanism-lab.md](mechanism-lab.md) for `terraform_plan_drill.py`. It prints four PASS plan lines: create/2, no-op/0, update/2 and delete-create/2. Only the first built-in local state is applied, and no cloud provider runs.
 
-Requirements: Python 3.14+ and an existing Terraform 1.4+ CLI.
+Requirements: Python 3.14 or later, and an existing Terraform 1.4 or later CLI.

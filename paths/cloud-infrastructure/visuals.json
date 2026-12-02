@@ -1,8 +1,8 @@
 {
  "plan-review": {
   "title": "Read the action, not the count",
-  "intro": "Change the training topology two ways and read the plan the offline lab produces. One change updates in place; the other replaces storage.",
-  "scope": "The lab's plan(current, desired) in infra_lab.py: a new ID is create, a missing ID is destroy, a changed kind or name is replace, any other difference is update. simulate_apply refuses destroy or replace unless allow_destroy=True. This is a local teaching contract, not Terraform's replacement metadata, and the storage holds no real data.",
+  "intro": "Change the training topology in two ways, and read the plan the offline lab produces. One change updates in place, and the other replaces the storage.",
+  "scope": "The lab's plan(current, desired) in infra_lab.py works like this. A new ID is a create, and a missing ID is a destroy. A changed kind or name is a replace, and any other difference is an update. simulate_apply refuses destroy or replace unless allow_destroy=True. This is a local teaching contract, not Terraform's replacement metadata, and the storage holds no real data.",
   "scenarios": [
    {
     "id": "update",
@@ -250,7 +250,7 @@
     "steps": [
      {
       "title": "Desired matches current",
-      "explanation": "The same starting point: both resources are no-op.",
+      "explanation": "The same starting point, so both resources are no-op.",
       "nodes": [
        {
         "id": "apply",
@@ -487,7 +487,7 @@
       "focus": [
        "result"
       ],
-      "explanation": "With allow_destroy=True the model applies the rename. In a real account the old store's data would not move to the new one; plan the copy or keep the name.",
+      "explanation": "With allow_destroy=True, the model applies the rename. In a real account, the old store's data would not move to the new one. Plan the copy, or keep the name.",
       "nodes": [
        {
         "id": "apply",
