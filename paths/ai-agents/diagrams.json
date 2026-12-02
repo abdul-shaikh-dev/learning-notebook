@@ -31,7 +31,7 @@
       {
         "id": "stop",
         "label": "Terminal status",
-        "description": "Complete only after final checks; rejected requests, failures and exhausted budgets are separate outcomes."
+        "description": "Complete only after the final checks. Rejected requests, failures and used-up budgets are separate outcomes."
       }
     ],
     "edges": [
@@ -118,7 +118,7 @@
           0,
           4
         ],
-        "explanation": "The next proposal requests completion. Output and evidence-ID checks run; assessing semantic support still requires evaluation."
+        "explanation": "The next proposal asks to complete. The checks on output and evidence IDs run. Judging whether the meaning is supported still needs evaluation."
       },
       {
         "title": "Stop explicitly",
@@ -143,7 +143,7 @@
       {
         "id": "n0",
         "label": "Input",
-        "description": "An ID can follow known rules; varied language may require interpretation."
+        "description": "An ID can follow known rules. Varied language may need interpretation."
       },
       {
         "id": "n1",
@@ -359,7 +359,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "The search-only registry has no upload tool; labels alone are not a security proof."
+        "explanation": "The search-only registry has no upload tool. Labels alone do not prove security."
       }
     ],
     "textExampleSections": [
@@ -368,7 +368,7 @@
   },
   "retrieval": {
     "title": "Retrieve evidence, then evaluate its use",
-    "summary": "The paraphrase example separates retrieval relevance from final-answer support; the workshop itself uses lexical matching.",
+    "summary": "The paraphrase example separates retrieval relevance from whether the final answer is supported. The workshop itself matches words.",
     "nodes": [
       {
         "id": "n0",
@@ -445,7 +445,7 @@
           0,
           1
         ],
-        "explanation": "A paraphrase can miss lexical matching; similarity alone would not establish truth or access."
+        "explanation": "Matching words can miss a paraphrase. Similarity alone would not show truth or access."
       },
       {
         "title": "Keep provenance",
@@ -564,7 +564,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Needs_input records an honest outcome; the completed search remains recorded."
+        "explanation": "Needs_input records an honest outcome, and the completed search stays recorded."
       }
     ],
     "textExampleSections": [
@@ -757,7 +757,7 @@
           3,
           4
         ],
-        "explanation": "Agreement is not a safety probability; inspect fluent but unsupported answers and important errors."
+        "explanation": "Agreement is not a probability of safety. Inspect fluent answers that are not supported, and important errors."
       }
     ]
   },
@@ -853,7 +853,7 @@
           2,
           3
         ],
-        "explanation": "A failed worker does not validate the other worker; shared evidence can produce correlated mistakes."
+        "explanation": "A failed worker does not confirm the other worker. Shared evidence can produce the same mistakes in both."
       },
       {
         "title": "Reconcile before answering",

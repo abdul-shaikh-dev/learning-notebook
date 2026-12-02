@@ -1,14 +1,15 @@
 # One research question, three implementations
 
 Use this optional project after the AI Agents foundations. Work with the three
-synthetic import-policy records first. There is no response form to fill in:
-change the code, run the case, and explain a surprising result aloud if useful.
+made-up import-policy records first. There is no response form to fill in.
+Change the code, run the case, and explain a surprising result aloud if that
+helps.
 
 ## 1. Make the graph work without a model
 
-Use Python 3.14+ in a fresh environment. These are the versions used for the
-local verification; they are a reproducibility snapshot, not a claim that later
-releases are identical:
+Use Python 3.14 or later in a fresh environment. These are the versions used for
+the local check. They record a snapshot you can reproduce. They do not claim
+that later releases behave the same:
 
 ```powershell
 python -m venv .venv
@@ -17,49 +18,52 @@ python -m venv .venv
 .venv\Scripts\python local_framework_lab.py
 ```
 
-The graph retrieves evidence, drafts, checks citation membership, and either
-finishes or drafts once more. The normal fixture ends `citation_valid` with one
-attempt. `volcanoes` produces `no_evidence` without drafting. Two unsupported
-citations end `rejected`. Follow the tests before studying every framework API.
+The graph retrieves evidence and drafts an answer. It checks that the citations
+come from the evidence, then either finishes or drafts once more. The normal
+fixture ends `citation_valid` after one attempt. `volcanoes` produces
+`no_evidence` without drafting. Two unsupported citations end `rejected`. Follow
+the tests before you study every framework API.
 
-Build the routing yourself from the behaviour tests in a scratch copy. Keep
-retrieval and the draft callable independent. Then introduce two defects in
-turn: always route to drafting, and remove the attempt limit. Identify which
-test catches each one. The recursion limit is a last bound, not the application's
-normal missing-evidence result.
+In a scratch copy, build the routing yourself from the behaviour tests. Keep
+retrieval and the draft callable separate. Then add two defects, one at a time.
+First, always route to drafting. Second, remove the attempt limit. Find which
+test catches each one. The recursion limit is a last-resort bound. It is not the
+application's normal result for missing evidence.
 
-The evidence field maps stable IDs to
-text; the draft is one current string; attempts is an integer. A failed draft
-must not remain accepted merely because an earlier draft contained a valid ID.
-The check deliberately permits a false claim with a real citation. One test
-demonstrates that limitation: mechanical provenance and factual support differ.
+The evidence field maps stable IDs to text. The draft is one current string, and
+attempts is an integer. A failed draft must not stay accepted only because an
+earlier draft had a valid ID. The check allows a false claim with a real
+citation, on purpose. One test shows that limit: checking where evidence came
+from mechanically is not the same as checking that it supports the facts.
 
-## 2. Substitute your local llama.cpp model
+## 2. Swap in your local llama.cpp model
 
-Start your existing server separately. Use its actual listening port and model
-ID; the defaults below are examples, not detected machine settings. Begin with
-ordinary text generation before testing tool calls.
+Start your existing server separately. Use the port it really listens on and its
+model ID. The defaults below are examples, not settings detected on your
+machine. Start with ordinary text generation before you test tool calls.
 
 ```powershell
 .venv\Scripts\python local_framework_lab.py --mode chain --base-url http://127.0.0.1:8080/v1 --model YOUR_MODEL_ID
 .venv\Scripts\python local_framework_lab.py --mode graph --base-url http://127.0.0.1:8080/v1 --model YOUR_MODEL_ID
 ```
 
-The chain mode makes one model call with retrieved context. The graph mode
-allows one revision. Compare the same three questions: a failed import, an
-identical batch replay, and an absent subject. Read the evidence and answer;
-a status of `citation_valid` alone does not establish a correct answer.
+Chain mode makes one model call with the retrieved context. Graph mode allows
+one revision. Compare the same three questions: a failed import, a replay of an
+identical batch, and a subject that is not there. Read the evidence and the
+answer. A status of `citation_valid` alone does not show that the answer is
+correct.
 
 For your 8 GB VRAM setup, start with one request and this tiny corpus. Increase
-context only after observing memory use and response quality on your actual
-GGUF. Context, quantization and offload settings affect fit; the notebook does
-not promise a model size will run on every configuration.
+the context only after you have watched memory use and response quality on your
+real GGUF. Context, quantization and offload settings affect whether it fits.
+The notebook does not promise that a model size will run on every
+configuration.
 
-The adapter accepts only literal loopback HTTP addresses, uses a placeholder
-API key and disables LangSmith tracing for this process. It does not load your
-project documents. If your server requires authentication, adapt credential
-loading privately rather than committing a key. Timeouts or invalid content
-should be diagnosed before increasing retries.
+The adapter accepts only literal loopback HTTP addresses. It uses a placeholder
+API key, and turns off LangSmith tracing for this process. It does not load your
+project documents. If your server needs authentication, adapt how credentials
+are loaded privately, instead of committing a key. Diagnose timeouts or invalid
+content before you increase retries.
 
 ## 3. Let Deep Agents choose the search
 
@@ -67,52 +71,53 @@ should be diagnosed before increasing retries.
 .venv\Scripts\python local_framework_lab.py --mode deep --base-url http://127.0.0.1:8080/v1 --model YOUR_MODEL_ID
 ```
 
-This version supplies `search_records` as a tool. It also receives Deep Agents'
-built-in harness tools. The default state-backed file tools are not a grant to
-read your disk; no filesystem or execution backend is configured here. Inspect
-the printed messages for actual search calls and their returned evidence. A
-tool-looking sentence is not a tool invocation. If the model/server cannot
-produce compatible tool calls, keep using the explicit graph and treat that
-failure as useful capability evidence.
+This version supplies `search_records` as a tool. It also gets the harness tools
+built into Deep Agents. The default file tools, backed by state, do not give
+access to your disk. No filesystem or execution backend is configured here.
+Inspect the printed messages for real search calls and the evidence they
+returned. A sentence that looks like a tool call is not a tool call. If the
+model or server cannot produce compatible tool calls, keep using the explicit
+graph, and treat that failure as useful evidence about what it can do.
 
-Compare one concrete change: ask for two policies in one answer. Does planning
-or delegation improve support, or only add calls? Try an unknown policy and
-inspect whether the agent invents an answer. Keep the graph's deterministic
-tests even if the Deep Agents variant seems more fluent.
+Compare one concrete change: ask for two policies in one answer. Do planning or
+delegation improve the support, or do they only add calls? Try an unknown policy
+and check whether the agent invents an answer. Keep the graph's fixed tests,
+even if the Deep Agents version seems more fluent.
 
 ## 4. Grow one corpus, not three unrelated demos
 
-Replace the synthetic dictionary with a loader for a small documentation folder
-only after the above works. Add a filename and stable chunk ID, enforce a byte
-limit, and preserve the no-evidence case. Add one outdated document and require
-the answer to identify the conflict. Then change retrieval to semantic search
-and compare the same questions; ranking quality must be measured separately
-from answer wording. The separate local research project can supply the larger
-corpus workflow, but this downloadable kit remains self-contained.
+Only after the steps above work, replace the made-up dictionary with a loader
+for a small documentation folder. Add a filename and a stable chunk ID, enforce
+a limit in bytes, and keep the case with no evidence. Add one outdated document,
+and require the answer to point out the conflict. Then change retrieval to
+semantic search, and compare the same questions. Measure ranking quality
+separately from the wording of the answers. The separate local research project
+can supply the workflow for a larger corpus, but this downloadable kit stays
+self-contained.
 
 ## 5. Where Fleet fits
 
-LangSmith Fleet adds a managed workspace and agent-building experience. It is
-not a fourth local runtime mode in this script. Without workspace access, use
-the completed local app and this small migration exercise: identify the search
-tool's inputs/outputs, the three synthetic records, and who may use the tool.
-Decide whether a remote workspace can reach the tool at all. `127.0.0.1` on a
-hosted service refers to that service, not your PC.
+LangSmith Fleet adds a managed workspace and a way to build agents. It is not a
+fourth local runtime mode in this script. Without workspace access, use the
+finished local app and this small migration exercise. Identify the search tool's
+inputs and outputs, the three made-up records, and who may use the tool. Decide
+whether a remote workspace can reach the tool at all. On a hosted service,
+`127.0.0.1` means that service, not your PC.
 
-When workspace access becomes available, configure one synthetic read-only
-tool through the workspace's supported connection mechanism, run the same
-three questions, and inspect its trace and permissions. This guide does not
-expose a local port or upload private documents. A local script passing tests
-does not establish a working Fleet connection.
+When you get workspace access, configure one made-up read-only tool through the
+connection method the workspace supports. Run the same three questions, and
+inspect its trace and permissions. This guide does not expose a local port or
+upload private documents. A local script that passes its tests does not show
+that a Fleet connection works.
 
 ## Verification and source boundaries
 
-The graph tests execute real LangGraph with scripted drafts. The direct model
-and Deep Agents modes require your compatible running server; model quality
-and Fleet deployment are separate checks. Package import/agent construction
-can succeed even when a model's tool calling fails.
+The graph tests run real LangGraph with scripted drafts. The direct model mode
+and the Deep Agents mode need your compatible server running. Model quality and
+a Fleet deployment are separate checks. Importing the packages and building the
+agent can succeed even when the model's tool calling fails.
 
-Official references checked 2 October 2026:
+Official references checked on 2 October 2026:
 
 - [LangGraph state, nodes and edges](https://docs.langchain.com/oss/python/langgraph/graph-api)
 - [ChatOpenAI integration and custom base URL](https://docs.langchain.com/oss/python/integrations/chat/openai)
