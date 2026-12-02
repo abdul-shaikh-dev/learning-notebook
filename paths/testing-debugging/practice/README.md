@@ -17,13 +17,13 @@ Reference outputs
 
 ## Limits and safe use
 
-The parser/file/thread references are local and deterministic except the allowed winning thread. Temporary directories isolate file tests; barriers establish race conditions. Replacement is single-writer in a trusted directory, not a power-loss or multi-process transaction. Generated property cases are a finite seeded suite, not Hypothesis or exhaustive fuzzing. The original three-stage suite does not cover browser/E2E deployment or distributed recovery. The additional guided diagnosis kit separately exercises local async cleanup and a bounded benchmark; coverage tooling is optional.
+The parser, file and thread references are local and give the same result every run, except for which allowed thread wins. Temporary directories isolate file tests, and barriers set up the race conditions. Replacement has a single writer in a trusted directory. It is not a transaction that survives power loss or spans processes. Generated property cases are a finite seeded suite, not Hypothesis or exhaustive fuzzing. The original three-stage suite does not cover browser or end-to-end deployment, or distributed recovery. The extra guided diagnosis kit separately exercises local async cleanup and a bounded benchmark. Coverage tooling is optional.
 
 The references implement all three stage baselines. Read project-workbook.md for requirements, rubrics and reference reasoning. Rebuild the small stages yourself, then compare outputs. Keep new exercises separate from supplied verification evidence.
 
-Primary source sections were reviewed on 2026-09-27. Local test results follow; these do not establish unexecuted internet or deployment behavior.
+Primary source sections were reviewed on 2026-09-27. Local test results follow. They do not show how anything not run here behaves on the internet or in deployment.
 
-Local verification on 2026-09-27: Python 3.14; 10 regression tests passed. Reference script commands also executed successfully.
+Checked locally on 2026-09-27 with Python 3.14, and 10 regression tests passed. Reference script commands also executed successfully.
 
 ## Guided diagnosis extension
 

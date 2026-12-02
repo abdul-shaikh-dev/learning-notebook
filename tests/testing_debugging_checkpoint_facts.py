@@ -83,7 +83,7 @@ def failures():
     with TemporaryDirectory() as folder:
         target = Path(folder) / 'report.json'
         error = outcome(lambda: import_batch([record(), '{bad'], target))
-        return pick((error.split(':')[0], target.exists()), {('ValueError', False): 'Nothing: it is never created'})
+        return pick((error.split(':')[0], target.exists()), {('ValueError', False): 'Nothing, because it is never created'})
 
 
 def tracebacks():
@@ -110,7 +110,7 @@ def mocks():
     with TemporaryDirectory() as folder:
         error = outcome(lambda: import_batch([record()], Path(folder) / 'report.json', replace=failing_replace))
         left = sorted(p.name for p in Path(folder).iterdir())
-        return pick((error.split(':')[0], tuple(left)), {('OSError', ()): 'Nothing: the temporary file is removed'})
+        return pick((error.split(':')[0], tuple(left)), {('OSError', ()): 'Nothing, because the temporary file is removed'})
 
 
 def contracts_adapters():
@@ -264,7 +264,7 @@ def intermediate_candidate_ties():
     rows = [{'time': 5, 'id': 'c'}, {'time': 5, 'id': 'a'}, {'time': 5, 'id': 'b'}, {'time': 6, 'id': 'd'}]
     first, cursor = cursor_candidate.page(rows, limit=2)
     second, _ = cursor_candidate.page(rows, cursor, 2)
-    return pick(tuple(r['id'] for r in first + second), {('a', 'b', 'd'): 'a, b, d: c is skipped',
+    return pick(tuple(r['id'] for r in first + second), {('a', 'b', 'd'): 'a, b, d, with c skipped',
                                                          ('a', 'b', 'c', 'd'): 'a, b, c, d'})
 
 
@@ -300,7 +300,7 @@ def advanced_copies():
         result[0]['id'] = 'changed'
         return rows[0]['id'] == 'changed'
     return pick((leaks(cursor_reference.page), leaks(cursor_candidate.page)),
-                {(False, True): 'Not for the reference; yes for the candidate', (False, False): 'No for both',
+                {(False, True): 'Not for the reference, but yes for the candidate', (False, False): 'No for both',
                  (True, True): 'Yes for both'})
 
 

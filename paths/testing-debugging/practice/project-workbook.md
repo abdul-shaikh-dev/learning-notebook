@@ -28,12 +28,12 @@ testing_foundation.py implements the full parser and total. FoundationTests cove
 
 ## Failure-safe report importer
 
-Combine the parser with real temporary files and one deliberate replacement; preserve the old report on any rejected batch.
+Combine the parser with real temporary files and one deliberate replacement. Keep the old report whenever a batch is rejected.
 
 
 Requirements:
 - Validate at most 1000 rows and unique IDs before writing.
-- Serialize schema_version, records and total; read stored JSON back.
+- Serialize schema_version, records and total, then read the stored JSON back.
 - Use an injected replacement failure and assert old bytes remain.
 - Assert rejected input does not invoke replacement and temporary files are removed.
 
@@ -56,7 +56,7 @@ Prove the local version invariant under two competing stale edits and produce a 
 
 Requirements:
 - Use a Barrier so both threads read the same version before updating.
-- Allow exactly one compare-and-update commit; reject the stale proposal.
+- Allow exactly one compare-and-update commit, and reject the stale proposal.
 - Join workers with bounds and assert final version and allowed winner.
 - Add seeded metamorphic totals and an allowlisted diagnostic event.
 - Write a release evidence table that separates thread/file tests from missing async, browser and distributed scopes.
@@ -70,7 +70,7 @@ Rubric:
 
 
 Reference solution:
-testing_concurrency.py locks comparison and write together. ConcurrencyTests proves one success plus one conflict after a shared barrier and checks no effect on invalid update. FoundationTests adds seeded finite metamorphic checks. State is volatile and limited to threads in one process; no distributed claim follows.
+testing_concurrency.py locks the comparison and the write together. ConcurrencyTests proves one success plus one conflict after a shared barrier, and checks that an invalid update has no effect. FoundationTests adds seeded, finite metamorphic checks. The state is volatile and limited to threads in one process, so it supports no claim about distributed systems.
 
 
 ## Optional diagnosis note

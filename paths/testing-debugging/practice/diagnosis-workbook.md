@@ -22,9 +22,9 @@ where
 next
 ```
 
-The slice is `[4]`: Python excludes the end index. `where` shows the caller; the input itself is valid. Use `quit` to leave (pdb may offer to restart after program exit). Compare with `inclusive_total`, which includes `stop + 1` and validates the index. Do not fix the example by changing the expected answer to 4.
+The slice is `[4]`, because Python leaves out the end index. `where` shows the caller, and the input itself is valid. Use `quit` to leave (pdb may offer to restart after program exit). Compare with `inclusive_total`, which includes `stop + 1` and validates the index. Do not fix the example by changing the expected answer to 4.
 
-Run `python -m unittest -v test_diagnosis_lab.DiagnosisTests`. The regression distinguishes the mutant; boundary tests also cover the first and last indices. Transfer: predict the result for `[3, 9, 20]`, stop 2, and add an independent expected-value assertion. Explain why changing only the displayed message would not fix the function.
+Run `python -m unittest -v test_diagnosis_lab.DiagnosisTests`. The regression test tells the mutant apart, and boundary tests also cover the first and last indices. As a further exercise, predict the result for `[3, 9, 20]`, stop 2, and add an independent expected-value assertion. Explain why changing only the displayed message would not fix the function.
 
 ## 2. Cancel only after the resource is acquired
 
@@ -36,9 +36,9 @@ acquired → started event → wait for release → committed
 
 Run `python -m unittest -v test_diagnosis_lab.CancellationTests`. The test waits on a readiness event before cancellation, so it does not race cancellation against startup. The two-second timeout is a deadlock guard, not evidence about speed. The final assertions require cancellation to propagate, no commit, and exactly one release. A separate successful run must commit and release.
 
-In a copy, move cleanup out of `finally`: predict which test fails and why. Catching and suppressing `CancelledError` would violate the cancelled-task assertion. This lab models a single synthetic resource; it does not establish cleanup after process termination or repeated cancellation during an asynchronous cleanup operation.
+In a copy, move cleanup out of `finally`. Predict which test fails and why. Catching and suppressing `CancelledError` would violate the cancelled-task assertion. This lab models a single synthetic resource. It does not show cleanup after process termination or repeated cancellation during an asynchronous cleanup operation.
 
-Continue structured sibling-failure practice in the Python path's TaskGroup lab. Component and API tests live in the React and .NET kits; compare their boundaries with this local coroutine test.
+Keep practising how sibling tasks fail together in the TaskGroup lab on the Python path. Component and API tests live in the React and .NET kits. Compare their boundaries with this local coroutine test.
 
 ## 3. See why all lines is not all paths (optional tool)
 
@@ -53,13 +53,13 @@ python -m venv .venv
 .venv\Scripts\python -m coverage report -m
 ```
 
-On macOS/Linux replace `.venv\Scripts\python` with `.venv/bin/python`. First run: every statement executes, but the false direction of `minutes > 0` is missing; expect a partial branch. Second run: both directions are covered. Each `coverage run` replaces the previous measurement. Neither proves correct labels: a test with no assertions could execute the same branches. The synthetic function assumes a numeric input; validation belongs to a separate contract.
+On macOS or Linux, replace `.venv\Scripts\python` with `.venv/bin/python`. On the first run, every statement runs, but the false direction of `minutes > 0` is missing, so expect a partial branch. On the second run, both directions are covered. Each `coverage run` replaces the previous measurement. Neither proves the labels are correct, because a test with no assertions could run the same branches. The synthetic function assumes a numeric input. Validation belongs to a separate contract.
 
 ## 4. Measure a bounded optimization
 
-Run `python diagnosis_lab.py --benchmark`. It reports all samples and medians for 2,000 unique rows and 200 queries. Both implementations first match independently calculated expected results; dictionary construction stays inside the timed call. Warm-ups reduce first-call effects. Run again and record interpreter, machine, dimensions and both sample distributions.
+Run `python diagnosis_lab.py --benchmark`. It reports all samples and medians for 2,000 unique rows and 200 queries. Both implementations must first match expected results worked out independently. Building the dictionary stays inside the timed call. Warm-ups reduce first-call effects. Run again and record interpreter, machine, dimensions and both sample distributions.
 
-Prediction: repeated scans do up to rows × queries work; indexing costs roughly rows + queries, with extra memory. Try `python -c "from diagnosis_lab import benchmark; print(benchmark(2000, 1))"`. With one query, construction can cost more than a scan. Do not make a speed threshold a correctness test or infer server throughput from this local closed-loop measurement. Duplicate keys would change the two implementations' semantics; this fixture explicitly uses unique keys.
+The prediction is that repeated scans do up to rows × queries work, while indexing costs roughly rows + queries, with extra memory. Try `python -c "from diagnosis_lab import benchmark; print(benchmark(2000, 1))"`. With one query, construction can cost more than a scan. Do not make a speed threshold a correctness test or infer server throughput from this local closed-loop measurement. Duplicate keys would change what the two implementations mean. This fixture uses unique keys on purpose.
 
 ## Completion evidence
 
