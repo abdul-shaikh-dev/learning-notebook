@@ -2,13 +2,13 @@
 
 `node scripts/sync-catalog.cjs` generates the public lightweight `content/catalog.js` and `content/courses/<path>.js` chunks. Do not edit generated files. The homepage metadata contains course labels, lesson IDs/titles and stage IDs so resume, completion counts and backups work without loading lesson bodies.
 
-`assets/js/notebook-loader.js` loads a course on a path, topic, resource or printable-pack route, and loads the search index on the search route. Classic same-origin scripts preserve the existing non-module architecture; no fetch/CDN dependency is introduced. Course and search URLs carry content hashes. Requests are deduplicated, route changes invalidate pending rendering, and failed requests provide a retry button. Progress storage keys and formats are unchanged.
+`assets/js/notebook-loader.js` loads a course on a path, topic, resource or printable-pack route, and loads the search index on the search route. Classic same-origin scripts keep the existing non-module architecture. No fetch or CDN dependency is added. Course and search URLs carry content hashes. Requests are deduplicated, route changes invalidate pending rendering, and failed requests provide a retry button. Progress storage keys and formats are unchanged.
 
 ## Lesson-only code and styles
 
 The code highlighter, code panels, Mermaid diagrams, the concept-explorer scenes and their styles are used only on path, topic, resource and pack pages. `index.html` lists these 18 files as `<meta name="lesson-asset" content="…">` placeholders: styles where their `<link>` used to be, so the cascade order is unchanged, and scripts at the end of the head, in the order they must run (the scene registry before the scenes). The first of those routes adds each real tag beside its placeholder, with scripts set to run in document order, and renders once the course and every asset have loaded. Later lesson pages need nothing more. A failed file shows the usual retry, which requests only what failed. Home, search, progress and review never fetch them. The service worker still caches every file under `assets/`, so offline lessons are complete. Bump a file's `?v=` in its placeholder, as before.
 
-Measured with `node` driving headless Chrome over gzip, cold cache, Fast 3G and 4× CPU throttling (median of five), before → after:
+Measured with `node` driving headless Chrome over gzip, cold cache, Fast 3G and 4× CPU throttling (median of five), before and after:
 
 | Page | First contentful paint | Transferred | Requests |
 | --- | --- | --- | --- |
@@ -25,4 +25,4 @@ The full editorial catalog is never written to disk: tests build it in memory wi
 
 Run `node tests/lazy-loading.cjs` for loading/race/retry checks and `node scripts/sync-catalog.cjs --check` for generated consistency. Browser-check direct links, search, progress backups, resource pages and printable packs after loader changes.
 
-Initial course/search data decreased from 3,761,074 bytes to approximately 41 KB uncompressed. This comparison excludes other scripts/styles and is not a network speed benchmark. Search still loads its complete index once requested; each course loads its complete content once requested.
+Initial course/search data decreased from 3,761,074 bytes to approximately 41 KB uncompressed. This comparison excludes other scripts and styles and is not a network speed benchmark. Search still loads its complete index once requested, and each course loads its complete content once requested.

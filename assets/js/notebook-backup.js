@@ -606,10 +606,10 @@ const NotebookBackup = (() => {
     }
   }
   const persistText = {
-    persisted: 'Protected: this browser has agreed to keep the notebook’s storage, even when space runs low.',
+    persisted: "Protected: this browser has agreed to keep the notebook's storage, even when space runs low.",
     'not-persisted':
-      'Not protected: the browser may clear the notebook’s storage when space runs low, or after weeks without a visit in Safari. Keep a recent backup.',
-    unsupported: 'This browser does not say whether it will keep the notebook’s storage. Keep a recent backup.',
+      "Not protected: the browser may clear the notebook's storage when space runs low, or after weeks without a visit in Safari. Keep a recent backup.",
+    unsupported: "This browser does not say whether it will keep the notebook's storage. Keep a recent backup.",
   };
   function view() {
     let saved,
@@ -695,7 +695,7 @@ const NotebookBackup = (() => {
         ),
         done = new Set();
       box.innerHTML =
-        '<p>Download each course’s progress as its own file. Import them one after another to restore everything.</p><div class="backup-actions">' +
+        '<p>Download each course\'s progress as its own file. Import them one after another to restore everything.</p><div class="backup-actions">' +
         active
           .map(
             row =>

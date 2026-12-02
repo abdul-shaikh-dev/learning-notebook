@@ -2,49 +2,22 @@
 // connectors, spaced hyphens used as dashes, curly quotes, arrows in prose and the listed AI vocabulary.
 // Sentence length, metaphors and voice need a human edit, so this check only guards what a pattern can find.
 //
-//   node tests/prose-style.cjs          check the courses in CLEAN
+//   node tests/prose-style.cjs          check every course, README.md and docs/*.md
 //   node tests/prose-style.cjs --scan   report the count for every course, without failing
 const fs = require('node:fs'),
   path = require('node:path'),
   assert = require('node:assert/strict');
 process.chdir(process.env.LEARNING_REPO || path.resolve(__dirname, '..'));
 
-// Courses already rewritten to the rules. Add each course here in the pull request that cleans it.
-const CLEAN = [
-  'financial-foundations',
-  'react',
-  'python',
-  'sql-server',
-  'dotnet',
-  'data-structures-algorithms',
-  'networking-web',
-  'git-team-workflows',
-  'weekly-planning-journey',
-  'delivery-operations',
-  'design-patterns',
-  'agent-harnesses',
-  'ai-agents',
-  'application-security',
-  'cloud-infrastructure',
-  'data-analysis-python',
-  'data-engineering',
-  'full-stack-journey',
-  'habits-behaviour-change',
-  'kubernetes',
-  'learning-how-to-learn',
-  'linux-operating-systems',
-  'machine-learning-foundations',
-  'messaging-events',
-  'observability-performance',
-  'practical-maths-statistics',
-  'python-problem-solving',
-  'requirements-maintenance',
-  'self-awareness-communication',
-  'system-design',
-  'task-project-management',
-  'testing-debugging',
-  'time-attention-energy',
-  'ui-accessibility',
+// Every course folder with a path.json, so a new course is checked without editing this file.
+const COURSES = fs.readdirSync('paths').filter(c => fs.existsSync(path.join('paths', c, 'path.json')));
+// Site guides outside the courses. docs/archive keeps past reviews as they were written.
+const SITE_DOCS = [
+  'README.md',
+  ...fs
+    .readdirSync('docs')
+    .filter(f => f.endsWith('.md'))
+    .map(f => 'docs/' + f),
 ];
 
 const FILES = [
@@ -100,7 +73,7 @@ function walk(value, key, parent, where, out) {
     for (const [k, v] of Object.entries(value)) walk(v, k, value, typeof value.id === 'string' ? value.id : where, out);
 }
 
-// Practice kit Markdown: check the prose lines and skip fenced code, tables and indented code.
+// Markdown guides: check the prose lines and skip fenced code, tables and indented code.
 function markdown(file, out) {
   let fenced = false;
   fs.readFileSync(file, 'utf8')
@@ -128,13 +101,13 @@ function problems(course) {
 }
 
 if (process.argv[2] === '--scan') {
-  for (const course of fs.readdirSync('paths').filter(c => fs.existsSync(path.join('paths', c, 'path.json'))))
-    console.log(String(problems(course).length).padStart(5), course, CLEAN.includes(course) ? '(clean)' : '');
+  for (const course of COURSES) console.log(String(problems(course).length).padStart(5), course);
 } else {
-  const found = CLEAN.flatMap(problems);
+  const found = COURSES.flatMap(problems);
+  for (const file of SITE_DOCS) markdown(file, found);
   assert.deepEqual(found, [], 'Text that breaks the writing rules:\n' + found.join('\n'));
   console.log(
-    `PASS: prose style for ${CLEAN.length} course(s): no dashes as connectors, curly quotes, arrows in prose or listed AI vocabulary.`,
+    `PASS: prose style for ${COURSES.length} course(s) and ${SITE_DOCS.length} site guide(s): no dashes as connectors, curly quotes, arrows in prose or listed AI vocabulary.`,
   );
 }
 module.exports = { problems };
