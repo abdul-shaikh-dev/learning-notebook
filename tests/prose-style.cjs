@@ -23,6 +23,7 @@ const CLEAN = [
   'delivery-operations',
   'design-patterns',
   'agent-harnesses',
+  'ai-agents',
 ];
 
 const FILES = [

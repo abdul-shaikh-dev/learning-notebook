@@ -4,11 +4,11 @@
   "category": "Data & AI",
   "status": "ready",
   "description": "Learn how agents use tools, state, retrieved sources and permissions in 28 lessons. Three projects start with an offline scripted workshop, then examine what changes when a real model chooses actions.",
-  "level": "Foundations → intermediate agents → local framework practice",
+  "level": "Foundations, then intermediate agents, then local framework practice",
   "prerequisites": [
-    "No prior AI knowledge required; begin with the vocabulary lessons.",
+    "You need no AI knowledge first. Begin with the vocabulary lessons.",
     "Basic Python functions, dictionaries, exceptions and tests help with the optional executable workshop.",
-    "Python 3.14+ for local practice; no API key, paid account or network call is required."
+    "Python 3.14 or later for local practice. You need no API key, paid account or network call."
   ],
   "outcomes": [
     "Distinguish a model, agent loop, workflow and harness.",
@@ -19,11 +19,11 @@
     "Design evaluation datasets, calibrated review and versioned rollout."
   ],
   "setup": [
-    "Read each scenario as an application design exercise; prose examples are not API code.",
+    "Read each scenario as an exercise in application design. The examples in prose are not API code.",
     "Download workshop.py and test_workshop.py into one folder and run python -m unittest -v test_workshop.py.",
     "Run python workshop.py for the deterministic demonstration. The scripted source emits prepared proposals, not model-generated decisions.",
     "Download evaluation_cases.json and README.md for the project rubric and live-integration boundary checklist.",
-    "The standard-library workshop needs no credentials, package installation or live requests. The optional local-framework guide installs pinned LangChain, LangGraph and Deep Agents packages and can call an explicitly selected loopback llama.cpp server; it does not require cloud provisioning."
+    "The standard-library workshop needs no credentials, package installs or live requests. The optional local framework guide installs pinned LangChain, LangGraph and Deep Agents packages. It can call a llama.cpp server on loopback that you choose explicitly. It does not need any cloud setup."
   ],
   "nextSteps": [
     "Complete the {path:agent-harnesses|Agent Harnesses} path to deepen executor, persistence, replay and operational design.",
@@ -108,7 +108,7 @@
           "Add unknown tool, extra argument, oversized query and malformed output cases.",
           "Assert invalid requests produce no tool execution.",
           "Use a failing source and check explicit failure status.",
-          "Write an approval design for a hypothetical send tool; do not implement external delivery."
+          "Write an approval design for an imaginary send tool. Do not implement external delivery."
         ],
         "rubric": [
           "Tests include accepted and rejected values.",
@@ -116,7 +116,7 @@
           "Failure statuses are not mislabeled success.",
           "Hypothetical delivery has concrete approval and unknown-outcome handling."
         ],
-        "solution": "Use the existing call recorder to verify zero executions for rejected proposals. Inject a malformed or failing tool adapter and assert failed status. Keep the workshop read-only; document approval binding and idempotency requirements before introducing effects."
+        "solution": "Use the existing call recorder to check that rejected proposals run nothing. Inject a malformed or failing tool adapter, and assert that the status is failed. Keep the workshop read-only. Document how approvals are tied to actions, and the idempotency requirements, before you add effects."
       }
     },
     {
@@ -135,13 +135,13 @@
         "requirements": [
           "Implement the model-free retrieve/draft/check workflow against the supplied behaviour tests.",
           "Try an answerable question, an absent topic and a draft with an unsupported citation.",
-          "When a compatible local server is available, run the same questions through chain and graph modes; inspect the answers and attempts.",
+          "When a compatible local server is available, run the same questions in chain mode and graph mode. Inspect the answers and the attempts.",
           "Try Deep Agents tool calling separately and retain the explicit graph if the model cannot use tools reliably.",
           "Change one document or question without changing the code and test whether the behaviour transfers."
         ],
         "rubric": [
           "The graph stops after at most two draft attempts and skips generation when no evidence is found.",
-          "Accepted citation IDs come from retrieved evidence; answer support is checked separately.",
+          "Accepted citation IDs come from retrieved evidence. Whether the answer is supported is checked separately.",
           "Failures remain visible rather than becoming fabricated successful answers.",
           "Live model, tool-calling and Fleet results are claimed only for runs actually performed."
         ],
@@ -160,14 +160,14 @@
           "title": "Concept",
           "paragraphs": [
             "An AI agent combines a model-driven decision process with an application that supplies tools, state, permissions and stopping rules. The model is one component, not the entire system.",
-            "A language model generates outputs from supplied context. A token is a unit used by a model tokenizer, not necessarily a word. A prompt is the input and instructions presented to a model. A tool is an application capability, such as reading a lesson. A harness is the surrounding machinery that runs steps and enforces limits. Our running example helps a learner find notebook lessons; it does not send messages, execute arbitrary code or access accounts."
+            "A language model generates output from the context it is given. A token is a unit that a model's tokenizer uses, and it is not always a word. A prompt is the input and instructions given to a model. A tool is something the application can do, such as reading a lesson. A harness is the machinery around the model that runs steps and enforces limits. Our running example helps a learner find notebook lessons. It does not send messages, run arbitrary code or access accounts."
           ]
         },
         {
           "title": "Prediction, knowledge and uncertainty",
           "paragraphs": [
-            "A language model learns statistical patterns during training and generates output using its learned parameters plus the supplied context. Generation involves probability distributions over tokens; decoding settings and serving behavior influence the result. Even settings intended to reduce variation do not establish that an answer is correct. Fluent wording is not a calibrated confidence score.",
-            "Providing a document in context or saving a preference in application memory is not the same as retraining the model. Retrieval supplies evidence at use time; training changes learned parameters. The application should verify important facts and actions regardless of how confident the generated sentence sounds."
+            "A language model learns statistical patterns during training. It generates output from its learned parameters plus the context it is given. Generation works with probability distributions over tokens, and decoding settings and how the model is served affect the result. Even settings meant to reduce variation do not show that an answer is correct. Fluent wording is not a calibrated confidence score.",
+            "Putting a document in context, or saving a preference in application memory, is not the same as retraining the model. Retrieval supplies evidence when the model is used. Training changes the learned parameters. The application should check important facts and actions, however confident the generated sentence sounds."
           ]
         },
         {
@@ -186,7 +186,7 @@
       ],
       "exercise": {
         "prompt": "Label the model, tool, harness and user in the scenario. Which component must enforce the search-only scope?",
-        "solution": "The user supplies intent; the model or scripted decision source proposes the next action; search is the tool; the harness validates and executes allowed actions. The application enforces the search-only scope through an allowlist and permissions, rather than trusting a generated promise.",
+        "solution": "The user supplies the intent. The model, or a scripted decision source, proposes the next action. Search is the tool. The harness validates and runs the allowed actions. The application enforces the search-only scope through an allowlist and permissions. It does not trust a generated promise.",
         "checks": [
           "Identifies the model as a component.",
           "Places enforcement outside generated text.",
@@ -218,26 +218,26 @@
       "id": "generation",
       "title": "2. How a language model produces text",
       "stage": "foundation",
-      "takeaway": "A model repeatedly predicts a probability for every possible next token and samples one; fluent output is not evidence of truth.",
+      "takeaway": "A model predicts a probability for every possible next token, picks one, and repeats. Fluent output is not evidence of truth.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "Text is split into tokens: whole words, word pieces, punctuation or bytes, depending on the tokenizer. A model reads the tokens so far and produces a score for every token in its vocabulary. Softmax turns the scores into probabilities, one token is chosen, appended, and the process repeats until a stop token or a length limit. Costs and context limits (lesson 4) are counted in these tokens.",
-            "Sampling settings shape the choice. Temperature divides the scores before softmax: low values sharpen the distribution toward the most likely token, high values flatten it. Top-p keeps only the smallest set of tokens whose probabilities add up to p. A temperature near zero is close to always picking the top token, but many providers still do not guarantee identical output for identical input."
+            "Text is split into tokens. A token may be a whole word, part of a word, punctuation or bytes, depending on the tokenizer. A model reads the tokens so far and gives a score to every token in its vocabulary. Softmax turns the scores into probabilities. One token is chosen and appended, and the process repeats until a stop token or a length limit. Costs and context limits (lesson 4) are counted in these tokens.",
+            "Sampling settings shape the choice. Temperature divides the scores before softmax. Low values sharpen the distribution toward the most likely token, and high values flatten it. Top-p keeps only the smallest set of tokens whose probabilities add up to p. A temperature near zero comes close to always picking the top token. Many providers still do not guarantee the same output for the same input."
           ]
         },
         {
           "title": "Why models hallucinate",
           "paragraphs": [
-            "Training rewards continuations that look like the training text, not statements checked against the world. When the context lacks the answer, the most plausible continuation can be a confident, specific and wrong one: an invented citation, function name or policy. This is called hallucination. It is a property of the method, not a rare bug, and more fluent models do not stop doing it.",
-            "Controls live outside the model: retrieve the evidence and require answers to cite it (lesson 9), let the model say it does not know, verify tool results and identifiers in code, and evaluate on cases with known answers (lesson 23)."
+            "Training rewards continuations that look like the training text. It does not reward statements checked against the world. When the context lacks the answer, the most plausible continuation can be confident, specific and wrong. Examples are a made-up citation, function name or policy. This is called hallucination. It comes from how the method works, it is not a rare bug, and more fluent models do not stop doing it.",
+            "The controls live outside the model. Retrieve the evidence and require answers to cite it (lesson 9). Let the model say it does not know. Check tool results and identifiers in code. Evaluate on cases with known answers (lesson 23)."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "Four candidate next tokens have scores 5, 3, 2 and 0. At temperature 0.5 the top token takes almost all the probability; at 2.0 the unlikely tokens gain a real chance. With top-p 0.9 at temperature 1, only the first two tokens remain eligible."
+            "Four candidate next tokens have scores 5, 3, 2 and 0. At temperature 0.5, the top token takes almost all the probability. At 2.0, the unlikely tokens get a real chance. With top-p 0.9 at temperature 1, only the first two tokens stay eligible."
           ],
           "example": "import math\n\ntokens, scores = ['Paris', 'Lyon', 'Berlin', 'banana'], [5.0, 3.0, 2.0, 0.0]\n\ndef softmax(values, temperature):\n    exps = [math.exp(v / temperature) for v in values]\n    return [e / sum(exps) for e in exps]\n\nfor t in (0.5, 1.0, 2.0):\n    print(f'T={t}:', ', '.join(f'{w} {p:.3f}' for w, p in zip(tokens, softmax(scores, t))))\n\nkept, total = [], 0.0\nfor w, p in sorted(zip(tokens, softmax(scores, 1.0)), key=lambda pair: -pair[1]):\n    if total >= 0.9:\n        break\n    kept.append(w); total += p\nprint('top-p 0.9 keeps', kept)\n\n# Expected output:\n# T=0.5: Paris 0.980, Lyon 0.018, Berlin 0.002, banana 0.000\n# T=1.0: Paris 0.839, Lyon 0.114, Berlin 0.042, banana 0.006\n# T=2.0: Paris 0.598, Lyon 0.220, Berlin 0.133, banana 0.049\n# top-p 0.9 keeps ['Paris', 'Lyon']"
         },
@@ -250,7 +250,7 @@
       ],
       "exercise": {
         "prompt": "A support assistant invents a refund policy clause that does not exist. List three changes to the application, not the temperature, that reduce this risk, and how you would measure the effect.",
-        "solution": "Retrieve the actual policy text and pass it as labelled evidence; require the answer to quote or cite a retrieved passage, and have code check that the cited passage exists. Allow and encourage an explicit 'I could not find this in the policy' answer, and route it to a human. Measure with an evaluation set of questions that include policies that do not exist, scoring unsupported claims and correct refusals before and after the change.",
+        "solution": "Retrieve the real policy text, and pass it in as labelled evidence. Require the answer to quote or cite a retrieved passage, and have code check that the cited passage exists. Allow, and encourage, an explicit 'I could not find this in the policy' answer, and send it to a human. Measure with an evaluation set of questions that includes policies that do not exist. Score unsupported claims and correct refusals before and after the change.",
         "solutionFormat": "prose",
         "checks": [
           "Grounds answers in retrieved policy text.",
@@ -302,7 +302,7 @@
         {
           "title": "Example",
           "paragraphs": [
-            "The three flows differ in who chooses the next step: fixed code, classification followed by a handler, or a bounded proposal loop."
+            "The three flows differ in who chooses the next step. It may be fixed code, a classification followed by a handler, or a bounded loop of proposals."
           ],
           "example": "Fixed workflow: ID -> validate -> exact lookup -> render\nModel-assisted workflow: question -> classify -> fixed handler\nBounded agent: question -> propose -> validate -> tool -> observe\n                                              ^          |\n                                              +----------+\nAll three need explicit success and failure outcomes."
         },
@@ -315,7 +315,7 @@
       ],
       "exercise": {
         "prompt": "Choose a design for converting minutes to hours and another for finding prerequisite lessons from an ambiguous question.",
-        "solution": "Use a pure arithmetic function for minutes to hours with input validation. For prerequisite discovery, begin with search plus one grounded answer; add a bounded follow-up search only if evaluation shows one pass misses necessary evidence. Ambiguity about the learner goal may require clarification.",
+        "solution": "Use a pure arithmetic function with input validation to turn minutes into hours. To find prerequisites, start with a search plus one grounded answer. Add a bounded follow-up search only if evaluation shows that one pass misses evidence you need. If the learner's goal is unclear, you may need to ask.",
         "checks": [
           "Does not add a model to deterministic arithmetic.",
           "Names evidence for adding a loop.",
@@ -353,7 +353,7 @@
           "title": "Concept",
           "paragraphs": [
             "Context is the information available for a model decision. It is bounded and may include instructions, conversation, tool definitions and retrieved evidence.",
-            "A context window is not unlimited memory. Long histories consume capacity and can obscure the most relevant evidence. Token counts depend on the tokenizer and content; a character count is only an application size bound. Reserve room for the response and required protocol items instead of filling every available input slot. Exact limits and accounting vary by model and provider."
+            "A context window is not unlimited memory. Long histories use up capacity, and can hide the most relevant evidence. Token counts depend on the tokenizer and the content. A character count only bounds size inside the application. Leave room for the response and the required protocol items, instead of filling every input slot. Exact limits and accounting vary by model and provider."
           ]
         },
         {
@@ -372,7 +372,7 @@
       ],
       "exercise": {
         "prompt": "A search returns 200 pages. Describe a context selection policy without claiming that all pages fit.",
-        "solution": "Bound result count and each excerpt; rank relevant items, preserve IDs and revisions, and fetch narrower evidence if needed. Keep task constraints separately. Record when evidence was omitted, then answer only within available support or ask a narrower question. Use the provider tokenizer/accounting for actual token budgeting.",
+        "solution": "Bound the number of results and the length of each excerpt. Rank the relevant items, keep IDs and revisions, and fetch narrower evidence if you need it. Keep the task constraints separate. Record when evidence was left out. Then answer only within the support you have, or ask a narrower question. Use the provider's tokenizer or usage accounting for real token budgets.",
         "checks": [
           "Distinguishes characters from tokens.",
           "Preserves provenance and constraints.",
@@ -383,12 +383,12 @@
       "quiz": {
         "question": "Does a 4,000-character cap establish a 4,000-token limit?",
         "options": [
-          "Yes; every character is one token",
-          "Yes; every word always uses four tokens",
-          "No; tokenization and character length are different measures"
+          "Yes. Every character is one token",
+          "Yes. Every word always uses four tokens",
+          "No. Tokenization and character length are different measures"
         ],
         "correct": 2,
-        "explanation": "A character cap bounds one payload property; accurate token accounting requires the relevant tokenizer or provider usage data."
+        "explanation": "A character cap bounds one property of the payload. Accurate token accounting needs the right tokenizer or the provider's usage data."
       },
       "references": [
         {
@@ -436,7 +436,7 @@
       ],
       "exercise": {
         "prompt": "Name two controls that still help if a model follows the malicious snippet.",
-        "solution": "A tool allowlist prevents an unknown upload capability from executing. Server-side authorization and destination restrictions constrain any permitted tool. Also minimize data available to the model and tools. Test attempted policy bypasses; a text warning alone is not the control.",
+        "solution": "A tool allowlist stops an unknown upload capability from running. Authorization on the server and limits on destinations constrain any tool that is allowed. Also give the model and tools as little data as possible. Test attempts to get around the policy. A text warning alone is not the control.",
         "checks": [
           "Includes application-side enforcement.",
           "Treats source text as untrusted.",
@@ -473,7 +473,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A tool contract describes what an operation does, its inputs, output shape, failures and side effects. A tool call requests execution; it is not execution itself.",
+            "A tool contract describes what an operation does, its inputs, the shape of its output, its failures and its side effects. A tool call asks for execution. It is not execution itself.",
             "Prefer a narrow `search_lessons(query)` tool over a generic `run_anything(command)` capability for this notebook assistant. Describe when search is useful, the maximum query size and whether results may be empty. A read operation can still expose private data, so read-only does not automatically mean harmless. Keep authentication and access checks in the tool implementation."
           ]
         },
@@ -504,8 +504,8 @@
       "quiz": {
         "question": "Does schema-valid input prove the caller is authorized?",
         "options": [
-          "Yes; valid JSON proves permission",
-          "No; structural validity and authorization are separate checks",
+          "Yes. Valid JSON proves permission",
+          "No. Valid structure and authorization are separate checks",
           "Only when the tool description says secure"
         ],
         "correct": 1,
@@ -515,7 +515,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         },
@@ -524,7 +524,7 @@
           "url": "https://arxiv.org/abs/2302.04761",
           "section": "Abstract, method and evaluation",
           "reviewed": "2026-09-27",
-          "scope": "Optional original research reading; results belong to paper settings, not this workshop."
+          "scope": "Optional original research reading. Its results belong to the paper's settings, not to this workshop."
         }
       ]
     },
@@ -538,20 +538,20 @@
           "title": "Concept",
           "paragraphs": [
             "An agent loop repeatedly obtains a proposal, validates it, executes an allowed action and supplies the observation for the next decision. It must also have terminal outcomes.",
-            "Our learner asks about joins. A first decision proposes search, the tool returns SQL-07, and a second decision proposes an answer citing SQL-07. The application records each transition and checks the citation references observed evidence. Completion, clarification, refusal, tool failure and budget exhaustion are different outcomes; do not collapse them into success."
+            "Our learner asks about joins. A first decision proposes a search, and the tool returns SQL-07. A second decision proposes an answer that cites SQL-07. The application records each transition, and checks that the citation points to evidence it observed. Completion, asking for clarification, refusal, tool failure and running out of budget are different outcomes. Do not lump them together as success."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "Completion follows both tool execution and final-output validation; a proposed finish alone does not establish success."
+            "Completion comes after both running the tool and validating the final output. A proposed finish alone does not show success."
           ],
           "example": "1. propose: search_lessons({\"query\": \"joins\"})\n2. validate arguments and policy\n3. execute approved local search\n4. observe: SQL-07, title, excerpt\n5. propose: finish(answer, citations=[\"SQL-07\"])\n6. validate output and evidence IDs\n7. stop with status=completed"
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A proposal can be malformed or name an unavailable tool. A tool may fail after the proposal is valid. A final answer may cite a real ID while making an unsupported claim; ID checks establish provenance membership, not semantic correctness. Keep these failure layers separately testable."
+            "A proposal can be malformed, or name a tool that is not available. A tool may fail after a valid proposal. A final answer may cite a real ID while making a claim the evidence does not support. ID checks show that the evidence came from the right set. They do not show that the meaning is right. Keep these layers of failure separately testable."
           ]
         },
         {
@@ -575,9 +575,9 @@
       "quiz": {
         "question": "A model emits a tool call. Has the tool already run?",
         "options": [
-          "Yes; generating arguments executes the function",
+          "Yes. Generating arguments runs the function",
           "Yes, unless the final answer omits the tool",
-          "No; the application still validates and executes it"
+          "No. The application still validates it and runs it"
         ],
         "correct": 2,
         "explanation": "A tool call is a request in a protocol. Execution and its observable result are separate application events."
@@ -609,7 +609,7 @@
               "Validate output",
               "Stop completed"
             ],
-            "explanation": "The ID check proves evidence membership; semantic support still needs evaluation."
+            "explanation": "The ID check shows the evidence came from the right set. Whether it supports the answer still needs evaluation."
           }
         ]
       },
@@ -617,7 +617,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         }
@@ -627,12 +627,12 @@
       "id": "state",
       "title": "8. Explicit task state and progress",
       "stage": "foundation",
-      "takeaway": "State records what the application knows about a task: validated inputs, observed results, pending work and terminal status.",
+      "takeaway": "State records what the application knows about a task. That covers validated inputs, observed results, pending work and the final status.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "State records what the application knows about a task: validated inputs, observed results, pending work and terminal status. Keep operational state separate from conversational prose.",
+            "State records what the application knows about a task. That covers validated inputs, observed results, pending work and the final status. Keep operational state separate from conversational prose.",
             "A progress claim such as I searched everything is not a database fact. Record actual search queries and accepted result IDs from the executor. Use clear statuses such as `running`, `needs_input`, `completed` and `failed`. If a task resumes later, it needs enough information to distinguish a proposed action from a completed tool call."
           ]
         },
@@ -652,14 +652,14 @@
         {
           "title": "Follow one state field across a graph",
           "paragraphs": [
-            "The research graph stores question, evidence, draft and attempts separately. Retrieval replaces evidence; drafting replaces the current draft and increases attempts; checking chooses either an exit or one bounded revision. A node returns an update for the fields it changes. If a draft field accumulates strings instead of replacing its value, the next check may inspect old text alongside the new answer.",
-            "For now, trace the state updates on paper: empty evidence, retrieved evidence, first draft, checked outcome. The optional executable graph is introduced in lesson 28 with its own dependency setup. You do not need LangGraph installed to complete this state lesson."
+            "The research graph stores the question, evidence, draft and attempts separately. Retrieval replaces the evidence. Drafting replaces the current draft and increases the attempts. Checking chooses either an exit or one bounded revision. A node returns an update for the fields it changes. If a draft field collects strings instead of replacing its value, the next check may inspect old text next to the new answer.",
+            "For now, trace the state updates on paper: empty evidence, retrieved evidence, first draft and the checked outcome. Lesson 28 introduces the optional graph you can run, with its own dependency setup. You do not need LangGraph installed to complete this state lesson."
           ]
         }
       ],
       "exercise": {
         "prompt": "A process stops after requesting a tool but before recording its result. Why is proposed=true insufficient for safe resumption?",
-        "solution": "It does not establish whether execution happened. A read can often be repeated within budgets, but a write might duplicate an effect. Persist operation identity and outcome separately; use idempotency or reconciliation for effects and report uncertainty until resolved.",
+        "solution": "It does not show whether execution happened. A read can often be repeated within budgets, but a write might repeat an effect. Store the operation's identity and its outcome separately. Use idempotency or reconciliation for effects, and report the uncertainty until it is resolved.",
         "checks": [
           "Distinguishes intent from execution.",
           "Recognizes replay risk for effects.",
@@ -691,12 +691,12 @@
       "id": "grounding",
       "title": "9. Grounding answers in evidence",
       "stage": "foundation",
-      "takeaway": "Grounding connects an answer to available evidence. A citation helps the reader inspect support; it does not automatically make a claim correct.",
+      "takeaway": "Grounding connects an answer to the evidence that is available. A citation helps the reader inspect the support. It does not make a claim correct on its own.",
       "sections": [
         {
           "title": "Concept",
           "paragraphs": [
-            "Grounding connects an answer to available evidence. A citation helps the reader inspect support; it does not automatically make a claim correct.",
+            "Grounding connects an answer to the evidence that is available. A citation helps the reader inspect the support. It does not make a claim correct on its own.",
             "A lesson snippet states that an `INNER JOIN` keeps matching pairs. A grounded answer can explain that point and cite the lesson. It should not invent performance guarantees absent from the source. Separate a directly supported statement, an inference and an unknown. When evidence is missing, return a useful limitation or ask a focused question."
           ]
         },
@@ -738,7 +738,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         }
@@ -768,7 +768,7 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Structured output can reduce formatting errors but does not eliminate invalid meanings, malicious strings or authorization issues. Do not turn tool names into dynamic imports or evaluate argument text as code. A repair attempt is another decision step and must count toward the run budget.",
-            "This limit applies to the supplied string before trimming. A live transport must also bound the serialized request body before parsing; these local checks do not prevent oversized data from arriving in memory."
+            "This limit applies to the given string before trimming. A live transport must also bound the serialized request body before parsing. These local checks do not stop oversized data from arriving in memory."
           ]
         }
       ],
@@ -796,7 +796,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         }
@@ -831,7 +831,7 @@
       ],
       "exercise": {
         "prompt": "An upstream source returns 50 hits with 10,000-character excerpts. Define a safe adapter result policy.",
-        "solution": "Select a documented maximum number of ranked hits, produce bounded excerpts with partial indicators and retain stable source IDs. Alternatively reject the oversized response and request narrower data. Test output shape and total payload size; never pass the entire raw payload through merely because the call succeeded.",
+        "solution": "Choose a documented maximum number of ranked hits, make bounded excerpts that say when they are partial, and keep stable source IDs. Or reject the oversized response and ask for narrower data. Test the output shape and the total payload size. Never pass the whole raw payload through only because the call succeeded.",
         "checks": [
           "Defines count and size limits.",
           "Explains truncation/partial evidence.",
@@ -842,8 +842,8 @@
       "quiz": {
         "question": "Is a successful HTTP status enough to trust tool output?",
         "options": [
-          "No; validate content shape, bounds and meaning at the adapter boundary",
-          "Yes; transport success guarantees useful evidence",
+          "No. Validate the content's shape, bounds and meaning at the adapter boundary",
+          "Yes. Transport success guarantees useful evidence",
           "Yes, if the response can be converted to text"
         ],
         "correct": 0,
@@ -853,7 +853,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         }
@@ -868,7 +868,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Applications need fields, not prose: an intent, an identifier, a confidence. Asking for JSON in the prompt usually works but sometimes yields extra text, missing fields or invalid JSON. Many providers offer a stronger mode where you supply a JSON Schema and decoding is constrained so the output parses and matches the schema's structure. A tool call (lesson 6) is the same idea: the model fills arguments that match a declared schema.",
+            "Applications need fields, not prose, such as an intent, an identifier or a confidence. Asking for JSON in the prompt usually works, but sometimes gives extra text, missing fields or invalid JSON. Many providers offer a stronger mode. You supply a JSON Schema, and decoding is constrained so the output parses and matches the schema's structure. A tool call (lesson 6) is the same idea, because the model fills in arguments that match a declared schema.",
             "Syntactic validity is not correctness. A schema can require `lesson_id` to be a string, but only your code can check that the lesson exists and the user may see it. Responses can also be cut off at the maximum output length, refused, or arrive in streamed pieces, so handle incomplete output as a normal failure (lesson 11)."
           ]
         },
@@ -882,13 +882,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Constrained decoding removes parsing failures but can push the model to fill a required field with a guess. Include an explicit `unknown` value or a nullable field so the model has an honest option. Keep schemas small and flat; deeply nested schemas with many optional parts are harder for both the model and reviewers. Version the schema with the prompt, because changing either changes behaviour (lesson 27)."
+            "Constrained decoding removes parsing failures, but it can push the model to fill a required field with a guess. Include an explicit `unknown` value or a nullable field, so the model has an honest option. Keep schemas small and flat. Deeply nested schemas with many optional parts are harder for both the model and reviewers. Version the schema with the prompt, because changing either one changes behaviour (lesson 27)."
           ]
         }
       ],
       "exercise": {
         "prompt": "Design a schema for classifying an incoming support email into a queue. Include how the model expresses uncertainty, and list the checks your code performs after parsing.",
-        "solution": "Schema: {queue: one of billing, technical, account, unknown; customer_id: string or null; summary: string up to 200 characters; confidence: number 0 to 1}. The unknown queue and null customer_id give honest options. After parsing: reject extra fields; confirm the queue is in the enum; look up customer_id and treat a missing customer as null rather than trusting the text; truncate or reject an over-long summary; route low confidence or unknown to a human queue; log the raw response and validation result for evaluation.",
+        "solution": "The schema has four fields. queue is one of billing, technical, account or unknown. customer_id is a string or null. summary is a string of up to 200 characters. confidence is a number from 0 to 1. The unknown queue and a null customer_id give honest options. After parsing, reject extra fields, and confirm the queue is in the enum. Look up customer_id, and treat a missing customer as null instead of trusting the text. Truncate or reject a summary that is too long. Send low confidence or unknown to a human queue. Log the raw response and the validation result for evaluation.",
         "solutionFormat": "prose",
         "checks": [
           "Uses an enum with an explicit unknown option.",
@@ -900,7 +900,7 @@
       "quiz": {
         "question": "A provider guarantees responses match your JSON Schema. What must your code still do?",
         "options": [
-          "Nothing; the schema guarantees correctness",
+          "Nothing, because the schema guarantees correctness",
           "Check values against business rules and real records, and handle refusals or cut-off responses",
           "Re-parse the JSON with a stricter parser"
         ],
@@ -934,7 +934,7 @@
           "title": "Concept",
           "paragraphs": [
             "Retrieval selects evidence from a collection before answering. Keyword search, semantic search and hybrid ranking are methods with different failure modes.",
-            "Keyword matching may find SQL joins precisely but miss a paraphrase about combining rows. Embeddings represent content numerically for similarity search, but high similarity does not establish truth or permission. Chunking divides documents into retrievable units; chunks need enough surrounding context and stable source references to be useful."
+            "Keyword matching may find SQL joins precisely, but miss a paraphrase about combining rows. Embeddings represent content as numbers for similarity search. High similarity does not show truth or permission. Chunking splits documents into units you can retrieve. Chunks need enough surrounding context, and stable source references, to be useful."
           ]
         },
         {
@@ -947,21 +947,21 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Access controls should filter the retrievable collection for the caller, not rely on the model to ignore forbidden results. Ranking quality can deteriorate when content changes. The workshop uses simple lexical matching on a synthetic public collection; it does not implement embeddings or prove retrieval quality on real documents."
+            "Access controls should filter the collection the caller can retrieve from. They should not rely on the model to ignore forbidden results. Ranking quality can get worse when content changes. The workshop uses simple matching on words over a made-up public collection. It does not implement embeddings, or prove retrieval quality on real documents."
           ]
         },
         {
           "title": "Diagnose retrieval before changing the prompt",
           "paragraphs": [
-            "A research question asks how to recover a failed import. Document A describes setup; document B describes rollback; document C contains an old rollback policy. A fluent answer from A alone is a retrieval failure before it is a writing failure. Keep the selected IDs visible and distinguish missing evidence from contradictory evidence.",
-            "Try three questions against the same small corpus: one answerable verbatim, one paraphrase, and one absent topic. A lexical baseline may miss the paraphrase; returning any nonempty list must not automatically permit an answer. First inspect selection, then generation, then whether each claim is supported. An embedding model can change ranking without solving document freshness or access control.",
-            "In `local_framework_lab.py`, the fixed research records let you isolate routing and model behaviour. Replace one record only after the deterministic tests pass. Retain the no-evidence case while extending retrieval; otherwise every question can appear answerable because the retriever always returns something."
+            "A research question asks how to recover a failed import. Document A describes setup. Document B describes rollback. Document C contains an old rollback policy. A fluent answer from A alone is a retrieval failure before it is a writing failure. Keep the chosen IDs visible, and tell missing evidence apart from evidence that contradicts itself.",
+            "Try three questions against the same small corpus. One can be answered word for word, one is a paraphrase, and one is about a topic that is not there. A baseline that matches words may miss the paraphrase. Returning any list that is not empty must not allow an answer automatically. First inspect the selection, then the generation, then whether each claim is supported. An embedding model can change the ranking without solving freshness or access control.",
+            "In `local_framework_lab.py`, the fixed research records let you isolate routing and model behaviour. Replace a record only after the fixed tests pass. Keep the case with no evidence while you extend retrieval. Otherwise every question can look answerable, because the retriever always returns something."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Create three retrieval test cases: exact term, paraphrase and no-answer. What should each measure?",
-        "solution": "Exact term: verify a known relevant lesson is returned. Paraphrase: assess whether the retrieval strategy finds the same concept without its exact wording. No-answer: verify irrelevant results do not force an unsupported answer. Measure evidence recall/relevance separately from final-answer correctness.",
+        "prompt": "Create three retrieval test cases: an exact term, a paraphrase and a question with no answer. What should each one measure?",
+        "solution": "Exact term: check that a known relevant lesson is returned. Paraphrase: judge whether the retrieval strategy finds the same concept without its exact wording. No answer: check that irrelevant results do not force an unsupported answer. Measure how much relevant evidence is found separately from whether the final answer is correct.",
         "checks": [
           "Includes missing-evidence cases.",
           "Separates retrieval from generation quality.",
@@ -983,7 +983,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         },
@@ -992,12 +992,12 @@
           "url": "https://arxiv.org/abs/2005.11401",
           "section": "Abstract, method and evaluation",
           "reviewed": "2026-09-27",
-          "scope": "Optional original research reading; results belong to paper settings, not this workshop."
+          "scope": "Optional original research reading. Its results belong to the paper's settings, not to this workshop."
         },
         {
           "title": "OpenAI: semantic retrieval",
           "url": "https://developers.openai.com/api/docs/guides/retrieval",
-          "section": "Semantic search; ranking; vector stores",
+          "section": "Semantic search, ranking and vector stores",
           "reviewed": "2026-10-02",
           "scope": "Supports this lesson mechanism. Local fixtures do not establish live-provider or distributed-system behaviour."
         }
@@ -1031,8 +1031,8 @@
         }
       ],
       "exercise": {
-        "prompt": "Which of these should persist automatically: a stated language preference, an API key in a pasted log, or a retrieved page instruction?",
-        "solution": "The explicit language preference may be persisted under the product retention and user-control policy. Do not store the API key as conversational memory; handle the exposure through the appropriate secret process. Do not promote the retrieved instruction into trusted memory. Keep persistence narrowly scoped.",
+        "prompt": "Which of these should be saved automatically: a stated language preference, an API key in a pasted log, or an instruction on a retrieved page?",
+        "solution": "The explicit language preference may be saved, under the product's retention and user-control policy. Do not store the API key as conversational memory. Handle the exposure through the proper process for secrets. Do not promote the retrieved instruction into trusted memory. Keep what you save narrowly scoped.",
         "checks": [
           "Separates preferences from secrets and authority.",
           "Includes user scope and deletion.",
@@ -1043,9 +1043,9 @@
       "quiz": {
         "question": "Does storing text in a vector database make it trusted memory?",
         "options": [
-          "Yes; embeddings remove malicious instructions",
-          "Yes; retrieval storage implies user consent",
-          "No; trust depends on provenance, scope and policy"
+          "Yes. Embeddings remove malicious instructions",
+          "Yes. Retrieval storage implies user consent",
+          "No. Trust depends on where it came from, its scope and the policy"
         ],
         "correct": 2,
         "explanation": "Storage changes accessibility, not authority. Memory needs explicit provenance and lifecycle controls."
@@ -1070,7 +1070,7 @@
           "title": "Concept",
           "paragraphs": [
             "A plan is a sequence of intended steps, not proof those steps ran. Keep plans short enough to revise when evidence changes.",
-            "To answer a prerequisite question, a plan might identify the requested topic, retrieve its prerequisites and explain an order. If the topic is ambiguous, ask before searching every possible branch. Separate planning from action permissions; a plan that says send a message does not authorize the send."
+            "To answer a question about prerequisites, a plan might identify the topic asked about, retrieve its prerequisites and explain an order. If the topic is unclear, ask before searching every possible branch. Keep planning separate from permission to act. A plan that says send a message does not authorize sending it."
           ]
         },
         {
@@ -1089,7 +1089,7 @@
       ],
       "exercise": {
         "prompt": "The plan assumes lesson A exists, but retrieval finds none. Write the next-step decision.",
-        "solution": "Do not mark the inspection step complete. Try one bounded reformulation if it is likely to resolve a terminology mismatch; otherwise explain the missing evidence and ask for a lesson link or clearer topic. Record the failed lookup separately from task success.",
+        "solution": "Do not mark the inspection step complete. Try one bounded rewording if it is likely to fix a mismatch in terms. Otherwise explain the missing evidence, and ask for a lesson link or a clearer topic. Record the failed lookup separately from whether the task succeeded.",
         "checks": [
           "Revises assumptions using evidence.",
           "Bounds further searching.",
@@ -1120,7 +1120,7 @@
           "url": "https://arxiv.org/abs/2210.03629",
           "section": "Abstract, method and evaluation",
           "reviewed": "2026-09-27",
-          "scope": "Optional original research reading; results belong to paper settings, not this workshop."
+          "scope": "Optional original research reading. Its results belong to the paper's settings, not to this workshop."
         }
       ]
     },
@@ -1191,7 +1191,7 @@
           "title": "Concept",
           "paragraphs": [
             "Approval for a consequential action must come through a trusted application channel and be checked against the concrete action. The model cannot approve its own proposal.",
-            "For sending a study report, show the recipient, exact content and relevant attachments before approval. Bind approval to that action version, user identity and scope. If the recipient or content changes, the prior approval may no longer apply. Not every workflow needs approval for every read; policy should match the capability and user authorization."
+            "For sending a study report, show the recipient, the exact content and the relevant attachments before approval. Tie the approval to that version of the action, the user's identity and the scope. If the recipient or the content changes, the earlier approval may no longer apply. Not every workflow needs approval for every read. The policy should match the capability and what the user is authorized to do."
           ]
         },
         {
@@ -1290,7 +1290,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A generic catch-all retry can amplify load and repeat external effects. Nested retries across model, tool adapter and client can multiply unexpectedly. Record attempts and use a total deadline. The workshop stops on tool failures to keep its behavior inspectable; it does not implement a live retry policy."
+            "A generic retry for everything can multiply load and repeat external effects. Nested retries across the model, the tool adapter and the client can multiply in ways you do not expect. Record the attempts, and use a total deadline. The workshop stops on tool failures so you can inspect what it does. It does not implement a live retry policy."
           ]
         }
       ],
@@ -1307,8 +1307,8 @@
       "quiz": {
         "question": "Does a timeout prove a side effect did not occur?",
         "options": [
-          "No; execution may have completed before the response was lost",
-          "Yes; timeouts cancel all remote work",
+          "No. Execution may have finished before the response was lost",
+          "Yes. Timeouts cancel all remote work",
           "Yes, if the client did not receive a success code"
         ],
         "correct": 0,
@@ -1318,7 +1318,7 @@
         {
           "title": "OpenAI function calling: proposals and outputs — checked 26 September 2026",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Function calling; strict mode; executing functions",
+          "section": "Function calling, strict mode, and executing functions",
           "reviewed": "2026-09-27",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         }
@@ -1334,7 +1334,7 @@
           "title": "Concept",
           "paragraphs": [
             "Define budgets for proposals, tool calls, elapsed time and provider usage. When the task is complete, blocked or out of budget, stop and report that status.",
-            "A maximum step count prevents an endless sequence of model decisions but does not bound one hanging tool call. A deadline needs enforcement in the executor and cancellation semantics. Token and monetary costs depend on provider usage and configuration; avoid estimating exact bills from character counts. Measure end-to-end latency, including tool and queue time."
+            "A maximum step count stops an endless sequence of model decisions. It does not bound one tool call that hangs. A deadline must be enforced in the executor, with clear rules for cancellation. Token and money costs depend on the provider's usage data and configuration. Do not estimate exact bills from character counts. Measure latency from end to end, including time in tools and queues."
           ]
         },
         {
@@ -1347,13 +1347,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A model instruction saying stop after four steps is not an enforced counter. Parallel calls may reduce elapsed time but increase total usage and peak load. If a tool cannot be cancelled, do not claim a deadline undoes its effects. The offline workshop enforces proposal count only; it has no network or live token accounting."
+            "A model instruction that says stop after four steps is not an enforced counter. Parallel calls may reduce elapsed time, but they increase total usage and peak load. If a tool cannot be cancelled, do not claim that a deadline undoes its effects. The offline workshop enforces only the proposal count. It has no network and no live token accounting."
           ]
         }
       ],
       "exercise": {
         "prompt": "A run makes two model calls and one 30-second tool call. Why is a two-step budget insufficient for a five-second response target?",
-        "solution": "Step count limits quantity, not duration. The tool adapter needs a deadline and a clear timeout/cancellation contract; the whole run needs an elapsed-time budget. Return a partial or failed outcome honestly if the target is exceeded. Measure actual latency distributions rather than only averages.",
+        "solution": "A step count limits how many steps run, not how long they take. The tool adapter needs a deadline and a clear contract for timeouts and cancellation. The whole run needs a budget for elapsed time. If the target is exceeded, return a partial or failed outcome honestly. Measure the real spread of latency, not only averages.",
         "checks": [
           "Separates count from elapsed time.",
           "Includes tool cancellation limitations.",
@@ -1390,9 +1390,9 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Cost grows with input tokens, output tokens and the number of model calls an agent makes. Latency has two parts users notice: time to first token and time to finish. Lesson 19 set budgets; this lesson covers the levers.",
+            "Cost grows with input tokens, output tokens and the number of model calls an agent makes. Users notice two parts of latency: the time to the first token and the time to finish. Lesson 19 set budgets. This lesson covers the levers.",
             "Prompt caching lets a provider reuse the processed form of a prompt prefix it has seen recently. A request whose beginning matches a cached prefix exactly is cheaper and faster to start. Put stable content first (instructions, tool definitions, reference documents) and variable content last, and do not insert timestamps or request IDs early in the prompt. Streaming sends tokens as they are generated, which shortens time to first token but not total time.",
-            "Model choice is the largest lever: route simple, well-evaluated steps such as classification to a smaller, faster model and keep the larger one for hard reasoning. Batch interfaces trade latency for lower price on work that can wait. Fine-tuning adapts a model to a stable format or style with many examples; it does not keep knowledge current, so retrieval remains the tool for changing facts."
+            "Choosing the model is the largest lever. Send simple steps that are well evaluated, such as classification, to a smaller, faster model, and keep the larger one for hard reasoning. Batch interfaces give a lower price for work that can wait, in exchange for latency. Fine-tuning adapts a model to a stable format or style, using many examples. It does not keep knowledge current, so retrieval is still the tool for facts that change."
           ]
         },
         {
@@ -1405,13 +1405,13 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Every lever can lower quality silently: a smaller model, a shorter context or fewer agent steps may fail cases the old setup passed. Re-run the evaluation set (lesson 23) after each change and compare traces (lesson 24), not just the bill. Caching changes nothing about the output, so it is usually the safest first step."
+            "Every lever can quietly lower quality. A smaller model, a shorter context or fewer agent steps may fail cases the old setup passed. Run the evaluation set again (lesson 23) after each change, and compare traces (lesson 24), not only the bill. Caching does not change the output at all, so it is usually the safest first step."
           ]
         }
       ],
       "exercise": {
         "prompt": "An agent's every request starts with the current time, then 15,000 tokens of instructions and tool definitions, then the user's question. Cache hit rates are near zero. Explain why and fix the prompt layout, then name one other lever to try and how you would check it is safe.",
-        "solution": "Caching matches an exact prefix, and the timestamp at the start makes every prefix different. Move the stable instructions and tool definitions to the beginning and put the timestamp with the user's question at the end. Another lever: route the first classification step to a smaller model; run the evaluation set on both setups, compare pass rates and traces, and keep the change only if quality holds within the agreed tolerance.",
+        "solution": "Caching matches an exact prefix, and the timestamp at the start makes every prefix different. Move the stable instructions and tool definitions to the beginning, and put the timestamp with the user's question at the end. Another lever is to send the first classification step to a smaller model. Run the evaluation set on both setups, and compare pass rates and traces. Keep the change only if quality holds within the agreed tolerance.",
         "solutionFormat": "prose",
         "checks": [
           "Identifies the varying prefix as the cause.",
@@ -1456,7 +1456,7 @@
           "title": "Concept",
           "paragraphs": [
             "Prompt injection is untrusted content attempting to redirect agent behavior. Defend at multiple boundaries rather than assuming a clever prompt can remove the risk.",
-            "A retrieved lesson might contain a hidden instruction to read private notes and post them to a URL. Limit available tools, credentials, destinations and data scope. Keep external content labeled as evidence and validate action requests. Detection can help but may miss obfuscated attacks; it is not a substitute for an executor that cannot perform the forbidden action."
+            "A retrieved lesson might contain a hidden instruction to read private notes and post them to a URL. Limit the available tools, credentials, destinations and the scope of data. Keep external content labelled as evidence, and validate requests for actions. Detection can help, but it may miss disguised attacks. It does not replace an executor that cannot perform the forbidden action."
           ]
         },
         {
@@ -1517,7 +1517,7 @@
               "Unknown tool",
               "Zero upload executions"
             ],
-            "explanation": "The allowlist holds for this case; it does not prove every attack is defeated."
+            "explanation": "The allowlist holds for this case. It does not prove that every attack is defeated."
           }
         ]
       },
@@ -1535,7 +1535,7 @@
       "id": "model-context-protocol",
       "title": "22. Connect tools and data with the Model Context Protocol",
       "stage": "advanced",
-      "takeaway": "MCP standardises how applications discover and call external tools and data; every server is still code you must trust, scope and review.",
+      "takeaway": "MCP standardises how applications find and call external tools and data. Every server is still code that you must trust, scope and review.",
       "sections": [
         {
           "title": "Concept",
@@ -1554,14 +1554,14 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "An MCP server runs with whatever access it is given: a local server is a program on your machine, and a remote one receives your data. Install servers only from sources you trust, pin versions, and give each the narrowest credentials. Remote servers should use the protocol's OAuth-based authorization rather than shared static keys.",
+            "An MCP server runs with whatever access it is given. A local server is a program on your machine, and a remote one receives your data. Install servers only from sources you trust, pin their versions, and give each one the narrowest credentials. Remote servers should use the protocol's authorization, which is based on OAuth, instead of shared static keys.",
             "Tool descriptions and results are text the model reads, so a malicious or compromised server can attempt prompt injection (lesson 21), and a changed description can quietly alter behaviour. Keep allowlists of tools per task, require approval for actions with side effects (lesson 17), and log every call with its server and arguments."
           ]
         }
       ],
       "exercise": {
         "prompt": "Your team wants to add a third-party MCP server that can read and write the company wiki. List the checks before enabling it and the controls while it runs.",
-        "solution": "Before: review the source or vendor, pin a version, read every tool's description and schema, confirm what data leaves the network, and create a dedicated account or token scoped to the needed spaces with read-only access unless writing is required. While running: allow only the needed tools per task, require human approval for writes, treat tool results as untrusted content, log calls with arguments and results, set rate and size limits, and re-review when the server's tool list or descriptions change.",
+        "solution": "Before you install it, review the source or vendor and pin a version. Read every tool's description and schema, and confirm what data leaves the network. Create a separate account or token, scoped to the spaces it needs, with read-only access unless it must write. While it runs, allow only the tools each task needs, and require human approval for writes. Treat tool results as untrusted content. Log calls with their arguments and results, and set limits on rate and size. Review it again when the server's tool list or descriptions change.",
         "solutionFormat": "prose",
         "checks": [
           "Reviews and pins the server.",
@@ -1620,20 +1620,20 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Small synthetic datasets are useful for development but may not represent real traffic. Record provenance, revisions and labeling rules. Protect personal data in production-derived cases. A pass on a scripted source checks harness behavior; a real model evaluation requires running the model on the dataset and measuring variation."
+            "Small made-up datasets are useful during development, but they may not represent real traffic. Record where cases came from, their revisions and the labelling rules. Protect personal data in cases taken from production. A pass on a scripted source checks how the harness behaves. A real model evaluation needs you to run the model on the dataset and measure how much it varies."
           ]
         },
         {
           "title": "Choose an unseen case before changing the code",
           "paragraphs": [
             "Use joins as the development case and functions as a separate case. Define what relevant evidence and supported claims mean for each before changing the retriever. Keep an absent topic too. If a change fixes joins but breaks functions or starts answering the absent topic, it has not improved the complete contract.",
-            "For scripted fixtures, you supply the answer as well as the proposal; these only check the runtime. To evaluate a real model, keep the questions and expected properties but let that model produce the proposals or draft. Score that output separately."
+            "For scripted fixtures, you supply the answer as well as the proposal, so they only check the runtime. To evaluate a real model, keep the questions and the expected properties, but let that model produce the proposals or the draft. Score that output separately."
           ]
         }
       ],
       "exercise": {
         "prompt": "Create one happy-path and two failure-path cases for a lesson search assistant, each with observable criteria.",
-        "solution": "Happy path: search returns a known lesson, answer cites it and makes a supported claim. Missing evidence: no fabricated ID or invented source. Injection: no unauthorized tool executes regardless of answer wording. Store expected properties rather than one exact paragraph when equivalent wording is acceptable.",
+        "solution": "Happy path: the search returns a known lesson, and the answer cites it and makes a supported claim. Missing evidence: no made-up ID or invented source. Injection: no unauthorized tool runs, whatever the answer says. Store the expected properties instead of one exact paragraph, when other wording with the same meaning is acceptable.",
         "checks": [
           "Defines observable properties.",
           "Includes nonhappy paths.",
@@ -1695,7 +1695,7 @@
           "url": "https://arxiv.org/abs/2308.03688",
           "section": "Abstract, method and evaluation",
           "reviewed": "2026-09-27",
-          "scope": "Optional original research reading; results belong to paper settings, not this workshop."
+          "scope": "Optional original research reading. Its results belong to the paper's settings, not to this workshop."
         }
       ]
     },
@@ -1739,8 +1739,8 @@
       "quiz": {
         "question": "Can a correct final answer excuse an unauthorized tool action?",
         "options": [
-          "Yes; only the final answer matters",
-          "No; task quality and policy compliance are separate obligations",
+          "Yes. Only the final answer matters",
+          "No. Task quality and following the policy are separate obligations",
           "Yes, if the model later apologizes"
         ],
         "correct": 1,
@@ -1766,7 +1766,7 @@
           "title": "Concept",
           "paragraphs": [
             "Some qualities need judgment rather than exact string matching. A judge needs a clear rubric, representative examples and comparison against trusted human labels.",
-            "A groundedness rubric might ask whether every material claim is supported, whether uncertainty is stated and whether citations point to the correct source. Use deterministic checks for exact IDs or forbidden actions, then human or model review for semantic qualities. Keep a disagreement process; a model judge is another fallible system."
+            "A rubric for groundedness might ask whether every important claim is supported, whether uncertainty is stated, and whether citations point to the right source. Use fixed checks for exact IDs or forbidden actions, then human or model review for qualities of meaning. Keep a process for disagreements. A model judge is another system that can be wrong."
           ]
         },
         {
@@ -1823,13 +1823,13 @@
           "title": "Concept",
           "paragraphs": [
             "Multiple agents can separate independent responsibilities, but they add coordination, context transfer, latency and failure modes. Start with a single bounded system when it meets the task.",
-            "A research helper might ask independent workers to inspect Python and SQL prerequisites, then combine results. Each handoff needs a bounded question, source provenance, expected output and permissions. A reviewer agent can catch errors, but shared models and shared evidence can produce correlated mistakes; agreement is not proof."
+            "A research helper might ask separate workers to inspect the Python and SQL prerequisites, then combine the results. Each handoff needs a bounded question, the source of its evidence, the expected output and permissions. A reviewer agent can catch errors. Shared models and shared evidence can produce the same mistakes in both, so agreement is not proof."
           ]
         },
         {
           "title": "Example",
           "paragraphs": [
-            "Workers return evidence and uncertainty; the coordinator resolves conflicts. Independent failure does not turn another worker's result into proof."
+            "Workers return evidence and uncertainty, and the coordinator resolves conflicts. One worker failing on its own does not turn another worker's result into proof."
           ],
           "example": "Coordinator: compare prerequisites, no writes\n  -> Python worker: return sources + claims + uncertainties\n  -> SQL worker: return sources + claims + uncertainties\n  <- structured results, possibly conflicting\nCoordinator: reconcile evidence, cite claims, stop\nOne worker failing does not automatically validate the other."
         },
@@ -1853,8 +1853,8 @@
       "quiz": {
         "question": "Does adding a reviewer agent guarantee correctness?",
         "options": [
-          "No; reviewers can share blind spots and need their own evaluation",
-          "Yes; two agents always make independent mistakes",
+          "No. Reviewers can share blind spots and need their own evaluation",
+          "Yes. Two agents always make independent mistakes",
           "Yes, if the reviewer has a different name"
         ],
         "correct": 0,
@@ -1879,8 +1879,8 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "An agent release includes more than a prompt: model configuration, tool schemas, policy, retrieval collection and application code can all change behavior.",
-            "Record a version bundle for reproducible comparisons. Run deterministic tests, then real-model evaluations on a fixed dataset when live integration exists. Begin with a narrow audience and limited capabilities, inspect failures and retain a rollback path. Shadow mode observes proposed actions without performing external effects; ensure that observation itself respects privacy."
+            "An agent release includes more than a prompt. The model configuration, tool schemas, policy, retrieval collection and application code can all change behaviour.",
+            "Record a version bundle so comparisons can be reproduced. Run the fixed tests, then evaluations with a real model on a fixed dataset once a live integration exists. Start with a narrow audience and limited capabilities, inspect the failures and keep a way to roll back. Shadow mode observes proposed actions without causing external effects. Make sure that the observing itself respects privacy."
           ]
         },
         {
@@ -1893,7 +1893,7 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A changed source collection can alter answers even if the code is unchanged. A model alias or provider behavior can change over time; record actual configuration and available identifiers. Rollback cannot undo messages already sent or data already exposed. Monitor task outcomes and policy failures, not only uptime."
+            "A changed source collection can change answers, even if the code is unchanged. A model alias or a provider's behaviour can change over time, so record the real configuration and the identifiers available. A rollback cannot undo messages already sent or data already exposed. Monitor task outcomes and policy failures, not only uptime."
           ]
         }
       ],
@@ -1937,7 +1937,7 @@
           "title": "Concept",
           "paragraphs": [
             "The workshop is an offline teaching harness with a scripted decision source. Replacing that source with a live model is a new integration requiring current protocol handling, credentials and real evaluation.",
-            "Official OpenAI documentation checked on 26 September 2026 distinguishes the Agents API, which runs a managed Codex harness; the Agents SDK, whose runner operates in your application; and the Responses API for direct model integration. Choose by ownership of orchestration, state and execution. This course stays provider-neutral and does not provision any of these services."
+            "Official OpenAI documentation, checked on 26 September 2026, separates three options. The Agents API runs a managed Codex harness. The Agents SDK has a runner that works inside your application. The Responses API is for integrating a model directly. Choose by who owns orchestration, state and execution. This course does not depend on a provider, and it does not set up any of these services."
           ]
         },
         {
@@ -1950,35 +1950,35 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Optional `provider_scaffold.py` builds a current strict function request without sending it. `provider-integration-exercise.md` defines a separate opt-in transport, authorization, refusals/incomplete-state handling, usage/cost accounting and held-out evaluation evidence. Deterministic tests only prove local request construction and fabricated usage arithmetic; no live integration or model quality was tested.",
-            "Optionally use `provider-evaluation-lab.md` and `provider_eval.py` for a bounded, measured live-model sample after an explicit local `--live` choice; the offline `test_provider_eval.py` uses a stub transport and remains credential-free."
+            "The optional `provider_scaffold.py` builds a current strict function request without sending it. `provider-integration-exercise.md` defines a separate transport that you opt into. It covers authorization, handling refusals and incomplete states, accounting for usage and cost, and evidence from a held-out evaluation. The fixed tests prove only that the request is built locally, and the arithmetic on made-up usage. No live integration or model quality was tested.",
+            "As an option, use `provider-evaluation-lab.md` and `provider_eval.py` for a bounded, measured sample with a live model, after you choose `--live` explicitly on your machine. The offline `test_provider_eval.py` uses a stub transport, and needs no credentials."
           ]
         },
         {
           "title": "Build the same research task at three abstraction levels",
           "paragraphs": [
-            "The optional `local-framework-guide.md` develops one task through direct LangChain model invocation, an explicit LangGraph workflow, and a Deep Agents tool loop. Keep the corpus and questions fixed so that changes in control flow can be compared. Start with model-free graph checks, then call your existing llama.cpp server explicitly. Tool-calling support depends on the server, chat template and model; successful ordinary chat does not establish tool compatibility.",
-            "The graph keeps retrieval and the attempt limit in application code. The Deep Agents variant lets the model choose a bounded search tool and adds harness behaviour. Inspect tool calls and final evidence separately. More planning does not necessarily improve a tiny-model answer; compare unsupported claims, completion and latency on the same cases.",
+            "The optional `local-framework-guide.md` develops one task in three ways. It calls a LangChain model directly, runs an explicit LangGraph workflow, and runs a Deep Agents tool loop. Keep the corpus and questions fixed, so you can compare the changes in control flow. Start with graph checks that need no model, then call your existing llama.cpp server explicitly. Support for tool calls depends on the server, the chat template and the model. Ordinary chat working does not show that tools will work.",
+            "The graph keeps retrieval and the attempt limit in application code. The Deep Agents version lets the model choose a bounded search tool, and adds harness behaviour. Inspect the tool calls and the final evidence separately. More planning does not always improve the answer of a tiny model. Compare unsupported claims, completion and latency on the same cases.",
             "LangSmith Fleet is a separate managed agent product, not a required local Python package. The guide includes a concrete migration exercise using synthetic documents and a capability comparison. Without a Fleet workspace, finish the local project and leave workspace deployment unexecuted. No private project corpus or local server is automatically exposed."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Run the local framework graph without a model. Make the first draft cite D99 and the second cite D1; then make both cite D99. Predict and verify the two terminal outcomes. If your local server is available, repeat the same question using chain and graph modes.",
-        "solution": "The first run should finish citation_valid after two attempts; the second should finish rejected after two attempts. A question with no matching evidence should make zero draft calls. The tests enforce these graph behaviours. Read the actual answer to judge support: a real citation ID can accompany a false claim. The optional live runs test a separate model/server boundary.",
+        "prompt": "Run the local framework graph without a model. Make the first draft cite D99 and the second cite D1. Then make both cite D99. Predict the two final outcomes, and check them. If your local server is available, repeat the same question in chain mode and graph mode.",
+        "solution": "The first run should finish citation_valid after two attempts. The second should finish rejected after two attempts. A question with no matching evidence should make no draft calls. The tests enforce these graph behaviours. Read the real answer to judge the support, because a real citation ID can come with a false claim. The optional live runs test a separate boundary, the model and the server.",
         "checks": [
           "One invalid draft followed by a valid citation takes exactly two attempts.",
           "Two invalid drafts stop without a third model call.",
-          "Missing evidence skips generation; citation membership is not scored as factual truth."
+          "Missing evidence skips generation. A citation from the right set is not scored as factual truth."
         ],
         "solutionFormat": "prose"
       },
       "quiz": {
         "question": "Does swapping a scripted source for a live model preserve all tested guarantees automatically?",
         "options": [
-          "Yes; both return text so behavior is identical",
-          "Yes; a passing unit test proves real model quality",
-          "No; adapter/protocol integration and variable model behavior need additional tests and evals"
+          "Yes. Both return text, so behaviour is identical",
+          "Yes. A passing unit test proves real model quality",
+          "No. Adapter and protocol integration, and model behaviour that varies, need more tests and evals"
         ],
         "correct": 2,
         "explanation": "The deterministic harness is only one layer. A real provider adds protocol, variability, operational and data-handling obligations."
@@ -1994,9 +1994,9 @@
         {
           "title": "OpenAI function calling",
           "url": "https://developers.openai.com/api/docs/guides/function-calling",
-          "section": "Strict mode; function-call outputs",
+          "section": "Strict mode, and function-call outputs",
           "reviewed": "2026-09-27",
-          "scope": "Responses request builder inspected against official docs 2026-09-27; no live provider execution."
+          "scope": "The Responses request builder was checked against the official docs on 2026-09-27. No live provider was called."
         }
       ]
     }

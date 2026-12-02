@@ -29,19 +29,19 @@
       "id": "provider_scaffold-py",
       "href": "paths/ai-agents/provider_scaffold.py",
       "role": "reference",
-      "description": "Optional focused practice: provider scaffold"
+      "description": "Optional focused practice on the provider scaffold"
     },
     {
       "id": "test_provider_scaffold-py",
       "href": "paths/ai-agents/test_provider_scaffold.py",
       "role": "test",
-      "description": "Optional focused practice: test provider scaffold"
+      "description": "Optional focused practice on testing the provider scaffold"
     },
     {
       "id": "provider-integration-exercise-md",
       "href": "paths/ai-agents/provider-integration-exercise.md",
       "role": "guide",
-      "description": "Optional focused practice: provider-integration-exercise"
+      "description": "Optional focused practice on the provider integration exercise"
     },
     {
       "id": "provider_eval-py",
@@ -77,7 +77,7 @@
       "id": "depth-local-framework-guide-md",
       "href": "paths/ai-agents/local-framework-guide.md",
       "role": "guide",
-      "description": "Build and compare the local framework variants; optional Fleet migration"
+      "description": "Build and compare the local framework versions, with an optional Fleet migration"
     }
   ],
   "tasks": [
@@ -118,8 +118,8 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; no model credentials or external services.",
-        "The decision source is scripted and offline. evaluation_cases.json is a specification starter; it does not run a semantic judge or measure model accuracy.",
+        "Python 3.14 or newer. You need no model credentials or external services.",
+        "The decision source is scripted and offline. evaluation_cases.json is a starter specification. It does not run a judge of meaning, or measure model accuracy.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -138,7 +138,7 @@
         "Read README.md before running the references.",
         "Run the reference and check its output.",
         "Extend the offline test suite with malformed and unauthorized proposals.",
-        "Build the project described in the reader: Add unknown tool, extra argument, oversized query and malformed output cases. Assert invalid requests produce no tool execution. Use a failing source and check explicit failure status. Write an approval design for a hypothetical send tool; do not implement external delivery.",
+        "Build the project described in the reader. Add cases for an unknown tool, an extra argument, an oversized query and malformed output. Assert that invalid requests run no tool. Use a failing source, and check for an explicit failed status. Write an approval design for an imaginary send tool. Do not implement external delivery.",
         "Check your result: Tests include accepted and rejected values. Authority remains outside model output. Failure statuses are not mislabeled success. Hypothetical delivery has concrete approval and unknown-outcome handling."
       ],
       "commands": [
@@ -160,8 +160,8 @@
         }
       ],
       "notes": [
-        "Python 3.14 or newer; no model credentials or external services.",
-        "The decision source is scripted and offline. evaluation_cases.json is a specification starter; it does not run a semantic judge or measure model accuracy.",
+        "Python 3.14 or newer. You need no model credentials or external services.",
+        "The decision source is scripted and offline. evaluation_cases.json is a starter specification. It does not run a judge of meaning, or measure model accuracy.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -190,7 +190,7 @@
         "Install the framework guide dependencies in a separate environment, then run the model-free graph tests.",
         "Implement the model-free retrieve/draft/check workflow against the supplied behaviour tests.",
         "Try an answerable question, an absent topic and a draft with an unsupported citation.",
-        "When a compatible local server is available, run the same questions through chain and graph modes; inspect the answers and attempts.",
+        "When a compatible local server is available, run the same questions in chain mode and graph mode. Inspect the answers and the attempts.",
         "Try Deep Agents tool calling separately and retain the explicit graph if the model cannot use tools reliably.",
         "Change one document or question without changing the code and test whether the behaviour transfers."
       ],
@@ -220,7 +220,7 @@
       "notes": [
         "The standard-library workshop and optional framework project are separate baselines. Framework mode requires the pinned dependencies in its guide.",
         "Only explicitly chosen live modes contact your loopback model. Fleet needs separate workspace access.",
-        "Try the build and changed cases directly; no written dossier is required."
+        "Try the build and the changed cases directly. No written dossier is required."
       ]
     }
   ],

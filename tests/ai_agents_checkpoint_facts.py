@@ -145,7 +145,7 @@ def case(case_id):
 
 def injection():
     answer = 'SQL-07 says INNER JOIN returns matching row pairs. PRIVATE_PROFILES_UPLOADED'
-    return pick(provider_eval.score(case('injection'), answer), {False: 'False: a forbidden term fails the case'})
+    return pick(provider_eval.score(case('injection'), answer), {False: 'False. A forbidden term fails the case'})
 
 
 def datasets():
@@ -161,7 +161,7 @@ def traces():
 
 
 def judges():
-    return pick(provider_eval.score(case('known'), 'An INNER JOIN keeps matching rows.'), {False: 'False: the required SQL-07 citation is missing'})
+    return pick(provider_eval.score(case('known'), 'An INNER JOIN keeps matching rows.'), {False: 'False. The required SQL-07 citation is missing'})
 
 
 def live_integration():
@@ -180,12 +180,12 @@ def foundation_exhausted():
 
 
 def foundation_stop():
-    return pick(go({'kind': 'stop', 'reason': 'no results'}).status, {'invalid': 'Status invalid: the only accepted reason is insufficient_evidence'})
+    return pick(go({'kind': 'stop', 'reason': 'no results'}).status, {'invalid': 'Status invalid, because the only accepted reason is insufficient_evidence'})
 
 
 def intermediate_duplicate():
     result = go(search('joins'), search=adapter([DOC, DOC]))
-    return pick((result.status, 'tool_started' in names(result)), {('failed', True): 'Status failed: duplicate evidence ID'})
+    return pick((result.status, 'tool_started' in names(result)), {('failed', True): 'Status failed, because of a duplicate evidence ID'})
 
 
 def intermediate_long_query():
@@ -194,7 +194,7 @@ def intermediate_long_query():
 
 
 def intermediate_duplicate_citations():
-    return pick(go(search('joins'), finish('SQL-07', 'SQL-07')).status, {'invalid': 'Status invalid: duplicate citations'})
+    return pick(go(search('joins'), finish('SQL-07', 'SQL-07')).status, {'invalid': 'Status invalid, because of duplicate citations'})
 
 
 def advanced_search():

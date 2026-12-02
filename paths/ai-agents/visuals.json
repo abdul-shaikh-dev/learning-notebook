@@ -2,7 +2,7 @@
  "loop": {
   "title": "A step budget ends the loop",
   "intro": "Run a script that only ever asks to search, first through the workshop's run() with max_steps=3, then in a loop with no counter.",
-  "scope": "The workshop's run(ScriptedSource(script), max_steps=3) and its search_lessons tool. Every proposal, including a finish, uses one step. The budget bounds proposal count, not time; a live adapter also needs deadlines and cancellation. The unbounded loop is a teaching contrast, not workshop code.",
+  "scope": "The workshop's run(ScriptedSource(script), max_steps=3), and its search_lessons tool. Every proposal, including a finish, uses one step. The budget bounds the number of proposals, not time. A live adapter also needs deadlines and cancellation. The unbounded loop is there for contrast, and is not workshop code.",
   "scenarios": [
    {
     "id": "budget",
@@ -15,7 +15,7 @@
        {
         "id": "source",
         "label": "Scripted source",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -80,7 +80,7 @@
        {
         "id": "source",
         "label": "Scripted source",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -152,7 +152,7 @@
        {
         "id": "source",
         "label": "Scripted source",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -218,7 +218,7 @@
    },
    {
     "id": "unbounded",
-    "label": "No counter: keeps calling",
+    "label": "No counter, so it keeps calling",
     "steps": [
      {
       "title": "Proposal 1: search",
@@ -227,7 +227,7 @@
        {
         "id": "source",
         "label": "Same script, no counter",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -291,7 +291,7 @@
        {
         "id": "source",
         "label": "Same script, no counter",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -367,7 +367,7 @@
        {
         "id": "source",
         "label": "Same script, no counter",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
@@ -454,7 +454,7 @@
        {
         "id": "source",
         "label": "Same script, no counter",
-        "detail": "Asks to search; never finishes",
+        "detail": "Asks to search, and never finishes",
         "tone": "active",
         "x": 30,
         "y": 40
