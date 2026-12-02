@@ -4,7 +4,7 @@
   "category": "Software engineering",
   "status": "ready",
   "description": "25 lessons, three stage projects and a locally runnable practice kit covering reliable asynchronous workflows from messages to recovery.",
-  "level": "Foundations → intermediate practice with optional systems labs",
+  "level": "Foundations, then intermediate practice with optional systems labs",
   "prerequisites": [
     "Basic Python and SQL transactions for the local exercises.",
     "Python 3.14+ for the offline lab. No cloud account, payment method or broker is required."
@@ -72,13 +72,13 @@
         {
           "title": "Commands, events and completion",
           "paragraphs": [
-            "A message is a transported payload. A command requests an action, such as `GenerateExport`, and needs an owner that can accept or reject it. An event reports something that already happened, such as `ExportRequested`. Event naming in past tense helps avoid confusing publication with completion. Asynchronous means sender and receiver can progress at different times; it does not mean work has succeeded."
+            "A message is a payload in transit. A command asks for an action, such as `GenerateExport`, and needs an owner that can accept or reject it. An event reports something that already happened, such as `ExportRequested`. Naming events in the past tense helps avoid confusing publication with completion. Asynchronous means the sender and receiver can move on at different times. It does not mean the work has succeeded."
           ]
         },
         {
           "title": "Accepted versus ready",
           "paragraphs": [
-            "Our notebook export example accepts a job, records its identifier, and later produces a file. `ExportRequested` and `ExportCompleted` are different facts. The UI can show Accepted while an export remains pending; it must not display Download ready merely because a broker accepted a payload."
+            "Our notebook export example accepts a job, records its identifier, and later produces a file. `ExportRequested` and `ExportCompleted` are different facts. The UI can show Accepted while an export is still pending. It must not show Download ready just because a broker accepted a payload."
           ]
         }
       ],
@@ -90,22 +90,22 @@
           "Rename every request as a past-tense event to make it asynchronous."
         ],
         "correct": 0,
-        "explanation": "A transport acknowledgement cannot establish the business outcome; only the responsible workflow can publish that fact."
+        "explanation": "A transport acknowledgement cannot show the business outcome. Only the workflow responsible for it can publish that fact."
       },
       "references": [
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "CloudEvents specification",
           "url": "https://cloudevents.io/",
-          "section": "Specification; context attributes",
+          "section": "Specification, and context attributes",
           "reviewed": "2026-09-30",
-          "scope": "CloudEvents standard landing page; teaching envelopes are inspired by its vocabulary, not claimed as a conformant transport implementation."
+          "scope": "The landing page of the CloudEvents standard. The teaching envelopes borrow its vocabulary, but do not claim to be a conformant transport implementation."
         }
       ],
       "stage": "foundation",
@@ -115,7 +115,7 @@
           "Classify all three names as command, event or query.",
           "Name the export workflow owner and a truthful commit boundary for each fact."
         ],
-        "solution": "CancelExport requests cancellation and belongs to the export workflow owner; ExportFailed reports an observed failure; GetExportStatus queries that owner's recorded status. ExportRequested may follow a committed accepted job, while ExportCompleted follows durable completion. Cancellation can be rejected when the job has already completed.",
+        "solution": "CancelExport asks for cancellation, and belongs to the owner of the export workflow. ExportFailed reports a failure that was observed. GetExportStatus queries the status that owner recorded. ExportRequested may follow a committed, accepted job, while ExportCompleted follows durable completion. Cancellation can be rejected when the job has already completed.",
         "solutionFormat": "prose"
       }
     },
@@ -127,13 +127,13 @@
         {
           "title": "Queues, subscriptions and logs",
           "paragraphs": [
-            "A work queue distributes jobs among competing workers. Pub/sub delivers a copy to each logical subscription. A retained log lets consumers track positions and reread records while retention permits. These are distinct contracts even if one product supports several. Multiple workers on one subscription normally share work; they do not create independent audit and email subscribers."
+            "A work queue shares jobs among competing workers. Pub/sub delivers a copy to each logical subscription. A retained log lets consumers track their positions and read records again while retention allows. These are different contracts, even if one product supports several. Several workers on one subscription normally share the work. They do not create independent audit and email subscribers."
           ]
         },
         {
           "title": "Worker and subscriber counts",
           "paragraphs": [
-            "Ten export jobs and two competing workers should yield ten completed jobs overall, not twenty. An audit subscription and a notification subscription each need their own copy of `ExportCompleted`. A reporting consumer on a retained log can rebuild its view from earlier records; a removed work-queue message cannot normally be replayed that way."
+            "Ten export jobs and two competing workers should give ten completed jobs overall, not twenty. An audit subscription and a notification subscription each need their own copy of `ExportCompleted`. A reporting consumer on a retained log can rebuild its view from earlier records. A message removed from a work queue cannot normally be replayed that way."
           ]
         }
       ],
@@ -145,34 +145,34 @@
           "Use one shared consumer group for audit and notifications because both need every event."
         ],
         "correct": 0,
-        "explanation": "Competing consumers divide work; independent subscriptions provide separate delivery histories."
+        "explanation": "Competing consumers divide the work. Independent subscriptions keep separate delivery histories."
       },
       "references": [
         {
           "title": "Azure competing consumers",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
-          "section": "Solution; issues and considerations",
+          "section": "Solution, and issues and considerations",
           "reviewed": "2026-09-30",
-          "scope": "Logical queue consumer pattern; not a guarantee for every broker."
+          "scope": "The logical queue consumer pattern. It is not a guarantee for every broker."
         },
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         }
       ],
       "stage": "foundation",
       "exercise": {
-        "prompt": "Sketch one export queue with two workers plus two completion subscriptions. Count expected deliveries for three jobs: three successful work executions, and three completion deliveries per subscription before considering redelivery.",
+        "prompt": "Sketch one export queue with two workers, plus two completion subscriptions. Count the expected deliveries for three jobs. Before any redelivery, that is three successful runs of the work, and three completion deliveries for each subscription.",
         "checks": [
           "Show one queue shared by two workers.",
           "Count three deliveries per independent completion subscription and explain redelivery separately."
@@ -189,21 +189,21 @@
         {
           "title": "Event, job and correlation identity",
           "paragraphs": [
-            "Give an event a stable ID, type, schema version, occurred time and source. A job ID identifies the export; an event ID identifies a particular fact; a correlation ID connects the user request and later work. Retrying publication must reuse the same event ID for that fact. A new correction is a new event, even if its business key matches."
+            "Give an event a stable ID, type, schema version, time it occurred and source. A job ID identifies the export. An event ID identifies one particular fact. A correlation ID connects the user's request to the later work. Retrying publication must reuse the same event ID for that fact. A new correction is a new event, even if its business key matches."
           ]
         },
         {
           "title": "Duplicate delivery of e-17",
           "paragraphs": [
             "A delivery of event e-17 concerning job j-4 can arrive twice. Deduplicating by e-17 avoids repeating its effect. Deduplicating all job j-4 events would accidentally discard `ExportCompleted` after `ExportRequested`. Timestamps aid investigation, but clock skew means they are not a universal ordering authority.",
-            "Run Python snippets from the extracted practice folder with `event_lab.py` present; JSON shows the strict v1 teaching envelope. No snippet connects to a broker."
+            "Run the Python snippets from the extracted practice folder, with `event_lab.py` present. The JSON shows the strict v1 teaching envelope. No snippet connects to a broker."
           ],
           "example": "{\n  \"id\": \"e-17\",\n  \"job_id\": \"j-4\",\n  \"type\": \"ExportRequested\",\n  \"version\": 1,\n  \"value\": 7\n}"
         },
         {
           "title": "Keep the sample envelope and the design distinct",
           "paragraphs": [
-            "The JSON below is the small executable lab contract. It contains `id`, `job_id`, `type`, `version` and `value` only. The earlier discussion names additional production metadata; do not add those fields to the strict v1 parser and expect it to accept them. In the foundation sketch, write correlation and occurrence time beside the event. Lesson 14 explains how to introduce them as a versioned contract change.",
+            "The JSON below is the lab's small runnable contract. It contains only `id`, `job_id`, `type`, `version` and `value`. The earlier discussion names more production metadata. Do not add those fields to the strict v1 parser and expect it to accept them. In the foundation sketch, write the correlation and the time it occurred beside the event. Lesson 14 explains how to add them as a versioned change to the contract.",
             "The lab assumes event IDs are unique across its single event source. CloudEvents identifies an event by source plus id, so a multi-source inbox must preserve that source scope or use a documented globally unique ID policy."
           ]
         }
@@ -216,29 +216,29 @@
           "Deduplicate on correlation ID so an entire workflow produces only one stored event."
         ],
         "correct": 0,
-        "explanation": "Stable identity makes redelivery recognizable; correlation and business keys answer different questions."
+        "explanation": "A stable identity makes redelivery recognisable. Correlation and business keys answer different questions."
       },
       "references": [
         {
           "title": "CloudEvents specification",
           "url": "https://cloudevents.io/",
-          "section": "Specification; context attributes",
+          "section": "Specification, and context attributes",
           "reviewed": "2026-09-30",
-          "scope": "CloudEvents standard landing page; teaching envelopes are inspired by its vocabulary, not claimed as a conformant transport implementation."
+          "scope": "The landing page of the CloudEvents standard. The teaching envelopes borrow its vocabulary, but do not claim to be a conformant transport implementation."
         },
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "CloudEvents 1.0.2 event identity",
           "url": "https://github.com/cloudevents/spec/blob/v1.0.2/cloudevents/spec.md",
-          "section": "Required attributes: id and source",
+          "section": "Required attributes, id and source",
           "reviewed": "2026-10-02",
-          "scope": "Source-plus-ID uniqueness; the teaching envelope is not a conformant CloudEvents implementation."
+          "scope": "Source plus ID must be unique. The teaching envelope is not a conformant CloudEvents implementation."
         }
       ],
       "stage": "foundation",
@@ -248,14 +248,14 @@
           "Different facts for one job have different event IDs.",
           "Retrying the same fact preserves its event ID and consumer scope."
         ],
-        "solution": "Use job j-4 with event e-17 for ExportRequested and a different stable event ID for ExportCompleted. Repeated e-17 delivery is suppressed within the same consumer, while the new completion fact is retained. Correlation links both facts to the original request; it is not the deduplication key.",
+        "solution": "Use job j-4 with event e-17 for ExportRequested, and a different stable event ID for ExportCompleted. Repeated delivery of e-17 is suppressed within the same consumer, while the new completion fact is kept. Correlation links both facts to the original request. It is not the key for deduplication.",
         "solutionFormat": "prose"
       }
     },
     {
       "id": "acceptance",
       "title": "4. Publish confirmation versus completion",
-      "takeaway": "Publisher confirmation reports broker acceptance; consumer acknowledgement reports that the consumer finished handling a delivery.",
+      "takeaway": "A publisher confirmation reports that the broker accepted the message. A consumer acknowledgement reports that the consumer finished handling a delivery.",
       "sections": [
         {
           "title": "Publisher confirms and acknowledgements",
@@ -266,39 +266,39 @@
         {
           "title": "Lost confirmation and duplicate publication",
           "paragraphs": [
-            "Suppose the broker accepts e-17, then the producer connection drops before its confirm arrives. The sender cannot distinguish this from non-acceptance. Republishing the same e-17 is reasonable with deduplication. The export worker must commit its own effect before acknowledging; receipt alone is insufficient."
+            "Suppose the broker accepts e-17, and then the producer's connection drops before the confirm arrives. The sender cannot tell this apart from the broker not accepting it. Republishing the same e-17 is reasonable if there is deduplication. The export worker must commit its own effect before acknowledging. Receiving the message is not enough."
           ]
         }
       ],
       "quiz": {
-        "question": "Publisher confirmation reports broker acceptance; consumer acknowledgement reports that the consumer finished handling a delivery. Which decision follows?",
+        "question": "A publisher confirmation reports that the broker accepted the message. A consumer acknowledgement reports that the consumer finished handling a delivery. Which decision follows?",
         "options": [
           "Retry uncertain publication with stable identity and durable consumer handling.",
           "Assume a missing confirmation proves the broker did not receive it.",
           "Interpret the publisher confirm as confirmation that all subscribers completed their effects."
         ],
         "correct": 0,
-        "explanation": "A missing reply leaves an uncertain outcome; confirmations and acknowledgements describe separate relationships."
+        "explanation": "A missing reply leaves the outcome uncertain. Confirmations and acknowledgements describe separate relationships."
       },
       "references": [
         {
           "title": "RabbitMQ acknowledgements and confirms",
           "url": "https://www.rabbitmq.com/docs/confirms",
-          "section": "Consumer acknowledgements; publisher confirms; prefetch",
+          "section": "Consumer acknowledgements, publisher confirms and prefetch",
           "reviewed": "2026-09-30",
-          "scope": "Core SQLite exercises are protocol-neutral. The optional broker_ack_drill.py uses a real local RabbitMQ/Pika connection for channel-loss redelivery; it does not test broker restart or replication."
+          "scope": "The core SQLite exercises do not depend on any protocol. The optional broker_ack_drill.py uses a real local RabbitMQ connection through Pika to test redelivery after a channel is lost. It does not test a broker restart or replication."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "foundation",
       "exercise": {
-        "prompt": "Draw three crash windows: before broker acceptance, after acceptance before confirm, and after consumer commit before acknowledgement. State what each participant knows at that point.",
+        "prompt": "Draw three crash windows. One is before the broker accepts the message. One is after it accepts but before the confirm. One is after the consumer commits but before it acknowledges. State what each participant knows at that point.",
         "checks": [
           "Describe the uncertainty caused by a lost publisher confirm.",
           "Place consumer acknowledgement after the durable effect and explain duplicate handling."
@@ -315,13 +315,13 @@
         {
           "title": "Delivery versus business effects",
           "paragraphs": [
-            "At-most-once processing can lose work when acknowledgement precedes the effect. At-least-once delivery permits retries and duplicate deliveries. Exactly-once claims must state their boundary: a broker or stream transaction is not automatically an exactly-once email, payment or external API call. Local atomic transactions can make one database effect effectively once for a stable key."
+            "At-most-once processing can lose work when the acknowledgement comes before the effect. At-least-once delivery allows retries and duplicate deliveries. Any claim of exactly once must state its boundary. A broker or stream transaction does not automatically make an email, payment or external API call happen exactly once. Local atomic transactions can make one database effect happen effectively once for a stable key."
           ]
         },
         {
           "title": "Atomic SQLite effects",
           "paragraphs": [
-            "The practice lab commits an inbox row and projection update together in SQLite. A replay sees the inbox key and avoids a second projection update. An external email sent between those statements would fall outside SQLite rollback; it needs a provider idempotency key or reconciliation strategy."
+            "The practice lab commits an inbox row and a projection update together in SQLite. A replay sees the inbox key and skips a second projection update. An external email sent between those statements would fall outside the SQLite rollback. It needs an idempotency key from the provider, or a plan to reconcile."
           ]
         }
       ],
@@ -339,23 +339,23 @@
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         },
         {
           "title": "Azure transactional outbox",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         }
       ],
       "stage": "foundation",
@@ -365,7 +365,7 @@
           "Scope the proven guarantee to the local database effect.",
           "Identify an external-email uncertainty and a reconciliation strategy."
         ],
-        "solution": "The SQLite inbox/projection transaction establishes one committed local effect per consumer/event key across repeated delivery. Sending an email is outside that transaction. Use a provider idempotency key or retained receipts and reconciliation; if those are unavailable, preserve the uncertain state and acknowledge that duplicates cannot be eliminated by the local inbox alone.",
+        "solution": "The SQLite transaction over the inbox and the projection gives one committed local effect for each consumer and event key, however often it is delivered. Sending an email is outside that transaction. Use an idempotency key from the provider, or kept receipts and reconciliation. If those are not available, keep the uncertain state, and accept that the local inbox alone cannot remove duplicates.",
         "solutionFormat": "prose"
       }
     },
@@ -383,15 +383,15 @@
         {
           "title": "Crash windows",
           "paragraphs": [
-            "Crash before commit: database changes roll back and replay must do the work. Crash after commit before acknowledgement: replay must detect the committed inbox entry and skip the effect. The lab injects a failure during a transaction to prove both inbox and projection remain unchanged."
+            "If it crashes before the commit, the database changes roll back, and the replay must do the work. If it crashes after the commit but before the acknowledgement, the replay must find the committed inbox entry and skip the effect. The lab injects a failure during a transaction to prove that both the inbox and the projection stay unchanged."
           ]
         },
         {
           "title": "Reproduce the commit-to-ack gap against a broker",
           "paragraphs": [
-            "An event adds 7 to a balance. The consumer inserts event-1 into its inbox and updates the balance in one transaction, then its channel closes before acknowledgement. RabbitMQ redelivers the unacknowledged delivery. On replay the inbox key already exists, so the transaction skips the balance increment and the consumer acknowledges on the new channel. The two deliveries share an application ID; their channel delivery tags need not match.",
+            "An event adds 7 to a balance. The consumer inserts event-1 into its inbox and updates the balance in one transaction. Then its channel closes before it acknowledges. RabbitMQ redelivers the unacknowledged delivery. On replay the inbox key already exists, so the transaction skips the balance increment, and the consumer acknowledges on the new channel. The two deliveries share an application ID. Their channel delivery tags need not match.",
             "`broker_ack_drill.py` exercises that transport boundary with a real optional local RabbitMQ server. It closes the first connection deliberately and verifies `redelivered` plus `balance=7` on the second. Its in-memory SQLite database stays alive in the same Python process, so the drill demonstrates channel loss, not process-crash persistence. The existing file-backed inbox tests address local durable state separately.",
-            "Read this as a transport preview now. Implement the inbox in lesson 9 before attempting `mechanism-lab.md`; the local foundation project needs no broker installation."
+            "Read this now as a preview of the transport. Build the inbox in lesson 9 before you try `mechanism-lab.md`. The local foundation project needs no broker installed."
           ],
           "example": "first delivery: inbox inserts event-1; balance 0 -> 7; commit\nconnection closes before ack\nredelivery: inbox conflict; balance stays 7; ack on new channel",
           "exampleFormat": "prose"
@@ -411,16 +411,16 @@
         {
           "title": "RabbitMQ acknowledgements and confirms",
           "url": "https://www.rabbitmq.com/docs/confirms",
-          "section": "Consumer acknowledgements; publisher confirms; prefetch",
+          "section": "Consumer acknowledgements, publisher confirms and prefetch",
           "reviewed": "2026-09-30",
-          "scope": "Core SQLite exercises are protocol-neutral. The optional broker_ack_drill.py uses a real local RabbitMQ/Pika connection for channel-loss redelivery; it does not test broker restart or replication."
+          "scope": "The core SQLite exercises do not depend on any protocol. The optional broker_ack_drill.py uses a real local RabbitMQ connection through Pika to test redelivery after a channel is lost. It does not test a broker restart or replication."
         },
         {
           "title": "Azure transactional outbox",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         },
         {
           "title": "Pika blocking channel operations",
@@ -432,12 +432,12 @@
       ],
       "stage": "foundation",
       "exercise": {
-        "prompt": "Event e-17 adds 7. Its first delivery commits, then acknowledgement is lost. Predict the balance after redelivery with a remembered event ID and with an unconditional increment. Explain why acknowledging before commit creates a different failure. You can trace this on paper; the optional broker drill belongs after the inbox lesson.",
+        "prompt": "Event e-17 adds 7. Its first delivery commits, then the acknowledgement is lost. Predict the balance after redelivery, both with a remembered event ID and with an unconditional increment. Explain why acknowledging before the commit causes a different failure. You can trace this on paper. The optional broker drill comes after the inbox lesson.",
         "checks": [
           "Predict balance 7 with duplicate detection and 14 with an unconditional second increment.",
           "Explain how an acknowledgement before commit can lose the effect if the worker crashes."
         ],
-        "solution": "The duplicate business effect is balance=14, even though both deliveries carried one event ID. Restore the inbox/effect transaction and acknowledge after it commits. Early acknowledgement hides redelivery by accepting a loss window; it does not provide exactly-once effects.",
+        "solution": "The duplicate business effect is balance=14, even though both deliveries carried one event ID. Restore the transaction over the inbox and the effect, and acknowledge after it commits. Acknowledging early hides redelivery by accepting a window where work can be lost. It does not give exactly-once effects.",
         "solutionFormat": "prose"
       }
     },
@@ -473,9 +473,9 @@
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "foundation",
@@ -521,26 +521,26 @@
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "Azure competing consumers",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
-          "section": "Solution; issues and considerations",
+          "section": "Solution, and issues and considerations",
           "reviewed": "2026-09-30",
-          "scope": "Logical queue consumer pattern; not a guarantee for every broker."
+          "scope": "The logical queue consumer pattern. It is not a guarantee for every broker."
         }
       ],
       "stage": "foundation",
       "exercise": {
-        "prompt": "List three event types and authorized subscribers. Explain what happens to an unroutable event and how a publisher observes that condition in the selected broker; do not silently discard a business-critical message.",
+        "prompt": "List three event types and the subscribers allowed to receive them. Explain what happens to an event that cannot be routed, and how a publisher sees that condition in the broker you chose. Do not quietly throw away a message that is critical to the business.",
         "checks": [
           "List allowed event-type/subscriber pairs.",
           "State how the chosen broker exposes an unroutable critical message."
         ],
-        "solution": "Use ExportRequested for the authorized export worker and ExportCompleted for independent audit and notification subscribers. Document routing keys, subscriber owners and retry/retention policies. An unroutable critical event needs a visible return/error or equivalent broker-specific observation; it cannot silently disappear while the UI reports success.",
+        "solution": "Use ExportRequested for the authorised export worker, and ExportCompleted for the independent audit and notification subscribers. Document the routing keys, who owns each subscriber, and the retry and retention policies. A critical event that cannot be routed needs a visible return or error, or the broker's own equivalent. It must not quietly disappear while the UI reports success.",
         "solutionFormat": "prose"
       }
     },
@@ -552,7 +552,7 @@
         {
           "title": "Inbox keys and atomic updates",
           "paragraphs": [
-            "An inbox uses a unique key such as consumer name plus event ID. Combine insert-or-detect with the business update in one transaction. An in-memory set disappears on restart and cannot coordinate multiple processes. Retention of inbox keys must cover expected redelivery and replay windows; pruning too early permits effects again."
+            "An inbox uses a unique key, such as the consumer name plus the event ID. Insert or detect the key and make the business update in one transaction. An in-memory set disappears on restart, and cannot coordinate several processes. Inbox keys must be kept long enough to cover the expected redelivery and replay windows. Pruning them too early lets effects happen again."
           ]
         },
         {
@@ -579,14 +579,14 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "intermediate",
@@ -596,7 +596,7 @@
           "Verify duplicate and reopen tests preserve one local effect.",
           "State what can happen after a deduplication key is pruned."
         ],
-        "solution": "The unique inbox key combines consumer and event identity and commits with its effect. Separate consumers can each process the same fact. Retain keys for at least the promised redelivery/replay window plus an explicit margin; after expiry a replay may apply again. Identity collisions with changed content fail rather than masquerading as duplicates.",
+        "solution": "The unique inbox key combines the consumer and the event identity, and commits with its effect. Separate consumers can each process the same fact. Keep keys for at least the promised redelivery or replay window, plus an explicit margin. After they expire, a replay may apply again. A clash of identities with changed content fails, instead of passing as a duplicate.",
         "solutionFormat": "prose",
         "hints": [
           "Run the duplicate test first, then close and reopen the connection and deliver the same event again.",
@@ -610,7 +610,7 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "`consume(db, 'audit', event, crash=True)` inserts the inbox row and then crashes before the projection update. The broker redelivers the event. Finish the trace: what does the second `consume` return, and what are the inbox row count and the audit total for `j-4`?",
+          "prompt": "`consume(db, 'audit', event, crash=True)` inserts the inbox row and then crashes before the projection update. The broker redelivers the event. Finish the trace. What does the second `consume` return, and what are the inbox row count and the audit total for `j-4`?",
           "hints": [
             "What does a rolled-back transaction leave behind?"
           ],
@@ -628,7 +628,7 @@
           "hints": [
             "Compare the replay's age with the key's lifetime."
           ],
-          "solution": "The key is gone, so the consumer treats the replay as new and applies the effect a second time: the total becomes 14. Retain keys for at least the 30-day replay window plus a margin, say 35 days, and alert if replays older than the retention are requested. If storage is a concern, keep compact keys rather than full payloads.",
+          "solution": "The key is gone, so the consumer treats the replay as new and applies the effect a second time. The total becomes 14. Keep keys for at least the 30-day replay window plus a margin, say 35 days, and alert if anyone requests replays older than the retention. If storage is a concern, keep compact keys instead of full payloads.",
           "solutionFormat": "prose",
           "checks": [
             "States that the effect applies twice.",
@@ -642,7 +642,7 @@
           "hints": [
             "Which part of the effect happens outside your database?"
           ],
-          "solution": "No. The email leaves the system; a database transaction cannot include it. Record a 'sending' row first, send with the provider's idempotency key derived from the event ID, then mark it sent. A crash between send and mark may cause one resend, which the provider's key can absorb; without such a key, accept the rare duplicate or reconcile against the provider's message log.",
+          "solution": "No. The email leaves the system, and a database transaction cannot include it. Record a 'sending' row first, send with the provider's idempotency key based on the event ID, then mark it sent. A crash between sending and marking may cause one resend, which the provider's key can absorb. Without such a key, accept the rare duplicate, or reconcile against the provider's message log.",
           "solutionFormat": "prose",
           "checks": [
             "States that the external effect cannot join the transaction.",
@@ -656,7 +656,7 @@
           "hints": [
             "What changes if this event is applied twice in a row? What if it arrives after a later event?"
           ],
-          "solution": "Not for duplicates: setting the same value twice leaves the same state, so the effect is naturally idempotent. It does need protection from stale events, for example a `ReturnRequested` that is processed before a redelivered `OrderShipped`. A version check on the row handles that more simply than an inbox. Use an inbox when the effect accumulates, such as adding to a total.",
+          "solution": "Not for duplicates. Setting the same value twice leaves the same state, so the effect is naturally idempotent. It does need protection from stale events, for example a `ReturnRequested` that is processed before a redelivered `OrderShipped`. A version check on the row handles that more simply than an inbox. Use an inbox when the effect adds up, such as adding to a total.",
           "solutionFormat": "prose",
           "checks": [
             "Checks what happens when the effect is applied twice.",
@@ -674,7 +674,7 @@
         {
           "title": "The dual-write gap",
           "paragraphs": [
-            "A database update followed by a separate publish is a dual write. A crash between them leaves a committed business change without its event. Reversing the order can publish a fact whose business transaction later fails. An outbox stores the business change and publication record in one transaction; a relay later publishes pending records."
+            "A database update followed by a separate publish is a dual write. A crash between them leaves a committed business change without its event. Reversing the order can publish a fact whose business transaction later fails. An outbox stores the business change and the record to publish in one transaction. A relay publishes the pending records later."
           ]
         },
         {
@@ -688,7 +688,7 @@
           "title": "Which crash leaves which durable evidence?",
           "paragraphs": [
             "There are three different boundaries. Before the producer transaction commits, neither business row nor outbox row should survive. After it commits but before publish, the pending outbox row allows recovery. After confirmed publication but before the sent marker commits, the relay cannot prove the marker survived and retries the same event ID. This last case permits duplicate delivery by design.",
-            "Deleting or marking the row before publication eliminates the retry evidence and can lose the event. Holding a database transaction open across a network publish does not create one atomic broker/database commit: the broker can accept just before the database rolls back. Keep the relay transaction short, reuse a stable event ID and let the consumer transaction enforce one local effect."
+            "Deleting or marking the row before publishing removes the evidence needed to retry, and can lose the event. Holding a database transaction open across a network publish does not create one atomic commit across the broker and the database. The broker can accept just before the database rolls back. Keep the relay transaction short, reuse a stable event ID, and let the consumer's transaction enforce one local effect."
           ],
           "example": "producer rollback -> no job, no event\nproducer commit + relay unavailable -> job + pending event\npublish accepted + sent mark lost -> retry same event ID\nconsumer replay -> inbox prevents a second effect",
           "exampleFormat": "prose"
@@ -697,12 +697,12 @@
       "quiz": {
         "question": "Write the business change and pending event in one local transaction. Which decision follows?",
         "options": [
-          "Commit business data and outbox atomically; deduplicate eventual deliveries.",
+          "Commit the business data and the outbox atomically. Deduplicate the deliveries that follow.",
           "Mark the outbox sent before attempting publication.",
           "Delete the outbox row immediately after starting an asynchronous publish call."
         ],
         "correct": 0,
-        "explanation": "An outbox prevents lost intent at a local boundary; relay uncertainty remains and demands duplicate-safe consumers."
+        "explanation": "An outbox stops intent being lost at a local boundary. The relay's uncertainty remains, so consumers must handle duplicates safely."
       },
       "references": [
         {
@@ -710,27 +710,27 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         },
         {
           "title": "RabbitMQ acknowledgements and confirms",
           "url": "https://www.rabbitmq.com/docs/confirms",
-          "section": "Consumer acknowledgements; publisher confirms; prefetch",
+          "section": "Consumer acknowledgements, publisher confirms and prefetch",
           "reviewed": "2026-09-30",
-          "scope": "Core SQLite exercises are protocol-neutral. The optional broker_ack_drill.py uses a real local RabbitMQ/Pika connection for channel-loss redelivery; it does not test broker restart or replication."
+          "scope": "The core SQLite exercises do not depend on any protocol. The optional broker_ack_drill.py uses a real local RabbitMQ connection through Pika to test redelivery after a channel is lost. It does not test a broker restart or replication."
         }
       ],
       "stage": "intermediate",
       "exercise": {
         "prompt": "A relay receives publisher confirmation and crashes before marking the outbox row sent. On restart it publishes again. Is that evidence that the outbox failed? Give the final inbox and balance results for event-1 adding 7.",
         "checks": [
-          "The pending outbox row causes a retry with the same event ID; publication can occur twice.",
+          "The pending outbox row causes a retry with the same event ID, so publication can happen twice.",
           "A correct consumer ends with one inbox row and balance=7, not 14."
         ],
         "solution": "This is the expected uncertainty window. The outbox preserves publication intent, not unique delivery. Retrying the same ID and atomically deduplicating the consumer effect yields one inbox row and balance 7. Generating a new event ID for each relay attempt defeats that protection.",
         "solutionFormat": "prose",
         "hints": [
-          "Start from what the relay can prove after it restarts: is the row marked sent or not?",
+          "Start from what the relay can prove after it restarts. Is the row marked sent or not?",
           "The consumer sees the same event ID twice. What does its inbox do the second time?"
         ],
         "pitfalls": [
@@ -741,11 +741,11 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "The relay loop reads pending rows, publishes each and marks it sent. A teammate reorders it to mark the row sent first and publish afterwards, 'to avoid duplicates'. Supply the missing analysis: what happens if the relay crashes between the two steps in the new order?",
+          "prompt": "The relay loop reads pending rows, publishes each one and marks it sent. A teammate changes the order to mark the row sent first and publish afterwards, 'to avoid duplicates'. Supply the missing analysis. What happens if the relay crashes between the two steps in the new order?",
           "hints": [
             "After the crash, which rows does the restarted relay consider pending?"
           ],
-          "solution": "The row is marked sent but the event was never published, so it is lost: no restart will pick it up again. The original order risks a duplicate, which consumers can deduplicate; the new order risks a loss, which nothing downstream can detect. Keep publish, then mark sent, and rely on consumer inboxes.",
+          "solution": "The row is marked sent but the event was never published, so it is lost. No restart will pick it up again. The original order risks a duplicate, which consumers can deduplicate. The new order risks a loss, which nothing downstream can detect. Keep publishing first and marking sent second, and rely on consumer inboxes.",
           "solutionFormat": "prose",
           "checks": [
             "Identifies a lost event in the new order.",
@@ -773,7 +773,7 @@
           "hints": [
             "Where does the connector remember how far it has read?"
           ],
-          "solution": "The relay reads committed changes from the database log, so there is no polling query and no sent column; a connector tracks its log position instead. It can capture the business row directly or an outbox table written in the same transaction. Delivery is still at least once, because the connector can resend after a restart from its last saved position, so consumers still deduplicate. It adds a connector to operate and couples consumers to the table layout unless you still capture an outbox table.",
+          "solution": "The relay reads committed changes from the database log, so there is no polling query and no sent column. A connector tracks its position in the log instead. It can capture the business row directly, or an outbox table written in the same transaction. Delivery is still at least once, because the connector can resend from its last saved position after a restart. So consumers still deduplicate. It adds a connector to run, and ties consumers to the table layout unless you still capture an outbox table.",
           "solutionFormat": "prose",
           "checks": [
             "Replaces polling with log position tracking.",
@@ -804,7 +804,7 @@
         {
           "title": "Retry classes and budgets",
           "paragraphs": [
-            "Classify retryable dependency failures separately from malformed messages and permanent authorization failures. Backoff spreads attempts; jitter reduces synchronized bursts. Limit attempts or total elapsed time and move exhausted work to quarantine with its original ID, failure reason and attempt count. Do not keep immediately requeuing an invalid payload forever."
+            "Classify dependency failures you can retry separately from malformed messages and permanent authorisation failures. Backoff spreads out the attempts, and jitter reduces bursts that happen in step. Limit the attempts or the total time taken. Move work that has used them up to quarantine, with its original ID, the reason it failed and the attempt count. Do not keep putting an invalid payload straight back on the queue forever."
           ]
         },
         {
@@ -818,10 +818,10 @@
           ]
         },
         {
-          "title": "Lab: a retry schedule against job expiry",
+          "title": "Lab: a retry schedule compared with when the job expires",
           "paragraphs": [
-            "The lab lays out exponential backoff on a clock: each attempt takes half a second, and the waits double from 1 second. With a 5-second expiry the fourth attempt starts long after the job stopped mattering.",
-            "Try it: run the lab, then select Edit. Lower `MAX_ATTEMPTS` until every attempt is in time, change `FACTOR` to 1 for a fixed delay, or set `JITTER` to True to see how random waits shift the schedule."
+            "The lab lays out exponential backoff on a clock. Each attempt takes half a second, and the waits double from 1 second. With a 5-second expiry, the fourth attempt starts long after the job stopped mattering.",
+            "Try it. Run the lab, then select Edit. Lower `MAX_ATTEMPTS` until every attempt is in time, change `FACTOR` to 1 for a fixed delay, or set `JITTER` to True to see how random waits shift the schedule."
           ],
           "example": "import random\n\n# Try it: change these, then run again.\nBASE, FACTOR, CAP = 1, 2, 30   # backoff: first wait, multiplier and longest wait, in seconds\nMAX_ATTEMPTS = 4               # including the first attempt\nHANDLER = 0.5                  # seconds each attempt takes\nEXPIRY = 5                     # the job is useless after this many seconds\nJITTER = False                 # True: wait a random time between 0 and the backoff (seeded, so repeatable)\n\nrng = random.Random(7)\nclock, useful = 0.0, 0\nfor attempt in range(1, MAX_ATTEMPTS + 1):\n    end = clock + HANDLER\n    in_time = end <= EXPIRY\n    useful += in_time\n    print(f'attempt {attempt}: {clock:4.1f}s to {end:4.1f}s  {\"in time\" if in_time else \"after expiry\"}')\n    clock = end\n    if attempt < MAX_ATTEMPTS:\n        wait = min(CAP, BASE * FACTOR ** (attempt - 1))\n        clock += rng.uniform(0, wait) if JITTER else wait\nprint(f'{useful} of {MAX_ATTEMPTS} attempts can finish before the {EXPIRY}s expiry')\n\n# Expected output:\n# attempt 1:  0.0s to  0.5s  in time\n# attempt 2:  1.5s to  2.0s  in time\n# attempt 3:  4.0s to  4.5s  in time\n# attempt 4:  8.5s to  9.0s  after expiry\n# 3 of 4 attempts can finish before the 5s expiry"
         }
@@ -840,16 +840,16 @@
         {
           "title": "RabbitMQ dead-letter exchanges",
           "url": "https://www.rabbitmq.com/docs/dlx",
-          "section": "What is a dead letter exchange; configuring; safety",
+          "section": "What a dead letter exchange is, configuring one, and safety",
           "reviewed": "2026-10-02",
-          "scope": "RabbitMQ dead-letter routing. The local retry classifier returns a quarantine decision; it does not persist a quarantine table or transfer messages."
+          "scope": "Dead-letter routing in RabbitMQ. The local retry classifier returns a decision to quarantine. It does not keep a quarantine table or move messages."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "intermediate",
@@ -859,7 +859,7 @@
           "Separate permanent input failure from transient dependency failure.",
           "Record the exact reference decisions and distinguish classification from scheduling."
         ],
-        "solution": "An invalid required field will not become valid if the payload stays unchanged. Quarantine the message immediately. A transient dependency failure gets bounded attempts and usefulness deadlines; the reference returns retry delays 1 and 2 for attempts 1 and 2, then quarantine at attempt 3. Timed execution and persistence are not implemented by this classifier.",
+        "solution": "An invalid required field will not become valid while the payload stays the same. Quarantine the message straight away. A temporary dependency failure gets a limited number of attempts, and deadlines after which the work is no longer useful. The reference returns retry delays of 1 and 2 for attempts 1 and 2, then quarantine at attempt 3. This classifier does not run anything on a timer or store anything.",
         "solutionFormat": "prose"
       },
       "runExamples": true
@@ -896,19 +896,19 @@
         {
           "title": "RabbitMQ dead-letter exchanges",
           "url": "https://www.rabbitmq.com/docs/dlx",
-          "section": "What is a dead letter exchange; configuring; safety",
+          "section": "What a dead letter exchange is, configuring one, and safety",
           "reviewed": "2026-10-02",
-          "scope": "RabbitMQ dead-letter routing. The local retry classifier returns a quarantine decision; it does not persist a quarantine table or transfer messages."
+          "scope": "Dead-letter routing in RabbitMQ. The local retry classifier returns a decision to quarantine. It does not keep a quarantine table or move messages."
         }
       ],
       "stage": "intermediate",
       "exercise": {
-        "prompt": "In workbook.md write a replay approval checklist: cause corrected, payload access authorized, dry sample checked, batch bounded, metrics watched, stop trigger defined. Explain what evidence marks a message repaired versus simply moved.",
+        "prompt": "In workbook.md, write a checklist for approving a replay. It should confirm that the cause is corrected, access to the payload is authorised, a dry sample was checked, the batch is limited, metrics are watched and a stop trigger is defined. Explain what evidence marks a message as repaired, rather than just moved.",
         "checks": [
           "Preserve original IDs and error evidence during replay.",
           "Define a repair criterion and a batch stop trigger."
         ],
-        "solution": "Repair the compatibility failure before replaying. Check authorized payload access, validate a sample, preserve event identity, bound batch size and monitor outcomes and stop criteria. Mark repaired only when the required effect and deduplication behavior are verified; merely moving the record is not a business completion.",
+        "solution": "Fix the compatibility failure before replaying. Check that access to the payload is authorised, validate a sample, keep the event identity, limit the batch size, and monitor the outcomes and the stop criteria. Mark a message repaired only when you have checked the required effect and the deduplication behaviour. Just moving the record does not complete the business work.",
         "solutionFormat": "prose"
       }
     },
@@ -926,7 +926,7 @@
         {
           "title": "Last-value versus ledger projections",
           "paragraphs": [
-            "Progress version 4 arrives before version 3. A last-value projection can ignore the stale version if its contract allows that; an incrementing ledger cannot simply drop version 3. State transitions may require buffering or querying authoritative state to close gaps."
+            "Progress version 4 arrives before version 3. A projection that keeps the last value can ignore the stale version, if its contract allows that. An incrementing ledger cannot just drop version 3. State transitions may need buffering, or a query to the authoritative state, to close the gaps."
           ]
         }
       ],
@@ -944,16 +944,16 @@
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         },
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         }
       ],
       "stage": "intermediate",
@@ -963,7 +963,7 @@
           "Distinguish per-aggregate order from cross-aggregate concurrency.",
           "Explain a gap/stale policy appropriate to a state projection versus a ledger."
         ],
-        "solution": "A1 before A2 and B1 before B2 are per-aggregate constraints; A and B can usually process concurrently. Arrival and completion ordering differ under retry or multiple workers. Version checks can detect gaps/stale state, but increment ledgers cannot arbitrarily discard an earlier operation. Partition changes require reviewing how keys remain consistently ordered.",
+        "solution": "A1 before A2 and B1 before B2 are constraints for each aggregate. A and B can usually be processed at the same time. The order things arrive in and the order they finish in differ under retries or several workers. Version checks can detect gaps or stale state, but an increment ledger cannot just discard an earlier operation. Changing partitions means checking how keys stay consistently ordered.",
         "solutionFormat": "prose",
         "hints": [
           "Draw two timelines, one per aggregate, and mark which pairs must stay in order.",
@@ -977,11 +977,11 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "A last-value progress projection stores version 3 for learner 7. Then version 5 arrives, followed by version 4. Finish the rule: what does the projection do with each, and what does it hold at the end?",
+          "prompt": "A last-value progress projection stores version 3 for learner 7. Then version 5 arrives, followed by version 4. Finish the rule. What does the projection do with each, and what does it hold at the end?",
           "hints": [
             "For a last-value projection, does a skipped version matter?"
           ],
-          "solution": "Version 5 is newer than 3, so apply it; the contract of a last-value projection allows skipping version 4, though the gap can be logged. Version 4 is older than the stored 5, so ignore it. The projection ends at version 5. Applying events in arrival order would have ended at version 4, which is stale.",
+          "solution": "Version 5 is newer than 3, so apply it. The contract of a last-value projection allows skipping version 4, though you can log the gap. Version 4 is older than the stored 5, so ignore it. The projection ends at version 5. Applying the events in the order they arrived would have ended at version 4, which is stale.",
           "solutionFormat": "prose",
           "checks": [
             "Compares each version with the stored one.",
@@ -991,7 +991,7 @@
         },
         {
           "kind": "variation",
-          "prompt": "Same arrival pattern, but the projection is a credit ledger: version 1 adds 2, version 2 adds 5 and version 3 adds 3, arriving as 1, 3, 2. What should the projection do, and what is the correct total? What total results if it drops version 2 as stale?",
+          "prompt": "The arrival pattern is the same, but the projection is a credit ledger. Version 1 adds 2, version 2 adds 5 and version 3 adds 3, and they arrive as 1, 3, 2. What should the projection do, and what is the correct total? What total results if it drops version 2 as stale?",
           "hints": [
             "Every increment changes the total, so none can be skipped."
           ],
@@ -1005,11 +1005,11 @@
         },
         {
           "kind": "transfer",
-          "prompt": "A topic grows from 4 to 6 partitions, and keys are placed by `hash(key) % partitions`. Learner A's earlier events sit unprocessed on partition 1; new events for A now go to partition 3. What can go wrong, and how do you avoid it?",
+          "prompt": "A topic grows from 4 to 6 partitions, and keys are placed by `hash(key) % partitions`. Learner A's earlier events sit unprocessed on partition 1, while new events for A now go to partition 3. What can go wrong, and how do you avoid it?",
           "hints": [
             "Which partition does each of A's events sit on before and after the change?"
           ],
-          "solution": "Different consumers read partitions 1 and 3 in parallel, so A's newer events can be processed before its older ones. Avoid it by draining or pausing producers until the old partitions are consumed before switching, by keeping version checks in consumers so stale events are detected, or by choosing a broker feature that preserves key ownership during scaling. Plan partition counts generously to change them rarely.",
+          "solution": "Different consumers read partitions 1 and 3 in parallel, so A's newer events can be processed before its older ones. To avoid it, drain the old partitions, or pause producers until they are consumed, before you switch. You can also keep version checks in consumers so stale events are detected, or choose a broker feature that keeps key ownership during scaling. Plan generous partition counts, so you rarely need to change them.",
           "solutionFormat": "prose",
           "checks": [
             "Explains that a key's events can split across partitions.",
@@ -1022,7 +1022,7 @@
           "hints": [
             "Which decision would actually be wrong if two learners' events swapped?"
           ],
-          "solution": "Usually not. A single partition limits throughput to one consumer and makes it a single point of contention. Learners do not observe each other's events at millisecond precision; per-learner order plus a timestamp for display is enough for a feed. Pay for global order only when an invariant spans all entities, and consider a separate sequencer for that one stream.",
+          "solution": "Usually not. A single partition limits throughput to one consumer, and makes it a single point of contention. Learners do not see each other's events to the millisecond. Order for each learner, plus a timestamp for display, is enough for a feed. Pay for global order only when a rule spans every entity, and consider a separate sequencer for that one stream.",
           "solutionFormat": "prose",
           "checks": [
             "Names the throughput cost of a single partition.",
@@ -1040,7 +1040,7 @@
         {
           "title": "Serializer compatibility",
           "paragraphs": [
-            "An additive optional field is often easier to evolve than a renamed required field. Compatibility depends on actual serializer behavior: some readers reject unknown fields, some supply defaults, and some silently coerce types. Specify schema version, validation and deprecation windows; test old/new payloads against both supported consumers."
+            "An optional field that you add is often easier to evolve than a required field you rename. Compatibility depends on how the serialiser really behaves. Some readers reject unknown fields, some fill in defaults, and some quietly convert types. Specify the schema version, the validation and the deprecation windows. Test old and new payloads against both supported consumers."
           ]
         },
         {
@@ -1065,16 +1065,16 @@
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "CloudEvents specification",
           "url": "https://cloudevents.io/",
-          "section": "Specification; context attributes",
+          "section": "Specification, and context attributes",
           "reviewed": "2026-09-30",
-          "scope": "CloudEvents standard landing page; teaching envelopes are inspired by its vocabulary, not claimed as a conformant transport implementation."
+          "scope": "The landing page of the CloudEvents standard. The teaching envelopes borrow its vocabulary, but do not claim to be a conformant transport implementation."
         }
       ],
       "stage": "intermediate",
@@ -1115,22 +1115,22 @@
           "Raise prefetch without limit whenever the queue grows, because fetching more messages increases downstream capacity."
         ],
         "correct": 0,
-        "explanation": "Storage delays overload consequences; it does not raise sustainable processing throughput."
+        "explanation": "Storage delays the effects of overload. It does not raise the throughput you can sustain."
       },
       "references": [
         {
           "title": "RabbitMQ acknowledgements and confirms",
           "url": "https://www.rabbitmq.com/docs/confirms",
-          "section": "Consumer acknowledgements; publisher confirms; prefetch",
+          "section": "Consumer acknowledgements, publisher confirms and prefetch",
           "reviewed": "2026-09-30",
-          "scope": "Core SQLite exercises are protocol-neutral. The optional broker_ack_drill.py uses a real local RabbitMQ/Pika connection for channel-loss redelivery; it does not test broker restart or replication."
+          "scope": "The core SQLite exercises do not depend on any protocol. The optional broker_ack_drill.py uses a real local RabbitMQ connection through Pika to test redelivery after a channel is lost. It does not test a broker restart or replication."
         },
         {
           "title": "Azure competing consumers",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
-          "section": "Solution; issues and considerations",
+          "section": "Solution, and issues and considerations",
           "reviewed": "2026-09-30",
-          "scope": "Logical queue consumer pattern; not a guarantee for every broker."
+          "scope": "The logical queue consumer pattern. It is not a guarantee for every broker."
         }
       ],
       "stage": "intermediate",
@@ -1152,7 +1152,7 @@
         {
           "title": "Partition offsets and retention",
           "paragraphs": [
-            "A log stores records by partition and offset; each consumer group tracks progress. Committing an offset before the effect risks skipping unfinished work after restart. Committing after the effect permits replay and requires duplicate-safe effects. Retention can remove old records even if a slow consumer has not processed them."
+            "A log stores records by partition and offset, and each consumer group tracks its progress. Committing an offset before the effect risks skipping unfinished work after a restart. Committing after the effect allows replay, and needs effects that handle duplicates safely. Retention can remove old records even if a slow consumer has not processed them yet."
           ]
         },
         {
@@ -1176,7 +1176,7 @@
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         }
@@ -1188,7 +1188,7 @@
           "Identify the missing-history interval.",
           "Keep historical analytics rebuild isolated from real notifications."
         ],
-        "solution": "A consumer ten days behind a seven-day retained log cannot read already expired history. Recover from a protected snapshot or authoritative source, then reconcile the retained tail. Build the new analytics projection with a separate identity and suppressed external effects; offset reset alone cannot recover deleted records.",
+        "solution": "A consumer ten days behind a log that keeps seven days cannot read history that has already expired. Recover from a protected snapshot or an authoritative source, then reconcile the tail that is still kept. Build the new analytics projection with its own identity, and with external effects switched off. Resetting the offset alone cannot recover deleted records.",
         "solutionFormat": "prose"
       }
     },
@@ -1196,7 +1196,7 @@
       "id": "event-sourcing",
       "title": "17. Store state as a sequence of events",
       "stage": "intermediate",
-      "takeaway": "Event sourcing makes an append-only stream of domain events the source of truth; current state is derived by replaying them, and concurrent writers are serialised with an expected-version check.",
+      "takeaway": "Event sourcing makes an append-only stream of domain events the source of truth. Current state comes from replaying them, and an expected-version check makes concurrent writers take turns.",
       "sections": [
         {
           "title": "Events as the record",
@@ -1209,15 +1209,15 @@
         {
           "title": "A stream with an expected version",
           "paragraphs": [
-            "Two writers read the stream at version 1 with a balance of 10 and each tries to spend 8. The first append succeeds; the second is rejected because the stream has moved to version 2, so the balance never goes negative.",
-            "Try it: run the lab, then select Edit. Set `RETRY` to True and the second writer reloads, finds only 2 credits and is refused. Try `SPENDS = [3, 4]`: the second spend is affordable, so the retry succeeds at the next version."
+            "Two writers read the stream at version 1 with a balance of 10, and each tries to spend 8. The first append succeeds. The second is rejected because the stream has moved to version 2, so the balance never goes negative.",
+            "Try it. Run the lab, then select Edit. Set `RETRY` to True, and the second writer reloads, finds only 2 credits and is refused. Try `SPENDS = [3, 4]`. The second spend is affordable, so the retry succeeds at the next version."
           ],
           "example": "class Conflict(Exception):\n    pass\n\n# Try it: change these, then run again.\nGRANTED = 10            # credits granted before the writers start\nSPENDS = [8, 8]         # each writer reads the same version, checks its balance, then appends: try [3, 4] or [8, 8, 1]\nRETRY = False           # True: a rejected writer reloads the stream, checks again and retries once\n\nstreams = {}                                   # stream id -> list of events (append-only)\n\ndef append(stream, expected_version, *events):\n    history = streams.setdefault(stream, [])\n    if len(history) != expected_version:       # optimistic concurrency check\n        raise Conflict(f'expected version {expected_version}, stream is at {len(history)}')\n    history.extend(events)\n    return len(history)\n\ndef balance(stream):                           # current state = fold over the events\n    total = 0\n    for kind, amount in streams.get(stream, []):\n        total += amount if kind == 'granted' else -amount\n    return total\n\nstream = 'credits-learner-7'\nappend(stream, 0, ('granted', GRANTED))\nversion, seen = len(streams[stream]), balance(stream)   # every writer reads this version and balance\nfor amount in SPENDS:\n    if amount > seen:\n        print(f'refused {amount}: only {seen} credits')\n        continue\n    try:\n        append(stream, version, ('spent', amount))\n    except Conflict as error:                  # this writer decided on stale state\n        print('rejected:', error)\n        if RETRY:\n            current = len(streams[stream])\n            if amount > balance(stream):\n                print(f'retry refused {amount}: only {balance(stream)} credits')\n            else:\n                append(stream, current, ('spent', amount))\n                print(f'retry appended {amount} at version {current}')\nprint(balance(stream), streams[stream])\n\n# Expected output:\n# rejected: expected version 1, stream is at 2\n# 2 [('granted', 10), ('spent', 8)]"
         }
       ],
       "exercise": {
         "prompt": "The notebook wants a full history of each learner's credits, including corrections, and finance needs the balance at any past date. Design the event stream, the events and the concurrency rule, and say how a wrongly granted bonus is corrected.",
-        "solution": "One stream per learner account (credits-<learner>) with events CreditsGranted, CreditsSpent, CreditsExpired and CreditsCorrected, each with an event ID, timestamp, amount, reason and schema version. Commands load the stream, check that the balance stays non-negative and append with the expected version; on a conflict they reload and retry or report. The balance at a date is the fold of events up to that timestamp. A wrong bonus is not edited or deleted; append a CreditsCorrected (or reversing) event referencing the original, so history and audit remain intact. Keep snapshots for long streams and keep personal details outside the events.",
+        "solution": "Use one stream for each learner account (credits-<learner>), with the events CreditsGranted, CreditsSpent, CreditsExpired and CreditsCorrected. Each has an event ID, timestamp, amount, reason and schema version. Commands load the stream, check that the balance stays at zero or above, and append with the expected version. On a conflict they reload and retry, or report it. The balance at a date is the fold of the events up to that timestamp. A wrong bonus is not edited or deleted. Append a CreditsCorrected (or reversing) event that refers to the original, so the history and audit stay intact. Keep snapshots for long streams, and keep personal details out of the events.",
         "solutionFormat": "prose",
         "checks": [
           "Defines a stream per entity with past-tense, versioned events.",
@@ -1249,26 +1249,26 @@
         {
           "title": "Azure Architecture Center: Event Sourcing pattern",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
-          "section": "Solution; issues and considerations",
+          "section": "Solution, and issues and considerations",
           "reviewed": "2026-11-08",
-          "scope": "Azure Architecture Center pattern guidance; this course demonstrates the idea with in-memory Python, not an Azure service."
+          "scope": "Pattern guidance from the Azure Architecture Center. This course shows the idea with in-memory Python, not an Azure service."
         },
         {
           "title": "Martin Fowler: Event Sourcing",
           "url": "https://martinfowler.com/eaaDev/EventSourcing.html",
           "section": "Event Sourcing",
           "reviewed": "2026-11-08",
-          "scope": "Author article; the credits example is original."
+          "scope": "An article by the author. The credits example is original."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "A learner's stream has: granted 10 on 1 September, spent 4 on 5 September, granted 5 on 10 September and spent 3 on 12 September. Finish the fold: what was the balance on 7 September, and what is it now?",
+          "prompt": "A learner's stream holds a grant of 10 on 1 September, a spend of 4 on 5 September, a grant of 5 on 10 September and a spend of 3 on 12 September. Finish the fold. What was the balance on 7 September, and what is it now?",
           "hints": [
             "Which events had happened by 7 September?"
           ],
-          "solution": "Fold only events on or before the date. On 7 September: 10 − 4 = 6. Now: 10 − 4 + 5 − 3 = 8. The same fold answers both questions; the only difference is where it stops. That is the 'state at any past date' that a table holding only the latest balance cannot give.",
+          "solution": "Fold only the events on or before the date. On 7 September it is 10 − 4 = 6. Now it is 10 − 4 + 5 − 3 = 8. The same fold answers both questions. The only difference is where it stops. That is the 'state at any past date' that a table holding only the latest balance cannot give.",
           "solutionFormat": "prose",
           "checks": [
             "Stops the fold at the requested date.",
@@ -1296,7 +1296,7 @@
           "hints": [
             "Which snapshot is the most recent one?"
           ],
-          "solution": "The latest snapshot is at event 12,000, so the load reads the snapshot and the 345 events after it, instead of all 12,345. The snapshot must record the folded state, the stream version it reflects and the snapshot schema version, so it can be discarded and rebuilt when the fold logic changes. Snapshots are a cache; the events remain the record.",
+          "solution": "The latest snapshot is at event 12,000, so loading reads the snapshot and the 345 events after it, instead of all 12,345. The snapshot must record the folded state, the stream version it reflects and the snapshot's schema version. Then it can be thrown away and rebuilt when the fold logic changes. Snapshots are a cache. The events stay the record.",
           "solutionFormat": "prose",
           "checks": [
             "Computes the events read after the snapshot.",
@@ -1324,28 +1324,28 @@
       "id": "cqrs",
       "title": "18. Separate commands from queries",
       "stage": "intermediate",
-      "takeaway": "CQRS gives writes a model that enforces rules and reads one or more models shaped for queries; when read models are updated asynchronously, design for lag explicitly.",
+      "takeaway": "CQRS gives writes a model that enforces the rules, and gives reads one or more models shaped for queries. When read models update asynchronously, design for the lag explicitly.",
       "sections": [
         {
           "title": "Two models for two jobs",
           "paragraphs": [
-            "Command Query Responsibility Segregation (CQRS) splits the code that changes state from the code that reads it. The write model validates commands and enforces invariants, perhaps on an event-sourced stream. Read models are projections built from the changes, each shaped for one screen or query: a learner's dashboard, a finance report, a search index. Each side can use different storage and scale independently.",
-            "CQRS adds moving parts, so use it where reads and writes genuinely differ, such as heavy, varied queries over data with strict write rules, not as a default for simple CRUD. It does not require event sourcing or separate databases; a separate read model in the same database is often enough."
+            "Command Query Responsibility Segregation (CQRS) splits the code that changes state from the code that reads it. The write model validates commands and enforces the rules, perhaps on an event-sourced stream. Read models are projections built from the changes. Each is shaped for one screen or query, such as a learner's dashboard, a finance report or a search index. Each side can use different storage, and scale on its own.",
+            "CQRS adds moving parts. So use it where reads and writes really differ, such as heavy, varied queries over data with strict rules for writes. Do not use it by default for simple CRUD. It does not need event sourcing or separate databases. A separate read model in the same database is often enough."
           ]
         },
         {
           "title": "Projection lag and read-your-writes",
           "paragraphs": [
             "When projections update asynchronously from events (lessons 10 and 16), a user can save a change and then read the old value. Return the write's position or version from the command, and let the query wait for the projection to reach it, or show the result as pending. Projections must be idempotent and track their position so a restart resumes without double counting (lesson 9), and they can be rebuilt from the log.",
-            "The projector has processed only the grant when the first query runs: a plain query returns 10, while a query that requires the spend's position reports that the projection is stale. After catching up, the balance is 7.",
-            "Try it: run the lab, then select Edit. With `FIRST_BATCH = 0` even the plain query misses the grant; with 2 both queries already see the spend."
+            "The projector has processed only the grant when the first query runs. A plain query returns 10, while a query that needs the spend's position reports that the projection is stale. After it catches up, the balance is 7.",
+            "Try it. Run the lab, then select Edit. With `FIRST_BATCH = 0`, even the plain query misses the grant. With 2, both queries already see the spend."
           ],
           "example": "# Try it: change this, then run again.\nFIRST_BATCH = 1      # events the projector handles before the first queries: try 0 or 2\n\nevents = []                                    # write side: append-only log\nprojection = {'position': 0, 'balances': {}}   # read side: built asynchronously\n\ndef spend(learner, amount):                    # command: validates, appends, returns position\n    events.append((learner, -amount))\n    return len(events)\n\ndef grant(learner, amount):\n    events.append((learner, amount))\n    return len(events)\n\ndef project(limit):                            # the projector catches up some events at a time\n    for learner, delta in events[projection['position']:projection['position'] + limit]:\n        projection['balances'][learner] = projection['balances'].get(learner, 0) + delta\n        projection['position'] += 1\n\ndef query(learner, at_least=0):                # read-your-writes: wait for the command's position\n    if projection['position'] < at_least:\n        return f'stale (projection at {projection[\"position\"]}, need {at_least})'\n    return projection['balances'].get(learner, 0)\n\ngrant('learner-7', 10)\nposition = spend('learner-7', 3)\nproject(limit=FIRST_BATCH)\nprint(query('learner-7'), '|', query('learner-7', at_least=position))\nproject(limit=10)\nprint(query('learner-7', at_least=position))\n\n# Expected output:\n# 10 | stale (projection at 1, need 2)\n# 7"
         }
       ],
       "exercise": {
         "prompt": "After learners spend credits, the dashboard sometimes still shows the old balance for a few seconds and learners report the spend as lost. Using CQRS terms, explain the cause and propose two fixes with their costs.",
-        "solution": "The spend is committed on the write side, but the dashboard reads a projection updated asynchronously, so it lags. Fix 1: return the event position or version from the command and have the dashboard query wait until the projection reaches it (or poll briefly), at the cost of a little latency and a timeout path. Fix 2: update the UI optimistically from the command's response and mark the balance as pending until the projection confirms, at the cost of reconciling if the command later fails. Also monitor projection lag and alert when it exceeds the objective. Reading directly from the write model for this one screen is a further option if load allows.",
+        "solution": "The spend is committed on the write side, but the dashboard reads a projection that updates asynchronously, so it lags. Fix 1 is to return the event's position or version from the command, and have the dashboard query wait until the projection reaches it (or poll briefly). That costs a little latency and needs a timeout path. Fix 2 is to update the UI optimistically from the command's response, and mark the balance as pending until the projection confirms it. That costs reconciling if the command later fails. Also monitor the projection's lag, and alert when it goes past the objective. If the load allows, reading straight from the write model for this one screen is another option.",
         "solutionFormat": "prose",
         "checks": [
           "Identifies asynchronous projection lag as the cause.",
@@ -1354,7 +1354,7 @@
         ],
         "hints": [
           "The spend was committed. Which side of the system does the dashboard read from?",
-          "One fix makes the read wait; the other makes the screen honest while it waits."
+          "One fix makes the read wait. The other makes the screen honest while it waits."
         ],
         "pitfalls": [
           "Treating projection lag as lost data.",
@@ -1375,9 +1375,9 @@
         {
           "title": "Azure Architecture Center: CQRS pattern",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
-          "section": "Solution; issues and considerations; when to use this pattern",
+          "section": "Solution, issues and considerations, and when to use this pattern",
           "reviewed": "2026-11-08",
-          "scope": "Azure Architecture Center pattern guidance; this course demonstrates the idea with in-memory Python, not an Azure service."
+          "scope": "Pattern guidance from the Azure Architecture Center. This course shows the idea with in-memory Python, not an Azure service."
         },
         {
           "title": "Martin Fowler: CQRS",
@@ -1390,11 +1390,11 @@
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Using the lesson's code: grant 10, spend 3, then grant 5, keeping the position returned by the last grant. Run `project(limit=2)`. What do `query('learner-7')` and `query('learner-7', at_least=position)` return?",
+          "prompt": "Use the lesson's code. Grant 10, spend 3, then grant 5, and keep the position the last grant returns. Run `project(limit=2)`. What do `query('learner-7')` and `query('learner-7', at_least=position)` return?",
           "hints": [
             "Count how many events the projector has applied."
           ],
-          "solution": "The last grant returns position 3. After projecting two events the projection is at position 2 with a balance of 10 − 3 = 7. The plain query returns 7; the read-your-writes query returns 'stale (projection at 2, need 3)'. After the projector catches up, the balance is 12.",
+          "solution": "The last grant returns position 3. After projecting two events, the projection is at position 2, with a balance of 10 − 3 = 7. The plain query returns 7. The read-your-writes query returns 'stale (projection at 2, need 3)'. After the projector catches up, the balance is 12.",
           "solutionFormat": "prose",
           "checks": [
             "Tracks the returned position.",
@@ -1420,9 +1420,9 @@
           "kind": "transfer",
           "prompt": "Finance wants a new 'credits spent per week' report covering all history. How do you build it in a CQRS system without disturbing the dashboard?",
           "hints": [
-            "Projections are disposable; the log is the source."
+            "Projections can be thrown away. The log is the source."
           ],
-          "solution": "Add a new projection that starts at position 0 and replays the whole log into its own table, then keeps up with new events. The dashboard projection is unaffected. Once the new projection has caught up, expose it to finance. This works only while the log keeps all events; if retention has removed old ones, rebuild from an archive or snapshot.",
+          "solution": "Add a new projection that starts at position 0 and replays the whole log into its own table, then keeps up with new events. The dashboard projection is not affected. Once the new projection has caught up, give finance access to it. This works only while the log keeps every event. If retention has removed old ones, rebuild from an archive or a snapshot.",
           "solutionFormat": "prose",
           "checks": [
             "Builds a separate projection from position 0.",
@@ -1460,7 +1460,7 @@
         {
           "title": "Reconciling uncertain charges",
           "paragraphs": [
-            "Reserve a workshop seat, charge through a provider, then confirm. If charging fails permanently, release the reservation. If charge outcome is uncertain, reconcile before issuing another charge or declaring failure. An orchestrator stores decisions durably; choreography spreads them among services and can obscure overall state."
+            "Reserve a workshop seat, charge through a provider, then confirm. If the charge fails permanently, release the reservation. If the outcome of the charge is uncertain, reconcile before you charge again or declare a failure. An orchestrator stores decisions durably. Choreography spreads them across services, and can hide the overall state."
           ]
         }
       ],
@@ -1478,9 +1478,9 @@
         {
           "title": "Azure saga pattern",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
-          "section": "Solution; choreography and orchestration; considerations",
+          "section": "Solution, choreography and orchestration, and considerations",
           "reviewed": "2026-09-30",
-          "scope": "Conceptual distributed workflow guidance; compensation is not atomic rollback."
+          "scope": "Guidance on distributed workflows in general. Compensation is not an atomic rollback."
         }
       ],
       "stage": "advanced",
@@ -1490,7 +1490,7 @@
           "Include explicit payment-uncertain and compensation-failed states.",
           "Identify manual intervention and distinguish compensation from rollback."
         ],
-        "solution": "Track reservation, payment pending/uncertain, confirmed, release pending and manual-intervention states durably. Reconcile uncertain charges before charging again or releasing as failed. A permanent charge failure can trigger reservation release; failed release/refund requires an owner and retry/reconciliation. An email has no true transactional inverse.",
+        "solution": "Track these states durably: reservation, payment pending or uncertain, confirmed, release pending and manual intervention. Reconcile uncertain charges before you charge again or release the seat as failed. A permanent charge failure can trigger releasing the reservation. A failed release or refund needs an owner, and retries or reconciliation. An email has no true transactional opposite.",
         "solutionFormat": "prose",
         "hints": [
           "List the states first, then the events that move between them. Every external call needs an 'uncertain' outcome.",
@@ -1537,7 +1537,7 @@
           "hints": [
             "Who can answer 'what state is this booking in?' in each design?"
           ],
-          "solution": "Use an orchestrator. The flow has timeouts, an uncertain state and compensation that must be decided in one place, and support staff need to see where each booking is. Choreography suits short flows with few branches; here it would spread the state across three services and make 'where is booking B9?' hard to answer. The orchestrator must persist its state durably.",
+          "solution": "Use an orchestrator. The flow has timeouts, an uncertain state and compensation that must be decided in one place, and support staff need to see where each booking is. Choreography suits short flows with few branches. Here it would spread the state across three services, and make 'where is booking B9?' hard to answer. The orchestrator must store its state durably.",
           "solutionFormat": "prose",
           "checks": [
             "Chooses based on branching, timeouts and visibility.",
@@ -1568,7 +1568,7 @@
         {
           "title": "Channel rights and trusted tenancy",
           "paragraphs": [
-            "Limit who may publish, consume, inspect and replay each channel. Validate payload size and schema even for authenticated producers. Shared broker credentials erase attribution and widen impact. Tenant ID inside a message is data that must be checked against trusted context; it is not authorization by itself."
+            "Limit who may publish to, consume from, inspect and replay each channel. Validate the payload's size and schema, even for authenticated producers. Shared broker credentials remove attribution and widen the damage. A tenant ID inside a message is data that must be checked against trusted context. It does not authorise anything by itself."
           ]
         },
         {
@@ -1586,39 +1586,39 @@
           "Use the tenant ID inside each message as sufficient proof the producer owns that tenant."
         ],
         "correct": 0,
-        "explanation": "Authentication identifies the sender; authorization and payload validation remain separate controls."
+        "explanation": "Authentication identifies the sender. Authorisation and payload validation are still separate controls."
       },
       "references": [
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         },
         {
           "title": "RabbitMQ access control",
           "url": "https://www.rabbitmq.com/docs/access-control",
           "section": "Authentication and authorization",
           "reviewed": "2026-10-02",
-          "scope": "Broker resource permissions; no live broker ACL or TLS test performed by the core SQLite suite."
+          "scope": "Broker resource permissions. The core SQLite suite runs no test against a live broker's ACLs or TLS."
         }
       ],
       "stage": "advanced",
       "exercise": {
-        "prompt": "Prepare a principal/action/channel matrix with explicit denied examples. Exercise negative authorization cases on an optional real broker; local Python tests do not verify TLS, certificates or broker ACL enforcement.",
+        "prompt": "Prepare a matrix of principals, actions and channels, with explicit examples of what is denied. Test the denied cases on an optional real broker. The local Python tests do not check TLS, certificates or how the broker enforces ACLs.",
         "checks": [
           "Provide principal/action/channel pairs and denied examples.",
           "Separate payload validation and tenant authorization from sender authentication."
         ],
-        "solution": "Grant the exporter only its request consumption and completion publication actions, audit only sanitized completion reads, and replay operators separately reviewed access. Check tenant data against trusted ownership. Plan actual broker allowed/denied tests and TLS evidence; the Python suite does not authenticate a broker principal.",
+        "solution": "Give the exporter only the actions to consume requests and publish completions. Give audit only reads of cleaned completions. Give replay operators access that is reviewed separately. Check tenant data against trusted ownership. Plan real tests on the broker for allowed and denied actions, and gather TLS evidence. The Python suite does not authenticate a broker principal.",
         "solutionFormat": "prose"
       }
     },
@@ -1654,21 +1654,21 @@
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "advanced",
       "exercise": {
-        "prompt": "Write one incident query connecting job ID, event ID and attempt. Define an alert on oldest pending age plus a runbook step; distinguish a backlog caused by unavailable workers from malformed poison messages.",
+        "prompt": "Write one incident query that connects the job ID, the event ID and the attempt. Define an alert on the age of the oldest pending item, plus a runbook step. Tell a backlog caused by unavailable workers apart from malformed poison messages.",
         "checks": [
           "Separate transport deliveries from completed business jobs.",
           "Include queue waiting in the end-to-end duration and define an age alert."
@@ -1691,7 +1691,7 @@
         {
           "title": "The local crash and replay tests",
           "paragraphs": [
-            "The local lab verifies that a crash during consume rolls back both inbox and projection. It also deliberately relays the same outbox event twice and confirms one projection effect. This is actual SQLite transaction evidence; it is not evidence about RabbitMQ quorum failover."
+            "The local lab checks that a crash during consume rolls back both the inbox and the projection. It also relays the same outbox event twice on purpose, and confirms there is one projection effect. This is real evidence about SQLite transactions. It is not evidence about RabbitMQ quorum failover."
           ],
           "example": "python event_lab.py\npython -m unittest -v test_event_lab.py"
         },
@@ -1718,14 +1718,14 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         }
       ],
       "stage": "advanced",
@@ -1735,7 +1735,7 @@
           "Assert reopened durable state, not just a return value.",
           "Name the real connection-loss experiment still needed."
         ],
-        "solution": "Run the supplied suite and retain actual runtime/output. Add a replay after reopening the database between consumption and sent marking; one projection effect must remain. For a real broker, close the consumer connection before and after commit, inspect redelivery and test configured durable queue recovery. These are different execution boundaries.",
+        "solution": "Run the supplied suite, and keep the real runtime and output. Add a replay that reopens the database between consuming and marking sent. There must still be one projection effect. For a real broker, close the consumer connection before and after the commit, inspect the redelivery, and test how the configured durable queue recovers. These are different boundaries to test.",
         "solutionFormat": "prose"
       }
     },
@@ -1753,7 +1753,7 @@
         {
           "title": "The notebook's requirements",
           "paragraphs": [
-            "The notebook needs a small export queue, independent audit events and no historical stream analytics. A managed queue or conventional broker may fit; a partitioned log can be appropriate later if replayable event feeds become central. Capture what evidence would reverse that decision."
+            "The notebook needs a small export queue, independent audit events and no analytics over historical streams. A managed queue or a conventional broker may fit. A partitioned log may suit later, if replayable event feeds become central. Note what evidence would reverse that decision."
           ]
         }
       ],
@@ -1765,39 +1765,39 @@
           "Choose from a published throughput headline without testing the actual payload and reliability settings."
         ],
         "correct": 0,
-        "explanation": "Requirements and operational evidence determine suitability; popularity alone supplies neither."
+        "explanation": "Requirements and evidence from operations decide whether something suits. Popularity alone gives you neither."
       },
       "references": [
         {
           "title": "Azure competing consumers",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
-          "section": "Solution; issues and considerations",
+          "section": "Solution, and issues and considerations",
           "reviewed": "2026-09-30",
-          "scope": "Logical queue consumer pattern; not a guarantee for every broker."
+          "scope": "The logical queue consumer pattern. It is not a guarantee for every broker."
         },
         {
           "title": "Azure publisher-subscriber",
           "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
-          "section": "Solution; problems and considerations",
+          "section": "Solution, and problems and considerations",
           "reviewed": "2026-09-30",
-          "scope": "General asynchronous architecture; product guarantees must be checked separately."
+          "scope": "General asynchronous architecture. Check each product's guarantees separately."
         },
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         }
       ],
       "stage": "advanced",
       "exercise": {
-        "prompt": "Write an ADR with two alternatives, required delivery boundary, failure ownership, access model and deletion rules. Avoid fabricated benchmark numbers; define a test workload instead.",
+        "prompt": "Write an ADR with two alternatives, the delivery boundary you need, who owns failures, the access model and the rules for deletion. Do not make up benchmark numbers. Define a test workload instead.",
         "checks": [
           "Compare two alternatives against named contracts.",
           "Include a falsifiable decision-reversal experiment."
         ],
-        "solution": "Write an ADR comparing a conventional or managed work queue with a retained log. State required routing, replay window, ordering scope, workload assumptions, access control and operations owner. Define a representative measured experiment that could reverse the choice; do not invent benchmark throughput or cost.",
+        "solution": "Write an ADR comparing a conventional or managed work queue with a retained log. State the routing you need, the replay window, the scope of ordering, your assumptions about the workload, access control and who owns operations. Define a measured experiment, on a representative workload, that could reverse the choice. Do not invent benchmark throughput or cost.",
         "solutionFormat": "prose"
       }
     },
@@ -1810,8 +1810,8 @@
         {
           "title": "Service Bus concepts",
           "paragraphs": [
-            "Azure Service Bus offers queues and topics with subscriptions; a subscription can filter on message properties (lesson 8). Receivers usually use peek-lock: the message is locked for a lock duration while the consumer works, then completed, abandoned for redelivery or dead-lettered. If the lock expires or the consumer crashes, the message becomes available again (lesson 6's commit-to-acknowledge gap still exists).",
-            "Each delivery increments a delivery count; at the queue's maximum delivery count the message moves to the dead-letter subqueue with a reason, which is the poison-message handling of lessons 11 and 12. Duplicate detection drops messages with a repeated `MessageId` within a configured window, which helps publishers that retry, but does not replace an idempotent consumer. Sessions group messages by `SessionId` and deliver each session in order to one receiver at a time (lesson 13). Scheduled messages and transactions within one namespace cover delayed retries and atomic receive-and-send."
+            "Azure Service Bus offers queues, and topics with subscriptions. A subscription can filter on message properties (lesson 8). Receivers usually use peek-lock. The message is locked for a lock duration while the consumer works. It is then completed, abandoned for redelivery or dead-lettered. If the lock expires or the consumer crashes, the message becomes available again (the gap between commit and acknowledgement from lesson 6 still exists).",
+            "Each delivery raises a delivery count. At the queue's maximum delivery count, the message moves to the dead-letter subqueue with a reason. That is the handling of poison messages from lessons 11 and 12. Duplicate detection drops messages with a repeated `MessageId` within a configured window. This helps publishers that retry, but does not replace an idempotent consumer. Sessions group messages by `SessionId`, and deliver the messages of each session in sequence, to one receiver at a time (lesson 13). Scheduled messages, and transactions within one namespace, cover delayed retries and receiving and sending atomically."
           ]
         },
         {
@@ -1823,8 +1823,8 @@
         }
       ],
       "exercise": {
-        "prompt": "Move the notebook's export jobs from the local SQLite lab to Azure Service Bus. For each lab mechanism (inbox, outbox relay, retry budget, dead-letter replay, ordering), say which Service Bus feature helps, what it does not cover and what you keep in your own code.",
-        "solution": "Inbox: duplicate detection drops repeated MessageIds within its window, but redelivery after a lock expiry or crash still repeats work, so keep the idempotent inbox keyed by message ID. Outbox relay: Service Bus cannot join a database transaction, so keep the transactional outbox and a relay that sends with a stable MessageId. Retry budget: max delivery count and abandon give bounded redelivery; scheduled messages give delayed retries; keep the classification of transient versus permanent errors. Dead-letter replay: the dead-letter subqueue stores failed messages with reasons; keep the owned replay tool that inspects, repairs and resubmits. Ordering: sessions order messages per SessionId; keep version checks for stale events because producers can still publish out of order.",
+        "prompt": "Move the notebook's export jobs from the local SQLite lab to Azure Service Bus. For each lab mechanism (inbox, outbox relay, retry budget, dead-letter replay and ordering), say which Service Bus feature helps, what it does not cover and what you keep in your own code.",
+        "solution": "Inbox: duplicate detection drops repeated MessageIds within its window. But redelivery after a lock expires or a crash still repeats work, so keep the idempotent inbox keyed by message ID. Outbox relay: Service Bus cannot join a database transaction, so keep the transactional outbox, and a relay that sends with a stable MessageId. Retry budget: the maximum delivery count and abandon give limited redelivery, and scheduled messages give delayed retries. Keep your own classification of temporary and permanent errors. Dead-letter replay: the dead-letter subqueue stores failed messages with reasons. Keep the replay tool you own, which inspects, repairs and resubmits. Ordering: sessions order messages for each SessionId. Keep version checks for stale events, because producers can still publish out of order.",
         "solutionFormat": "prose",
         "checks": [
           "Maps each mechanism to the matching Service Bus feature.",
@@ -1846,16 +1846,16 @@
         {
           "title": "Azure Service Bus: Queues, topics and subscriptions",
           "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions",
-          "section": "Receive modes; topics and subscriptions",
+          "section": "Receive modes, and topics and subscriptions",
           "reviewed": "2026-11-08",
-          "scope": "Azure Service Bus documentation; tier limits and defaults change, so confirm values for your namespace."
+          "scope": "Azure Service Bus documentation. Tier limits and defaults change, so confirm the values for your namespace."
         },
         {
           "title": "Azure Service Bus: Message transfers, locks and settlement",
           "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement",
-          "section": "Settling receive operations; peek-lock",
+          "section": "Settling receive operations, and peek-lock",
           "reviewed": "2026-11-08",
-          "scope": "Azure Service Bus documentation; behaviour verified from the docs, not a live namespace."
+          "scope": "Azure Service Bus documentation. The behaviour was checked against the docs, not against a live namespace."
         },
         {
           "title": "Azure Service Bus: Dead-letter queues",
@@ -1867,16 +1867,16 @@
         {
           "title": "Azure Service Bus: Duplicate detection",
           "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/duplicate-detection",
-          "section": "How it works; duplicate detection window",
+          "section": "How it works, and the duplicate detection window",
           "reviewed": "2026-11-08",
           "scope": "Azure Service Bus documentation."
         },
         {
           "title": "Azure Service Bus client library for Python",
           "url": "https://learn.microsoft.com/en-us/python/api/overview/azure/servicebus-readme",
-          "section": "Send and receive messages; settle a message",
+          "section": "Sending and receiving messages, and settling a message",
           "reviewed": "2026-11-08",
-          "scope": "azure-servicebus 7.15.0; the snippet's names and parameters were checked against the installed package without connecting."
+          "scope": "azure-servicebus 7.15.0. The snippet's names and parameters were checked against the installed package, without connecting."
         }
       ]
     },
@@ -1888,13 +1888,13 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "Treat every durable store as having its own clock. After a restore, the database, the broker and the outside world can each reflect a different point in time. Recovery is safe only when you can say, for each store, which moment it now reflects and which effects happened after that moment in systems you do not control, such as a payment provider or a mail server."
+            "Treat every durable store as having its own clock. After a restore, the database, the broker and the outside world can each reflect a different point in time. Recovery is safe only when you can say, for each store, which moment it now reflects. You also need to know which effects happened after that moment in systems you do not control, such as a payment provider or a mail server."
           ]
         },
         {
           "title": "Recovery across durable stores",
           "paragraphs": [
-            "Before release, enumerate durable stores: business database, outbox, inbox, broker and projections. Their backups and retention may differ. A restored database can regress an inbox and allow old effects again; a restored outbox can republish work. Recovery needs an epoch or reconciliation plan and an isolated replay mode before external effects resume."
+            "Before release, list the durable stores, which are the business database, the outbox, the inbox, the broker and the projections. Their backups and retention may differ. A restored database can take an inbox back in time and let old effects happen again. A restored outbox can publish work again. Recovery needs an epoch or a reconciliation plan, and a separate replay mode, before external effects start again."
           ]
         },
         {
@@ -1904,7 +1904,7 @@
           ]
         },
         {
-          "title": "Worked example: a restore that rewinds the inbox",
+          "title": "Worked example of a restore that rewinds the inbox",
           "paragraphs": [
             "A backup is taken at 02:00. At 02:40 the consumer handles message m-41: it charges a deposit with the payment provider and records m-41 in the inbox table. At 03:00 a fault forces a restore to 02:00. The inbox no longer lists m-41, but the broker still retains it, so a plain replay would charge the deposit again.",
             "The recovery plan starts consumers in replay mode with external effects paused. It compares the provider's records for 02:00 to 03:00 with the restored database, marks m-41 as already applied, and only then resumes effects. The go/no-go note records who approved the reconciliation and how many messages it covered."
@@ -1915,7 +1915,7 @@
         {
           "title": "Common misconception",
           "paragraphs": [
-            "Idempotency records kept in the restored database do not protect you after a restore, because the restore rewound them too. Deduplication that must survive a restore needs a record the restore does not touch, such as an idempotency key the provider itself checks, for as long as the provider keeps it, or a separate ledger with its own backup schedule."
+            "Idempotency records kept in the restored database do not protect you after a restore, because the restore rewound them too. Deduplication that must survive a restore needs a record the restore does not touch. That could be an idempotency key the provider itself checks, for as long as the provider keeps it, or a separate ledger with its own backup schedule."
           ]
         }
       ],
@@ -1935,19 +1935,19 @@
           "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Transactional outbox architecture and message processing",
           "reviewed": "2026-09-30",
-          "scope": "The reference uses Cosmos DB; this course demonstrates the same local-transaction boundary with SQLite, not Cosmos change feed."
+          "scope": "The reference uses Cosmos DB. This course shows the same local transaction boundary with SQLite, not with the Cosmos change feed."
         },
         {
           "title": "RabbitMQ reliability guide",
           "url": "https://www.rabbitmq.com/docs/reliability",
-          "section": "Acknowledgements; data safety; consumer reliability",
+          "section": "Acknowledgements, data safety and consumer reliability",
           "reviewed": "2026-09-30",
-          "scope": "RabbitMQ guidance; actual durability requires broker-specific replication and persistence configuration."
+          "scope": "RabbitMQ guidance. Real durability needs replication and persistence configured for the specific broker."
         },
         {
           "title": "Apache Kafka design",
           "url": "https://kafka.apache.org/41/design/design/",
-          "section": "Consumer position; delivery semantics; transactions; log compaction",
+          "section": "Consumer position, delivery semantics, transactions and log compaction",
           "reviewed": "2026-09-30",
           "scope": "Explicit Kafka 4.1 conceptual reference, not a claim this is the newest Kafka release. No Kafka cluster is exercised."
         }
@@ -1959,7 +1959,7 @@
           "Show a mismatch caused by restoring older inbox/outbox state.",
           "State a go/no-go trigger and a recovery owner."
         ],
-        "solution": "Inventory business database, outbox, inbox, broker and projection recovery points. Restoring an older inbox can repeat previously committed external effects, so compare durable receipts and reconcile uncertainty before resuming relay. Define stop criteria for duplicate effects, oldest-job age and poison records; distinguish local tests from live broker evidence.",
+        "solution": "List the recovery points of the business database, the outbox, the inbox, the broker and the projections. Restoring an older inbox can repeat external effects that were already committed. So compare durable receipts, and reconcile anything uncertain, before the relay starts again. Define stop criteria for duplicate effects, the age of the oldest job and poison records. Keep local tests apart from evidence from a live broker.",
         "solutionFormat": "prose"
       }
     }
@@ -1988,7 +1988,7 @@
           "Every participant owns a specific responsibility.",
           "Crash windows name what is known and uncertain."
         ],
-        "solution": "Use GenerateExport to request work; commit ExportRequested with a job; worker commits completion before acknowledging; ExportCompleted reaches independent audit and notification subscribers. Stable event IDs make uncertain delivery replay recognizable.",
+        "solution": "Use GenerateExport to request work, and commit ExportRequested with a job. The worker commits the completion before acknowledging. ExportCompleted reaches the independent audit and notification subscribers. Stable event IDs make a replay after uncertain delivery recognisable.",
         "solutionFormat": "prose"
       }
     },
@@ -2015,7 +2015,7 @@
           "The injected failure preserves the invariant.",
           "External side effects remain explicitly outside the local transaction."
         ],
-        "solution": "Commit job/outbox together and relay stable IDs; commit inbox/projection together. On a post-commit pre-ack crash, replay reads the inbox and skips the effect. Invalid schema goes to quarantine; transient failure retries inside a finite usefulness budget.",
+        "solution": "Commit the job and the outbox together, and relay stable IDs. Commit the inbox and the projection together. On a crash after the commit but before the acknowledgement, the replay reads the inbox and skips the effect. An invalid schema goes to quarantine. A temporary failure retries within a limited budget of usefulness.",
         "solutionFormat": "prose"
       }
     },
@@ -2042,7 +2042,7 @@
           "Replay cannot silently repeat external effects.",
           "Recovery has owners and go/no-go triggers."
         ],
-        "solution": "Separate the locally proven SQLite transaction from optional real broker durability, ACL and connection-loss tests. Rebuild projections in isolated mode; reconcile uncertain external effects; inspect restored inbox/outbox histories before resuming relay.",
+        "solution": "Keep the SQLite transaction you proved locally apart from the optional tests of a real broker's durability, ACLs and connection loss. Rebuild projections in a separate mode. Reconcile uncertain external effects. Inspect the restored inbox and outbox histories before the relay starts again.",
         "solutionFormat": "prose"
       }
     }

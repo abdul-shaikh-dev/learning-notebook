@@ -34,6 +34,7 @@ const CLEAN = [
   'learning-how-to-learn',
   'linux-operating-systems',
   'machine-learning-foundations',
+  'messaging-events',
 ];
 
 const FILES = [

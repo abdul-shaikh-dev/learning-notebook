@@ -2,7 +2,7 @@
  "idempotent-consumers": {
   "title": "A redelivered event applies once",
   "intro": "Redeliver event e-17 after a crash, first to a consumer with a durable inbox, then to one that remembers IDs in memory.",
-  "scope": "The lab’s consume() with SQLite: event e-17 adds 7 to job j-4’s total for each consumer. The inbox key is consumer plus event ID, written in the same transaction as the projection update. The broker is at-least-once; a crash before the ack causes redelivery. Broker durability needs its own configuration.",
+  "scope": "The lab's consume() with SQLite. Event e-17 adds 7 to job j-4's total for each consumer. The inbox key is the consumer plus the event ID, written in the same transaction as the projection update. The broker delivers at least once, so a crash before the ack causes redelivery. Broker durability needs its own configuration.",
   "sources": [
    {
     "title": "RabbitMQ reliability guide",
@@ -16,7 +16,7 @@
   "scenarios": [
    {
     "id": "inbox",
-    "label": "Durable inbox: one effect",
+    "label": "A durable inbox gives one effect",
     "steps": [
      {
       "title": "Consume e-17",
@@ -33,7 +33,7 @@
        {
         "id": "consumer",
         "label": "Consumer",
-        "detail": "audit: consume → True",
+        "detail": "audit: consume returns True",
         "tone": "success",
         "x": 270,
         "y": 35
@@ -92,7 +92,7 @@
        {
         "id": "consumer",
         "label": "Consumer",
-        "detail": "Reopened: consume → False",
+        "detail": "Reopened: consume returns False",
         "tone": "success",
         "x": 270,
         "y": 35
@@ -123,7 +123,7 @@
        {
         "from": "consumer",
         "to": "inbox",
-        "label": "key exists: skip"
+        "label": "Key exists, so skip"
        }
       ]
      },
@@ -146,7 +146,7 @@
        {
         "id": "consumer",
         "label": "Consumer",
-        "detail": "notifications: consume → True",
+        "detail": "notifications: consume returns True",
         "tone": "success",
         "x": 270,
         "y": 35
@@ -239,7 +239,7 @@
    },
    {
     "id": "memory",
-    "label": "In-memory set: applied twice",
+    "label": "In-memory set applied it twice",
     "steps": [
      {
       "title": "Consume with a memory set",
@@ -315,7 +315,7 @@
        {
         "id": "consumer",
         "label": "Consumer",
-        "detail": "Restarted; memory was lost",
+        "detail": "Restarted, and memory was lost",
         "tone": "warning",
         "x": 270,
         "y": 35
@@ -350,7 +350,7 @@
       "focus": [
        "msg-total"
       ],
-      "explanation": "e-17 is not in the empty set, so the consumer adds 7 again: the total becomes 14. A second process, or a durable key pruned too early, fails the same way.",
+      "explanation": "e-17 is not in the empty set, so the consumer adds 7 again, and the total becomes 14. A second process, or a durable key pruned too early, fails the same way.",
       "nodes": [
        {
         "id": "broker",
@@ -363,7 +363,7 @@
        {
         "id": "consumer",
         "label": "Consumer",
-        "detail": "e-17 not in set; applies it",
+        "detail": "e-17 is not in the set, so it applies it",
         "tone": "warning",
         "x": 270,
         "y": 35
