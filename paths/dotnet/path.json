@@ -1818,7 +1818,7 @@
           "Keep presentation separate from reusable task behavior.",
           "Trace the state changes and explain where input validation runs."
         ],
-        "solution": "Reference: practice/foundation.cs; run it using practice/README.md. It prints two open tasks and passes four assertions. Extend it with Find(id) returning a nullable LearningTask, assert a missing lookup, and keep immutable identity/title with controlled Complete behavior. An independent async exercise must demonstrate token cancellation; the notebook reference does not contain a background worker."
+        "solution": "Reference: practice/foundation.cs. Run it as practice/README.md describes. It prints two open tasks and passes four assertions. Extend it with Find(id), which returns a nullable LearningTask, and assert a missing lookup. Keep the identity and title immutable, and keep Complete under control. A separate async exercise must show token cancellation. The notebook reference does not contain a background worker."
       }
     },
     {
@@ -1850,7 +1850,7 @@
           "Explain the storage interface, context lifetime and package versions.",
           "Review and test the generated migration operations. Save them with recovery instructions."
         ],
-        "solution": "Runnable baseline: practice/task-api.cs and practice/acceptance.cs, with commands in practice/README.md. The baseline demonstrates validation, snapshots, paging and a process-local version check. Persistent solution: replace TaskStore with an interface-backed scoped EF implementation; keep the same DTOs/statuses, configure an application-managed concurrency token, use migrations instead of EnsureCreated, and commit task/audit changes in one transaction. The ef-evolution lesson supplies token and transaction fragments. Add fresh-context rollback and restart tests. Persistence is an practice extension, not a claim made by the memory baseline."
+        "solution": "Runnable baseline: practice/task-api.cs and practice/acceptance.cs, with commands in practice/README.md. The baseline shows validation, snapshots, paging and a version check local to the process. Persistent solution: replace TaskStore with a scoped EF implementation behind an interface. Keep the same DTOs and statuses. Configure a concurrency token that the application manages, use migrations instead of EnsureCreated, and commit task and audit changes in one transaction. The ef-evolution lesson supplies the token and transaction fragments. Add rollback tests from a fresh context, and restart tests. Persistence is a practice extension. The memory baseline makes no claim about it."
       }
     },
     {
@@ -1884,7 +1884,7 @@
           "Check the published build and explain how rollback handles persistent data.",
           "State what remains unverified and what would need to change for multiple replicas."
         ],
-        "solution": "Reference architecture: authenticated /tasks route group -> DTO validation -> scoped task service -> EF Core context with owner filtering and concurrency token. Mutations commit task/audit/outbox state atomically; caller token reaches database work; distributed invariants remain in the database. Tests use an isolated relational fixture and test-only fake identities, followed by real-token staging checks. Shared Meter/ActivitySource and structured logs feed a configured collector. Deployment runs reviewed migrations, gates traffic on readiness, retains the prior compatible build and proves backup recovery. Use lessons auth-boundaries through performance as implementation/verification guides. This is a reviewable solution blueprint; the download is intentionally only the runnable local baseline, not a finished secure production service."
+        "solution": "Reference architecture: an authenticated /tasks route group, then DTO validation, then a scoped task service, then an EF Core context with owner filtering and a concurrency token. Changes commit the task, audit and outbox state atomically. The caller's token reaches the database work. Invariants that span the system stay in the database. Tests use an isolated relational fixture and fake identities that exist only in tests, followed by staging checks with real tokens. A shared Meter and ActivitySource, and structured logs, feed a configured collector. Deployment runs reviewed migrations, holds traffic until the app is ready, keeps the previous compatible build and proves that backups can be restored. Use the lessons from auth-boundaries through performance as guides for building and checking it. This is a solution blueprint for review. The download is only the runnable local baseline, on purpose. It is not a finished, secure production service."
       }
     }
   ],

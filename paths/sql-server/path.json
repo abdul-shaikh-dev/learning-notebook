@@ -1747,7 +1747,7 @@
       "exercise": {
         "prompt": "Write retry pseudocode for an idempotent payment import with at most three attempts. Handle 1205 separately from validation errors and unknown commit outcomes.",
         "starter": "for attempt in1..3:\n  try: import complete operation\n  catch error: /* classify, retry or reconcile */",
-        "solution": "For each of at most3 attempts, open a clean transaction and execute the whole import using a stable operation/event key. On1205, verify transaction cleanup, wait with bounded jitter, then retry; on the third failure report exhaustion. On validation errors, fail immediately. On connection loss near commit, query durable operation status before retrying. Send external effects through an idempotent outbox after the transaction.",
+        "solution": "For each of at most 3 attempts, open a clean transaction and run the whole import with a stable operation or event key. On 1205, check that the transaction was cleaned up, wait with bounded jitter, then retry. On the third failure, report that the attempts ran out. On validation errors, fail immediately. If the connection drops near the commit, query the stored operation status before retrying. Send external effects through an idempotent outbox after the transaction.",
         "checks": [
           "Bounded three attempts, whole-unit retry, cleanup and backoff.",
           "Validation failures are not retried.",
@@ -1868,7 +1868,7 @@
       "exercise": {
         "prompt": "Write preflight and postflight checks for introducing CurrencyCode. Explain what must happen before a real legacy column is removed.",
         "starter": "--State compatibility, data-source, nullability, row-count and amount reconciliation checks.",
-        "solution": "Preflight: verify schema version, supported app versions, authoritative currency mapping and a recoverable backup/restore plan. Expand nullable CurrencyCode; deploy compatible code; backfill in monitored batches. Postflight: zero invalid/null codes, per-currency totals reconciled, unchanged business-key population, old and new reads equivalent for supported requests. Remove a legacy column only after all readers/writers have migrated and the rollback window has been considered.",
+        "solution": "Before: check the schema version, the supported app versions, the authoritative currency mapping and a backup and restore plan that works. Expand with a nullable CurrencyCode, deploy compatible code, then backfill in monitored batches. After: zero invalid or null codes, totals reconciled for each currency, the same set of business keys, and old and new reads that agree for supported requests. Remove a legacy column only after every reader and writer has migrated and you have considered the rollback window.",
         "checks": [
           "No invented default currency for real records.",
           "Both schema shape and business totals are checked.",

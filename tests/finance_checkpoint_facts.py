@@ -287,7 +287,7 @@ SOURCED = {
                                                      'deliberate, documented methodological choice. Treating null '
                                                      'as zero removes that distinction.'),
     'model-risk-and-the-other-ava-categories/2': ('model-risk-and-the-other-ava-categories', 'The 0.6m difference '
-                                                  'identifies a question; it is not automatically the correct reserve '
+                                                  'raises a question. It is not automatically the correct reserve '
                                                   'or AVA.'),
     'data-lineage-controls-and-debugging/2': ('data-lineage-controls-and-debugging', 'Reconcile identifiers and '
                                               'multiplicity as well as amounts.'),
