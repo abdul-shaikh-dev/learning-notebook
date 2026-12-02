@@ -1,8 +1,8 @@
 {
  "contrast-colour": {
   "title": "Contrast ratios against their threshold",
-  "intro": "Measure text and control colours against white with the course's contrast utility. Ordinary text needs 4.5:1; large text and non-text parts need 3:1.",
-  "scope": "contrast.cjs computes WCAG 2.2 relative luminance for two solid sRGB colours. Ratios are shown cut to two decimals, never rounded up to a threshold. The thresholds are the AA text criterion (1.4.3) and non-text contrast (1.4.11), which have exceptions; a passing ratio does not make thin text readable.",
+  "intro": "Measure text and control colours against white with the course's contrast utility. Ordinary text needs 4.5:1, while large text and non-text parts need 3:1.",
+  "scope": "contrast.cjs computes WCAG 2.2 relative luminance for two solid sRGB colours. Ratios are shown cut to two decimals, never rounded up to a threshold. The thresholds are the AA text criterion (1.4.3) and non-text contrast (1.4.11), which have exceptions. A passing ratio does not make thin text readable.",
   "sources": [
    {
     "title": "WCAG 2.2: Contrast (Minimum)",
@@ -141,7 +141,7 @@
     "steps": [
      {
       "title": "A large heading",
-      "explanation": "#8a8a8a measures 3.45:1. As qualifying large text it passes 3:1; the same colour as body text would fail 4.5:1.",
+      "explanation": "#8a8a8a measures 3.45:1. As qualifying large text it passes 3:1, but the same colour as body text would fail 4.5:1.",
       "nodes": [
        {
         "id": "verdict",
@@ -232,7 +232,7 @@
        {
         "id": "verdict",
         "label": "Verdict",
-        "detail": "Both parts pass; meaning is in text",
+        "detail": "Both parts pass, and the meaning is in text",
         "tone": "success",
         "x": 30,
         "y": 40

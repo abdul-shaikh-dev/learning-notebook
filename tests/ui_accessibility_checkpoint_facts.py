@@ -163,7 +163,7 @@ def internationalisation():
 def manual_evaluation():
     out = node('semantics.test.cjs').strip()
     return pick(out, {'PASS: static semantic guardrails only; manual/browser/assistive-technology checks still required':
-                      'Static semantic guardrails only; manual and assistive-technology checks are still required'})
+                      'Static semantic guardrails only. Manual and assistive-technology checks are still needed'})
 
 
 def foundation_max():
@@ -173,7 +173,7 @@ def foundation_max():
 def foundation_header():
     ratio = contrast('17392f', 'ffffff')
     assert 'header{background:#17392f;color:white}' in CSS
-    return pick((ratio >= 4.5, round(ratio, 1)), {(True, 12.6): 'Yes: it is about 12.6:1'})
+    return pick((ratio >= 4.5, round(ratio, 1)), {(True, 12.6): 'Yes, it is about 12.6:1'})
 
 
 def foundation_invalid():
@@ -185,7 +185,7 @@ def foundation_invalid():
 def intermediate_spaces():
     snap = demo(['type', '   '], ['submit'])[-1]
     return pick((snap['invalid'], bool(snap['error']), len(snap['items'])),
-                {('true', True, 0): 'It is treated as empty: the error appears and nothing is added'})
+                {('true', True, 0): 'It is treated as empty, so the error appears and nothing is added'})
 
 
 def intermediate_recovery():
@@ -219,7 +219,7 @@ def advanced_focus_outline():
 
 def colour_palettes():
     ratio = contrast('1f5fbf', '121417')
-    return pick((round(ratio, 2), ratio >= 4.5), {(3.03, False): 'About 3.03:1; it fails for ordinary text'})
+    return pick((round(ratio, 2), ratio >= 4.5), {(3.03, False): 'About 3.03:1, so it fails for ordinary text'})
 
 
 FACTS = {

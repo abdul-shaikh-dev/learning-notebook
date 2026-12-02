@@ -4,10 +4,10 @@
   "category": "Design & accessibility",
   "status": "ready",
   "description": "Build responsive interfaces, test their keyboard access and error recovery, and record the results of semantic and contrast checks.",
-  "level": "Foundations → applied interaction practice → scoped release review",
+  "level": "Foundations, then applied interaction practice, then a scoped release review",
   "prerequisites": [
     "Basic file editing and running a terminal command. No prior specialist knowledge required.",
-    "Basic HTML and JavaScript help you edit the UI lab and understand its Node.js checks. Python is optional and used only to run a local HTTP server; no Python programming or measurement lab is required."
+    "Basic HTML and JavaScript help you edit the UI lab and understand its Node.js checks. Python is optional, and is used only to run a local HTTP server. No Python programming or measurement lab is needed."
   ],
   "outcomes": [
     "Organise content around user tasks and clear hierarchy.",
@@ -17,8 +17,8 @@
     "Produce reproducible accessibility and usability evidence."
   ],
   "setup": [
-    "Download the practice bundle; files are flat in ui-accessibility-practice.",
-    "Node.js runs contrast and semantic guardrails; Python 3 optionally serves demo.html locally.",
+    "Download the practice bundle. The files sit at the top level of ui-accessibility-practice.",
+    "Node.js runs the contrast and semantic guardrails. Python 3 can serve demo.html locally if you want.",
     "Run node contrast.test.cjs and node semantics.test.cjs, then python -m http.server 8890 --bind 127.0.0.1 and open /demo.html. Stop with Ctrl+C.",
     "Use audit-checklist.md for keyboard, zoom, motion and assistive-technology checks. Automated source checks do not establish conformance."
   ],
@@ -234,7 +234,7 @@
           "title": "Tasks and constraints",
           "paragraphs": [
             "Design begins with what a person is trying to do. For a learning notebook, the task might be finding the next SQL exercise on a phone during a short break. A catalogue of technologies is only one way to support that task. Identify the starting point, desired result, information needed and possible interruptions before drawing screens.",
-            "Temporary constraints matter alongside permanent disabilities: sunlight reduces contrast, an injured wrist changes input, and a noisy train limits audio. Document a task as observable behaviour rather than a stereotype. A short conversation and watching someone attempt the task can expose assumptions that a polished mockup hides."
+            "Temporary constraints matter alongside permanent disabilities. Sunlight reduces contrast, an injured wrist changes how you give input, and a noisy train limits audio. Describe a task as behaviour you can observe, not a stereotype. A short conversation, and watching someone try the task, can expose assumptions that a polished mockup hides."
           ],
           "example": "Task: return to the unfinished lesson\nStarting point: home page on a phone\nSuccess: open the correct lesson and its practice files\nConstraint: one hand, intermittent connection"
         },
@@ -247,7 +247,7 @@
       ],
       "exercise": {
         "prompt": "Write two task scenarios for a study dashboard, including one interruption. Choose an observable success criterion for each.",
-        "solution": "Scenario A: return to an unfinished lesson after closing the browser; success means the same lesson and progress are visible. Scenario B: locate and download the relevant kit using keyboard navigation; success means the named files are found without help. Record the start, expected end and observed obstacles separately.",
+        "solution": "In scenario A, the person returns to an unfinished lesson after closing the browser. Success means the same lesson and progress are visible. In scenario B, they find and download the right kit using the keyboard. Success means they find the named files without help. Record the start, the expected end and the obstacles you see separately.",
         "solutionFormat": "prose",
         "checks": [
           "The scenario names an action and outcome.",
@@ -271,7 +271,7 @@
           "url": "https://www.w3.org/WAI/tips/designing/",
           "section": "Clear navigation, feedback and different viewport sizes",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -284,8 +284,8 @@
         {
           "title": "Names, groups and destinations",
           "paragraphs": [
-            "Information architecture describes how content is named, grouped and connected. Separate the global catalogue, course overview, lesson and practice task because they answer different questions. Reuse familiar labels such as Lessons and Practice files. A breadcrumb communicates location; a Next lesson control communicates sequence.",
-            "Provide more than one route to a large collection: browsing by topic and searching by task complement each other. Avoid forcing users to remember a filename or internal lesson ID. Put the appropriate files beside the exercise, and identify runtime requirements before download. Stable URLs also support sharing and resuming."
+            "Information architecture describes how content is named, grouped and connected. Keep the global catalogue, course overview, lesson and practice task apart, because they answer different questions. Reuse familiar labels such as Lessons and Practice files. A breadcrumb shows where you are. A Next lesson control shows the order.",
+            "Give more than one route into a large collection. Browsing by topic and searching by task work well together. Do not make users remember a filename or an internal lesson ID. Put the right files beside the exercise, and name the runtime requirements before download. Stable URLs also help sharing and resuming."
           ],
           "example": "Home → Python course → Parsing lesson → Import practice kit\nBreadcrumb answers: where am I?\nNext lesson answers: what follows this?"
         },
@@ -297,7 +297,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Group these 12 items into a course outline: Values lesson, Conditions lesson, Loops lesson, Functions lesson, Files lesson, Tests lesson, Foundation project, Import project, Setup guide, Starter ZIP, Reference solutions, Test command guide. Show how a search for import and the Files lesson both lead to the Import project and its kit. You can sketch or rearrange text; no HTML is required yet.",
+        "prompt": "Group these 12 items into a course outline. They are the Values lesson, Conditions lesson, Loops lesson, Functions lesson, Files lesson, Tests lesson, Foundation project, Import project, Setup guide, Starter ZIP, Reference solutions and Test command guide. Show how a search for import and the Files lesson both lead to the Import project and its kit. You can sketch or rearrange text. No HTML is needed yet.",
         "solution": "Group lessons by stage, keep the practice kit beside the exercise, and add a search result with course title and task context. The breadcrumb leads back to course overview. Use the same label and URL for a resource wherever it appears, rather than introducing multiple names for one download.",
         "solutionFormat": "prose",
         "checks": [
@@ -322,7 +322,7 @@
           "url": "https://www.w3.org/WAI/tips/designing/",
           "section": "Provide clear and consistent navigation options",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -330,26 +330,26 @@
       "id": "wireframes-prototypes",
       "title": "3. Sketch, wireframe and prototype before polishing",
       "stage": "foundation",
-      "takeaway": "Match fidelity to the question: sketches and wireframes test structure and flow cheaply, clickable prototypes test tasks, and accessibility decisions such as headings, labels and focus order belong in the wireframe, not after the visual design.",
+      "takeaway": "Match the level of detail to the question. Sketches and wireframes test structure and flow cheaply, and clickable prototypes test tasks. Accessibility decisions such as headings, labels and focus order belong in the wireframe, not after the visual design.",
       "sections": [
         {
           "title": "Fidelity follows the question",
           "paragraphs": [
             "A sketch answers \"what goes on this screen and in what order?\" in minutes. A wireframe fixes layout, content priority and navigation with grey boxes and real labels, without colour or imagery that invites debate about taste. A clickable low-fidelity prototype links screens so a person can attempt a task (lesson 1's task, tested as in lesson 23). High-fidelity prototypes are for questions about visual detail, motion or exact wording, and cost more to change.",
-            "Use real content early. Placeholder text hides long names, empty states and error messages that break layouts; the real list of destinations from lesson 2 tests the navigation. Throw prototypes away freely: their job is to answer a question, not to become the product code."
+            "Use real content early. Placeholder text hides long names, empty states and error messages that break layouts. The real list of destinations from lesson 2 tests the navigation. Throw prototypes away freely. Their job is to answer a question, not to become the product code."
           ]
         },
         {
           "title": "An annotated wireframe",
           "paragraphs": [
-            "Annotate what the visual does not show: heading levels, the reading and focus order, labels and instructions, states (empty, loading, error) and what happens at narrow widths. Decisions made here are cheap; the same decisions found in testing after build are not."
+            "Annotate what the visual does not show. That includes heading levels, the reading and focus order, labels and instructions, states (empty, loading, error) and what happens at narrow widths. Decisions made here are cheap. The same decisions found in testing after the build are not."
           ],
           "example": "+--------------------------------------------------+\n| Notebook        [Search courses      ] [Sign in]  |  banner; search has a visible label\n+--------------------------------------------------+\n| h1 Continue learning                             |  1 heading per page\n| [Resume: SQL joins, lesson 7 of 24 ->]           |  primary action; focus 1 after skip link\n|                                                  |\n| h2 Your courses                                  |\n| | SQL Server        12/24 | Next: Window funcs | |  list, not a table; progress also as text\n| | Networking         3/26 | Next: DNS          | |\n| empty state: \"No courses started. Browse all.\"   |  shown when the list is empty\n+--------------------------------------------------+\nNarrow screens: search moves below the heading; list items stack; no horizontal scroll.\nFocus order: skip link, search, sign in, resume, each course in list order."
         }
       ],
       "exercise": {
         "prompt": "You must design a \"weekly review\" screen where learners see what they studied and choose next week's goals. Say which fidelity you would start with and why, list five annotations your wireframe must carry, and name the question a clickable prototype would answer.",
-        "solution": "Start with paper sketches or a grey-box wireframe, because the open questions are content and order (which summary, how goals are chosen), not visual style. Annotations: heading structure (h1 Weekly review, h2 sections); focus and reading order; labels and instructions for the goal inputs; the empty state for a week with no study and the error state for invalid goals; behaviour at narrow widths and 200% zoom. A clickable prototype would test whether a learner can review the week and set three goals without help, timed and observed as in lesson 23.",
+        "solution": "Start with paper sketches or a grey-box wireframe, because the open questions are about content and order (which summary, how goals are chosen), not visual style. Annotate the heading structure (h1 Weekly review, h2 sections), the focus and reading order, and the labels and instructions for the goal inputs. Also annotate the empty state for a week with no study, the error state for invalid goals, and behaviour at narrow widths and 200% zoom. A clickable prototype would test whether a learner can review the week and set three goals without help, timed and observed as in lesson 23.",
         "solutionFormat": "prose",
         "checks": [
           "Chooses low fidelity for structural questions.",
@@ -373,14 +373,14 @@
           "url": "https://www.nngroup.com/articles/ux-prototype-hi-lo-fidelity/",
           "section": "Prototype fidelity",
           "reviewed": "2026-11-08",
-          "scope": "Practitioner guidance from Nielsen Norman Group; the notebook findings are original examples, not a study."
+          "scope": "Practitioner guidance from Nielsen Norman Group. The notebook findings are original examples, not a study."
         },
         {
           "title": "W3C WAI: Designing for web accessibility",
           "url": "https://www.w3.org/WAI/tips/designing/",
           "section": "Design tips",
           "reviewed": "2026-11-08",
-          "scope": "W3C introductory guidance; it does not replace the WCAG success criteria."
+          "scope": "Introductory guidance from the W3C. It does not replace the WCAG success criteria."
         }
       ]
     },
@@ -394,7 +394,7 @@
           "title": "Hierarchy and spacing",
           "paragraphs": [
             "Hierarchy lets someone scan a screen and distinguish the main task, supporting information and secondary actions. Use a clear heading, concise introduction and one dominant action when the task has a primary next step. Group related elements through proximity and shared alignment rather than enclosing every sentence in a card.",
-            "Choose a spacing scale, for example 4, 8, 16, 24 and 32 pixels, and use it consistently. Larger gaps should separate sections; smaller gaps connect a label to its field. Balance visual emphasis with semantic structure: a large bold paragraph does not become a heading for assistive technology."
+            "Choose a spacing scale, for example 4, 8, 16, 24 and 32 pixels, and use it consistently. Larger gaps should separate sections, and smaller gaps join a label to its field. Balance visual emphasis with semantic structure. A large bold paragraph does not become a heading for assistive technology."
           ],
           "example": "Course title\n  What you will build\n  [Start first lesson]\n\nLessons by stage\nPractice kit and requirements"
         },
@@ -431,7 +431,7 @@
           "url": "https://www.w3.org/WAI/tips/designing/",
           "section": "Use headings and spacing to group related content",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -439,26 +439,26 @@
       "id": "usability-heuristics",
       "title": "5. Review a design against usability heuristics",
       "stage": "foundation",
-      "takeaway": "A heuristic evaluation has several reviewers inspect the interface independently against named principles, then merge findings with locations, evidence and severity; it finds likely problems cheaply but does not replace watching people use it.",
+      "takeaway": "In a heuristic evaluation, several reviewers inspect the interface independently against named principles. Then they merge the findings, with locations, evidence and severity. It finds likely problems cheaply, but does not replace watching people use the interface.",
       "sections": [
         {
           "title": "Ten principles and how to use them",
           "paragraphs": [
-            "Jakob Nielsen's ten heuristics are broad principles: visibility of system status; match between the system and the real world; user control and freedom; consistency and standards; error prevention; recognition rather than recall; flexibility and efficiency of use; aesthetic and minimalist design; helping users recognise, diagnose and recover from errors; and help and documentation. Several overlap with this course: status messages (lesson 13), error recovery (lesson 12) and visual hierarchy (lesson 4).",
-            "Run the evaluation with three to five reviewers who each walk through realistic tasks alone, noting every problem with the heuristic it breaks, where it occurs and what they observed. Merge the lists afterwards; independent reviewers find different problems. Rate severity from 0 (not a problem) to 4 (usability catastrophe) by frequency, impact and persistence, and fix the high ratings first."
+            "Jakob Nielsen's ten heuristics are broad principles. They are visibility of system status, match between the system and the real world, user control and freedom, consistency and standards, error prevention, recognition rather than recall, flexibility and efficiency of use, aesthetic and minimalist design, helping users recognise, diagnose and recover from errors, and help and documentation. Several overlap with this course, such as status messages (lesson 13), error recovery (lesson 12) and visual hierarchy (lesson 4).",
+            "Run the evaluation with three to five reviewers. Each one walks through realistic tasks alone, noting every problem with the heuristic it breaks, where it happens and what they saw. Merge the lists afterwards, because independent reviewers find different problems. Rate severity from 0 (not a problem) to 4 (usability catastrophe) by frequency, impact and persistence, and fix the high ratings first."
           ]
         },
         {
           "title": "Findings that someone can act on",
           "paragraphs": [
-            "A useful finding names the location and the observed behaviour, not a vague opinion. The evaluation predicts problems from principles; usability testing (lesson 23) shows which ones real people actually hit, and accessibility needs its own checks (lesson 22)."
+            "A useful finding names the location and the behaviour seen, not a vague opinion. The evaluation predicts problems from principles. Usability testing (lesson 23) shows which ones real people actually hit, and accessibility needs its own checks (lesson 22)."
           ],
           "example": "Finding                                         Heuristic                    Where               Severity\nSaving a note shows no confirmation;            Visibility of system status  Note editor         3\n  learners click Save repeatedly\nDeleting a course progress record has no         User control and freedom     Settings > Progress 4\n  undo and no confirmation\n\"Sync\" and \"Refresh\" do the same thing          Consistency and standards    Header, dashboard   2\nError says \"Invalid input\" without the field    Help users recover from      Goal form           3\n  or the rule                                     errors\nLearners must remember lesson numbers to        Recognition rather than      Search              2\n  resume; titles are not searchable               recall"
         }
       ],
       "exercise": {
         "prompt": "Pick one screen of the notebook (or any app you use). Walk through one task and write three heuristic findings with heuristic, location, observation and severity, then say which finding you would confirm with a usability test first and why.",
-        "solution": "Example: (1) Visibility of system status, lesson page: marking complete gives no feedback, so it is unclear whether progress saved; severity 3. (2) Error recovery, import form: an invalid file shows only 'Failed' with no reason; severity 3. (3) Recognition rather than recall, search: results show IDs, not titles; severity 2. Confirm finding 1 first: it is frequent, affects every learner's progress and the evaluator's guess about repeated clicks can be observed directly in a short task test.",
+        "solution": "Here is an example. (1) Visibility of system status, on the lesson page. Marking complete gives no feedback, so it is unclear whether progress saved. Severity 3. (2) Error recovery, on the import form. An invalid file shows only 'Failed', with no reason. Severity 3. (3) Recognition rather than recall, in search. Results show IDs, not titles. Severity 2. Confirm finding 1 first. It is frequent, it affects every learner's progress, and the evaluator's guess about repeated clicks can be observed directly in a short task test.",
         "solutionFormat": "prose",
         "checks": [
           "Names the heuristic, location and observed behaviour for each finding.",
@@ -474,7 +474,7 @@
           "Heuristics forbid teamwork"
         ],
         "correct": 1,
-        "explanation": "Independent passes increase coverage; merging afterwards removes duplicates."
+        "explanation": "Independent passes increase coverage. Merging afterwards removes duplicates."
       },
       "references": [
         {
@@ -482,21 +482,21 @@
           "url": "https://www.nngroup.com/articles/ten-usability-heuristics/",
           "section": "The ten heuristics",
           "reviewed": "2026-11-08",
-          "scope": "Practitioner guidance from Nielsen Norman Group; the notebook findings are original examples, not a study."
+          "scope": "Practitioner guidance from Nielsen Norman Group. The notebook findings are original examples, not a study."
         },
         {
           "title": "Nielsen Norman Group: How to conduct a heuristic evaluation",
           "url": "https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/",
-          "section": "Steps; number of evaluators",
+          "section": "Steps, and the number of evaluators",
           "reviewed": "2026-11-08",
-          "scope": "Practitioner guidance from Nielsen Norman Group; the notebook findings are original examples, not a study."
+          "scope": "Practitioner guidance from Nielsen Norman Group. The notebook findings are original examples, not a study."
         },
         {
           "title": "Nielsen Norman Group: Severity ratings for usability problems",
           "url": "https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/",
           "section": "Severity scale 0-4",
           "reviewed": "2026-11-08",
-          "scope": "Practitioner guidance from Nielsen Norman Group; the notebook findings are original examples, not a study."
+          "scope": "Practitioner guidance from Nielsen Norman Group. The notebook findings are original examples, not a study."
         }
       ]
     },
@@ -509,7 +509,7 @@
         {
           "title": "Native roles and landmarks",
           "paragraphs": [
-            "The browser exposes an accessibility tree derived from the document, styling and ARIA. A button has a role and keyboard activation; a link navigates; a heading identifies a section. Use those elements for their purpose. A clickable div may look like a button while lacking its name, focusability and activation behaviour.",
+            "The browser exposes an accessibility tree built from the document, the styling and ARIA. A button has a role and keyboard activation. A link navigates. A heading names a section. Use those elements for their purpose. A clickable div may look like a button while lacking its name, focusability and activation behaviour.",
             "Use one main landmark for the main content, a nav for navigation and a logical heading hierarchy. Name multiple navigation regions when their purpose differs. Source order should remain sensible without layout styling. ARIA can repair missing semantics when appropriate, but it does not implement the interaction described by a role."
           ],
           "example": "<nav aria-label=\"Course\"><a href=\"#lessons\">Lessons</a></nav>\n<main id=\"main\"><h1>Study dashboard</h1>\n<button type=\"button\">Save progress</button></main>"
@@ -523,7 +523,7 @@
       ],
       "exercise": {
         "prompt": "Replace a clickable div and styled paragraph heading with native elements. Explain the difference between navigation and an action.",
-        "solution": "Use an anchor with href for moving to the practice page, a button for toggling a filter, and an h2 for a subsection. Keep a real text name inside each control. Inspect the browser accessibility tree and confirm the computed role and name; visual similarity alone is insufficient.",
+        "solution": "Use an anchor with href for moving to the practice page, a button for toggling a filter, and an h2 for a subsection. Keep a real text name inside each control. Inspect the browser's accessibility tree, and confirm the computed role and name. Looking similar is not enough.",
         "solutionFormat": "prose",
         "checks": [
           "Navigation uses a link.",
@@ -545,9 +545,9 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "1.3.1 Info and Relationships; 4.1.2 Name, Role, Value",
+          "section": "1.3.1 Info and Relationships, and 4.1.2 Name, Role, Value",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -560,7 +560,7 @@
         {
           "title": "Tab order and focus",
           "paragraphs": [
-            "Tab usually moves between interactive controls in document order; Shift+Tab moves backwards. Enter activates links and native buttons, and Space activates a focused native button. Provide a skip link to bypass repeated navigation. Keep the focused element visible and avoid sticky headers obscuring it.",
+            "Tab usually moves between interactive controls in document order, and Shift+Tab moves backwards. Enter activates links and native buttons, and Space activates a focused native button. Provide a skip link to jump past repeated navigation. Keep the focused element visible, and do not let sticky headers cover it.",
             "Use :focus-visible for a clear focus indicator without relying on hover. Avoid positive tabindex values because they create a second ordering system that becomes fragile as content changes. When an action removes its own control, move focus to a sensible surviving control or heading rather than leaving the user at the document start."
           ],
           "example": "<a class=\"skip\" href=\"#main\">Skip to content</a>\n<style>button:focus-visible,a:focus-visible { outline:3px solid #155e75; outline-offset:3px; }</style>"
@@ -574,16 +574,16 @@
         {
           "title": "Debug the existing dashboard by following focus",
           "paragraphs": [
-            "Open `practice/demo.html` from this path's files. Tab to the title, submit blank, then enter a title and submit again. Failure should explain recovery; after success the cleared title is ready for another entry. The visible list and status should agree.",
-            "Optional fault injection: copy the practice folder, then remove `input.focus()` only from the successful submit branch of `demo.js`. Add a title with the mouse button and continue by keyboard. Compare focus with the blank-input branch, then restore the line. A test that only searches for `focus()` would miss which branch needs it."
+            "Open `practice/demo.html` from this path's files. Tab to the title, submit it blank, then enter a title and submit again. The failure should explain how to recover. After success, the cleared title is ready for another entry. The visible list and the status should agree.",
+            "Optional fault injection. Copy the practice folder, then remove `input.focus()` only from the successful submit branch of `demo.js`. Add a title with the mouse button and carry on with the keyboard. Compare focus with the blank-input branch, then put the line back. A test that only searches for `focus()` would miss which branch needs it."
           ],
-          "example": "Empty submit -> input focused, invalid state and error. Corrected submit -> row appended, invalid state cleared, status updated, input focused. Preview -> modal heading. Close -> trigger. Focus follows the next task; always jumping to the page top would interrupt entry.",
+          "example": "An empty submit focuses the input and shows the invalid state and the error. A corrected submit appends the row, clears the invalid state, updates the status and focuses the input. Preview moves focus to the modal heading. Close returns it to the trigger. Focus follows the next task. Always jumping to the top of the page would interrupt entry.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Changed interaction: a Remove button deletes its own row. Choose focus after removing the first of three rows and after removing the only row. Explain why the deleted button cannot be the return target.",
-        "solution": "For the first of three, focus the next available row action if that preserves editing. For the only row, focus a stable control such as the title input and announce the empty result. The deleted element cannot provide usable focus. Optionally implement in the copied demo, then keyboard-check both cases; a proposed rule alone is not browser evidence.",
+        "prompt": "Changed interaction. A Remove button deletes its own row. Choose where focus goes after removing the first of three rows, and after removing the only row. Explain why the deleted button cannot be where focus returns.",
+        "solution": "For the first of three, focus the next available row action, if that keeps editing smooth. For the only row, focus a stable control such as the title input, and announce the empty result. The deleted element cannot hold usable focus. If you like, build it in the copied demo, then check both cases with the keyboard. A proposed rule alone is not evidence from a browser.",
         "solutionFormat": "prose",
         "checks": [
           "Chooses an existing target after deletion.",
@@ -605,9 +605,9 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "2.1.1 Keyboard; 2.4.3 Focus Order; 2.4.7 Focus Visible; 2.4.11 Focus Not Obscured",
+          "section": "2.1.1 Keyboard, 2.4.3 Focus Order, 2.4.7 Focus Visible and 2.4.11 Focus Not Obscured",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -628,13 +628,13 @@
         {
           "title": "Checking the rendered threshold",
           "paragraphs": [
-            "Do not round a ratio below the threshold up to a passing number. Measure the foreground and background colours from the rendered styles, accounting for transparency and the actual background. For WCAG text-contrast evaluation, do not sample anti-aliased edge pixels. Thin text may still look faint despite a passing ratio; inspect readability and choose a stronger font or greater contrast when needed."
+            "Do not round a ratio below the threshold up to a passing number. Measure the foreground and background colours from the rendered styles, allowing for transparency and the actual background. For WCAG text contrast, do not sample the smoothed pixels at the edges of letters. Thin text may still look faint despite a passing ratio. Check readability, and choose a heavier font or more contrast when needed."
           ]
         }
       ],
       "exercise": {
         "prompt": "Run contrast.cjs for a proposed text pair. If it fails, propose a replacement and explain how an error remains recognisable in grayscale.",
-        "solution": "Run node contrast.cjs 777777 ffffff; its ratio is below 4.5:1 for ordinary text. Use a darker foreground such as 595959 and rerun. Add visible error text linked to the field, retaining colour as reinforcement rather than the sole signal. Record exact ratios, intended text size and tested state.",
+        "solution": "Run node contrast.cjs 777777 ffffff. Its ratio is below 4.5:1 for ordinary text. Use a darker foreground such as 595959 and run it again. Add visible error text linked to the field, and keep colour as reinforcement, not the only signal. Record the exact ratios, the intended text size and the state tested.",
         "solutionFormat": "prose",
         "checks": [
           "The unrounded value determines passing.",
@@ -656,16 +656,16 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "1.4.1 Use of Color; 1.4.3 Contrast (Minimum); 1.4.11 Non-text Contrast",
+          "section": "1.4.1 Use of Color, 1.4.3 Contrast (Minimum) and 1.4.11 Non-text Contrast",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         },
         {
           "title": "WCAG Understanding Contrast (Minimum)",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
           "section": "Large-scale text, thresholds and rationale",
           "reviewed": "2026-09-30",
-          "scope": "WCAG 2.2 criterion-specific primary guidance checked. Exceptions apply; a local demonstration is not a complete conformance audit."
+          "scope": "Primary guidance for each WCAG 2.2 criterion was checked. Exceptions apply. A local demonstration is not a complete conformance audit."
         }
       ]
     },
@@ -673,13 +673,13 @@
       "id": "colour-palettes",
       "title": "9. Build a colour palette that keeps its contrast",
       "stage": "foundation",
-      "takeaway": "Define a small palette of neutral, brand and status colours as semantic tokens, check every foreground-background pair you will actually use, and give dark mode its own checked values instead of reusing light-mode colours.",
+      "takeaway": "Define a small palette of neutral, brand and status colours as semantic tokens. Check every pair of foreground and background you will actually use. Give dark mode its own checked values, instead of reusing the light-mode colours.",
       "sections": [
         {
           "title": "Roles before hues",
           "paragraphs": [
-            "Start from roles, not favourite colours: text and muted text, surfaces and borders, one primary action colour, and status colours for success, warning, error and information. Name them as semantic tokens (lesson 18), such as `text-muted` or `status-error`, so a component asks for a role and the palette can change underneath it. A tonal scale for each hue (lighter to darker steps) gives room for hover, focus and background tints.",
-            "Contrast is a property of a pair, not a colour. Check each pair your interface really shows: muted text on a card, white text on the primary button, error text on the page and on a tinted error background, focus rings and input borders against their surroundings (3:1 for non-text contrast). Status must never depend on hue alone, because many people do not distinguish red from green; pair colour with an icon, text or pattern (lesson 8)."
+            "Start from roles, not favourite colours. You need text and muted text, surfaces and borders, one primary action colour, and status colours for success, warning, error and information. Name them as semantic tokens (lesson 18), such as `text-muted` or `status-error`. Then a component asks for a role, and the palette can change underneath it. A tonal scale for each hue, in steps from lighter to darker, leaves room for hover, focus and background tints.",
+            "Contrast is a property of a pair, not of one colour. Check each pair your interface really shows. That includes muted text on a card, white text on the primary button, error text on the page and on a tinted error background, and focus rings and input borders against what surrounds them (3:1 for non-text contrast). Status must never depend on hue alone, because many people do not tell red from green. Pair colour with an icon, text or pattern (lesson 8)."
           ]
         },
         {
@@ -692,7 +692,7 @@
       ],
       "exercise": {
         "prompt": "A designer proposes one brand blue (#1f5fbf) for links, buttons and focus rings in both light and dark themes, and green/red text alone to show passed and failed checks. Using the lesson's measurements, explain what fails and propose a palette change and a non-colour cue.",
-        "solution": "On the light background the blue works: white text on it is 6.09:1 and it would be used as a button fill. On the dark background #1f5fbf as link text or a focus ring is only 3.03:1, which fails ordinary text (4.5:1) and is marginal for a focus indicator, so map the primary token to a lighter value in dark mode such as #7fb0ff (8.40:1). Green and red text alone fail Use of Color for people who cannot distinguish them; add an icon and the word Passed or Failed, and keep each colour's text contrast at 4.5:1 or more on its actual background. Define the tokens semantically so components pick up the dark-mode values automatically.",
+        "solution": "On the light background the blue works. White text on it is 6.09:1, and it would be used as a button fill. On the dark background, #1f5fbf as link text or a focus ring is only 3.03:1. That fails ordinary text (4.5:1) and is borderline for a focus indicator. So map the primary token to a lighter value in dark mode, such as #7fb0ff (8.40:1). Green and red text alone fail Use of Color for people who cannot tell them apart. Add an icon and the word Passed or Failed, and keep each colour's text contrast at 4.5:1 or more on its actual background. Define the tokens by meaning, so components pick up the dark-mode values automatically.",
         "solutionFormat": "prose",
         "checks": [
           "Uses measured ratios for each theme rather than the colour alone.",
@@ -714,23 +714,23 @@
         {
           "title": "W3C: Understanding SC 1.4.3 Contrast (Minimum)",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
-          "section": "Intent; relative luminance",
+          "section": "Intent, and relative luminance",
           "reviewed": "2026-11-08",
-          "scope": "WCAG 2.2 Understanding documents; ratios in the example were computed with the course's contrast.cjs."
+          "scope": "WCAG 2.2 Understanding documents. The ratios in the example were computed with the course's contrast.cjs."
         },
         {
           "title": "W3C: Understanding SC 1.4.11 Non-text Contrast",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html",
-          "section": "User interface components; graphical objects",
+          "section": "User interface components, and graphical objects",
           "reviewed": "2026-11-08",
-          "scope": "WCAG 2.2 Understanding documents; ratios in the example were computed with the course's contrast.cjs."
+          "scope": "WCAG 2.2 Understanding documents. The ratios in the example were computed with the course's contrast.cjs."
         },
         {
           "title": "W3C: Understanding SC 1.4.1 Use of Color",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html",
           "section": "Intent",
           "reviewed": "2026-11-08",
-          "scope": "WCAG 2.2 Understanding documents; ratios in the example were computed with the course's contrast.cjs."
+          "scope": "WCAG 2.2 Understanding documents. The ratios in the example were computed with the course's contrast.cjs."
         }
       ]
     },
@@ -779,9 +779,9 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "1.4.4 Resize Text; 1.4.12 Text Spacing; 2.4.4 Link Purpose; 3.3.3 Error Suggestion",
+          "section": "1.4.4 Resize Text, 1.4.12 Text Spacing, 2.4.4 Link Purpose and 3.3.3 Error Suggestion",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -794,7 +794,7 @@
         {
           "title": "Fluid layout and reflow",
           "paragraphs": [
-            "Responsive design uses fluid sizing and content-driven breakpoints. Start with a single-column task flow, then introduce additional columns when they fit. A viewport meta tag enables sensible mobile layout. Use minmax and flexible widths while allowing children to shrink; a long filename can otherwise force an entire page wider than the viewport.",
+            "Responsive design uses fluid sizing and breakpoints chosen by the content. Start with a single-column task flow, then add columns when they fit. A viewport meta tag gives a sensible mobile layout. Use minmax and flexible widths, and let children shrink. Otherwise a long filename can force a whole page wider than the viewport.",
             "WCAG reflow asks that content be usable without two-dimensional scrolling at the specified equivalent narrow width, with exceptions for content that intrinsically requires it such as complex data tables. Preserve readable text and task order when a sidebar becomes stacked navigation. A horizontally scrollable diagram should have an accessible name and keyboard access."
           ],
           "example": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); }\n.card { min-width:0; overflow-wrap:anywhere; }"
@@ -832,14 +832,14 @@
           "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design",
           "section": "Responsive layout, media queries and fluid grids",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         },
         {
           "title": "WCAG Understanding Reflow",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/reflow.html",
           "section": "320 CSS pixel width and intrinsic two-dimensional content exceptions",
           "reviewed": "2026-09-30",
-          "scope": "WCAG 2.2 criterion-specific primary guidance checked. Exceptions apply; a local demonstration is not a complete conformance audit."
+          "scope": "Primary guidance for each WCAG 2.2 criterion was checked. Exceptions apply. A local demonstration is not a complete conformance audit."
         }
       ]
     },
@@ -852,8 +852,8 @@
         {
           "title": "Labels, help and errors",
           "paragraphs": [
-            "A visible label identifies a field; a placeholder disappears during entry and is not a substitute. Associate label and input through for and id. Put requirements before input and connect help text with aria-describedby. Identify required fields with text as well as machine-readable semantics.",
-            "On validation failure, preserve entered values and show a specific error beside the field. Mark the invalid field with aria-invalid and reference its error. For several errors, offer a summary linking to each field. For the one-field demo, focus the invalid input and announce the message; avoid simultaneously moving focus to a summary and an input."
+            "A visible label names a field. A placeholder disappears during entry, and is not a substitute. Link the label and the input through for and id. Put requirements before the input, and connect help text with aria-describedby. Mark required fields with text as well as with semantics a machine can read.",
+            "When validation fails, keep the values entered and show a specific error beside the field. Mark the invalid field with aria-invalid, and reference its error. For several errors, offer a summary that links to each field. For the one-field demo, focus the invalid input and announce the message. Do not move focus to a summary and an input at the same time."
           ],
           "example": "<label for=\"title\">Lesson title</label>\n<input id=\"title\" aria-describedby=\"title-help title-error\">\n<p id=\"title-help\">Use a meaningful name.</p>\n<p id=\"title-error\"></p>"
         },
@@ -867,15 +867,15 @@
           "title": "Clear errors when the state changes",
           "paragraphs": [
             "Inspect the existing `demo.js` submit handler. It trims the title, rejects emptiness, marks `aria-invalid` on failure and clears the flag and error on success. Spaces-only input must follow failure. Keeping the old error beside a newly appended valid row creates contradictory states.",
-            "In a copied folder, temporarily remove the line clearing `title-error` and repeat blank -> valid. Repair the success transition rather than hiding alerts in CSS. Submit angle brackets too: the demo uses `textContent`, so the title should appear literally rather than become markup."
+            "In a copied folder, remove the line that clears `title-error` for now, and repeat blank, then valid. Fix the success step, rather than hiding alerts in CSS. Submit angle brackets too. The demo uses `textContent`, so the title should appear as typed rather than become markup."
           ],
           "example": "Spaces -> no row, error, invalid input. \"Graphs\" -> one row, cleared error/invalid flag, success status. \"<b>Graphs</b>\" -> literal characters in another row. Reload -> no rows because this demo has no persistence.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Changed requirement: titles must be unique ignoring outer whitespace and case, but display must preserve spelling. Outline comparison and recovery; optionally implement in the copied handler.",
-        "solution": "Retain the trimmed original for display; compare lower-case normalised keys with existing titles. Reject duplicates before appending and leave input editable. \" Graphs \" and \"graphs\" collide; \"Graph theory\" does not. Clear the duplicate error after a valid replacement. This is a stated lab rule, not a universal language-aware identity algorithm.",
+        "prompt": "Changed requirement. Titles must be unique, ignoring outer whitespace and case, but the display must keep the spelling. Outline the comparison and the recovery. If you like, build it in the copied handler.",
+        "solution": "Keep the trimmed original for display, and compare lower-case normalised keys with the existing titles. Reject duplicates before appending, and leave the input editable. \" Graphs \" and \"graphs\" collide, but \"Graph theory\" does not. Clear the duplicate error after a valid replacement. This is a stated lab rule, not a universal algorithm for identity that understands language.",
         "solutionFormat": "prose",
         "checks": [
           "Normalises comparison but preserves display text.",
@@ -897,9 +897,9 @@
         {
           "title": "WAI Forms Tutorial",
           "url": "https://www.w3.org/WAI/tutorials/forms/",
-          "section": "Labeling Controls; Instructions; Validating Input; User Notifications",
+          "section": "Labeling Controls, Instructions, Validating Input and User Notifications",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -912,7 +912,7 @@
         {
           "title": "Operation states and announcements",
           "paragraphs": [
-            "Represent operation states explicitly instead of treating success as the only designed screen. Loading tells a person what is happening; empty tells them how to begin; error explains recovery; success confirms the result. A pending action should prevent unintended duplicates while leaving a path to cancel when that is part of the task.",
+            "Show each state of an operation explicitly, instead of treating success as the only designed screen. Loading tells a person what is happening. Empty tells them how to begin. Error explains how to recover. Success confirms the result. A pending action should prevent accidental duplicates, while leaving a way to cancel when that is part of the task.",
             "Use a polite live status region for non-urgent changes that occur without moving focus. Do not announce every keystroke or replace the entire page with a live region. An urgent error can justify an alert, but repeated alerts become disruptive. Keep feedback visible as well as announced, and distinguish Not saved from Saved locally."
           ],
           "example": "Idle → validating → saving → success\n                      ↘ error → retry\nEmpty search: \"No matching lessons. Clear filters.\""
@@ -926,7 +926,7 @@
       ],
       "exercise": {
         "prompt": "Design four states for importing a practice file, including malformed data and a valid file with zero rows.",
-        "solution": "Before import, explain accepted format. During parsing, show Reading file. Malformed input leaves existing data unchanged and gives a retry action. A valid empty file reports 0 records imported rather than an error. Successful imports state the count and where data was stored; announce only the final meaningful change.",
+        "solution": "Before import, explain the accepted format. During parsing, show Reading file. Malformed input leaves existing data unchanged and offers a retry action. A valid empty file reports 0 records imported, not an error. Successful imports state the count and where the data was stored. Announce only the final change that matters.",
         "solutionFormat": "prose",
         "checks": [
           "Empty differs from failed.",
@@ -948,9 +948,9 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "4.1.3 Status Messages; 3.3.1 Error Identification",
+          "section": "4.1.3 Status Messages, and 3.3.1 Error Identification",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -963,7 +963,7 @@
         {
           "title": "Modal behavior and focus",
           "paragraphs": [
-            "A modal blocks interaction with the rest of the page. Use a native `dialog` with `showModal` for a simple modal where supported, give it a title and provide an explicit close control. Choose initial focus according to the content: a short form may start at a field, while long explanatory content may focus a heading with `tabindex=-1`.",
+            "A modal blocks interaction with the rest of the page. Use a native `dialog` with `showModal` for a simple modal where supported. Give it a title and an explicit close control. Choose the first focus based on the content. A short form may start at a field, while long explanatory content may focus a heading with `tabindex=-1`.",
             "Test Tab and Shift+Tab containment, Escape, closing and focus return. Native behaviour helps but still needs checking in supported browser and assistive-technology combinations. If opening a dialog changes the task irreversibly, consider the least destructive action as initial focus. Do not add aria-modal to a dialog that still permits background interaction."
           ],
           "example": "const opener = document.activeElement;\ndialog.showModal();\ndialog.addEventListener(\"close\", () => opener.focus(), {once:true});"
@@ -978,14 +978,14 @@
           "title": "Track focus ownership as triggers change",
           "paragraphs": [
             "The demo calls `showModal()` from Preview, focuses the dialog heading and returns focus to the trigger on close. Read those lines, then test Tab, Shift+Tab, Escape and Close in your browser. A `dialog` tag alone is not a complete interaction test.",
-            "In a copy, remove the close listener and compare both close routes. The browser may already return focus to the invoker in this simple case; report what happens rather than inventing a failure. The harder case changes the trigger's lifetime: an in-dialog action removes the row whose Preview button opened it."
+            "In a copy, remove the close listener and compare both ways of closing. The browser may already return focus to the button that opened it in this simple case. Report what happens rather than inventing a failure. The harder case changes how long the trigger lives. An action inside the dialog removes the row whose Preview button opened it."
           ],
-          "example": "Stable trigger: remember opener, open, select initial focus, close, return. Row-specific trigger: remember the actual invoking button; on close check whether it still belongs to the document. If removed, choose the agreed surviving-row or Add fallback.",
+          "example": "With a stable trigger, remember the opener, open, choose the first focus, close and return. With a trigger for each row, remember the actual button that opened it. On close, check whether it still belongs to the document. If it was removed, use the agreed fallback, a surviving row or Add.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Changed case: the second of two row Preview buttons opens the dialog, then its row is removed by an in-dialog action. Repair the one-global-opener design and identify the close paths to test.",
+        "prompt": "Changed case. The second of two row Preview buttons opens the dialog, then an action inside the dialog removes its row. Fix the design that keeps one global opener, and name the ways of closing to test.",
         "solution": "Remember the actual invoker each time. On close return to it if connected, otherwise use a relevant surviving control. Test Escape and explicit Close, including the removed-invoker case. If implementing removal, keep list count and status consistent. Focus checks do not replace assistive-technology testing.",
         "solutionFormat": "prose",
         "checks": [
@@ -1008,9 +1008,9 @@
         {
           "title": "WAI ARIA modal dialog pattern",
           "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
-          "section": "Keyboard Interaction; WAI-ARIA Roles, States, and Properties",
+          "section": "Keyboard Interaction, and WAI-ARIA Roles, States, and Properties",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1061,7 +1061,7 @@
           "url": "https://www.w3.org/WAI/tutorials/images/",
           "section": "Decorative, Functional and Complex Images",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1074,7 +1074,7 @@
         {
           "title": "Headers, values and summaries",
           "paragraphs": [
-            "Use a table for data whose row and column relationships matter. Provide a caption, header cells and appropriate scope for simple row and column headers. Do not use tables solely to position unrelated interface elements. For complex headers, explicit relationships may be required; simplifying the table can be the better design.",
+            "Use a table for data whose row and column relationships matter. Give it a caption, header cells and the right scope for simple row and column headers. Do not use tables only to position unrelated interface elements. Complex headers may need explicit relationships. Simplifying the table can be the better design.",
             "Charts communicate trends efficiently, but precise values and series names must remain discoverable without hover or colour. Include units, axis meaning, time range and an accessible summary. Offer a table when values matter for a decision. A chart of 95% completion hides the denominator unless you also report 19 of 20."
           ],
           "example": "<table><caption>Practice time by week</caption>\n<tr><th scope=\"col\">Week</th><th scope=\"col\">Minutes</th></tr>\n<tr><th scope=\"row\">1</th><td>40</td></tr></table>"
@@ -1110,9 +1110,9 @@
         {
           "title": "WAI Tables Tutorial",
           "url": "https://www.w3.org/WAI/tutorials/tables/",
-          "section": "Caption & Summary; One Header and Two Headers",
+          "section": "Caption & Summary, and One Header and Two Headers",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1126,7 +1126,7 @@
           "title": "Motion and media alternatives",
           "paragraphs": [
             "Use motion to reveal a relationship that is hard to understand in a static view, such as which request is currently waiting. Provide pause and step controls where timing matters. A static labelled snapshot is a useful alternative. Avoid decorative continuous movement that competes with reading.",
-            "Respect prefers-reduced-motion by disabling non-essential animation or replacing it with an immediate state change. Essential information must survive that replacement. Audio and video need appropriate captions, transcripts and descriptions of meaningful visual information; auto-generated captions require review for terminology and timing."
+            "Respect prefers-reduced-motion by turning off animation that is not essential, or replacing it with an immediate change of state. Essential information must survive that replacement. Audio and video need suitable captions, transcripts and descriptions of meaningful visual information. Auto-generated captions need checking for terms and timing."
           ],
           "example": "@media (prefers-reduced-motion: reduce) {\n  .teaching-animation { animation:none; transition:none; }\n}\n/* Keep state labels and manual step controls visible. */"
         },
@@ -1139,7 +1139,7 @@
       ],
       "exercise": {
         "prompt": "Specify an animated request journey with pause, step and a reduced-motion version. Describe the media alternatives if narrated.",
-        "solution": "Animate a labelled request token between browser and API only after Start. Pause freezes the teaching step; Next advances with text narration. Reduced motion changes the highlighted participant immediately while preserving narration. Narrated video includes checked captions and a transcript describing information carried only by visuals.",
+        "solution": "Animate a labelled request token between the browser and the API only after Start. Pause freezes the teaching step, and Next moves forward with text narration. Reduced motion changes the highlighted participant at once, while keeping the narration. Narrated video includes checked captions and a transcript that describes information carried only by the visuals.",
         "solutionFormat": "prose",
         "checks": [
           "The learner controls playback.",
@@ -1161,9 +1161,9 @@
         {
           "title": "MDN reduced motion",
           "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion",
-          "section": "prefers-reduced-motion: reducing animation; WAI media alternatives",
+          "section": "prefers-reduced-motion for reducing animation, and WAI media alternatives",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1176,8 +1176,8 @@
         {
           "title": "Semantic tokens and components",
           "paragraphs": [
-            "Tokens name reusable decisions such as text colour, surface colour, spacing and focus outline. Components combine those decisions with behaviour: a form field has a label, help, input, invalid state and error relationship. Start with a small system and add variants when actual use cases justify them.",
-            "A token named colour-danger says why it exists; red-500 says only how it looks. Validate semantic combinations such as text on danger background and focus on both light and dark surfaces. A reusable component should expose a stable accessible name and avoid duplicate IDs when rendered several times."
+            "Tokens name reusable decisions, such as text colour, surface colour, spacing and focus outline. Components combine those decisions with behaviour. A form field has a label, help, an input, an invalid state and a link to its error. Start with a small system, and add variants when real use cases justify them.",
+            "A token named colour-danger says why it exists, while red-500 says only how it looks. Check combinations by meaning, such as text on a danger background, and focus on both light and dark surfaces. A reusable component should expose a stable accessible name, and avoid duplicate IDs when it is rendered several times."
           ],
           "example": ":root { --text:#17392f; --surface:#ffffff; --gap:1rem; --focus:#155e75; }\n/* A field component owns label/help/error associations, not just its border. */"
         },
@@ -1190,7 +1190,7 @@
       ],
       "exercise": {
         "prompt": "Define five semantic tokens and a field component contract. List states that need regression checks.",
-        "solution": "Define text, muted-text, surface, focus and spacing tokens. The field contract accepts id, label, help, error and value; it associates descriptions and exposes invalid state. Test two instances for unique IDs, then blank, long-label, invalid, disabled and zoomed states. Document which colour pairs were measured.",
+        "solution": "Define text, muted-text, surface, focus and spacing tokens. The field contract accepts id, label, help, error and value. It links the descriptions and exposes the invalid state. Test two instances for unique IDs, then the blank, long-label, invalid, disabled and zoomed states. Write down which colour pairs were measured.",
         "solutionFormat": "prose",
         "checks": [
           "Token names communicate purpose.",
@@ -1214,7 +1214,7 @@
           "url": "https://www.w3.org/WAI/tips/designing/",
           "section": "Associated labels, feedback, grouping and contrast",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1227,8 +1227,8 @@
         {
           "title": "Equivalent controls and keyboard models",
           "paragraphs": [
-            "Drag-and-drop can make ordering feel direct, but some people cannot execute a drag precisely. Provide move up/down controls or a position selector that reaches the same result. Preserve focus on the moved item and announce the new position without flooding the user with updates. The non-drag alternative must also work with a single pointer, such as tapping those buttons; keyboard support alone does not satisfy the dragging criterion.",
-            "Custom tabs, menus and comboboxes need a defined keyboard model and ARIA relationships. Prefer native controls when they satisfy the task. Do not use a menu role for ordinary site links merely because the design calls it a menu; application menus have specialised interaction expectations."
+            "Drag-and-drop can make ordering feel direct, but some people cannot drag precisely. Provide move up and move down controls, or a position selector, that reach the same result. Keep focus on the moved item, and announce the new position without flooding the user with updates. The alternative to dragging must also work with a single pointer, such as tapping those buttons. Keyboard support alone does not meet the dragging criterion.",
+            "Custom tabs, menus and comboboxes need a defined keyboard model and ARIA relationships. Prefer native controls when they do the job. Do not use a menu role for ordinary site links just because the design calls it a menu. Application menus come with their own expectations about interaction."
           ],
           "example": "Task: move \"SQL joins\" from position 3 to 2\nPointer route: drag item\nKeyboard route: focus item → Move up\nFeedback: \"SQL joins moved to position 2 of 5\""
         },
@@ -1236,7 +1236,7 @@
           "title": "Target size and announcements",
           "paragraphs": [
             "Adding tabindex to every item makes it focusable but does not implement selection, ordering or announcements. Define the state and keyboard transitions before choosing roles.",
-            "WCAG 2.2 AA Target Size (Minimum) generally uses a 24 by 24 CSS pixel target or specified spacing, with exceptions. The demo chooses at least 44px-high buttons as a comfortable design target; that preference is not a statement that AA universally requires 44px."
+            "WCAG 2.2 AA Target Size (Minimum) generally uses a target of 24 by 24 CSS pixels, or set spacing, with exceptions. The demo chooses buttons at least 44px high as a comfortable design target. That preference does not mean AA always requires 44px."
           ]
         }
       ],
@@ -1264,23 +1264,23 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "2.5.7 Dragging Movements; 2.5.8 Target Size (Minimum)",
+          "section": "2.5.7 Dragging Movements, and 2.5.8 Target Size (Minimum)",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         },
         {
           "title": "WCAG Understanding Dragging Movements",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html",
           "section": "Single-pointer alternative without dragging",
           "reviewed": "2026-09-30",
-          "scope": "WCAG 2.2 criterion-specific primary guidance checked. Exceptions apply; a local demonstration is not a complete conformance audit."
+          "scope": "Primary guidance for each WCAG 2.2 criterion was checked. Exceptions apply. A local demonstration is not a complete conformance audit."
         },
         {
           "title": "WCAG Understanding Target Size (Minimum)",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
           "section": "24 CSS pixel target or spacing criterion and exceptions",
           "reviewed": "2026-09-30",
-          "scope": "WCAG 2.2 criterion-specific primary guidance checked. Exceptions apply; a local demonstration is not a complete conformance audit."
+          "scope": "Primary guidance for each WCAG 2.2 criterion was checked. Exceptions apply. A local demonstration is not a complete conformance audit."
         }
       ]
     },
@@ -1329,9 +1329,9 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "3.1.1 Language of Page; 3.1.2 Language of Parts",
+          "section": "3.1.1 Language of Page, and 3.1.2 Language of Parts",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1344,15 +1344,15 @@
         {
           "title": "Authentication and review",
           "paragraphs": [
-            "Authentication is an interaction design problem as well as a security mechanism. Allow password managers and paste where appropriate; do not force people to memorise or transcribe a code when an accessible alternative can satisfy the security requirement. Explain expiration and recovery without exposing secrets in status messages.",
-            "For consequential actions, show the target and effect before confirmation. Give a chance to review or undo where possible. Repeated entry of information already supplied in the same process can impose unnecessary cognitive load; reuse validated information unless a stated exception applies."
+            "Authentication is an interaction design problem as well as a security mechanism. Allow password managers and paste where suitable. Do not force people to memorise or copy out a code when an accessible alternative can meet the security requirement. Explain expiry and recovery, without exposing secrets in status messages.",
+            "For actions with real consequences, show the target and effect before confirming. Give a chance to review or undo where possible. Asking again for information already given in the same process can add needless mental load. Reuse validated information, unless a stated exception applies."
           ],
           "example": "Delete course data\nTarget: local progress for Python\nConsequence: reading marks will be removed\n[Cancel] [Delete progress]\n/* Do not conflate this with deleting an offline download. */"
         },
         {
           "title": "The security boundary",
           "paragraphs": [
-            "An attractive login form does not prove secure authentication. The identity path must also review server checks, session handling and abuse controls; this lesson covers the understandable user journey."
+            "An attractive login form does not prove the authentication is secure. The identity path must also review server checks, session handling and controls against abuse. This lesson covers a user journey people can understand."
           ]
         }
       ],
@@ -1380,16 +1380,16 @@
         {
           "title": "WCAG 2.2 quick reference",
           "url": "https://www.w3.org/WAI/WCAG22/quickref/",
-          "section": "3.3.4 Error Prevention; 3.3.7 Redundant Entry; 3.3.8 Accessible Authentication (Minimum)",
+          "section": "3.3.4 Error Prevention, 3.3.7 Redundant Entry and 3.3.8 Accessible Authentication (Minimum)",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         },
         {
           "title": "WCAG Understanding Accessible Authentication (Minimum)",
           "url": "https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html",
           "section": "Cognitive function tests, alternatives and assistance",
           "reviewed": "2026-09-30",
-          "scope": "WCAG 2.2 criterion-specific primary guidance checked. Exceptions apply; a local demonstration is not a complete conformance audit."
+          "scope": "Primary guidance for each WCAG 2.2 criterion was checked. Exceptions apply. A local demonstration is not a complete conformance audit."
         }
       ]
     },
@@ -1402,8 +1402,8 @@
         {
           "title": "Manual evaluation methods",
           "paragraphs": [
-            "Automated tools can detect some missing names and relationships, but cannot establish whether a description communicates the right meaning or a workflow is usable. Use a repeatable manual plan: keyboard-only actions, visible focus, narrow layout, zoom, text spacing, reduced motion and error recovery.",
-            "Screen-reader testing checks how the accessibility tree behaves in a real browser and assistive-technology combination. Record the tools and versions, task, expected result and actual result. Invite disabled users into evaluation where possible; do not assume one tester or one tool represents all needs."
+            "Automated tools can detect some missing names and relationships. They cannot tell whether a description carries the right meaning, or whether a workflow is usable. Use a manual plan you can repeat. It covers keyboard-only actions, visible focus, narrow layout, zoom, text spacing, reduced motion and error recovery.",
+            "Screen-reader testing checks how the accessibility tree behaves in a real pairing of browser and assistive technology. Record the tools and versions, the task, the expected result and the actual result. Invite disabled users into evaluation where possible. Do not assume one tester or one tool stands for all needs."
           ],
           "example": "Evidence row: task | environment | expected | observed | severity | reproduction | fix | retest\nExample: close preview | browser + keyboard | focus returns to Preview | focus disappeared | task blocked"
         },
@@ -1415,7 +1415,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Check one complete add-and-preview journey using the supplied checklist. Report a confirmed passing task and any reproducible issue you actually find. If none appears, temporarily remove the title label in a copied demo to practise describing and repairing a known defect; do not invent an issue in the reference.",
+        "prompt": "Check one complete add-and-preview journey using the supplied checklist. Report a task you confirmed passes, and any issue you actually find and can reproduce. If none appears, remove the title label in a copied demo for now, to practise describing and fixing a known defect. Do not invent an issue in the reference.",
         "solution": "Use Tab to reach the title and Add button, submit a title, open Preview, then close it and check focus return. Record the environment and observed result. If using the deliberately removed label, identify the input's missing name, restore the label/for relationship and retest. Distinguish that injected exercise from a defect discovered in the supplied demo. Mark screen-reader checks unexecuted when unavailable.",
         "solutionFormat": "prose",
         "checks": [
@@ -1438,9 +1438,9 @@
         {
           "title": "WAI accessibility evaluation",
           "url": "https://www.w3.org/WAI/test-evaluate/",
-          "section": "Easy Checks; Tools; Conformance evaluation and involving users",
+          "section": "Easy Checks, Tools, and Conformance evaluation and involving users",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1454,7 +1454,7 @@
           "title": "Task completion and findings",
           "paragraphs": [
             "Give a realistic task without telling the participant which control to use. Ask them to think aloud if appropriate, while avoiding hints that change the result. Track completion, major wrong turns and requests for help. A quick session with a few people can reveal obvious friction, but it does not establish population-level statistics.",
-            "Separate usability findings from visual preference. A participant may dislike a colour while completing the task easily; another may like the page while missing the download. Prioritise defects by impact, frequency in your evidence and cost of recovery. Keep the tested scenario constant when comparing designs."
+            "Keep usability findings apart from visual preference. A participant may dislike a colour while completing the task easily. Another may like the page while missing the download. Rank defects by impact, how often they show up in your evidence and the cost of recovering. Keep the tested scenario the same when comparing designs."
           ],
           "example": "Prompt: \"Find the files needed for the next form-validation exercise.\"\nAvoid: \"Click the green download button beside lesson 12.\"\nMeasure: completion, wrong turns, help requested"
         },
@@ -1489,9 +1489,9 @@
         {
           "title": "WAI accessibility evaluation",
           "url": "https://www.w3.org/WAI/test-evaluate/",
-          "section": "Involving users in evaluation; evaluation approaches",
+          "section": "Involving users in evaluation, and evaluation approaches",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     },
@@ -1504,7 +1504,7 @@
         {
           "title": "Review scope and regression checks",
           "paragraphs": [
-            "Before release, define the supported environments and scope of the review. Include actual paths through forms, navigation, resources and dialogs rather than only representative components. Record known issues and alternatives. A conformance claim needs a defined scope and the appropriate evaluation process; this course does not issue one.",
+            "Before release, define the supported environments and the scope of the review. Include the real paths through forms, navigation, resources and dialogs, not only sample components. Record known issues and alternatives. A conformance claim needs a defined scope and the right evaluation process. This course does not issue one.",
             "Keep regression checks close to components and supplement them with scheduled human checks when behaviour changes. A new sticky header can obscure focus, a renamed label can break a task and a data-table redesign can destroy header relationships. Release notes should state what was executed, what was reviewed and what remains untested."
           ],
           "example": "Release evidence: semantic guardrails + contrast checks + keyboard tasks + narrow/zoom checks + assistive-technology results + known limits"
@@ -1540,9 +1540,9 @@
         {
           "title": "WAI accessibility evaluation",
           "url": "https://www.w3.org/WAI/test-evaluate/",
-          "section": "Conformance evaluation; monitoring accessibility",
+          "section": "Conformance evaluation, and monitoring accessibility",
           "reviewed": "2026-09-30",
-          "scope": "Primary documentation checked on this date. WCAG 2.2 and current HTML/browser practice; this lesson is educational guidance, not a complete conformance audit."
+          "scope": "Primary documentation checked on this date, covering WCAG 2.2 and current HTML and browser practice. This lesson is educational guidance, not a complete conformance audit."
         }
       ]
     }

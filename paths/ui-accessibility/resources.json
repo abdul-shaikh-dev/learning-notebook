@@ -79,13 +79,13 @@
         "Use semantic headings, navigation links and action buttons.",
         "Measure proposed contrast pairs.",
         "Test the overview with a keyboard.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks."
+        "Record the actual outputs and compare them with the rubric. Do not claim checks you did not run."
       ],
       "commands": [
         {
           "label": "Run local reference checks",
           "command": "node contrast.test.cjs\nnode semantics.test.cjs",
-          "expected": "Contrast arithmetic and static HTML checks pass; manual browser/assistive-technology checks remain separate."
+          "expected": "Contrast arithmetic and static HTML checks pass. Manual checks in the browser and with assistive technology remain separate."
         }
       ],
       "prerequisites": [
@@ -122,13 +122,13 @@
         "Verify preview focus entry, containment and return.",
         "Test narrow layout, zoom and reduced motion.",
         "Provide structured alternatives for one diagram.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks."
+        "Record the actual outputs and compare them with the rubric. Do not claim checks you did not run."
       ],
       "commands": [
         {
           "label": "Run local reference checks",
           "command": "node contrast.test.cjs\nnode semantics.test.cjs",
-          "expected": "Contrast arithmetic and static HTML checks pass; manual browser/assistive-technology checks remain separate."
+          "expected": "Contrast arithmetic and static HTML checks pass. Manual checks in the browser and with assistive technology remain separate."
         },
         {
           "label": "Open the browser lab",
@@ -171,13 +171,13 @@
         "Run a task test with another person.",
         "Record assistive-technology checks or mark them unexecuted.",
         "Add component regression tests and identify changes that require another manual check.",
-        "Record actual outputs and compare them with the rubric; do not claim unexecuted checks."
+        "Record the actual outputs and compare them with the rubric. Do not claim checks you did not run."
       ],
       "commands": [
         {
           "label": "Run local reference checks",
           "command": "node contrast.test.cjs\nnode semantics.test.cjs",
-          "expected": "Contrast arithmetic and static HTML checks pass; manual browser/assistive-technology checks remain separate."
+          "expected": "Contrast arithmetic and static HTML checks pass. Manual checks in the browser and with assistive technology remain separate."
         }
       ],
       "prerequisites": [
