@@ -1,7 +1,7 @@
 {
   "control-plane": {
     "title": "Desired state becomes an available endpoint",
-    "summary": "API acceptance is only the first step; every later boundary can fail.",
+    "summary": "API acceptance is only the first step. Every later boundary can fail.",
     "nodes": [
       {
         "id": "api",
@@ -16,7 +16,7 @@
       {
         "id": "node",
         "label": "Scheduler and kubelet",
-        "description": "A node is selected; runtime starts the image."
+        "description": "A node is selected, and the runtime starts the image."
       },
       {
         "id": "ready",
@@ -102,7 +102,7 @@
       {
         "id": "n3",
         "label": "Ready EndpointSlices",
-        "description": "Inspect endpoints and readiness; a selector of app=wrong matches none of this workload."
+        "description": "Inspect endpoints and readiness. A selector of app=wrong matches nothing in this workload."
       }
     ],
     "edges": [
@@ -146,7 +146,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Inspect endpoints and readiness; a selector of app=wrong matches none of this workload.",
+        "explanation": "Inspect endpoints and readiness. A selector of app=wrong matches nothing in this workload.",
         "activeNodes": [
           "n2",
           "n3"
@@ -174,12 +174,12 @@
       {
         "id": "n2",
         "label": "ConfigMap edited to v2",
-        "description": "Existing processes still report v1; mounted-file methods have a different lifecycle."
+        "description": "Running processes still report v1. Methods that mount files have a different lifecycle."
       },
       {
         "id": "n3",
         "label": "Controlled rollout starts new Pods",
-        "description": "New environment-injected processes receive v2; verify reported values separately from image digest."
+        "description": "New processes that get the value through the environment receive v2. Check the reported values separately from the image digest."
       }
     ],
     "edges": [
@@ -210,7 +210,7 @@
       },
       {
         "title": "Follow the transformation",
-        "explanation": "Environment values are captured when the container starts. Existing processes still report v1; mounted-file methods have a different lifecycle.",
+        "explanation": "Environment values are captured when the container starts. Running processes still report v1. Methods that mount files have a different lifecycle.",
         "activeNodes": [
           "n0",
           "n1",
@@ -223,7 +223,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "New environment-injected processes receive v2; verify reported values separately from image digest.",
+        "explanation": "New processes that get the value through the environment receive v2. Check the reported values separately from the image digest.",
         "activeNodes": [
           "n2",
           "n3"
@@ -239,7 +239,7 @@
   },
   "probes": {
     "title": "Readiness and liveness choose different actions",
-    "summary": "The local gate case gives ready 503 and live 200; actual kubelet scheduling remains an optional cluster observation.",
+    "summary": "The local gate case gives ready 503 and live 200. How the kubelet really schedules probes stays an optional observation in a cluster.",
     "nodes": [
       {
         "id": "n0",
@@ -316,7 +316,7 @@
       },
       {
         "title": "Restart only at the liveness boundary",
-        "explanation": "A separate repeated /live failure targets container restart; measure actual thresholds in the optional drill.",
+        "explanation": "A separate, repeated /live failure aims at a container restart. Measure the real thresholds in the optional drill.",
         "activeNodes": [
           "n1",
           "n4"
@@ -329,7 +329,7 @@
   },
   "gitops": {
     "title": "Repository desired state can overwrite manual drift",
-    "summary": "Paper timeline only: this lesson does not install a GitOps controller.",
+    "summary": "A paper timeline only. This lesson does not install a GitOps controller.",
     "nodes": [
       {
         "id": "n0",
@@ -446,7 +446,7 @@
       {
         "id": "n4",
         "label": "Controlled traffic recovery",
-        "description": "Only after validation, plan writer ownership and routing; local kind evidence does not establish production resilience."
+        "description": "Only after validation, plan who owns writes and how routing works. Evidence from local kind does not show production resilience."
       }
     ],
     "edges": [
@@ -497,7 +497,7 @@
       },
       {
         "title": "Verify the outcome",
-        "explanation": "Only after validation, plan writer ownership and routing; local kind evidence does not establish production resilience.",
+        "explanation": "Only after validation, plan who owns writes and how routing works. Evidence from local kind does not show production resilience.",
         "activeNodes": [
           "n3",
           "n4"
@@ -513,12 +513,12 @@
   },
   "pods": {
     "title": "Pod replacement creates a new scratch lifetime",
-    "summary": "emptyDir survives container restart within the same Pod; Pod removal ends that volume lifetime.",
+    "summary": "emptyDir survives a container restart within the same Pod. Removing the Pod ends that volume's lifetime.",
     "nodes": [
       {
         "id": "n0",
         "label": "Pod A with old UID",
-        "description": "The Pod is disposable; its emptyDir belongs to this Pod lifetime."
+        "description": "The Pod is disposable. Its emptyDir lives only as long as this Pod."
       },
       {
         "id": "n1",
@@ -533,7 +533,7 @@
       {
         "id": "n3",
         "label": "Replacement B has new UID",
-        "description": "B has new scratch storage; replicas do not establish shared durable notes."
+        "description": "B has new scratch storage. Replicas do not give you shared durable notes."
       }
     ],
     "edges": [
@@ -556,7 +556,7 @@
     "steps": [
       {
         "title": "Establish the boundary",
-        "explanation": "The Pod is disposable; its emptyDir belongs to this Pod lifetime.",
+        "explanation": "The Pod is disposable. Its emptyDir lives only as long as this Pod.",
         "activeNodes": [
           "n0"
         ],
@@ -577,7 +577,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "B has new scratch storage; replicas do not establish shared durable notes.",
+        "explanation": "B has new scratch storage. Replicas do not give you shared durable notes.",
         "activeNodes": [
           "n2",
           "n3"
@@ -608,12 +608,12 @@
       {
         "id": "n2",
         "label": "pod-viewer Role",
-        "description": "Allows get/list/watch of Pods and Pod logs; avoid broad wildcards."
+        "description": "Allows get, list and watch on Pods and Pod logs. Avoid broad wildcards."
       },
       {
         "id": "n3",
         "label": "Allowed read and denied mutation/Secret tests",
-        "description": "Verify both cases; workload creation can enable indirect Secret access even without get Secrets."
+        "description": "Check both cases. Creating workloads can give indirect access to Secrets, even without get on Secrets."
       }
     ],
     "edges": [
@@ -644,7 +644,7 @@
       },
       {
         "title": "Follow the mechanism",
-        "explanation": "The binding connects this subject to the selected Role in namespace scope. Allows get/list/watch of Pods and Pod logs; avoid broad wildcards.",
+        "explanation": "The binding connects this subject to the chosen Role within the namespace. Allows get, list and watch on Pods and Pod logs. Avoid broad wildcards.",
         "activeNodes": [
           "n0",
           "n1",
@@ -657,7 +657,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "Verify both cases; workload creation can enable indirect Secret access even without get Secrets.",
+        "explanation": "Check both cases. Creating workloads can give indirect access to Secrets, even without get on Secrets.",
         "activeNodes": [
           "n2",
           "n3"
@@ -688,12 +688,12 @@
       {
         "id": "n2",
         "label": "Delete only Pod then reapply",
-        "description": "The message can remain if backing storage survives; test it rather than infer it from claim state."
+        "description": "The message can remain if the backing storage survives. Test it, instead of inferring it from the claim's state."
       },
       {
         "id": "n3",
         "label": "Claim or namespace deletion",
-        "description": "Provider reclaim behavior may delete data; independent backup/restore remains a separate check."
+        "description": "The provider's reclaim behaviour may delete data. An independent backup and restore is still a separate check."
       }
     ],
     "edges": [
@@ -724,7 +724,7 @@
       },
       {
         "title": "Follow the mechanism",
-        "explanation": "Verify actual content through the non-root writer. The message can remain if backing storage survives; test it rather than infer it from claim state.",
+        "explanation": "Check the real content through the non-root writer. The message can remain if the backing storage survives. Test it, instead of inferring it from the claim's state.",
         "activeNodes": [
           "n0",
           "n1",
@@ -737,7 +737,7 @@
       },
       {
         "title": "Verify the result and limits",
-        "explanation": "Provider reclaim behavior may delete data; independent backup/restore remains a separate check.",
+        "explanation": "The provider's reclaim behaviour may delete data. An independent backup and restore is still a separate check.",
         "activeNodes": [
           "n2",
           "n3"

@@ -142,7 +142,7 @@ def cluster_model():
 
 
 def local_context():
-    return 'Exits: ' + drill(FakeKubectl(server='https://10.0.0.5:6443'))
+    return 'Exits with "' + drill(FakeKubectl(server='https://10.0.0.5:6443')) + '"'
 
 
 def objects_labels():
@@ -151,7 +151,7 @@ def objects_labels():
     changed['app'] = 'release-demo-v2'
     before = matches(service['spec']['selector'], DEPLOYMENT['spec']['template']['metadata']['labels'])
     return pick((before, matches(service['spec']['selector'], changed)),
-                {(True, False): 'No: the selector no longer matches the Pod labels'})
+                {(True, False): 'No. The selector no longer matches the Pod labels'})
 
 
 def pods():
@@ -342,7 +342,7 @@ def advanced_hpa_window():
 
 
 def advanced_owner_label():
-    return 'Exits: ' + drill(FakeKubectl(labels={}))
+    return 'Exits with "' + drill(FakeKubectl(labels={})) + '"'
 
 
 FACTS = {
@@ -432,9 +432,9 @@ def practice_rbac_table():
 
     def can(verb, resource):
         return any(verb in r['verbs'] and resource in r['resources'] for r in role['rules'])
-    word = lambda allowed: 'yes' if allowed else 'no'
-    return [f'`get pods/log`: {word(can("get", "pods/log"))}', f'`delete pods`: {word(can("delete", "pods"))}',
-            f'`get secrets`: {word(can("get", "secrets"))}']
+    word = lambda allowed: 'is allowed' if allowed else 'is not'
+    return [f'`get pods/log` {word(can("get", "pods/log"))}', f'`delete pods` {word(can("delete", "pods"))}',
+            f'`get secrets` {word(can("get", "secrets"))}']
 
 
 PRACTICE_FACTS = {

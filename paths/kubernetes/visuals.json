@@ -2,7 +2,7 @@
   "deployments": {
     "title": "Reconcile two desired replicas",
     "intro": "Observe how desired state survives the loss of a particular Pod.",
-    "scope": "Illustrated API/controller snapshots, not live cluster evidence. replicas=2; replacement requires capacity, image availability and passing readiness. Reconciliation has no fixed completion time.",
+    "scope": "Illustrated snapshots of the API and controllers, not evidence from a live cluster. replicas=2. A replacement needs capacity, an available image and passing readiness. Reconciliation has no fixed completion time.",
     "scenarios": [
       {
         "id": "replacement",
@@ -10,7 +10,7 @@
         "steps": [
           {
             "title": "Two replicas ready",
-            "explanation": "The Deployment manages a ReplicaSet whose desired count is two. Pod identity is disposable; replicas does not replicate application data.",
+            "explanation": "The Deployment manages a ReplicaSet whose desired count is two. Pod identity is disposable. replicas does not replicate application data.",
             "nodes": [
               {
                 "id": "deploy",
@@ -23,7 +23,7 @@
               {
                 "id": "rs",
                 "label": "ReplicaSet",
-                "detail": "Current=2; ready=2",
+                "detail": "Current=2, ready=2",
                 "tone": "success",
                 "x": 390,
                 "y": 35
@@ -31,7 +31,7 @@
               {
                 "id": "a",
                 "label": "Pod A",
-                "detail": "Ready; identity A",
+                "detail": "Ready, identity A",
                 "tone": "success",
                 "x": 750,
                 "y": 35
@@ -39,7 +39,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "Ready; identity B",
+                "detail": "Ready, identity B",
                 "tone": "success",
                 "x": 30,
                 "y": 285
@@ -70,7 +70,7 @@
               "pod-c",
               "controller-rs"
             ],
-            "explanation": "Once deletion/loss is observed, the ReplicaSet creates Pod C. Current count can return to two before availability does; C still needs scheduling, startup and readiness.",
+            "explanation": "Once the deletion or loss is observed, the ReplicaSet creates Pod C. The current count can return to two before availability does. C still needs scheduling, startup and readiness.",
             "nodes": [
               {
                 "id": "deploy",
@@ -83,7 +83,7 @@
               {
                 "id": "rs",
                 "label": "ReplicaSet",
-                "detail": "Current=2; ready=1",
+                "detail": "Current=2, ready=1",
                 "tone": "active",
                 "x": 390,
                 "y": 35
@@ -99,7 +99,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "Deleted; no longer counted",
+                "detail": "Deleted and no longer counted",
                 "tone": "warning",
                 "x": 30,
                 "y": 285
@@ -107,7 +107,7 @@
               {
                 "id": "c",
                 "label": "Pod C",
-                "detail": "New identity; starting",
+                "detail": "New identity, starting",
                 "tone": "active",
                 "x": 390,
                 "y": 285
@@ -143,7 +143,7 @@
               {
                 "id": "deploy",
                 "label": "Deployment",
-                "detail": "Desired=2; available=2",
+                "detail": "Desired=2, available=2",
                 "tone": "success",
                 "x": 30,
                 "y": 35
@@ -151,7 +151,7 @@
               {
                 "id": "rs",
                 "label": "ReplicaSet",
-                "detail": "Current=2; ready=2",
+                "detail": "Current=2, ready=2",
                 "tone": "success",
                 "x": 390,
                 "y": 35
@@ -175,7 +175,7 @@
               {
                 "id": "c",
                 "label": "Pod C",
-                "detail": "Ready; new identity C",
+                "detail": "Ready, new identity C",
                 "tone": "success",
                 "x": 390,
                 "y": 285
@@ -215,7 +215,7 @@
               {
                 "id": "rs",
                 "label": "ReplicaSet",
-                "detail": "Ready=1; replacement requested",
+                "detail": "Ready=1, replacement requested",
                 "tone": "active",
                 "x": 390,
                 "y": 35
@@ -266,7 +266,7 @@
               {
                 "id": "deploy",
                 "label": "Deployment",
-                "detail": "Desired=2; available=1",
+                "detail": "Desired=2, available=1",
                 "tone": "warning",
                 "x": 30,
                 "y": 35
@@ -274,7 +274,7 @@
               {
                 "id": "rs",
                 "label": "ReplicaSet",
-                "detail": "Current=2; ready=1",
+                "detail": "Current=2, ready=1",
                 "tone": "warning",
                 "x": 390,
                 "y": 35
@@ -290,7 +290,7 @@
               {
                 "id": "c",
                 "label": "Pod C",
-                "detail": "Pending; requests 500m",
+                "detail": "Pending, requests 500m",
                 "tone": "warning",
                 "x": 30,
                 "y": 285
@@ -352,7 +352,7 @@
               {
                 "id": "c",
                 "label": "Pod C",
-                "detail": "Scheduled; readiness pending",
+                "detail": "Scheduled, readiness pending",
                 "tone": "active",
                 "x": 30,
                 "y": 285
@@ -392,7 +392,7 @@
   "services-dns": {
     "title": "Select and route ready endpoints",
     "intro": "Keep name resolution, selector matching and readiness separate.",
-    "scope": "Illustrated normal ClusterIP Service with publishNotReadyAddresses=false, selector app=release-demo, port 80 -> named targetPort http=8080. Existing connections and propagation are omitted; no live routing proof.",
+    "scope": "An illustrated normal ClusterIP Service with publishNotReadyAddresses=false and selector app=release-demo. Port 80 maps to the named targetPort http=8080. Existing connections and propagation are left out. This does not prove live routing.",
     "scenarios": [
       {
         "id": "ready",
@@ -421,7 +421,7 @@
               {
                 "id": "slice",
                 "label": "EndpointSlice",
-                "detail": "A ready; B ready",
+                "detail": "A ready, B ready",
                 "tone": "neutral",
                 "x": 750,
                 "y": 35
@@ -429,7 +429,7 @@
               {
                 "id": "a",
                 "label": "Pod A",
-                "detail": "app=release-demo; ready",
+                "detail": "app=release-demo, ready",
                 "tone": "success",
                 "x": 30,
                 "y": 285
@@ -437,7 +437,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "app=release-demo; ready",
+                "detail": "app=release-demo, ready",
                 "tone": "success",
                 "x": 390,
                 "y": 285
@@ -472,7 +472,7 @@
               "pod-b",
               "endpoints"
             ],
-            "explanation": "B's process still runs, but readiness fails. After endpoint state propagates, normal new Service traffic uses A; readiness failure alone is not a liveness restart.",
+            "explanation": "B's process still runs, but readiness fails. Once the endpoint state propagates, new Service traffic goes to A. A readiness failure alone is not a liveness restart.",
             "nodes": [
               {
                 "id": "client",
@@ -493,7 +493,7 @@
               {
                 "id": "slice",
                 "label": "EndpointSlice",
-                "detail": "A ready; B not ready",
+                "detail": "A ready, B not ready",
                 "tone": "warning",
                 "x": 750,
                 "y": 35
@@ -509,7 +509,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "Running; not ready",
+                "detail": "Running, not ready",
                 "tone": "warning",
                 "x": 390,
                 "y": 285
@@ -642,7 +642,7 @@
               {
                 "id": "a",
                 "label": "Pod A",
-                "detail": "app=demo; ready",
+                "detail": "app=demo, ready",
                 "tone": "success",
                 "x": 30,
                 "y": 285
@@ -650,7 +650,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "app=demo; ready",
+                "detail": "app=demo, ready",
                 "tone": "success",
                 "x": 390,
                 "y": 285
@@ -764,7 +764,7 @@
               {
                 "id": "a",
                 "label": "Pod A",
-                "detail": "app=release-demo; ready",
+                "detail": "app=release-demo, ready",
                 "tone": "success",
                 "x": 30,
                 "y": 285
@@ -772,7 +772,7 @@
               {
                 "id": "b",
                 "label": "Pod B",
-                "detail": "app=release-demo; ready",
+                "detail": "app=release-demo, ready",
                 "tone": "success",
                 "x": 390,
                 "y": 285
@@ -814,7 +814,7 @@
   "rolling-updates": {
     "title": "Roll out without deleting healthy capacity",
     "intro": "Compare a ready candidate with a rollout stalled by failed readiness.",
-    "scope": "Illustrated replicas=2, maxSurge=1, maxUnavailable=0, minReadySeconds=0, progressDeadlineSeconds=60. Count bound concerns non-terminating Pods; terminating Pods can temporarily add resource use. No real rollout is claimed.",
+    "scope": "Illustrated with replicas=2, maxSurge=1, maxUnavailable=0, minReadySeconds=0 and progressDeadlineSeconds=60. The count limit applies to Pods that are not terminating. Terminating Pods can add resource use for a while. No real rollout is claimed.",
     "scenarios": [
       {
         "id": "healthy",
@@ -822,12 +822,12 @@
         "steps": [
           {
             "title": "Create one candidate",
-            "explanation": "Changing the image in the Pod template creates a new ReplicaSet. Two v1 Pods stay ready while one v2 candidate starts; capacity must fit the surge.",
+            "explanation": "Changing the image in the Pod template creates a new ReplicaSet. Two v1 Pods stay ready while one v2 candidate starts. Capacity must fit the surge.",
             "nodes": [
               {
                 "id": "deploy",
                 "label": "Deployment",
-                "detail": "Desired 2; surge 1",
+                "detail": "Desired 2, surge 1",
                 "tone": "active",
                 "x": 30,
                 "y": 35
@@ -843,7 +843,7 @@
               {
                 "id": "new",
                 "label": "New ReplicaSet",
-                "detail": "v2 ready=0; total=1",
+                "detail": "v2 ready=0, total=1",
                 "tone": "active",
                 "x": 750,
                 "y": 35
@@ -902,7 +902,7 @@
               {
                 "id": "new",
                 "label": "New ReplicaSet",
-                "detail": "v2 ready=1; starting=1",
+                "detail": "v2 ready=1, starting=1",
                 "tone": "active",
                 "x": 750,
                 "y": 35
@@ -945,12 +945,12 @@
               "version-v1",
               "version-v2"
             ],
-            "explanation": "When both v2 Pods are available the old ReplicaSet scales to zero. Compatibility must hold while versions coexist; readiness alone does not verify business correctness.",
+            "explanation": "When both v2 Pods are available, the old ReplicaSet scales to zero. The versions must stay compatible while they run side by side. Readiness alone does not check that the business logic is correct.",
             "nodes": [
               {
                 "id": "deploy",
                 "label": "Deployment",
-                "detail": "Updated=2; available=2",
+                "detail": "Updated=2, available=2",
                 "tone": "success",
                 "x": 30,
                 "y": 35
@@ -1011,7 +1011,7 @@
               {
                 "id": "deploy",
                 "label": "Deployment",
-                "detail": "Available=2; updated=1",
+                "detail": "Available=2, updated=1",
                 "tone": "active",
                 "x": 30,
                 "y": 35
@@ -1027,7 +1027,7 @@
               {
                 "id": "new",
                 "label": "New ReplicaSet",
-                "detail": "v2 running; not ready",
+                "detail": "v2 running, not ready",
                 "tone": "warning",
                 "x": 750,
                 "y": 35
@@ -1113,7 +1113,7 @@
               "controller-deploy",
               "version-v2"
             ],
-            "explanation": "Inspect probe/config/image evidence, then apply a fix or explicitly restore a known template. Here the operator chooses v1; wait for rollout status and validate the actual application.",
+            "explanation": "Inspect the evidence from the probes, config and image. Then apply a fix, or explicitly restore a known template. Here the operator chooses v1, waits for the rollout status and checks the real application.",
             "nodes": [
               {
                 "id": "deploy",

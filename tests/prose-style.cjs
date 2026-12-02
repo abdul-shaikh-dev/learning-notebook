@@ -30,6 +30,7 @@ const CLEAN = [
   'data-engineering',
   'full-stack-journey',
   'habits-behaviour-change',
+  'kubernetes',
 ];
 
 const FILES = [
