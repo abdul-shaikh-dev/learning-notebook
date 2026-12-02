@@ -1,13 +1,13 @@
-# Design Patterns workshop
+# Design patterns workshop
 
-Visual companions in the notebook: [Export-preview collaboration](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/design-patterns/facade) · [Working-copy success and failure](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/design-patterns/unit-of-work). The original text traces below remain available for offline use.
+Visual companions in the notebook: [Export-preview collaboration](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/design-patterns/facade) and [Working-copy success and failure](https://abdul-shaikh-dev.github.io/learning-notebook/index.html#topic/design-patterns/unit-of-work). The text traces below stay available for offline use.
 
 
-Read the 24-lesson path first or use this workshop beside its three stage projects.
-Basic functions, collections, exceptions and classes are prerequisites. Python
-3.14+ is sufficient; no packages, accounts or services are required.
+Read the 24-lesson path first, or use this workshop beside its three stage
+projects. You need basic functions, collections, exceptions and classes first.
+Python 3.14 or later is enough. You need no packages, accounts or services.
 
-Save `workshop.py` and `test_workshop.py` into the same folder. Run:
+Save `workshop.py` and `test_workshop.py` into the same folder, then run:
 
 ```text
 python workshop.py
@@ -15,16 +15,16 @@ python -m unittest -v test_workshop.py
 ```
 
 The demo prints a JSON list, one successful output size, and `State: done`.
-The 14 tests exercise observable contracts and failure paths. They are not
-production database, concurrency, network, security or performance tests.
+The 14 tests exercise contracts you can observe, and the failure paths. They do
+not test a production database, concurrency, networks, security or performance.
 
 ## Vocabulary and collaboration
 
-A **collaborator** is an object or function called to perform part of a job.
+A **collaborator** is an object or function called to do part of a job.
 A **contract** describes inputs, outputs, failures and side effects.
-An **invariant** is a rule that must remain true at a defined boundary.
-A **variation point** is a part expected to change independently.
-A **lifecycle** is the sequence of legal states and ownership of resources.
+An **invariant** is a rule that must stay true at a defined boundary.
+A **variation point** is a part expected to change on its own.
+A **lifecycle** is the sequence of allowed states, and who owns the resources.
 
 ```text
 Application entry point
@@ -46,81 +46,87 @@ complete_lesson --> unit_of_work --> working repository
           publish copy   preserve original
 ```
 
-Each arrow represents a dependency or call, not a service deployment. All of
-this workshop runs synchronously in one process. There is no durable storage.
+Each arrow stands for a dependency or a call, not a deployed service. The whole
+workshop runs synchronously in one process. There is no durable storage.
 
 ## Decision guide
 
 | Pressure | Candidate | Simpler alternative | Cost or warning |
 |---|---|---|---|
-| Interchangeable ranking/formatting policy | Strategy | Pass a function | Keep return/error contracts compatible |
-| Choose one implementation | Simple factory | Explicit branch at entry point | Do not call every factory Factory Method |
-| Stable creator delegates construction to subclasses | Factory Method | Constructor parameter | Inheritance couples creator and subclasses |
-| Related products must vary together | Abstract Factory | Construct products explicitly | Family abstraction is unnecessary for one product |
-| Complex staged valid construction | Builder | Validated constructor | Mutable builders can leak settings between uses |
-| Existing interface has different units or shape | Adapter | Small conversion function | Unit/error translation needs tests |
-| Several subsystem calls form one use case | Facade | A focused function | Does not imply atomicity or hide meaningful failures |
-| Add behavior around the same role | Decorator | Direct call with explicit surrounding code | Order changes behavior; avoid blind retries |
-| Uniform operation on leaves and groups | Composite | Direct tree traversal | Shared nodes, cycles and depth need a policy |
-| Delay or control access | Proxy | Explicit loader/service call | Caching and remote failures remain visible concerns |
-| Notify several local consumers | Observer | Explicit calls | Subscriber lifetime, ordering and failures need policy |
-| Store or defer an action | Command | Function plus arguments | Undo and durable execution need additional guarantees |
-| Behavior follows legal lifecycle transitions | State | Transition table | Does not solve concurrent updates |
-| Stable algorithm with subclass hooks | Template Method | Inject functions | Fragile hooks and inheritance coupling |
-| Hide traversal representation | Iterator | Return a small list | Laziness delays errors and may hold resources |
+| A ranking or formatting policy you can swap | Strategy | Pass a function | Keep the return and error contracts compatible |
+| Choose one implementation | Simple factory | An explicit branch at the entry point | Not every factory is Factory Method |
+| A stable creator hands construction to subclasses | Factory Method | A constructor parameter | Inheritance couples the creator and its subclasses |
+| Related products must vary together | Abstract Factory | Build the products explicitly | A family abstraction is not needed for one product |
+| Valid construction in several steps | Builder | A constructor that validates | Mutable builders can leak settings between uses |
+| An existing interface has different units or shape | Adapter | A small conversion function | Translating units and errors needs tests |
+| Several subsystem calls make one use case | Facade | A focused function | It does not make the work atomic, and must not hide real failures |
+| Add behaviour around the same role | Decorator | A direct call with explicit code around it | Order changes behaviour, so avoid blind retries |
+| The same operation on leaves and groups | Composite | A direct tree traversal | Shared nodes, cycles and depth need a policy |
+| Delay or control access | Proxy | An explicit loader or service call | Caching and remote failures stay visible concerns |
+| Notify several local consumers | Observer | Explicit calls | Subscriber lifetime, order and failures need a policy |
+| Store or delay an action | Command | A function plus its arguments | Undo and durable execution need extra guarantees |
+| Behaviour follows allowed lifecycle transitions | State | A transition table | It does not solve concurrent updates |
+| A stable algorithm with hooks for subclasses | Template Method | Inject functions | Hooks are fragile, and inheritance couples classes |
+| Hide how traversal is represented | Iterator | Return a small list | Laziness delays errors and may hold resources |
 | Replace infrastructure at a policy boundary | Dependency injection | Explicit function parameters | Ownership and lifetime still matter |
-| Domain-facing persistence collection | Repository | Direct ORM use | Generic CRUD wrappers can add no value |
-| Coordinate a business operation's changes | Unit of Work | Use the provider transaction directly | Real atomicity comes from the provider |
+| A persistence collection for the domain | Repository | Use the ORM directly | Generic CRUD wrappers can add nothing |
+| Coordinate the changes in one business operation | Unit of Work | Use the provider's transaction directly | Real atomicity comes from the provider |
 
 ## Stage projects
 
-1. **Two-format study exporter:** validate titles, select lines/JSON, preserve
-   order, reject unknown formats. Explain why functions are sufficient.
-2. **Measured export preview:** adapt seconds to whole minutes, layer a success
-   measurement wrapper, and prove failure never counts as success. Explain
-   facade versus adapter versus decorator versus proxy.
-3. **Local completion workflow:** commit only legal active-to-done transitions,
-   reject missing IDs and repeated completion, prove rollback after a working
-   mutation, then write a production migration and integration-test plan.
+1. **Two-format study exporter.** Validate titles, choose lines or JSON, keep
+   the order and reject unknown formats. Explain why functions are enough.
+2. **Measured export preview.** Adapt seconds to whole minutes, add a wrapper
+   that measures successes, and prove that a failure never counts as a
+   success. Explain how facade, adapter, decorator and proxy differ.
+3. **Local completion workflow.** Commit only the allowed move from active to
+   done, and reject missing IDs and repeated completion. Prove the rollback
+   after a working change, then write a plan for a production migration and
+   its integration tests.
 
-The complete rubrics and worked design solutions are in the online path and
-printable study pack. Attempt each brief before reading the reference code.
+The full rubrics and worked design solutions are in the online path and the
+printable study pack. Attempt each brief before you read the reference code.
 
 ## Contracts and limits
 
-- Titles are trimmed and nonblank; previews preserve order and do not mutate
-  input lists. JSON and line output represent the same validated titles.
-- Measurements count successful output characters, not bytes or elapsed time.
-  There is no retry behavior and exceptions propagate.
-- The minutes adapter floors nonnegative integer seconds and rejects booleans,
-  strings, negative numbers and fractions. This is an explicit study-time
-  display rule, not a general financial rounding rule.
+- Titles are trimmed and must not be blank. Previews keep the order and do not
+  change the input lists. JSON and line output show the same validated titles.
+- Measurements count the characters of successful output, not bytes or elapsed
+  time. Nothing is retried, and exceptions pass up to the caller.
+- The minutes adapter rounds down seconds given as integers that are not
+  negative. It rejects booleans, strings, negative numbers and fractions. This
+  is an explicit rule for showing study time. It is not a general rounding rule
+  for money.
 - Lesson values are immutable strings in a frozen dataclass. The shallow copy
-  used by the local unit of work is sufficient for these values only; adding
-  nested mutable fields requires rethinking the ownership model.
-- The store is single-process and sequential. Replacing a dictionary with
-  clear/update is not atomic to concurrent observers, not durable and not
-  crash-safe. No database guarantees are implied.
-- Repeated completion is rejected. Another application might choose an
-  idempotent success response; that is a contract decision requiring tests.
+  that the local unit of work uses is enough for these values only. Adding
+  nested mutable fields means rethinking who owns what.
+- The store runs in one process, in sequence. Replacing a dictionary with clear
+  and update is not atomic for concurrent observers, not durable and not safe
+  from crashes. No database guarantees are implied.
+- Repeated completion is rejected. Another application might choose to answer
+  with success each time instead. That is a contract decision, and it needs
+  tests.
 - The failing-repository test proves that this local working-copy failure is
-  not published. It cannot prove SQL constraints, isolation or provider
-  translation. Use actual-provider integration tests for those properties.
+  not published. It cannot prove SQL constraints, isolation or how the provider
+  translates queries. Use integration tests against the real provider for
+  those.
 - Do not send email inside this local unit of work and call it atomic. External
-  effects need a separate delivery/retry/duplicate-handling design.
+  effects need their own design for delivery, retries and duplicates.
 
 ## Discuss your design
 
-Explain which change is difficult and how your proposed design helps. Compare it
-with a simpler option, then name a test that would catch a broken assumption.
-Discuss failure handling or resource ownership when your design changes them.
-You can explain this aloud or keep a short note; no worksheet is required.
-Name one future requirement that would make you reconsider the design.
+Explain which change is hard, and how your design helps. Compare it with a
+simpler option, then name a test that would catch a broken assumption. Discuss
+failure handling or resource ownership when your design changes them. You can
+explain this aloud or keep a short note. No worksheet is required. Name one
+future requirement that would make you rethink the design.
 
-## Selected catalog and collaboration lab
+## Catalogue and collaboration lab
 
-This Python-oriented catalog selects GoF patterns and adds DI/Repository/Unit of Work; it does not cover all 23 classic patterns. Canonical source: Gamma, Helm, Johnson, Vlissides, Design Patterns (1994), ISBN 9780201633610. Read the new Chain of Responsibility and Mediator lessons and collaboration.py. Run `python -m unittest -v test_collaboration.py`. First-handler short circuit differs from Observer broadcast; Mediator owns coordination rules; Command represents an action. Exercise: reverse overlapping handlers, add a new prerequisite and verify no notification is produced by failed validation. Local notification records provide no external delivery guarantee.
+This catalogue, written for Python, covers all 23 GoF patterns, and adds dependency injection, Repository and Unit of Work. The standard source is Gamma, Helm, Johnson and Vlissides, Design Patterns (1994), ISBN 9780201633610. Read the Chain of Responsibility and Mediator lessons, and collaboration.py. Run `python -m unittest -v test_collaboration.py`.
+
+A chain stops at the first handler that accepts, while Observer broadcasts to everyone. Mediator owns the rules of coordination. Command represents an action. As an exercise, reverse the overlapping handlers, add a new prerequisite, and check that failed validation produces no notification. The local notification records give no guarantee of external delivery.
 
 ## Refactoring lab
 
-Use `legacy_export.py`, `test_refactoring.py` and `refactoring-lab.md` to practice the actual structural migration; `refactored_export.py` shows one behavior-preserving endpoint. Run `python -m unittest -v test_refactoring.py`.
+Use `legacy_export.py`, `test_refactoring.py` and `refactoring-lab.md` to practise the real structural migration. `refactored_export.py` shows one end point that keeps the behaviour the same. Run `python -m unittest -v test_refactoring.py`.

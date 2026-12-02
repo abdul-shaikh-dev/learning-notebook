@@ -61,7 +61,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "The caller supplies delivery; remind does not locate a global service."
+        "explanation": "The caller supplies delivery. remind does not look up a global service."
       },
       {
         "title": "Build a message",
@@ -184,7 +184,7 @@
           2,
           3
         ],
-        "explanation": "Known names return one compatible callable; unknown names fail explicitly."
+        "explanation": "Known names return one compatible callable. Unknown names fail explicitly."
       },
       {
         "title": "Use the chosen implementation",
@@ -223,7 +223,7 @@
       {
         "id": "n3",
         "label": "Frozen Report",
-        "description": "Return a trimmed title and tuple(self.fields); later adding minutes to the builder does not alter r.fields."
+        "description": "Return a trimmed title and tuple(self.fields). Adding minutes to the builder later does not change r.fields."
       }
     ],
     "edges": [
@@ -275,7 +275,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Return a trimmed title and tuple(self.fields); later adding minutes to the builder does not alter r.fields."
+        "explanation": "Return a trimmed title and tuple(self.fields). Adding minutes to the builder later does not change r.fields."
       }
     ]
   },
@@ -301,7 +301,7 @@
       {
         "id": "n3",
         "label": "Deliver document",
-        "description": "Call delivery; meaningful failure propagates."
+        "description": "Call delivery, and let a meaningful failure pass up."
       },
       {
         "id": "n4",
@@ -363,7 +363,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Call delivery; meaningful failure propagates."
+        "explanation": "Call delivery, and let a meaningful failure pass up."
       },
       {
         "title": "Return count",
@@ -380,7 +380,7 @@
   },
   "composite": {
     "title": "One duration operation across leaves and groups",
-    "summary": "The lesson plan is a finite acyclic tree. Groups sum child durations; a shared node would be counted for each occurrence.",
+    "summary": "The lesson plan is a finite tree with no cycles. Groups add up the durations of their children. A shared node would be counted once for each place it appears.",
     "nodes": [
       {
         "id": "n0",
@@ -483,7 +483,7 @@
   },
   "proxy": {
     "title": "Loaded is distinct from a cached None",
-    "summary": "The lesson local proxy caches a successful load once. A failed load leaves it unloaded; no invalidation or concurrency guarantee is supplied.",
+    "summary": "The lesson's local proxy caches a successful load once. A failed load leaves it unloaded. It offers no invalidation and no guarantee under concurrency.",
     "nodes": [
       {
         "id": "n0",
@@ -498,7 +498,7 @@
       {
         "id": "n2",
         "label": "Call loader",
-        "description": "If unloaded, invoke load; failure propagates before the flag changes."
+        "description": "If nothing is loaded, call load. A failure passes up before the flag changes."
       },
       {
         "id": "n3",
@@ -508,7 +508,7 @@
       {
         "id": "n4",
         "label": "Return cached value",
-        "description": "Return value; later calls use it without loading again."
+        "description": "Return the value. Later calls use it without loading again."
       }
     ],
     "edges": [
@@ -580,7 +580,7 @@
   },
   "chain-of-responsibility": {
     "title": "First non-None result wins",
-    "summary": "The lesson JSON request passes through ordered handlers. None declines; False and empty strings are valid accepted results. Exceptions propagate.",
+    "summary": "The lesson's JSON request passes through handlers in order. None declines, and False and empty strings are valid accepted results. Exceptions pass up.",
     "nodes": [
       {
         "id": "n0",
@@ -617,17 +617,17 @@
       {
         "from": "n1",
         "to": "n2",
-        "label": "None: continue"
+        "label": "None means continue"
       },
       {
         "from": "n1",
         "to": "n3",
-        "label": "non-None: stop"
+        "label": "Anything other than None means stop"
       },
       {
         "from": "n2",
         "to": "n3",
-        "label": "non-None: stop"
+        "label": "Anything other than None means stop"
       },
       {
         "from": "n2",
@@ -677,7 +677,7 @@
   },
   "state": {
     "title": "Legal study-session transitions",
-    "summary": "Edges are legal action transitions from the lesson table. Other state/action pairs raise ValueError; this lifecycle supplies no concurrency control.",
+    "summary": "Edges are the allowed action transitions from the lesson's table. Other state and action pairs raise ValueError. This lifecycle gives no concurrency control.",
     "nodes": [
       {
         "id": "n0",
@@ -687,7 +687,7 @@
       {
         "id": "n1",
         "label": "active",
-        "description": "start enters active; pause leaves it."
+        "description": "start enters active, and pause leaves it."
       },
       {
         "id": "n2",
@@ -756,7 +756,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Finishing from draft is illegal; the table supplies no outgoing transition from done."
+        "explanation": "Finishing from draft is not allowed. The table gives no transition out of done."
       }
     ]
   },
@@ -867,7 +867,7 @@
       {
         "id": "n2",
         "label": "Construct record",
-        "description": "Build title plus the clock value; the test clock makes time deterministic."
+        "description": "Build the title plus the clock value. The test clock makes time predictable."
       },
       {
         "id": "n3",
@@ -913,7 +913,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "Build title plus the clock value; the test clock makes time deterministic."
+        "explanation": "Build the title plus the clock value. The test clock makes time predictable."
       },
       {
         "title": "Save collaborator",
@@ -955,7 +955,7 @@
       {
         "id": "n4",
         "label": "Preserve original",
-        "description": "If the body raises, publishing is skipped; original stays completed=0."
+        "description": "If the body raises, publishing is skipped, and the original stays at completed=0."
       }
     ],
     "edges": [
@@ -1003,7 +1003,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Only the successful body reaches clear/update and publishes completed=1. These two local dictionary operations are not an atomic storage commit; real persistence needs a transaction and conflict policy."
+        "explanation": "Only a successful body reaches clear and update, and publishes completed=1. These two local dictionary operations are not an atomic storage commit. Real persistence needs a transaction and a conflict policy."
       },
       {
         "title": "Keep failure unpublished",
@@ -1030,22 +1030,22 @@
       {
         "id": "n1",
         "label": "Extract validation",
-        "description": "Retain validation-before-writer timing; run the same tests."
+        "description": "Keep validation before the writer runs, and run the same tests."
       },
       {
         "id": "n2",
         "label": "Extract formatters",
-        "description": "Move lines/JSON formatting and selection to the boundary; rerun tests."
+        "description": "Move the lines and JSON formatting, and the choice between them, to the boundary. Run the tests again."
       },
       {
         "id": "n3",
         "label": "Extract delivery and measurement",
-        "description": "Preserve writer exceptions and success-only measurement; rerun tests."
+        "description": "Keep the writer's exceptions, and measure only successes. Run the tests again."
       },
       {
         "id": "n4",
         "label": "Add a tested format",
-        "description": "Add output and malformed-title checks; record the actual variation point."
+        "description": "Add checks for the output and for malformed titles. Record the real variation point."
       }
     ],
     "edges": [
@@ -1080,7 +1080,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Retain validation-before-writer timing; run the same tests."
+        "explanation": "Keep validation before the writer runs, and run the same tests."
       },
       {
         "title": "Extract formatters",
@@ -1091,7 +1091,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "Move lines/JSON formatting and selection to the boundary; rerun tests."
+        "explanation": "Move the lines and JSON formatting, and the choice between them, to the boundary. Run the tests again."
       },
       {
         "title": "Extract delivery and measurement",
@@ -1102,7 +1102,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Preserve writer exceptions and success-only measurement; rerun tests."
+        "explanation": "Keep the writer's exceptions, and measure only successes. Run the tests again."
       },
       {
         "title": "Add a tested format",
@@ -1113,7 +1113,7 @@
         "activeEdges": [
           3
         ],
-        "explanation": "Add output and malformed-title checks; record the actual variation point."
+        "explanation": "Add checks for the output and for malformed titles. Record the real variation point."
       }
     ]
   }
