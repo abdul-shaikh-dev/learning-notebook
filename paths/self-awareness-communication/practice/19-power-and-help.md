@@ -4,7 +4,7 @@
 
 Communication tools are options, and context can make direct discussion unsuitable.
 
-Power differences, repeated disrespect or a formal process can change the available choices. You may ask a teacher, supervisor or relevant support office about procedures instead of negotiating alone. Do not use this course to excuse mistreatment or assign responsibility for another person’s behaviour.
+Power differences, repeated disrespect or a formal process can change the available choices. You may ask a teacher, supervisor or relevant support office about procedures instead of negotiating alone. Do not use this course to excuse mistreatment or assign responsibility for another person's behaviour.
 
 ## Mechanism and practical trade-off
 
@@ -40,4 +40,4 @@ Keep dates, requested tasks and the agreed role description. Ask the coordinator
 
 ## Source
 
-[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) — Multiple perspectives and collaborative resolution. University practical guidance, not experimental proof that every disagreement can be resolved collaboratively.
+[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) covers multiple perspectives and resolving conflict together. It is practical university guidance, not experimental proof that every disagreement can be resolved together.

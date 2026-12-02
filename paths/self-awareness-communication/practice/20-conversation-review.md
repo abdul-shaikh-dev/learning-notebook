@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-We clarified that the draft arrives Thursday and assigned the chart check. The introduction remains undecided; we will compare two versions Friday. I summarised the deadline and invited correction. The review records an agreement and a remaining question without calling the whole discussion a failure.
+We clarified that the draft arrives Thursday and assigned the chart check. The introduction is still undecided, and we will compare two versions on Friday. I summarised the deadline and invited correction. The review records an agreement and a remaining question without calling the whole discussion a failure.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ We clarified that the draft arrives Thursday and assigned the chart check. The i
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

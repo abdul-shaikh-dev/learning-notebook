@@ -2,7 +2,7 @@
 
 ## Aim
 
-Acknowledging someone’s concern is different from accepting every claim or proposed solution.
+Acknowledging someone's concern is different from accepting every claim or proposed solution.
 
 Name what you have heard without pretending certainty about their feelings. You can understand why a delay matters and still disagree about who should do the task. This helps keep the practical disagreement visible instead of turning listening into a demand for agreement.
 
@@ -12,7 +12,7 @@ Validation becomes misleading when it claims knowledge of an emotion the person 
 
 ## Fictional case
 
-Mo is upset that a shared room was unavailable and asks Pat to cancel another group’s booking.
+Mo is upset that a shared room was unavailable and asks Pat to cancel another group's booking.
 
 ## Your practice
 
@@ -40,4 +40,4 @@ I hear that losing the room disrupted your plan. I cannot cancel their booking, 
 
 ## Source
 
-[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf) — Active Listening Techniques handout listing. University practice guidance; techniques encourage understanding, not agreement or a guaranteed response.
+[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf). Active Listening Techniques handout listing. University guidance on practice. The techniques encourage understanding, not agreement or a guaranteed response.

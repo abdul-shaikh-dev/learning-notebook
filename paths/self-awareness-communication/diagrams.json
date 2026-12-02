@@ -84,19 +84,19 @@
     ]
   },
   "paraphrase": {
-    "title": "Zara’s deadline: summarise and correct",
+    "title": "Zara's deadline, summarised and corrected",
     "summary": "A checked summary can be corrected before anyone plans around it.",
     "direction": "LR",
     "nodes": [
       {
         "id": "0",
-        "label": "Listen to Zara’s condition",
+        "label": "Listen to Zara's condition",
         "description": "Zara can complete analysis if the figures arrive before noon."
       },
       {
         "id": "1",
         "label": "Restate condition and blocker",
-        "description": "Summarise: the figures must arrive before noon for the analysis to be completed."
+        "description": "Summarise. The figures must arrive before noon for the analysis to be finished."
       },
       {
         "id": "2",
@@ -128,7 +128,7 @@
       },
       {
         "to": "3",
-        "label": "no: detail missing or mistaken",
+        "label": "No, a detail is missing or wrong",
         "from": "2"
       },
       {
@@ -138,13 +138,13 @@
       },
       {
         "to": "4",
-        "label": "yes: understanding confirmed",
+        "label": "Yes, understanding confirmed",
         "from": "2"
       }
     ],
     "steps": [
       {
-        "title": "Listen to Zara’s condition",
+        "title": "Listen to Zara's condition",
         "activeNodes": [
           "0"
         ],
@@ -160,7 +160,7 @@
           0,
           3
         ],
-        "explanation": "Summarise: the figures must arrive before noon for the analysis to be completed."
+        "explanation": "Summarise. The figures must arrive before noon for the analysis to be finished."
       },
       {
         "title": "Summary accurate?",
@@ -196,13 +196,13 @@
   },
   "give-feedback": {
     "title": "Make feedback actionable",
-    "summary": "The slide contains ABC and QRT without definitions; identify this exact artefact. Ask whether space or format constraints require a different workable change.",
+    "summary": "The slide contains ABC and QRT without definitions. Name this exact artefact. Ask whether space or format constraints need a different change that would work.",
     "direction": "LR",
     "nodes": [
       {
         "id": "0",
         "label": "Undefined chart labels",
-        "description": "The slide contains ABC and QRT without definitions; identify this exact artefact."
+        "description": "The slide contains ABC and QRT without definitions. Name this exact artefact."
       },
       {
         "id": "1",
@@ -216,7 +216,7 @@
       },
       {
         "id": "3",
-        "label": "Invite author’s constraints",
+        "label": "Invite the author's constraints",
         "description": "Ask whether space or format constraints require a different workable change."
       }
     ],
@@ -244,7 +244,7 @@
           "0"
         ],
         "activeEdges": [],
-        "explanation": "The slide contains ABC and QRT without definitions; identify this exact artefact."
+        "explanation": "The slide contains ABC and QRT without definitions. Name this exact artefact."
       },
       {
         "title": "Readers cannot interpret comparison",
@@ -267,7 +267,7 @@
         "explanation": "Suggest a brief legend that addresses the interpretation problem."
       },
       {
-        "title": "Invite author’s constraints",
+        "title": "Invite the author's constraints",
         "activeNodes": [
           "3"
         ],
@@ -280,7 +280,7 @@
   },
   "conflict-map": {
     "title": "Explore a disagreement",
-    "summary": "Record each proposed time without treating either account as the entire story. A shared outline and short overlap slot may fit better; check consent and actual availability.",
+    "summary": "Record each proposed time without treating either account as the whole story. A shared outline and a short overlap slot may fit better. Check consent and who is actually available.",
     "direction": "LR",
     "nodes": [
       {
@@ -291,7 +291,7 @@
       {
         "id": "1",
         "label": "Work and care constraints",
-        "description": "Ask what makes each time important; work hours and care commitments constrain availability."
+        "description": "Ask what makes each time important. Work hours and care commitments limit availability."
       },
       {
         "id": "2",
@@ -301,7 +301,7 @@
       {
         "id": "3",
         "label": "Compare overlap or asynchronous work",
-        "description": "A shared outline and short overlap slot may fit better; check consent and actual availability."
+        "description": "A shared outline and a short overlap slot may fit better. Check consent and who is actually available."
       }
     ],
     "edges": [
@@ -338,7 +338,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Ask what makes each time important; work hours and care commitments constrain availability."
+        "explanation": "Ask what makes each time important. Work hours and care commitments limit availability."
       },
       {
         "title": "Shared presentation deadline",
@@ -358,12 +358,12 @@
         "activeEdges": [
           2
         ],
-        "explanation": "A shared outline and short overlap slot may fit better; check consent and actual availability."
+        "explanation": "A shared outline and a short overlap slot may fit better. Check consent and who is actually available."
       }
     ]
   },
   "conversation-review": {
-    "title": "Review Dana’s document conversation",
+    "title": "Review Dana's conversation about the document",
     "summary": "An agreed deadline and an unresolved introduction need different follow-up actions.",
     "direction": "LR",
     "nodes": [
@@ -375,7 +375,7 @@
       {
         "id": "1",
         "label": "Agreement explicitly confirmed?",
-        "description": "Invite correction; silence alone is not reliable evidence of consent.",
+        "description": "Invite correction. Silence alone is not reliable evidence of consent.",
         "shape": "decision"
       },
       {
@@ -402,7 +402,7 @@
       },
       {
         "to": "2",
-        "label": "no: meaning or commitment unclear",
+        "label": "No, the meaning or commitment is unclear",
         "from": "1"
       },
       {
@@ -412,7 +412,7 @@
       },
       {
         "to": "3",
-        "label": "yes: deadline confirmed",
+        "label": "Yes, deadline confirmed",
         "from": "1"
       },
       {
@@ -440,7 +440,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Invite correction; silence alone is not reliable evidence of consent."
+        "explanation": "Invite correction. Silence alone is not reliable evidence of consent."
       },
       {
         "title": "Clarify the disputed detail",

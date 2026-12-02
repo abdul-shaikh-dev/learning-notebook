@@ -8,7 +8,7 @@ Before replying, identify the practical issue, what information is missing and t
 
 ## Mechanism and practical trade-off
 
-Urgent information and a broader concern may require separate timing. First clarify the location needed for today; later discuss how changes should be announced. Separating purposes is useful only if the broader issue receives a real follow-up. Otherwise postponement can become avoidance, so specify when and how the second discussion will happen.
+Urgent information and a broader concern may need separate timing. First make clear the location needed for today. Later, discuss how changes should be announced. Separating purposes helps only if the broader issue gets a real follow-up. Otherwise putting it off can turn into avoidance, so say when and how the second discussion will happen.
 
 ## Fictional case
 
@@ -40,4 +40,4 @@ I saw the room changed. Please confirm the new location and whether the start ti
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

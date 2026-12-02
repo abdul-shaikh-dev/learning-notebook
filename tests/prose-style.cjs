@@ -39,6 +39,7 @@ const CLEAN = [
   'practical-maths-statistics',
   'python-problem-solving',
   'requirements-maintenance',
+  'self-awareness-communication',
 ];
 
 const FILES = [

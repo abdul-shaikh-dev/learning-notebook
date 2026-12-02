@@ -2,17 +2,17 @@
 
 ## Brief
 
-Complete the following requirements using the related numbered worksheets. Use a fictional case or a low-stakes voluntary practice; no personal disclosure is required.
+Complete the following requirements using the related numbered worksheets. Use a made-up case or a voluntary practice with low stakes. You do not need to share anything personal.
 
 1. Separate observations and interpretations in a fictional case.
-2. Plan a suitable time and a way to listen without assuming the other person’s motive.
+2. Plan a suitable time, and a way to listen without assuming the other person's motive.
 3. Name your purpose and a respectful limit.
 
 ## Supplied fictional case
 
 Dana finds that two headings in a shared document changed overnight. The editor is unknown. Dana has ten free minutes before another commitment and wants to understand the change.
 
-Try the task aloud or in a short note. The detailed record below is optional; use it only if it helps.
+Try the task aloud or in a short note. The detailed record below is optional. Use it only if it helps.
 
 ## Optional printable project record
 
@@ -30,12 +30,12 @@ Next decision and review date: ____________________________________
 
 ## Worked fictional project
 
-Dana separates the observed two changed headings from the guess that someone dismissed the work. She feels frustrated, but that feeling does not identify a motive. Her purpose is to understand the change before deciding what to do. She asks whether ten minutes now is convenient, puts other tasks aside and plans to listen without interrupting. If the timing does not suit, she arranges another time; no explanation has yet been established.
+Dana separates what she saw, two changed headings, from her guess that someone dismissed the work. She feels frustrated, but that feeling does not identify a motive. Her purpose is to understand the change before deciding what to do. She asks whether ten minutes now is convenient, puts other tasks aside and plans to listen without interrupting. If the timing does not suit, she arranges another time. No explanation has been established yet.
 
 ## Exit criteria
 
 - Separate observations and interpretations in a fictional case.
-- Plan a suitable time and a way to listen without assuming the other person’s motive.
+- Plan a suitable time, and a way to listen without assuming the other person's motive.
 - Name your purpose and a respectful limit.
 - Preserve consent, practical limits and unresolved disagreement in the record.
 

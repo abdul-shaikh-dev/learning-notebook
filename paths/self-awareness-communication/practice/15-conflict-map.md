@@ -2,9 +2,9 @@
 
 ## Aim
 
-A position is the proposed solution; the concern underneath explains why it matters.
+A position is the proposed solution. The concern underneath explains why it matters.
 
-Two people may propose different solutions while sharing part of the goal. List each account without declaring one complete story. Include non-negotiable constraints such as a deadline or available space. Understanding concerns can expand options; it does not guarantee agreement.
+Two people may propose different solutions while sharing part of the goal. List each account without declaring one of them the complete story. Include constraints that cannot be negotiated, such as a deadline or the space available. Understanding concerns can widen the options, but it does not guarantee agreement.
 
 ## Mechanism and practical trade-off
 
@@ -12,7 +12,7 @@ A stated position may hide several concerns, so do not assume a single underlyin
 
 ## Fictional case
 
-One classmate wants an evening meeting; another insists on mornings because of caring responsibilities.
+One classmate wants an evening meeting. Another insists on mornings because of caring responsibilities.
 
 ## Your practice
 
@@ -40,4 +40,4 @@ Positions: evening versus morning. Concerns: finishing work first versus availab
 
 ## Source
 
-[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) — Multiple perspectives and collaborative resolution. University practical guidance, not experimental proof that every disagreement can be resolved collaboratively.
+[University of Michigan Ombuds: Collaborative Conflict Resolution](https://ombuds.umich.edu/article/principles-collaborative-conflict-resolution) covers multiple perspectives and resolving conflict together. It is practical university guidance, not experimental proof that every disagreement can be resolved together.

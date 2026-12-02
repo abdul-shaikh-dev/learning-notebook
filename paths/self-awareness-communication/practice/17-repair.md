@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-I interrupted you twice and missed the information you were explaining. I am sorry. Please finish; then I will summarise before suggesting a change. Jules lets the partner choose whether to continue and follows through rather than seeking reassurance.
+I interrupted you twice and missed the information you were explaining. I am sorry. Please finish, and then I will summarise before suggesting a change. Jules lets the partner choose whether to continue and follows through rather than seeking reassurance.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ I interrupted you twice and missed the information you were explaining. I am sor
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.

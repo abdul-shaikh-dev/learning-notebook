@@ -2,7 +2,7 @@
 
 ## Aim
 
-An open question invites an explanation; a closed question checks a specific fact.
+An open question invites an explanation. A closed question checks a specific fact.
 
 Use each for its purpose. One neutral open question can reveal constraints that a string of leading questions misses. Avoid questions that contain an accusation. After hearing the answer, ask a focused check rather than making the speaker repeat everything.
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-What is making tonight difficult? After the answer: is the missing data the only section blocking your draft? The first invites context; the second checks a concrete dependency without assuming laziness.
+What is making tonight difficult? After the answer, is the missing data the only section blocking your draft? The first question invites context. The second checks a concrete dependency, without assuming laziness.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ What is making tonight difficult? After the answer: is the missing data the only
 
 ## Source
 
-[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf) — Active Listening Techniques handout listing. University practice guidance; techniques encourage understanding, not agreement or a guaranteed response.
+[Harvard Ombuds Office: resources and active listening](https://hms.harvard.edu/sites/default/files/assets/Sites/Ombuds/files/HMS.HSDM_.HSPH_.OmbudsOffice.ActiveListeningTechniques.pdf). Active Listening Techniques handout listing. University guidance on practice. The techniques encourage understanding, not agreement or a guaranteed response.

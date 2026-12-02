@@ -4,7 +4,7 @@
 
 A channel affects how easily people can clarify meaning, prepare and keep a record.
 
-Text can be useful for facts and confirmation; a scheduled conversation can help explore a complex disagreement. Preferences and accessibility matter, so ask what works. Do not assume an in-person discussion is always superior or that a short message has a hostile tone.
+Text can be useful for facts and confirmation. A scheduled conversation can help explore a complex disagreement. Preferences and accessibility matter, so ask what works. Do not assume that discussing in person is always better, or that a short message has a hostile tone.
 
 ## Mechanism and practical trade-off
 
@@ -30,7 +30,7 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-We seem to be discussing two questions at once: timing and workload. Could we use a shared outline and a ten-minute call, or written comments if that works better? Afterwards we can record the agreed tasks in one message.
+We seem to be discussing two questions at once, timing and workload. Could we use a shared outline and a ten-minute call, or written comments if that works better? Afterwards we can record the agreed tasks in one message.
 
 ## Self-check
 
@@ -40,4 +40,4 @@ We seem to be discussing two questions at once: timing and workload. Could we us
 
 ## Source
 
-[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation) — Preparation, non-blaming language and follow-up. University conflict guidance for voluntary everyday conversations; power differences and formal reporting needs may limit suitability.
+[University of Michigan Ombuds: Preparing for a Challenging Conversation](https://ombuds.umich.edu/article/preparing-challenging-conversation). Preparation, non-blaming language and follow-up. University guidance on conflict for voluntary everyday conversations. Power differences and the need for formal reporting may make it less suitable.
