@@ -18,6 +18,7 @@ const CLEAN = [
   'dotnet',
   'data-structures-algorithms',
   'networking-web',
+  'git-team-workflows',
 ];
 
 const FILES = [

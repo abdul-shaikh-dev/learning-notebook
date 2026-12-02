@@ -1,8 +1,8 @@
 {
  "rebase": {
   "title": "Rebasing gives commits new identities",
-  "intro": "Rebase the same topic twice: once while it is private, and once after a teammate has built on it.",
-  "scope": "An owned training repository. Commit IDs are shortened and illustrative. Replaying a commit onto a new parent creates a new commit object with a new ID; the old commit stays reachable from the reflog until it is cleaned up. Hosting rules for force-pushes are separate.",
+  "intro": "Rebase the same topic twice. Do it once while it is private, and once after a teammate has built on it.",
+  "scope": "A training repository you own. The commit IDs are shortened examples. Replaying a commit onto a new parent creates a new commit object with a new ID. The old commit stays reachable from the reflog until it is cleaned up. Hosting rules for force-pushes are separate.",
   "sources": [
    {
     "title": "Git reference: git-rebase, including Recovering from upstream rebase",
@@ -21,7 +21,7 @@
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -37,7 +37,7 @@
        {
         "id": "topic",
         "label": "T1 · a1b2c3d",
-        "detail": "Your unpublished topic commit; parent B",
+        "detail": "Your unpublished topic commit, with parent B",
         "tone": "active",
         "x": 510,
         "y": 35
@@ -62,12 +62,12 @@
        "git-topic",
        "git-replay"
       ],
-      "explanation": "git rebase main reapplies T1’s change after M1. The new commit T1′ has a different parent, so it has a new ID. The old T1 is no longer on the branch; the reflog keeps it as a recovery point.",
+      "explanation": "git rebase main applies T1's change again after M1. The new commit T1′ has a different parent, so it has a new ID. The old T1 is no longer on the branch, and the reflog keeps it as a recovery point.",
       "nodes": [
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -83,7 +83,7 @@
        {
         "id": "topic",
         "label": "T1 · a1b2c3d",
-        "detail": "Old commit; kept in the reflog for recovery",
+        "detail": "Old commit, kept in the reflog for recovery",
         "tone": "neutral",
         "x": 510,
         "y": 35
@@ -120,7 +120,7 @@
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -144,7 +144,7 @@
        {
         "id": "check",
         "label": "Checks",
-        "detail": "main is an ancestor; file contents verified",
+        "detail": "main is an ancestor, and the file contents are checked",
         "tone": "success",
         "x": 750,
         "y": 35
@@ -171,12 +171,12 @@
     "steps": [
      {
       "title": "The topic is shared",
-      "explanation": "T1 was pushed and a teammate pulled it, then committed T2 on top. Their branch now refers to T1’s ID.",
+      "explanation": "T1 was pushed, and a teammate pulled it and then committed T2 on top. Their branch now refers to T1's ID.",
       "nodes": [
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -192,7 +192,7 @@
        {
         "id": "topic",
         "label": "T1 · a1b2c3d",
-        "detail": "Pushed; a teammate pulled it",
+        "detail": "Pushed, and a teammate pulled it",
         "tone": "active",
         "x": 510,
         "y": 35
@@ -200,7 +200,7 @@
        {
         "id": "mate",
         "label": "T2 · 3d4e5f6",
-        "detail": "Teammate’s work; parent T1",
+        "detail": "The teammate's work, with parent T1",
         "tone": "neutral",
         "x": 750,
         "y": 35
@@ -234,7 +234,7 @@
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -250,7 +250,7 @@
        {
         "id": "topic",
         "label": "T1 · a1b2c3d",
-        "detail": "Old commit; T2 still builds on it",
+        "detail": "Old commit, and T2 still builds on it",
         "tone": "warning",
         "x": 510,
         "y": 35
@@ -258,7 +258,7 @@
        {
         "id": "mate",
         "label": "T2 · 3d4e5f6",
-        "detail": "Teammate’s work; parent T1",
+        "detail": "The teammate's work, with parent T1",
         "tone": "neutral",
         "x": 750,
         "y": 35
@@ -295,7 +295,7 @@
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35
@@ -311,7 +311,7 @@
        {
         "id": "topic",
         "label": "T1 · a1b2c3d",
-        "detail": "Still in the teammate’s history",
+        "detail": "Still in the teammate's history",
         "tone": "warning",
         "x": 510,
         "y": 35
@@ -319,7 +319,7 @@
        {
         "id": "mate",
         "label": "T2 · 3d4e5f6",
-        "detail": "Teammate’s work; parent T1",
+        "detail": "The teammate's work, with parent T1",
         "tone": "neutral",
         "x": 750,
         "y": 35
@@ -359,12 +359,12 @@
       "focus": [
        "git-mate2"
       ],
-      "explanation": "Agree before rewriting shared work. The teammate then rebases T2 onto the new topic; Git skips the change T1′ already contains, leaving one copy of it.",
+      "explanation": "Agree before you rewrite shared work. The teammate then rebases T2 onto the new topic. Git skips the change that T1′ already contains, which leaves one copy of it.",
       "nodes": [
        {
         "id": "base",
         "label": "B · 4e1f0a2",
-        "detail": "Original base; both branches began here",
+        "detail": "The original base, where both branches began",
         "tone": "neutral",
         "x": 30,
         "y": 35

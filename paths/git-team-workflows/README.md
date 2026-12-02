@@ -1,18 +1,28 @@
 # Git and team workflows: offline practice
 
-Requirements: Python 3.14+ and Git 2.28+ on PATH. Tested locally using Python 3.14 and Git 2.55.0.windows.5; CI also runs Python 3.15 on Linux. Extract all files into one folder; run commands there.
+You need Python 3.14 or later and Git 2.28 or later on PATH. It was tested locally with Python 3.14 and Git 2.55.0.windows.5, and CI also runs Python 3.15 on Linux. Extract all the files into one folder and run the commands there.
 
 ```
 python -B sandbox.py --stage all --workspace-parent .
 python -B -m unittest -v test_sandbox.py
 ```
 
-Learner commands create a fresh `ln-git-owned-*` child under the existing `--workspace-parent` directory. JSON reports the absolute workspace and repository paths; `evidence.json` in that child retains every Git command/output, snapshot diffs, candidate/base identifiers and ref graphs. Inspect these repositories after the command returns. The generator/verifier operates only inside fresh owned directories. It isolates global/system Git configuration and hooks, passes synthetic identity per command and contacts no network remote. Its clone/fetch uses its own local source repository; no push is implemented. Reset/restore/merge/rebase act only on generated synthetic work. Omit `--workspace-parent` to run the automated temporary verifier, which removes its own temporary directory on context exit, including assertion failure. Retained learner children are never automatically deleted, even on failure; no existing checkout is cleaned. Files elsewhere, user/global config, commits in the course repository and hosting accounts are untouched.
+The learner commands create a new `ln-git-owned-*` child under the existing `--workspace-parent` directory. The JSON reports the absolute paths of the workspace and the repositories. `evidence.json` in that child keeps every Git command and its output, the snapshot diffs, the candidate and base identifiers, and the ref graphs. Inspect these repositories after the command returns.
 
-Read foundation-kit.md, intermediate-kit.md and advanced-kit.md in order. The returned JSON records actual assertions and the installed Git version. Each run creates new repositories; commit identifiers need not match another run because metadata can differ. No credentials are needed. The lesson command snippets are examples for an owned disposable repository, not instructions to discard user work. Do not copy destructive fixture operations into an existing project.
+The generator and verifier work only inside new directories they own. They keep out the global and system Git configuration and hooks, pass a made-up identity with each command, and contact no network remote. The clone and fetch use the fixture's own local source repository, and no push is implemented. Reset, restore, merge and rebase act only on generated, made-up work.
 
-For local two-role review practice, run `python -B review_roleplay.py --workspace-parent .`. It creates a fresh owned child with an author repository, local reviewer clone, blocking feedback, a revised candidate commit and reviewer reinspection. Compare the base, first candidate and revised candidate in `review-evidence.json`; branch protection and hosted approval remain unexecuted.
+Leave out `--workspace-parent` to run the automated temporary verifier. It removes its own temporary directory when it exits, even after an assertion failure. Learner children that are kept are never deleted automatically, even on failure, and no existing checkout is cleaned. Files elsewhere, your user and global config, commits in the course repository and hosting accounts are left alone.
 
-The local tests establish staging, conflicts, fetch, recovery and history behavior; hosted PR permissions, review enforcement, signed-tag trust, release artifacts and production deployment require separate authorized evidence. Keep those claims labeled unexecuted. `release-review.md` is a reusable blank record, not a published release.
+Read foundation-kit.md, intermediate-kit.md and advanced-kit.md in that order. The returned JSON records the assertions that ran and the installed Git version. Each run creates new repositories, so commit identifiers need not match another run, because the metadata can differ. You need no credentials. The command snippets in the lessons are examples for a throwaway repository you own. They are not instructions to throw away your own work. Do not copy the fixture's destructive operations into an existing project.
 
-For independent inspection, substitute the JSON repository path in `git -C "<repository>" show HEAD:notes.txt` (foundation), `git -C "<repository>" show <merge_commit>` (intermediate), or `git -C "<repository>" show v0.1-training` (advanced). Use `git -C "<repository>" log --all --graph --decorate --oneline` for refs. Intermediate fetch/conflict states and foundation diffs captured before restore are recorded in evidence.json because the fixture has already completed those transitions. Compare the recorded candidate against base with `git -C "<repository>" diff <base_commit> <candidate_commit>`. Each invocation creates a separate child; remove only the reported child manually after saving your evidence. The program has no cleanup command and never adopts or deletes an existing directory.
+For local review practice with two roles, run `python -B review_roleplay.py --workspace-parent .`. It creates a new child it owns, with an author repository, a local reviewer clone, blocking feedback, a revised candidate commit and a second inspection by the reviewer. Compare the base, the first candidate and the revised candidate in `review-evidence.json`. Branch protection and hosted approval are not run.
+
+The local tests establish how staging, conflicts, fetch, recovery and history behave. Hosted PR permissions, review enforcement, trust in signed tags, release artifacts and production deployment each need separate, authorised evidence. Keep those claims labelled as not run. `release-review.md` is a blank record you can reuse. It is not a published release.
+
+To inspect for yourself, put the repository path from the JSON into these commands:
+
+- `git -C "<repository>" show HEAD:notes.txt` (foundation)
+- `git -C "<repository>" show <merge_commit>` (intermediate)
+- `git -C "<repository>" show v0.1-training` (advanced)
+
+Use `git -C "<repository>" log --all --graph --decorate --oneline` for refs. The fixture has already finished its transitions, so evidence.json records the intermediate fetch and conflict states, and the foundation diffs captured before the restore. Compare the recorded candidate with the base using `git -C "<repository>" diff <base_commit> <candidate_commit>`. Each run creates a separate child. After you save your evidence, remove only the child it reported, by hand. The program has no cleanup command, and it never takes over or deletes an existing directory.

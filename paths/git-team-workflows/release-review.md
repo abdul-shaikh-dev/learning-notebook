@@ -8,4 +8,4 @@ Use this when you want to practise handing a change to another developer. No sub
 
 For a fuller review, include the base commit, relevant conflict decisions and any changes made after feedback. Add tag, artifact or hosting details only when you have checked them. The local lab does not exercise hosted approval or deployment.
 
-Keep credentials out of the note. A local annotated tag identifies a candidate; verifying a signature and confirming deployment require separate checks.
+Keep credentials out of the note. A local annotated tag identifies a candidate. Checking a signature and confirming a deployment need separate checks.

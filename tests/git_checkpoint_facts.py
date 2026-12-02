@@ -47,7 +47,7 @@ def safe_sandbox(box):
     box.put(repo, 'notes.txt', 'two\n'); box.run(repo, 'add', 'notes.txt')
     box.run(repo, '-c', 'user.name=Fixture', 'commit', '-m', 'Scoped identity')
     code, out, _ = raw(box, repo, 'config', '--global', 'user.name')
-    return pick((code, out), {(1, ''): 'Nothing; the -c value applied only to that one command'})
+    return pick((code, out), {(1, ''): 'Nothing. The -c value applied only to that one command'})
 
 
 def three_states(box):
@@ -162,7 +162,7 @@ def revert_reset(box):
     box.put(repo, 'notes.txt', 'alpha\nbeta\n'); box.commit(repo, 'Add beta')
     box.run(repo, 'revert', '--no-edit', 'HEAD')
     count = box.run(repo, 'rev-list', '--count', 'HEAD')
-    return pick((count, (repo / 'notes.txt').read_text(encoding='utf-8')), {('3', 'alpha\n'): 'A new commit that removes the line; the original stays in history'})
+    return pick((count, (repo / 'notes.txt').read_text(encoding='utf-8')), {('3', 'alpha\n'): 'A new commit that removes the line. The original stays in history'})
 
 
 def reflog_recovery(box):
@@ -212,7 +212,7 @@ def rebase(box):
 def stash(box):
     repo = started(box, 'stash')
     box.put(repo, 'notes.txt', 'edited\n'); box.run(repo, 'stash')
-    return pick(raw(box, repo, 'status', '--short')[1], {'': 'Nothing: the working tree matches HEAD'})
+    return pick(raw(box, repo, 'status', '--short')[1], {'': 'Nothing, because the working tree matches HEAD'})
 
 
 def tags_release(box):
@@ -273,7 +273,7 @@ def intermediate_range(box):
 def advanced_lightweight(box):
     repo = started(box, 'lightweight')
     box.run(repo, 'tag', 'v1.0')
-    return pick(box.run(repo, 'cat-file', '-t', 'v1.0'), {'commit': 'commit: a lightweight tag points straight at the commit'})
+    return pick(box.run(repo, 'cat-file', '-t', 'v1.0'), {'commit': 'commit, because a lightweight tag points straight at the commit'})
 
 
 def advanced_bisect_skip(box):
@@ -304,7 +304,7 @@ def investigate_history(box):
     plain = tuple(box.run(repo, 'log', '--format=%s', '--', 'http_client.py').splitlines())
     followed = box.run(repo, 'log', '--follow', '--format=%s', '--', 'http_client.py').splitlines()
     return pick((plain, len(followed)), {(('Shorten timeout', 'Rename client'), 4):
-                'Only the commits since the rename; --follow continues past it'})
+                'Only the commits since the rename. --follow continues past it'})
 
 
 def interactive_rebase(box):
@@ -327,7 +327,7 @@ def repository_configuration(box):
     code = raw(box, repo, '-c', 'core.hooksPath=.githooks', 'commit', '-m', 'Blocked')[0]
     commits = box.run(repo, 'rev-list', '--count', 'HEAD')
     staged = box.run(repo, 'diff', '--cached', '--name-only')
-    return pick((code, commits, staged), {(1, '1', 'notes.txt'): 'No commit is created; the staged changes remain staged'})
+    return pick((code, commits, staged), {(1, '1', 'notes.txt'): 'No commit is created, and the staged changes stay staged'})
 
 
 FACTS = {
