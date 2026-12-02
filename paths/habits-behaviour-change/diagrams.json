@@ -17,7 +17,7 @@
       {
         "id": "2",
         "label": "Waiting feels less boring",
-        "description": "The app provides stimulation while Sam waits; this is a hypothesis about its immediate function."
+        "description": "The app gives Sam stimulation while he waits. This is a guess about what it does for him right away."
       },
       {
         "id": "3",
@@ -69,7 +69,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "The app provides stimulation while Sam waits; this is a hypothesis about its immediate function."
+        "explanation": "The app gives Sam stimulation while he waits. This is a guess about what it does for him right away."
       },
       {
         "title": "Place a story beside the kettle",
@@ -84,7 +84,7 @@
     ]
   },
   "if-then": {
-    "title": "Farah’s filing plan with an obstacle branch",
+    "title": "Farah's filing plan, with a branch for an obstacle",
     "summary": "The response depends on whether the normal session offers a feasible filing opportunity.",
     "direction": "LR",
     "nodes": [
@@ -196,7 +196,7 @@
   },
   "measurement": {
     "title": "Keep measurements separate",
-    "summary": "Ivo records five realistic opportunities among seven calendar evenings. Compare the review’s benefit and setup cost; one week cannot prove the cue caused improvement.",
+    "summary": "Ivo records five realistic opportunities in seven calendar evenings. Compare the review's benefit with its setup cost. One week cannot prove that the cue caused the improvement.",
     "direction": "LR",
     "nodes": [
       {
@@ -207,17 +207,17 @@
       {
         "id": "1",
         "label": "Four reviews completed",
-        "description": "Four completions among five opportunities gives 80%; calendar completion is four of seven."
+        "description": "Four completions in five opportunities gives 80%. Completion by calendar day is four of seven."
       },
       {
         "id": "2",
         "label": "Starting effort recorded separately",
-        "description": "A tick establishes completion, while Ivo’s ease note records how deliberate starting felt."
+        "description": "A tick shows completion, while Ivo's note on ease records how deliberate starting felt."
       },
       {
         "id": "3",
         "label": "Compare usefulness and limits",
-        "description": "Compare the review’s benefit and setup cost; one week cannot prove the cue caused improvement."
+        "description": "Compare the review's benefit with its setup cost. One week cannot prove that the cue caused the improvement."
       }
     ],
     "edges": [
@@ -254,7 +254,7 @@
         "activeEdges": [
           0
         ],
-        "explanation": "Four completions among five opportunities gives 80%; calendar completion is four of seven."
+        "explanation": "Four completions in five opportunities gives 80%. Completion by calendar day is four of seven."
       },
       {
         "title": "Starting effort recorded separately",
@@ -264,7 +264,7 @@
         "activeEdges": [
           1
         ],
-        "explanation": "A tick establishes completion, while Ivo’s ease note records how deliberate starting felt."
+        "explanation": "A tick shows completion, while Ivo's note on ease records how deliberate starting felt."
       },
       {
         "title": "Compare usefulness and limits",
@@ -274,12 +274,12 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Compare the review’s benefit and setup cost; one week cannot prove the cue caused improvement."
+        "explanation": "Compare the review's benefit with its setup cost. One week cannot prove that the cue caused the improvement."
       }
     ]
   },
   "missed-opportunity": {
-    "title": "Pia’s recovery after a missed filing action",
+    "title": "Pia's recovery after a missed filing action",
     "summary": "A missed action leads to a factual opportunity check and the next feasible attempt.",
     "direction": "LR",
     "nodes": [
@@ -291,7 +291,7 @@
       {
         "id": "1",
         "label": "Desk opportunity existed?",
-        "description": "Pia was at a family appointment; distinguish an absent opportunity from a missed cue.",
+        "description": "Pia was at a family appointment. Tell an absent opportunity apart from a missed cue.",
         "shape": "decision"
       },
       {
@@ -307,7 +307,7 @@
       {
         "id": "4",
         "label": "Resume at next feasible cue",
-        "description": "Use the normal modest action; add an alternate cue only if recurring context changes warrant it."
+        "description": "Use the normal modest action. Add another cue only if the context keeps changing in a way that calls for it."
       }
     ],
     "edges": [
@@ -360,7 +360,7 @@
           0,
           5
         ],
-        "explanation": "Pia was at a family appointment; distinguish an absent opportunity from a missed cue."
+        "explanation": "Pia was at a family appointment. Tell an absent opportunity apart from a missed cue."
       },
       {
         "title": "Record unavailable opportunity",
@@ -391,12 +391,12 @@
           3,
           4
         ],
-        "explanation": "Use the normal modest action; add an alternate cue only if recurring context changes warrant it."
+        "explanation": "Use the normal modest action. Add another cue only if the context keeps changing in a way that calls for it."
       }
     ]
   },
   "evidence-review": {
-    "title": "Wen’s maintenance decision",
+    "title": "Wen's decision about keeping the routine",
     "summary": "Separate useful observations from causal claims, then choose the next version of the routine.",
     "direction": "LR",
     "nodes": [
@@ -424,7 +424,7 @@
       {
         "id": "4",
         "label": "Set next review and recovery",
-        "description": "Record a late-shift branch and a review date; a lighter timetable remains an alternate explanation for improvement."
+        "description": "Record a branch for late shifts and a review date. A lighter timetable is still another possible reason for the improvement."
       }
     ],
     "edges": [
@@ -509,7 +509,7 @@
           3,
           4
         ],
-        "explanation": "Record a late-shift branch and a review date; a lighter timetable remains an alternate explanation for improvement."
+        "explanation": "Record a branch for late shifts and a review date. A lighter timetable is still another possible reason for the improvement."
       }
     ]
   }

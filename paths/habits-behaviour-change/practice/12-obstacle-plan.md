@@ -2,21 +2,21 @@
 
 ## Aim
 
-A coping plan names a realistic obstacle and an alternative response before it happens.
+A coping plan names a realistic obstacle, and another response, before the obstacle happens.
 
-Choose a common obstacle rather than every imagined failure. The alternative may be a shorter action, a different opportunity or an explicit skip. Avoid a plan that requires sacrificing basic needs or responsibilities. Record which branch occurred so the plan can be revised.
+Choose a common obstacle, not every failure you can imagine. The other response may be a shorter action, a different opportunity or a deliberate skip. Avoid a plan that asks you to give up basic needs or duties. Record which branch happened, so you can revise the plan.
 
 ## Mechanism and practical trade-off
 
-A coping branch should reduce uncertainty rather than create a second elaborate system. Write exactly when the branch applies and how to return to the normal version. An explicit skip can be appropriate when opportunity is absent. This preserves realistic planning instead of making every interruption another task that must be compensated for.
+A coping branch should reduce uncertainty, not create a second complicated system. Write down exactly when the branch applies, and how to go back to the normal version. A deliberate skip can be right when there is no opportunity. This keeps the plan realistic. Otherwise every interruption becomes another task to make up for.
 
 ## Fictional case
 
-Aisha’s normal note-review cue disappears on days she works at a different desk.
+Aisha's usual cue for reviewing notes disappears on days she works at a different desk.
 
 ## Your practice
 
-Write a normal plan and a travel-day branch.
+Write a normal plan, and a branch for days at another desk.
 
 Observation / known facts: ________________________________________
 
@@ -30,14 +30,14 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Normal: after lunch at the usual desk, review three notes. Different desk: after unpacking, put the note card beside the keyboard and review one note. If the shift has no break, record no opportunity and resume at the next normal cue.
+Normal: after lunch at the usual desk, review three notes. A different desk: after unpacking, put the note card beside the keyboard and review one note. If the shift has no break, record that there was no opportunity, and start again at the next normal cue.
 
 ## Self-check
 
-- Normal cue and obstacle branch are both specified.
-- The branch permits a skip when opportunity is absent.
+- The plan names both the normal cue and the branch for the obstacle.
+- The branch allows a skip when there is no opportunity.
 - Compare your answer with the example. Explain any different choice.
 
 ## Source
 
-[Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf) — Studies 1–3 and distinction between goal and implementation intentions. Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.
+[Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf). Studies 1 to 3, and the difference between goal intentions and implementation intentions. Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.

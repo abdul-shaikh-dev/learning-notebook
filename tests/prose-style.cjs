@@ -29,6 +29,7 @@ const CLEAN = [
   'data-analysis-python',
   'data-engineering',
   'full-stack-journey',
+  'habits-behaviour-change',
 ];
 
 const FILES = [

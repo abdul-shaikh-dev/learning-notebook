@@ -2,21 +2,21 @@
 
 ## Aim
 
-One number rarely captures whether a routine is working.
+One number rarely shows whether a routine is working.
 
-Track available opportunities, completed actions and optional ease of starting. Add an outcome measure only if it is meaningful and cheap to collect. Do not equate streak length with benefit. A personal log helps decide what to try next; it does not establish that a design caused the change.
+Track the available opportunities, the completed actions and, as an option, how easy starting felt. Measure an outcome only if it helps you decide what to change, and takes little effort to record. A long streak is not the same as a benefit. A personal log helps you decide what to try next. It does not show that a design caused the change.
 
 ## Mechanism and practical trade-off
 
-A completion rate can rise because the opportunity definition changed, so keep definitions stable during a comparison. Ease ratings are subjective and may fluctuate with the task or day. Record them consistently without treating differences of one point as precise measurements. A helpful log supports a decision without pretending to be laboratory evidence.
+A completion rate can rise just because the definition of an opportunity changed. So keep the definitions the same while you compare. Ratings of ease are subjective, and can change with the task or the day. Record them the same way each time, and do not treat a difference of one point as precise. A helpful log supports a decision. It does not pretend to be laboratory evidence.
 
 ## Fictional case
 
-Ivo has four completions in seven days, but only five evenings offered a realistic opportunity.
+Ivo has four completions in seven days, but only five evenings gave him a realistic opportunity.
 
 ## Your practice
 
-Calculate the opportunity-based rate and state its limit.
+Calculate the rate among opportunities, and state its limit.
 
 Observation / known facts: ________________________________________
 
@@ -30,14 +30,14 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Four of five available opportunities were used, or 80%. Four of seven calendar days were completed. Both numbers are true but answer different questions. A single week cannot prove the new cue caused improvement.
+He used four of five available opportunities, or 80%. He completed four of seven calendar days. Both numbers are true, but they answer different questions. A single week cannot prove that the new cue caused the improvement.
 
 ## Self-check
 
-- The numerator and denominator are explicit.
-- Completion, ease and outcome are not conflated.
+- The numerator and the denominator are stated.
+- Completion, ease and outcome are kept apart.
 - Compare your answer with the example. Explain any different choice.
 
 ## Source
 
-[Gardner, Rebar & Lally (2022): tracking real-world habit formation](https://discovery.ucl.ac.uk/id/eprint/10144814/) — Abstract: repetition, automaticity and measurement criteria. University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.
+[Gardner, Rebar & Lally (2022): tracking real-world habit formation](https://discovery.ucl.ac.uk/id/eprint/10144814/). Abstract: repetition, automaticity and criteria for measuring them. A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.

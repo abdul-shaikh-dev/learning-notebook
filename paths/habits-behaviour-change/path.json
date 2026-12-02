@@ -4,10 +4,10 @@
   "category": "Personal effectiveness",
   "status": "ready",
   "description": "Design everyday routines around available time and materials, then check whether they help.",
-  "level": "Foundations → everyday experiments → adaptation and review",
+  "level": "Foundations, then everyday experiments, then adapting and reviewing",
   "prerequisites": [
     "No specialist knowledge required.",
-    "A text editor or printed worksheets; fictional cases can be used throughout."
+    "A text editor or printed worksheets. You can use made-up cases throughout."
   ],
   "outcomes": [
     "A factual baseline and a feasible target",
@@ -15,10 +15,10 @@
     "Decide whether to keep or change a routine"
   ],
   "setup": [
-    "Download and extract the practice bundle; every worksheet is flat in habits-behaviour-change-practice.",
+    "Download and extract the practice bundle. Every worksheet sits flat in habits-behaviour-change-practice.",
     "Read README.md, then work through numbered worksheets and the three stage project sheets.",
     "Write your own response before comparing it with the fictional worked example.",
-    "Optional: open Practice studio, or lab.html in the downloaded bundle."
+    "Optional: open the Practice studio, or lab.html in the downloaded bundle."
   ],
   "nextSteps": [
     "Repeat a modest practice in a new context and revise from observed evidence.",
@@ -204,7 +204,7 @@
       ],
       "project": {
         "title": "A factual baseline and a feasible target",
-        "brief": "Use the supplied fictional case. Try an answer aloud or in a short note before comparing with the worked example. The full worksheet is optional. Mira wants to find keys without searching. Monday she arrives with free hands and puts keys on the table; Tuesday she arrives carrying bags and leaves them in a coat; Wednesday she arrives with free hands and uses the existing door-side bowl.",
+        "brief": "Use the supplied made-up case. Try an answer aloud or in a short note before you compare it with the worked example. The full worksheet is optional. Mira wants to find her keys without searching. On Monday she arrives with free hands and puts the keys on the table. On Tuesday she arrives carrying bags and leaves them in a coat. On Wednesday she arrives with free hands and uses the existing bowl by the door.",
         "requirements": [
           "State a useful outcome and a controllable action.",
           "Record three opportunities with context, completion and constraints.",
@@ -216,7 +216,7 @@
           "Choose a recognised cue and a useful minimum.",
           "Use the measures from this stage to separate known facts from what remains uncertain."
         ],
-        "solution": "Outcome: less searching before leaving. Controllable action: put keys in the reachable bowl when arriving. The three arrival opportunities produced table, coat and bowl placement; only Wednesday used the target. Carrying bags constrained Tuesday, so Mira checks whether she can put bags down safely before reaching the bowl. The useful minimum is storing the keys, not organising the whole hallway. This baseline describes three events and does not show automaticity.",
+        "solution": "Outcome: less searching before leaving. Action she controls: put the keys in the reachable bowl when she arrives. The three arrivals put the keys on the table, in the coat and in the bowl, and only Wednesday used the target. Carrying bags limited Tuesday, so Mira checks whether she can put the bags down safely before she reaches the bowl. The useful minimum is storing the keys, not organising the whole hallway. This baseline describes three events. It does not show automaticity.",
         "solutionFormat": "prose"
       }
     },
@@ -232,7 +232,7 @@
       ],
       "project": {
         "title": "A small routine experiment",
-        "brief": "Use the supplied fictional case. Try an answer aloud or in a short note before comparing with the worked example. The full worksheet is optional. Keep the keys-in-bowl action. Mira may move the existing bowl to a reachable clear shelf. In a supplied five-arrival trial there are four usable opportunities: three completions and one noticed cue without completion. The fifth arrival needed immediate assistance and had no opportunity. Starting was described as easy twice and deliberate once.",
+        "brief": "Use the supplied made-up case. Try an answer aloud or in a short note before you compare it with the worked example. The full worksheet is optional. Keep the keys-in-bowl action. Mira may move the existing bowl to a clear shelf she can reach. A supplied trial of five arrivals has four usable opportunities. Three were completed, and once she noticed the cue without completing it. The fifth arrival needed help straight away, so it had no opportunity. Starting was described as easy twice and deliberate once.",
         "requirements": [
           "Write a cue/action plan and an obstacle branch.",
           "Try one reversible setup change, keeping the target stable.",
@@ -244,7 +244,7 @@
           "Record available opportunities, completion and ease separately.",
           "Use the measures from this stage to separate known facts from what remains uncertain."
         ],
-        "solution": "If I arrive and can put my bags down, then I put my keys in the bowl. If immediate assistance is needed, I skip that moment and store the keys at the next available pause. The single setup change is moving the bowl; the action stays the same. Completion is three of four available opportunities, with the unavailable arrival retained separately. Two easy starts and one deliberate start are observations, not proof of automaticity. Compare retrieval usefulness before deciding to keep the setup.",
+        "solution": "If I arrive and can put my bags down, then I put my keys in the bowl. If someone needs help straight away, I skip that moment and store the keys at the next available pause. The single change to the setup is moving the bowl, and the action stays the same. Completion is three of four available opportunities, with the unavailable arrival kept separate. Two easy starts and one deliberate start are observations. They do not prove automaticity. Compare how much easier it is to find the keys before you decide to keep the setup.",
         "solutionFormat": "prose"
       }
     },
@@ -272,7 +272,7 @@
           "Choose keep, change or retire with a recovery branch and review date.",
           "Use the measures from this stage to separate known facts from what remains uncertain."
         ],
-        "solution": "Keep the reachable bowl provisionally: fewer searches were observed and setup cost is small. The lighter bag load also changed, so the sample cannot isolate the bowl as the cause. On the trip, use an agreed secure place when unpacking; if no opportunity exists, resume at the next suitable pause. Review after the next five home arrivals and again after travel. Change or retire the setup if it obstructs access or stops helping retrieval; preserve the purpose rather than the streak.",
+        "solution": "Keep the reachable bowl for now, because fewer searches were seen and the setup costs little. The bags also got lighter, so the sample cannot single out the bowl as the cause. On the trip, use an agreed safe place when unpacking. If there is no opportunity, start again at the next suitable pause. Review after the next five arrivals home, and again after the trip. Change or retire the setup if it gets in the way, or stops helping her find the keys. Keep the purpose, not the streak.",
         "solutionFormat": "prose"
       }
     }
@@ -281,19 +281,19 @@
     {
       "id": "behaviour-not-identity",
       "title": "1. Describe actions without judging identity",
-      "takeaway": "A behaviour is something you can observe; an identity label hides the action you can change.",
+      "takeaway": "A behaviour is something you can observe. An identity label hides the action you can change.",
       "stage": "foundation",
       "sections": [
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "A behaviour is something you can observe; an identity label hides the action you can change. Replace broad promises with a small action and a situation. Choose an ordinary task within your control, such as putting a notebook on the desk. Missing it tells you something about the plan and circumstances, rather than proving a character flaw."
+            "A behaviour is something you can observe. An identity label hides the action you can change. Replace broad promises with a small action and a situation. Choose an ordinary task within your control, such as putting a notebook on the desk. Missing it tells you something about the plan and the circumstances. It does not prove a flaw in your character."
           ]
         },
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "Observable wording also makes the result checkable: either the keys reached the bowl or they did not. A label such as organised cannot tell you which step to change. Keep the target narrow enough to inspect while recognising that a useful key-storage action does not represent the whole person."
+            "Wording you can observe also makes the result checkable. Either the keys reached the bowl or they did not. A label such as organised cannot tell you which step to change. Keep the target narrow enough to inspect, and remember that one useful action for storing keys does not stand for the whole person."
           ]
         },
         {
@@ -301,13 +301,13 @@
           "paragraphs": [
             "Luis calls himself careless after misplacing two receipts needed for a claim."
           ],
-          "example": "Luis replaces the label with an action: after paying, put the receipt in the wallet’s empty pocket. He checks whether the pocket holds the largest receipt. The result is a findable record, not evidence about his whole character.",
+          "example": "Luis replaces the label with an action: after paying, put the receipt in the wallet's empty pocket. He checks whether the pocket holds the largest receipt. The result is a record he can find. It is not evidence about his whole character.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Mira calls herself disorganised after searching for her keys twice. The observable event is leaving keys in different places after arriving home. Rewrite Mira's label as an observable action and choose one low-cost target.",
-        "solution": "Mira writes: after entering home, place keys in the bowl by the door. She checks whether the bowl is reachable while holding bags. The aim is easier retrieval, not becoming a different person.",
+        "solution": "Mira writes: after entering home, place keys in the bowl by the door. She checks whether she can reach the bowl while holding bags. The aim is to find the keys more easily, not to become a different person.",
         "solutionFormat": "prose",
         "checks": [
           "An identity label is rewritten as a specific observable action.",
@@ -330,7 +330,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -338,13 +338,13 @@
     {
       "id": "goals-and-actions",
       "title": "2. Separate an outcome from its next action",
-      "takeaway": "An outcome explains why you care; a repeatable action explains what you will do.",
+      "takeaway": "An outcome explains why you care. A repeatable action explains what you will do.",
       "stage": "foundation",
       "sections": [
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "An outcome explains why you care; a repeatable action explains what you will do. Some outcomes depend on other people or changing conditions. A useful plan names the part you control and a modest first version. Do not confuse doing the action with guaranteeing the desired result. Revisit whether the action still serves its purpose."
+            "An outcome explains why you care. A repeatable action explains what you will do. Some outcomes depend on other people, or on changing conditions. A useful plan names the part you control, and a modest first version. Doing the action does not guarantee the result you want. Check again whether the action still serves its purpose."
           ]
         },
         {
@@ -358,13 +358,13 @@
           "paragraphs": [
             "Priya wants fewer delays at the start of online meetings, but cannot control whether the network fails."
           ],
-          "example": "Outcome: spend less meeting time locating files. Action: open the agenda and required document five minutes before joining. Boundary: this does not prevent network outages. Priya records file-search delays separately from connection problems.",
+          "example": "Outcome: spend less meeting time finding files. Action: open the agenda and the required document five minutes before joining. Boundary: this does not prevent network outages. Priya records delays from searching for files separately from connection problems.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Arun wants a calmer morning. He cannot guarantee that the bus is on time, but can pack his bag the evening before. Write an outcome, controllable action and boundary for Arun.",
-        "solution": "Outcome: spend less time searching before leaving. Action: put tomorrow’s notebook and pass in the bag after dinner. Boundary: bus delays remain outside this action; record morning search time separately.",
+        "solution": "Outcome: spend less time searching before leaving. Action: put tomorrow's notebook and pass in the bag after dinner. Boundary: bus delays are outside this action, so record the morning search time separately.",
         "solutionFormat": "prose",
         "checks": [
           "Outcome and controllable action are written separately.",
@@ -386,8 +386,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -407,7 +407,7 @@
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "A baseline should include the denominator: the situations in which the target could reasonably occur. Otherwise a completion count conceals changes in opportunity. Choose a logging window short enough to maintain and note unusual days. The cost of observation should not exceed the practical benefit of learning about the task."
+            "A baseline should include the denominator, which is the situations in which the target could reasonably happen. Otherwise a completion count hides changes in opportunity. Choose a logging window short enough to keep up, and note unusual days. Observing should not cost more than what you gain from learning about the task."
           ]
         },
         {
@@ -415,7 +415,7 @@
           "paragraphs": [
             "Alex wants to practise guitar and has written down only the sessions completed last week."
           ],
-          "example": "A four-evening sample records evening conditions, whether ten quiet minutes and the instrument were available, and what happened. Two evenings offered an opportunity; Alex played on one. A late shift and a sleeping housemate explain the other two unavailable windows.",
+          "example": "A sample of four evenings records the evening's conditions, whether ten quiet minutes and the instrument were available, and what happened. Two evenings offered an opportunity, and Alex played on one. A late shift and a sleeping housemate explain the other two windows that were not available.",
           "exampleFormat": "prose"
         }
       ],
@@ -443,8 +443,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -452,13 +452,13 @@
     {
       "id": "cue-map",
       "title": "4. Map the cue and surrounding context",
-      "takeaway": "A cue is a recognisable situation associated with an action; context includes place, timing, people and materials.",
+      "takeaway": "A cue is a recognisable situation linked to an action. Context includes the place, timing, people and materials.",
       "stage": "foundation",
       "sections": [
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "A cue is a recognisable situation associated with an action; context includes place, timing, people and materials. Look for a cue that already occurs, rather than adding many reminders. A time can work, but only if it is reliably noticed. Distinguish noticing the cue from having the opportunity to act. Context mapping generates a testable hypothesis rather than proof of an unconscious mechanism."
+            "A cue is a recognisable situation linked to an action. Context includes the place, timing, people and materials. Look for a cue that already happens, instead of adding many reminders. A time can work, but only if you notice it reliably. Keep noticing the cue apart from having the chance to act. Mapping the context gives you a guess you can test. It does not prove a hidden mental mechanism."
           ]
         },
         {
@@ -470,10 +470,10 @@
         {
           "title": "One routine, two different opportunities",
           "paragraphs": [
-            "Continuing case: Noor wants to put project notes in one folder before leaving a shared desk. On Monday the desk timer appears with two minutes to spare. On Tuesday the current file is still exporting; on Wednesday a colleague needs the desk immediately. All three days have a cue, but only Monday has an uninterrupted opportunity. Counting only completed days hides that difference.",
-            "An earlier cue may help; a second reminder at departure cannot create missing time. Noor tries saving the current file as export starts, then collects remaining notes when the desk is available. This is a local design hypothesis, not evidence that the action has become automatic."
+            "Continuing case: Noor wants to put her project notes in one folder before leaving a shared desk. On Monday the desk timer appears with two minutes to spare. On Tuesday the current file is still exporting. On Wednesday a colleague needs the desk straight away. All three days have a cue, but only Monday has an uninterrupted opportunity. Counting only the completed days hides that difference.",
+            "An earlier cue may help. A second reminder at departure cannot create time that is not there. Noor tries saving the current file as the export starts, then collects the remaining notes when the desk is free. This is a guess about the local design. It is not evidence that the action has become automatic."
           ],
-          "example": "Monday: timer noticed, opportunity available, notes filed. Tuesday: timer noticed, export blocked filing. Wednesday: timer noticed, immediate handover blocked filing. The next test moves the cue earlier and makes the first action saving the current file.",
+          "example": "Monday: she noticed the timer, had the opportunity and filed the notes. Tuesday: she noticed the timer, but the export blocked filing. Wednesday: she noticed the timer, but handing over the desk straight away blocked filing. The next test moves the cue earlier, and makes the first action saving the current file.",
           "exampleFormat": "prose"
         }
       ],
@@ -502,7 +502,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -522,7 +522,7 @@
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "Ease of initiation is not the same as ease of performing every component. Someone may start a review automatically but still think carefully about its content. That is not a contradiction. For complex tasks, automatic starting and deliberate execution can coexist; do not aim to remove judgement from decisions that require it."
+            "Starting easily is not the same as doing every part easily. Someone may start a review automatically, but still think carefully about what it says. That is not a contradiction. For complex tasks, starting automatically and carrying out the task deliberately can go together. Do not try to remove judgement from decisions that need it."
           ]
         },
         {
@@ -530,7 +530,7 @@
           "paragraphs": [
             "Evan has watered the balcony plants every Saturday for six weeks, using a checklist each time."
           ],
-          "example": "Six completed checks establish a repeated routine. Evan still deliberately checks soil moisture and chooses which plants need water. Starting may become easier while those decisions remain deliberate; completion alone does not establish automatic initiation.",
+          "example": "Six completed checks show a repeated routine. Evan still checks the soil moisture deliberately, and chooses which plants need water. Starting may get easier while those decisions stay deliberate. Completion alone does not show that starting has become automatic.",
           "exampleFormat": "prose"
         }
       ],
@@ -558,8 +558,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -579,7 +579,7 @@
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "The minimum and the extension need separate labels so the target does not drift upward unnoticed. A minimum that is too small to serve the purpose creates empty ticks; one that is too demanding recreates the original obstacle. Evaluate its usefulness against an ordinary constrained day rather than an unusually free weekend."
+            "The minimum and the extension need separate labels, so the target does not creep upward without anyone noticing. A minimum too small to serve the purpose creates empty ticks. One that asks too much brings back the original obstacle. Judge how useful it is on an ordinary busy day, not on an unusually free weekend."
           ]
         },
         {
@@ -587,13 +587,13 @@
           "paragraphs": [
             "Rosa wants to write family-history notes but rarely has the planned forty-minute evening window."
           ],
-          "example": "Minimum: write one dated memory with enough detail to understand it later. Optional extension: add a photograph caption. Rosa keeps the minimum separate from the extension so a useful five-minute note does not become an incomplete forty-minute obligation.",
+          "example": "Minimum: write one dated memory, with enough detail to understand it later. Optional extension: add a caption to a photograph. Rosa keeps the minimum separate from the extension, so a useful five-minute note does not become an unfinished forty-minute task.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Nia plans an hour of language study after work but has ten usable minutes on most evenings. Define a useful minimum and optional extension.",
-        "solution": "Minimum: review three saved words and use one in a sentence. Optional extension: listen to a short clip. She records the minimum separately, so a ten-minute evening does not become a failed one-hour session.",
+        "solution": "Minimum: review three saved words and use one in a sentence. Optional extension: listen to a short clip. She records the minimum separately, so an evening with ten minutes does not become a failed one-hour session.",
         "solutionFormat": "prose",
         "checks": [
           "The minimum makes a real contribution to the purpose.",
@@ -615,8 +615,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -636,7 +636,7 @@
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "A modelled automaticity threshold is a research convention, not a visible switch that turns effort off. The 18–254-day estimates describe variation in the study's fitted trajectories. Personal logs cannot reproduce those models merely by counting days, so review practical fit instead of treating a calendar milestone as a pass/fail test."
+            "A modelled threshold for automaticity is a research convention. It is not a visible switch that turns effort off. The estimates of 18 to 254 days describe how the study's fitted curves varied. Counting days in a personal log cannot reproduce those models. So review how well the routine fits your life, instead of treating a date on the calendar as a pass or fail test."
           ]
         },
         {
@@ -673,7 +673,7 @@
           "title": "Lally et al. (2010): real-world habit formation",
           "url": "https://doi.org/10.1002/ejsp.674",
           "section": "Abstract and automaticity modelling results",
-          "scope": "Original observational study of selected daily behaviours; estimates vary by person and behaviour, not a universal deadline.",
+          "scope": "An original observational study of selected daily behaviours. The estimates vary by person and behaviour, and are not a deadline for everyone.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -687,13 +687,13 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "An implementation intention links a specified situation to a specified action. Write an if–then sentence that you can recognise in real life. Keep the response within your control and immediately possible. This is a planning tool supported by original goal-pursuit research; it does not remove material barriers or make unrealistic goals feasible."
+            "An implementation intention links a named situation to a named action. Write an if-then sentence that you can recognise in real life. Keep the response within your control, and possible straight away. This planning tool is supported by original research on pursuing goals. It does not remove material barriers, or make unrealistic goals possible."
           ]
         },
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "The if clause should identify an opportunity, not merely a feeling such as when I am motivated. The then clause should specify a response you can begin without another decision. Too many competing plans at one cue can recreate uncertainty; start with a single response and add a branch only for a likely obstacle."
+            "The if part should name an opportunity, not only a feeling such as when I am motivated. The then part should name a response you can begin without another decision. Too many competing plans at one cue can bring back the uncertainty. Start with a single response, and add a branch only for a likely obstacle."
           ]
         },
         {
@@ -701,12 +701,12 @@
           "paragraphs": [
             "Chen intends to back up course notes but leaves the timing unspecified."
           ],
-          "example": "Chen writes: if I finish Friday’s note review at my laptop, then I will copy the notes folder to the backup drive before shutting down. The drive must be available. The plan names a visible event and a response rather than relying on feeling organised.",
+          "example": "Chen writes: if I finish Friday's note review at my laptop, then I will copy the notes folder to the backup drive before shutting down. The drive must be available. The plan names a visible event and a response, instead of relying on feeling organised.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Farah says she will organise notes sometime this week and repeatedly forgets. Write one recognisable if–then plan for Farah.",
+        "prompt": "Farah says she will organise her notes sometime this week, and keeps forgetting. Write one recognisable if-then plan for Farah.",
         "solution": "If I finish the Tuesday study session at my desk, then I will put the handouts in the labelled folder before closing my bag. The situation and response are concrete, and the folder must already be available.",
         "solutionFormat": "prose",
         "checks": [
@@ -729,8 +729,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -744,7 +744,7 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "Friction is the extra work between noticing a cue and completing an action. Walk through the task physically: locate materials, open them, decide what to do and put them away. Remove one unnecessary step for a desired action. Adding a modest step to an unwanted action can create a pause, but it should not block essential access or other people's needs."
+            "Friction is the extra work between noticing a cue and completing an action. Walk through the task physically. Find the materials, open them, decide what to do and put them away. Remove one step that is not needed for an action you want. Adding a modest step to an action you do not want can create a pause. It should not block essential access, or what other people need."
           ]
         },
         {
@@ -764,7 +764,7 @@
       ],
       "exercise": {
         "prompt": "Ben wants to sketch but his pencils are in a closed cupboard and the desk is covered with boxes. Choose one reversible change and predict what it may improve.",
-        "solution": "Ben leaves a notebook and pencil on a clear corner of the desk. He predicts less setup time and checks whether sketching starts more often. It is a local experiment; he does not claim all motivation problems have been solved.",
+        "solution": "Ben leaves a notebook and pencil on a clear corner of the desk. He predicts less setup time, and checks whether he starts sketching more often. It is a local experiment, and he does not claim all his motivation problems are solved.",
         "solutionFormat": "prose",
         "checks": [
           "One reversible setup step is changed.",
@@ -787,7 +787,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -815,13 +815,13 @@
           "paragraphs": [
             "Owen's reminder to return library books appears while he is already travelling away from home."
           ],
-          "example": "Owen moves the reminder to the previous evening and labels it “put library books beside tomorrow’s bag”. He notes whether he saw it, could reach the books and packed them. A noticed alert without access to the books is not an actionable opportunity.",
+          "example": "Owen moves the reminder to the evening before, and labels it \"put library books beside tomorrow's bag\". He notes whether he saw it, could reach the books and packed them. Noticing an alert without being able to reach the books is not a chance to act.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Tess's filing alarm sounds during a daily meeting, so she dismisses it and forgets later. Redesign the prompt and define what to observe.",
-        "solution": "Move the prompt to the end of her desk session and label it “file today’s handout”. For a week, note seen, opportunity available and filed. If the meeting overruns, that is a context exception rather than evidence the label failed.",
+        "solution": "Move the prompt to the end of her desk session, and label it \"file today's handout\". For a week, note whether she saw it, whether she had the opportunity and whether she filed it. If the meeting runs over, that is an exception in the context. It is not evidence that the label failed.",
         "solutionFormat": "prose",
         "checks": [
           "The prompt occurs at an available opportunity.",
@@ -843,8 +843,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -864,7 +864,7 @@
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "A replacement must fit both the need and the available duration. Reading can provide stimulation but may not meet a desire for contact; chatting may provide contact but run over time. Compare the alternative's immediate usefulness and its downstream cost. If it solves neither, revise the hypothesis about what the original action provides."
+            "A replacement must fit both the need and the time available. Reading can give stimulation, but may not meet a wish for contact. Chatting may give contact, but run over time. Compare how useful the alternative is right away with what it costs later. If it solves neither, rethink your guess about what the original action gives you."
           ]
         },
         {
@@ -872,7 +872,7 @@
           "paragraphs": [
             "Sana watches clips during a short work break because she wants amusement, but the next clip often extends the break."
           ],
-          "example": "Sana tests one short comic saved offline with a visible return time. She records whether the break feels enjoyable and whether she resumes work on time. The alternative preserves amusement; simply replacing it with another work task might miss the original need.",
+          "example": "Sana tests one short comic saved offline, with a visible time to return. She records whether the break feels enjoyable, and whether she gets back to work on time. The alternative keeps the fun. Replacing it with another work task might miss the original need.",
           "exampleFormat": "prose"
         }
       ],
@@ -901,7 +901,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -929,13 +929,13 @@
           "paragraphs": [
             "Diego normally checks tomorrow's appointments on his home computer, but sometimes spends the night away."
           ],
-          "example": "Normal: after dinner, check the calendar on the computer and note the first appointment. Away: after the evening meal, check the same calendar on the phone. Without access, record the missing opportunity and check when access returns; do not invent a completed review.",
+          "example": "Normal: after dinner, check the calendar on the computer and note the first appointment. Away: after the evening meal, check the same calendar on the phone. With no access, record the missed opportunity and check when access returns. Do not invent a completed review.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Aisha's normal note-review cue disappears on days she works at a different desk. Write a normal plan and a travel-day branch.",
-        "solution": "Normal: after lunch at the usual desk, review three notes. Different desk: after unpacking, put the note card beside the keyboard and review one note. If the shift has no break, record no opportunity and resume at the next normal cue.",
+        "solution": "Normal: after lunch at the usual desk, review three notes. A different desk: after unpacking, put the note card beside the keyboard and review one note. If the shift has no break, record that there was no opportunity, and start again at the next normal cue.",
         "solutionFormat": "prose",
         "checks": [
           "Normal cue and obstacle branch are both specified.",
@@ -957,8 +957,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -972,7 +972,7 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "One number rarely captures whether a routine is working. Track available opportunities, completed actions and optional ease of starting. Measure an outcome only if it helps you decide what to change and takes little effort to record. Do not equate streak length with benefit. A personal log helps decide what to try next; it does not establish that a design caused the change."
+            "One number rarely shows whether a routine is working. Track the available opportunities, the completed actions and, as an option, how easy starting felt. Measure an outcome only if it helps you decide what to change, and takes little effort to record. A long streak is not the same as a benefit. A personal log helps you decide what to try next. It does not show that a design caused the change."
           ]
         },
         {
@@ -984,9 +984,9 @@
         {
           "title": "Work through an everyday case",
           "paragraphs": [
-            "Fatima completed a short desk-clearance routine on three of six days; four days offered an available end-of-work window."
+            "Fatima completed a short routine of clearing her desk on three of six days. Four days had an available window at the end of work."
           ],
-          "example": "Completion among available opportunities is 3/4, or 75%; calendar-day completion is 3/6, or 50%. The different denominators answer different questions. Fatima retains the opportunity definition and does not infer automaticity or a causal benefit from this small sample.",
+          "example": "Completion among available opportunities is 3/4, or 75%. Completion by calendar day is 3/6, or 50%. The different denominators answer different questions. Fatima keeps her definition of an opportunity. She does not conclude from this small sample that the routine is automatic, or that it caused a benefit.",
           "exampleFormat": "prose"
         }
       ],
@@ -1014,8 +1014,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1029,7 +1029,7 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "A routine is easier to evaluate when its immediate result is visible. A modest satisfying consequence can be the action's own benefit: a clear desk, a found key or a completed note. Keep rewards proportionate and avoid turning the plan into a costly incentive scheme. You do not need a story about brain chemicals to decide whether a practical consequence is helpful."
+            "A routine is easier to judge when its result shows straight away. A modest, satisfying result can be the action's own benefit, such as a clear desk, a found key or a finished note. Keep rewards in proportion, and do not turn the plan into an expensive incentive scheme. You do not need a story about brain chemicals to decide whether a practical result helps."
           ]
         },
         {
@@ -1043,13 +1043,13 @@
           "paragraphs": [
             "Leo puts tomorrow's cooking utensils on a tray after washing up and finds breakfast setup easier."
           ],
-          "example": "Immediate result: the required utensils are visible together. Longer-term outcome: less searching during breakfast preparation. Leo samples setup time on several mornings and checks whether the tray adds clutter before deciding to keep it.",
+          "example": "Immediate result: the utensils he needs are visible together. Longer-term outcome: less searching while making breakfast. Leo samples the setup time on several mornings, and checks whether the tray adds clutter before deciding to keep it.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Mei puts keys in a bowl and notices that leaving home requires less searching. Name an immediate consequence and a separate longer-term outcome.",
-        "solution": "Immediate consequence: she sees the keys in the bowl and can retrieve them. Longer-term outcome: fewer rushed departures. She records search time on a few mornings rather than claiming the bowl guarantees calmness.",
+        "solution": "Immediate result: she sees the keys in the bowl and can pick them up. Longer-term outcome: fewer rushed departures. She records search time on a few mornings, instead of claiming that the bowl guarantees calm.",
         "solutionFormat": "prose",
         "checks": [
           "Immediate consequence and longer-term outcome differ.",
@@ -1072,7 +1072,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1086,13 +1086,13 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "A missed action is a chance to inspect conditions and resume at the next feasible opportunity. Separate cue absent, cue missed, resources unavailable and choosing another priority. The categories suggest different changes. Avoid punitive catch-up rules that make the next action larger. Lally's study found one missed opportunity did not materially disrupt the modelled process; that finding is not permission to ignore all patterns."
+            "A missed action is a chance to look at the conditions, and start again at the next feasible opportunity. Keep these apart: the cue was absent, the cue was missed, the resources were not available, or you chose another priority. Each one suggests a different change. Avoid catch-up rules that punish you by making the next action bigger. Lally's study found that one missed opportunity did not much disrupt the modelled process. That finding does not let you ignore every pattern."
           ]
         },
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "Different explanations for a miss need different responses. An absent cue suggests an alternate opportunity; unavailable materials suggest setup changes; a deliberate competing priority may need no repair. Look for repeated patterns before changing the whole plan. Resumption should restore the usual feasible action rather than making the next attempt harder as punishment."
+            "Different reasons for a miss need different responses. An absent cue suggests another opportunity. Missing materials suggest a change to the setup. A deliberate choice of another priority may need no fix at all. Look for repeated patterns before you change the whole plan. Starting again should bring back the usual feasible action, not make the next attempt harder as a punishment."
           ]
         },
         {
@@ -1100,13 +1100,13 @@
           "paragraphs": [
             "Amal skips an evening calendar check because an essential power repair keeps her away from home."
           ],
-          "example": "Recovery note: the normal home opportunity was absent. Check the calendar at the next available desk session. Amal does not add a double-length review as punishment; if outages recur, she considers a paper copy for the essential appointments.",
+          "example": "Recovery note: the normal opportunity at home did not happen. Check the calendar at the next available desk session. Amal does not add a review of double length as a punishment. If outages keep happening, she considers a paper copy of the essential appointments.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Pia misses filing because she takes a family member to an appointment. Write a recovery note and a next action without blame.",
-        "solution": "No desk-session opportunity occurred. Resume filing at the next normal session; do not double the task as a penalty. If appointments repeatedly alter the schedule, add an alternate cue or change the target frequency.",
+        "solution": "No desk session happened. Start filing again at the next normal session, and do not double the task as a penalty. If appointments keep changing the schedule, add another cue, or change how often the target happens.",
         "solutionFormat": "prose",
         "checks": [
           "The reason for the miss is categorised from facts.",
@@ -1129,7 +1129,7 @@
           "title": "Lally et al. (2010): real-world habit formation",
           "url": "https://doi.org/10.1002/ejsp.674",
           "section": "Abstract and automaticity modelling results",
-          "scope": "Original observational study of selected daily behaviours; estimates vary by person and behaviour, not a universal deadline.",
+          "scope": "An original observational study of selected daily behaviours. The estimates vary by person and behaviour, and are not a deadline for everyone.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1156,14 +1156,14 @@
           "title": "Separate a useful change from a good week",
           "paragraphs": [
             "Noor moves the filing cue from departure to export. In the earlier week, five desk sessions contained three usable opportunities and two completions. In the new week, five sessions contained four opportunities and three completions. The setting as well as the completion count changed.",
-            "The observed proportions are 2/3 and 3/4 among usable opportunities, not proof that the new cue caused improvement. Noor keeps folder and action unchanged and checks whether the cue happens early enough. A small practical experiment need not pretend to be a controlled trial; a long diary is optional."
+            "The observed proportions are 2/3 and 3/4 among usable opportunities. They do not prove that the new cue caused the improvement. Noor keeps the folder and the action unchanged, and checks whether the cue happens early enough. A small practical experiment does not need to pretend to be a controlled trial. A long diary is optional."
           ],
           "example": "Noor keeps the inexpensive earlier cue provisionally. At the next review she checks whether export failures or handovers explain the remaining misses before adding another change.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Transfer: six sessions next week contain only two usable opportunities and two completions. A colleague says 100% proves the routine is fixed. Explain the evidence and one next step.",
+        "prompt": "Transfer: six sessions next week contain only two usable opportunities, and two completions. A colleague says 100% proves the routine is fixed. Explain the evidence, and one next step.",
         "solution": "Completion is 2/2 among usable opportunities but only 2/6 across sessions. Four sessions lacked an opportunity. Inspect why before claiming reliability or automaticity. An offline first action may fit the missing contexts. Changing cue, location and action together would make attribution harder.",
         "solutionFormat": "prose",
         "checks": [
@@ -1186,8 +1186,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1214,14 +1214,14 @@
           "title": "Keep the purpose when the cue disappears",
           "paragraphs": [
             "Noor now alternates home and client-site work. The old timer disappears. The purpose is recoverable project notes, so preserving the desk ritual is unnecessary. At the client site, notes must remain in the approved workspace.",
-            "Recoverability and allowed storage stay fixed; cue, action size and timing can change. Copying notes to a personal phone would satisfy convenience while violating the actual constraint."
+            "Being able to recover the notes, and where they may be stored, stay fixed. The cue, the size of the action and the timing can change. Copying notes to a personal phone would be convenient, but would break the real constraint."
           ],
           "example": "At home Noor saves in the approved project folder before closing the editor. At the client site she adds one next-action line before handing over the session. If no approved capture opportunity exists, she reports the incomplete handover rather than inventing a workaround.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
-        "prompt": "Transfer: the client allows reading but no editing in the final ten minutes; personal devices are prohibited. Revise the plan without exporting notes.",
+        "prompt": "Transfer: the client allows reading but no editing in the final ten minutes, and personal devices are not allowed. Revise the plan without exporting notes.",
         "solution": "Move the save/check before the read-only window, such as the scheduled review twelve minutes before handover. Use the approved workspace while editing is allowed. If that opportunity does not exist, arrange an earlier handover or acknowledge incomplete capture. Recoverability within the rule matters more than keeping the old cue.",
         "solutionFormat": "prose",
         "checks": [
@@ -1245,7 +1245,7 @@
           "title": "APA: Wendy Wood on habits and context",
           "url": "https://www.apa.org/monitor/2026/01-02/wendy-wood-habits-behavior-change",
           "section": "Interview on context and repetition",
-          "scope": "Expert interview, not an experimental test; used only for context design principles.",
+          "scope": "An expert interview, not an experimental test. It is used only for principles of designing context.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1259,13 +1259,13 @@
         {
           "title": "Understand the distinction",
           "paragraphs": [
-            "Support works best when its form and boundaries are agreed. Ask a friend for a specific helpful action, such as one weekly check-in, rather than permission to monitor everything. Either person can decline or change the arrangement. Keep logs private by default; public accountability is an option, not a requirement or a measure of sincerity."
+            "Support works best when its form and limits are agreed. Ask a friend for a specific helpful action, such as one check-in a week, instead of permission to watch everything. Either person can decline or change the arrangement. Keep logs private by default. Being held to account in public is an option. It is not required, and it does not measure how sincere you are."
           ]
         },
         {
           "title": "Mechanism and practical trade-off",
           "paragraphs": [
-            "Support arrangements also impose effort on the helper. Agree on frequency, wording and what information is shared so neither person has to guess. A neutral check-in can be useful; unsolicited daily criticism can make the task harder. Revisit consent when schedules change, and allow a supportive relationship to continue without the monitoring arrangement."
+            "Support arrangements also ask effort of the helper. Agree how often, what wording and what information is shared, so neither person has to guess. A neutral check-in can be useful. Unasked-for daily criticism can make the task harder. Check consent again when schedules change. A supportive relationship can carry on without the monitoring arrangement."
           ]
         },
         {
@@ -1273,13 +1273,13 @@
           "paragraphs": [
             "Nico wants a friend's help maintaining a receipt routine, but does not want purchases inspected."
           ],
-          "example": "Nico asks: “Could we have one check-in next Saturday about whether the receipt pocket is useful? I will share the result, not the receipts. Either of us can stop the check-in.” The friend agrees to that limited role; additional monitoring needs a new agreement.",
+          "example": "Nico asks: \"Could we have one check-in next Saturday about whether the receipt pocket is useful? I will share the result, not the receipts. Either of us can stop the check-in.\" The friend agrees to that limited role. Any more monitoring needs a new agreement.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Uma asks a housemate to remind her to pack a bag, but repeated comments feel intrusive. Draft a narrower agreement with an exit option.",
-        "solution": "Could you ask once on Sunday whether my bag setup is working? Please do not check daily or read my log. If either of us finds this unhelpful, we will stop. The agreed role supports Uma’s choice without surveillance.",
+        "solution": "Could you ask once on Sunday whether my bag setup is working? Please do not check daily or read my log. If either of us finds this unhelpful, we will stop. The agreed role supports Uma's choice without watching over her.",
         "solutionFormat": "prose",
         "checks": [
           "The helper's role and frequency are agreed.",
@@ -1301,8 +1301,8 @@
         {
           "title": "Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit",
           "url": "https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf",
-          "section": "Studies 1–3 and distinction between goal and implementation intentions",
-          "scope": "Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.",
+          "section": "Studies 1 to 3, and the difference between goal intentions and implementation intentions",
+          "scope": "Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1358,8 +1358,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]
@@ -1387,13 +1387,13 @@
           "paragraphs": [
             "Jon's ten-day desk-clearance log shows quicker morning setup, but his workload also became lighter."
           ],
-          "example": "Jon keeps the small clearance action, adds a fallback for late finishes and reviews after another fortnight. He reports the quicker setup and the changed workload together. A busier comparison may clarify usefulness; the current log does not isolate the routine as the cause.",
+          "example": "Jon keeps the small clearing action, adds a fallback for late finishes, and reviews after another fortnight. He reports the quicker setup and the changed workload together. A busier period to compare with may show how useful it is. The current log does not single out the routine as the cause.",
           "exampleFormat": "prose"
         }
       ],
       "exercise": {
         "prompt": "Wen's two-week bag-packing log shows fewer searches, with two unavailable evenings and one missed cue. Write a keep/change decision with an uncertainty statement.",
-        "solution": "Keep the parts of the routine that helped. One option to try is an after-dinner cue with the bag ready by the door, plus a fallback for unavailable evenings. Review next month. Fewer searches were reported, but the case does not identify a cause; check whether workload or other conditions changed. Do not report a lighter timetable as a fact without evidence.",
+        "solution": "Keep the parts of the routine that helped. One option to try is an after-dinner cue with the bag ready by the door, plus a fallback for evenings that are not available. Review next month. Fewer searches were reported, but the case does not show a cause, so check whether the workload or other conditions changed. Do not report a lighter timetable as a fact without evidence.",
         "solutionFormat": "prose",
         "checks": [
           "Observations and alternate explanations are separate.",
@@ -1415,8 +1415,8 @@
         {
           "title": "Gardner, Rebar & Lally (2022): tracking real-world habit formation",
           "url": "https://discovery.ucl.ac.uk/id/eprint/10144814/",
-          "section": "Abstract: repetition, automaticity and measurement criteria",
-          "scope": "University-hosted author research review; distinguishes repetition from habit strength. Worksheets are educational adaptations, not validated scales.",
+          "section": "Abstract: repetition, automaticity and criteria for measuring them",
+          "scope": "A research review by the author, hosted by a university. It separates repetition from habit strength. The worksheets are adapted for teaching, and are not validated scales.",
           "reviewed": "2026-09-30"
         }
       ]

@@ -4,19 +4,19 @@
 
 A reminder is useful when it arrives at a time when you can act and says what to do.
 
-An alarm that fires during commuting may be noticed but impossible to use. Prefer one well-placed prompt over many competing notifications. Record whether the signal was seen and whether acting was feasible. This distinguishes a prompt failure from a lack of opportunity.
+You may notice an alarm that goes off while you commute, but be unable to act on it. One well-placed prompt is better than many competing notifications. Record whether you saw the signal, and whether you could act. This tells a failed prompt apart from a missing opportunity.
 
 ## Mechanism and practical trade-off
 
-Reminder fatigue is a practical observation rather than a fixed personal trait. Repeatedly dismissing an unactionable alarm may mean the signal is badly placed. Separate noticing from doing when reviewing the data. Removing redundant prompts can make the remaining one clearer, but an essential appointment reminder may still need a different backup.
+Getting tired of reminders is a practical observation, not a fixed personal trait. If you keep dismissing an alarm you cannot act on, the signal may be in the wrong place. Keep noticing apart from doing when you review the data. Removing extra prompts can make the one that is left clearer. An essential appointment reminder may still need a separate backup.
 
 ## Fictional case
 
-Tess’s filing alarm sounds during a daily meeting, so she dismisses it and forgets later.
+Tess's filing alarm goes off during a daily meeting. She dismisses it, and later forgets.
 
 ## Your practice
 
-Redesign the prompt and define what to observe.
+Redesign the prompt, and say what to observe.
 
 Observation / known facts: ________________________________________
 
@@ -30,14 +30,14 @@ Evidence to review afterwards: ____________________________________
 
 ## Worked fictional response
 
-Move the prompt to the end of her desk session and label it “file today’s handout”. For a week, note seen, opportunity available and filed. If the meeting overruns, that is a context exception rather than evidence the label failed.
+Move the prompt to the end of her desk session, and label it "file today's handout". For a week, note whether she saw it, whether she had the opportunity and whether she filed it. If the meeting runs over, that is an exception in the context. It is not evidence that the label failed.
 
 ## Self-check
 
-- The prompt occurs at an available opportunity.
-- Seen, feasible and completed are recorded separately.
+- The prompt arrives when there is a chance to act.
+- Seeing the prompt, being able to act and finishing are recorded separately.
 - Compare your answer with the example. Explain any different choice.
 
 ## Source
 
-[Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf) — Studies 1–3 and distinction between goal and implementation intentions. Original experiments and correlational study; supports specified situation/action plans, not guaranteed success for every goal.
+[Gollwitzer & Brandstätter (1997): Implementation Intentions and Effective Goal Pursuit](https://sparq.stanford.edu/sites/g/files/sbiybj19021/files/media/file/gollwitzer_brandstatter_1997_-_implementation_intentions_effective_goal_pursuit.pdf). Studies 1 to 3, and the difference between goal intentions and implementation intentions. Original experiments and a correlational study. They support plans that name a situation and an action. They do not promise success for every goal.
