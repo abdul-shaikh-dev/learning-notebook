@@ -91,7 +91,7 @@
       "focus": [
        "count"
       ],
-      "explanation": "From the acceptance example, every ticket counts. The new count check expects 4 and fails on the legacy report: the failure shows the defect.",
+      "explanation": "By the acceptance example, every ticket counts. The new count check expects 4 and fails on the legacy report. That failure shows the defect.",
       "nodes": [
        {
         "id": "defect",
@@ -183,7 +183,7 @@
        {
         "id": "defect",
         "label": "Known defect",
-        "detail": "Repaired; stable behaviour unchanged",
+        "detail": "Repaired, with stable behaviour unchanged",
         "tone": "success",
         "x": 30,
         "y": 40
@@ -422,7 +422,7 @@
        "total",
        "count"
       ],
-      "explanation": "Splitting the snapshot shows which part changed: keys and total still hold, and only count differs. Update count to 4 because the requirement says so, not to make the test green.",
+      "explanation": "Splitting the snapshot shows which part changed. The keys and the total still hold, and only the count differs. Update the count to 4 because the requirement says so, not to make the test green.",
       "nodes": [
        {
         "id": "defect",

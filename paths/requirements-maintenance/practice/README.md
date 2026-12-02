@@ -2,7 +2,7 @@
 
 Use Python 3.14 or later. No packages, model, GPU or account are needed. Extract the ZIP and run commands in its folder.
 
-Read CONTRACT.md. Attempt the three projects in projects.md before comparing with report.py. legacy_report.py is deliberately flawed; edit a copy. tickets.csv is fictional and can be copied freely for exercises.
+Read CONTRACT.md. Attempt the three projects in projects.md before comparing with report.py. legacy_report.py has a deliberate flaw, so edit a copy. tickets.csv is fictional and can be copied freely for exercises.
 
 ```sh
 python legacy_report.py tickets.csv

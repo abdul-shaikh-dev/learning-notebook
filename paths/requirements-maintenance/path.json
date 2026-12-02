@@ -15,7 +15,7 @@
     "Make a compatible CLI change with evidence and a recovery plan."
   ],
   "setup": [
-    "Use Python 3.14 or later; no external packages, account or GPU are required.",
+    "Use Python 3.14 or later. No external packages, account or GPU are needed.",
     "Download and extract the practice ZIP. Run commands from its folder.",
     "Read CONTRACT.md and attempt projects.md before reading report.py."
   ],
@@ -87,7 +87,7 @@
           "Specify default, filtered, empty and rejected-input outcomes.",
           "Separate required behavior from deferred ideas."
         ],
-        "solution": "Trace the truthiness branch, preserve the default keys and all-status selection, and request a count of 1 for a zero-minute ticket. Use the examples in CONTRACT.md; state strict validation as a new explicit policy.",
+        "solution": "Trace the truthiness branch. Keep the default keys and the selection of every status, and ask for a count of 1 for a zero-minute ticket. Use the examples in CONTRACT.md. State strict validation as a new, explicit policy.",
         "solutionFormat": "prose"
       }
     },
@@ -194,7 +194,7 @@
         {
           "title": "NASA Systems Engineering Handbook",
           "url": "https://www.nasa.gov/reference/6-2-requirements-management/",
-          "section": "6.2 Requirements Management; managing changes and traceability",
+          "section": "6.2 Requirements Management, and managing changes and traceability",
           "reviewed": "2026-10-02",
           "scope": "General engineering context. This small software exercise uses a short decision record, not NASA project compliance."
         }
@@ -210,7 +210,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "Describe one successful case and one rejected case before editing code. The input includes relevant existing state, such as an older report file. The action is a specific command. The outcome includes output, exit status and any file that must remain unchanged. This makes disagreements visible before they become failing tests.",
-            "Keep the example small enough to calculate by hand. The stakeholder can agree that an open zero-minute ticket counts as one without reading Python. Later, a test translates that decision into assertions. A passing test only supports its stated example and related contract; it does not establish that every stakeholder need was captured."
+            "Keep the example small enough to calculate by hand. The stakeholder can agree that an open zero-minute ticket counts as one without reading Python. Later, a test turns that decision into assertions. A passing test only supports its stated example and the related contract. It does not show that every stakeholder need was captured."
           ]
         },
         {
@@ -253,14 +253,14 @@
       "id": "stories-and-priorities",
       "title": "3. Write user stories and rank them",
       "stage": "foundation",
-      "takeaway": "A story names who needs what and why; acceptance criteria make it testable; an explicit priority decides what is cut when time runs short.",
+      "takeaway": "A story names who needs what and why. Acceptance criteria make it testable. An explicit priority decides what is cut when time runs short.",
       "sections": [
         {
           "title": "The mechanism",
           "paragraphs": [
             "A user story is a short placeholder for a conversation: As a <role>, I want <capability>, so that <benefit>. The role and benefit matter more than the template. They tell you whose decision improves (lesson 1) and let you judge alternative solutions. A story is not a specification until it has acceptance criteria, usually written as the examples from lesson 2.",
-            "Good stories are small enough to finish and demonstrate in a few days, valuable on their own, and testable. Split a large story by workflow step, by business rule or by input variation, not by technical layer: \"add the database table\" delivers nothing a user can check, while \"filter by one status\" does.",
-            "MoSCoW sorts the agreed work into Must have, Should have, Could have and Won't have this time. A Must is something without which the release is useless, unlawful or unsafe; if a workaround exists, it is probably a Should. Keeping Musts to a minority of the effort leaves contingency: when an estimate slips, Coulds are dropped first and the deadline holds."
+            "Good stories are small enough to finish and demonstrate in a few days. They are valuable on their own, and testable. Split a large story by workflow step, by business rule or by input variation, not by technical layer. \"Add the database table\" gives a user nothing to check, while \"filter by one status\" does.",
+            "MoSCoW sorts the agreed work into Must have, Should have, Could have and Won't have this time. A Must is something without which the release is useless, unlawful or unsafe. If a workaround exists, it is probably a Should. Keeping Musts to a minority of the effort leaves some slack. When an estimate slips, Coulds are dropped first and the deadline holds."
           ]
         },
         {
@@ -271,8 +271,8 @@
         }
       ],
       "exercise": {
-        "prompt": "A manager asks: \"Make the ticket report better for the weekly review.\" Write one user story with two acceptance criteria, then classify three candidate features with MoSCoW and justify the Must.",
-        "solution": "Story: As the weekly reviewer, I want minutes grouped by status, so that I can see where support time went. Criteria: given tickets open 12 and closed 8 minutes, the report shows open 12 and closed 8; given no tickets, it shows an empty grouping and exits 0. Must: grouping by status (the review is impossible without it). Should: a total row (can be added by hand meanwhile). Could: sort by minutes. Won't this time: emailing the report. The Must is justified because the stated decision cannot be made without it; the others have workarounds.",
+        "prompt": "A manager asks you to \"make the ticket report better for the weekly review\". Write one user story with two acceptance criteria. Then classify three candidate features with MoSCoW, and justify the Must.",
+        "solution": "Story: as the weekly reviewer, I want minutes grouped by status, so that I can see where support time went. First criterion: given tickets open 12 and closed 8 minutes, the report shows open 12 and closed 8. Second criterion: given no tickets, it shows an empty grouping and exits 0. Must: grouping by status, because the review is impossible without it. Should: a total row, which can be added by hand for now. Could: sort by minutes. Won't this time: emailing the report. The Must is justified because the stated decision cannot be made without it. The others have workarounds.",
         "solutionFormat": "prose",
         "checks": [
           "Names a role, a capability and a benefit tied to a decision.",
@@ -301,14 +301,14 @@
         {
           "title": "Mountain Goat Software: User Stories",
           "url": "https://www.mountaingoatsoftware.com/agile/user-stories",
-          "section": "Writing user stories; adding detail with conditions of satisfaction",
+          "section": "Writing user stories, and adding detail with conditions of satisfaction",
           "reviewed": "2026-11-08",
           "scope": "Practitioner guidance on story format and splitting, not a mandated method."
         },
         {
           "title": "Agile Business Consortium: MoSCoW Prioritisation",
           "url": "https://www.agilebusiness.org/dsdm-project-framework/moscow-prioritisation.html",
-          "section": "MoSCoW rules; levels of effort",
+          "section": "MoSCoW rules, and levels of effort",
           "reviewed": "2026-11-08",
           "scope": "DSDM guidance used for its priority definitions. This course does not require the DSDM framework."
         }
@@ -323,9 +323,9 @@
         {
           "title": "The mechanism",
           "paragraphs": [
-            "Functional requirements say what the system does: count tickets, filter by status. Non-functional (quality) requirements say how well: how fast, how reliably, how securely, how easy to change or operate. ISO/IEC 25010 lists such characteristics, including performance efficiency, reliability, security, maintainability and compatibility. Use the list as a prompt for questions, not as a form to fill in.",
-            "A quality requirement is useful only when it is measurable. Write it as a scenario: the stimulus (what happens), the environment (under what conditions), the response and a measure with a threshold. \"The report is fast\" cannot fail a test; \"a 100,000-row file is summarised in under 2 seconds on the reference laptop\" can.",
-            "Quality requirements often conflict and cost more than features. Strict validation slows a report; keeping old reports on failure needs extra disk; detailed logs help diagnosis but may leak ticket text. Ask the stakeholder which matters more, record the decision, and check each requirement with a test, measurement or review step, as lesson 2 does for behaviour."
+            "Functional requirements say what the system does, such as counting tickets or filtering by status. Non-functional (quality) requirements say how well it does it. That covers how fast, how reliably and how securely it works, and how easy it is to change or operate. ISO/IEC 25010 lists such characteristics, including performance efficiency, reliability, security, maintainability and compatibility. Use the list as a prompt for questions, not as a form to fill in.",
+            "A quality requirement is useful only when it is measurable. Write it as a scenario with four parts. These are the stimulus (what happens), the environment (under what conditions), the response, and a measure with a threshold. \"The report is fast\" cannot fail a test. \"A 100,000-row file is summarised in under 2 seconds on the reference laptop\" can.",
+            "Quality requirements often conflict, and they cost more than features. Strict validation slows a report. Keeping old reports on failure needs extra disk. Detailed logs help diagnosis but may leak ticket text. Ask the stakeholder which matters more, and record the decision. Check each requirement with a test, a measurement or a review step, as lesson 2 does for behaviour."
           ]
         },
         {
@@ -337,7 +337,7 @@
       ],
       "exercise": {
         "prompt": "Rewrite these as measurable requirements for the ticket report and say how each would be checked: \"must handle big files\", \"must not lose data\", \"errors must be clear\".",
-        "solution": "Big files: a generated 500,000-row CSV of 40 MB is summarised within 5 seconds and 200 MB of memory on the reference laptop; checked by a timed, memory-profiled run in CI on that fixture. Not lose data: if writing the output fails at any point, the previous output file is byte-for-byte unchanged and no partial file remains; checked by a test that injects a failure before replacement. Clear errors: for invalid input the command exits with code 2 and stderr names each invalid row number and column; checked by a subprocess test. Each states a condition, a measure and a threshold.",
+        "solution": "Big files: a generated 500,000-row CSV of 40 MB is summarised within 5 seconds and 200 MB of memory on the reference laptop. A timed, memory-profiled run in CI on that fixture checks it. Not losing data: if writing the output fails at any point, the previous output file is unchanged byte for byte, and no partial file remains. A test that injects a failure before replacement checks it. Clear errors: for invalid input the command exits with code 2, and stderr names each invalid row number and column. A subprocess test checks it. Each one states a condition, a measure and a threshold.",
         "solutionFormat": "prose",
         "checks": [
           "Gives each requirement a measure and a threshold.",
@@ -366,9 +366,9 @@
         {
           "title": "arc42: Quality Requirements",
           "url": "https://docs.arc42.org/section-10/",
-          "section": "Quality tree; quality scenarios",
+          "section": "Quality tree, and quality scenarios",
           "reviewed": "2026-11-08",
-          "scope": "Documentation template guidance on quality scenarios; the ticket-report scenarios are original."
+          "scope": "Guidance from a documentation template on quality scenarios. The ticket-report scenarios are original."
         }
       ]
     },
@@ -382,7 +382,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "The agreed change adds a status filter and corrects zero-minute counting. It does not introduce accounts, a database or a web dashboard. Those ideas may be valuable later, but each changes the delivery and testing work. Record why the smaller change answers the current request and which unanswered questions would force a different design.",
-            "Distinguish a requirement from a suggested implementation. Keeping the default JSON keys stable is an observable compatibility requirement. Using a particular class hierarchy is usually a design choice. If the input already exceeds memory, that evidence might justify streaming; a hypothetical future size alone does not require it in this exercise."
+            "Tell a requirement apart from a suggested implementation. Keeping the default JSON keys stable is a compatibility requirement you can observe. Using a particular class hierarchy is usually a design choice. If the input already exceeds memory, that evidence might justify streaming. A size that might happen in future does not require it in this exercise."
           ]
         },
         {
@@ -415,7 +415,7 @@
         {
           "title": "NASA Systems Engineering Handbook",
           "url": "https://www.nasa.gov/reference/6-2-requirements-management/",
-          "section": "6.2 Requirements Management; managing changes and traceability",
+          "section": "6.2 Requirements Management, and managing changes and traceability",
           "reviewed": "2026-10-02",
           "scope": "General engineering context. This small software exercise uses a short decision record, not NASA project compliance."
         }
@@ -431,7 +431,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "Before editing an unfamiliar tool, read its entry point and run the smallest documented example. Record the Python version, command and working directory. Keep the supplied CSV unchanged and work on a copy of the starter. A different delimiter or another file with the same name can make two apparently identical runs exercise different inputs.",
-            "The starter intentionally skips records whose minutes value is zero. It prints a plausible total, so looking only at the sum misses the defect. Capture both count and total. The reference tests are a separate comparison: they pass for the corrected implementation and do not prove that your edited starter is fixed."
+            "The starter skips records whose minutes value is zero, on purpose. It prints a plausible total, so looking only at the sum misses the defect. Capture both the count and the total. The reference tests are a separate comparison. They pass for the corrected implementation, and do not prove that your edited starter is fixed."
           ]
         },
         {
@@ -464,7 +464,7 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -556,13 +556,13 @@
           "No, record it as a defect with an agreed new expectation"
         ],
         "correct": 2,
-        "explanation": "Characterization reveals existing behavior; it does not override the agreed correction."
+        "explanation": "Characterization shows the existing behaviour. It does not override the agreed correction."
       },
       "references": [
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -660,7 +660,7 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -675,7 +675,7 @@
         {
           "title": "The mechanism",
           "paragraphs": [
-            "The new tool accepts the exact header line \"id,status,minutes\". IDs are nonblank and unique; statuses are open, closed or cancelled; minutes are ASCII whole numbers from 0 to 1440. These choices make the teaching contract explicit. Another product might allow extra columns or decimal minutes, but it needs different examples and tests.",
+            "The new tool accepts the exact header line \"id,status,minutes\". IDs are not blank, and are unique. Statuses are open, closed or cancelled. Minutes are ASCII whole numbers from 0 to 1440. These choices make the teaching contract explicit. Another product might allow extra columns or decimal minutes, but it needs different examples and tests.",
             "Validate every row before applying `--status`. Otherwise a malformed closed record disappears when the user asks for open tickets and the report appears trustworthy. The same input should not change from invalid to valid because of a display filter. Include line numbers in errors so the user can locate the problem without echoing an entire record."
           ]
         },
@@ -709,7 +709,7 @@
         {
           "title": "Python csv",
           "url": "https://docs.python.org/3/library/csv.html",
-          "section": "DictReader; reading CSV with newline=\"\"",
+          "section": "DictReader, and reading CSV with newline=\"\"",
           "reviewed": "2026-10-02",
           "scope": "Standard-library CSV parsing. Field validation is a separate policy implemented by the lab."
         }
@@ -807,7 +807,7 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -823,7 +823,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "A script may be called by another script that parses stdout as JSON. Adding a friendly progress message to stdout can break that caller even though a human still understands the screen. Send diagnostics to stderr and keep successful default stdout to one JSON object. Test through a subprocess when checking those stream boundaries.",
-            "The optional `--status` argument narrows the selection; omitting it still includes every status. An invalid choice fails before reading the file. The lab uses exit 2 for input and file errors. Define the `--output` behavior separately: it writes the JSON file and leaves `stdout` empty on success, so the default caller remains unchanged."
+            "The optional `--status` argument narrows the selection. Leaving it out still includes every status. An invalid choice fails before the file is read. The lab uses exit 2 for input and file errors. Define the `--output` behaviour separately. It writes the JSON file and leaves `stdout` empty on success, so the default caller is unchanged."
           ]
         },
         {
@@ -856,7 +856,7 @@
         {
           "title": "Python argparse",
           "url": "https://docs.python.org/3/library/argparse.html",
-          "section": "ArgumentParser; add_argument; choices; error",
+          "section": "ArgumentParser, add_argument, choices and error",
           "reviewed": "2026-10-02",
           "scope": "The lab uses stable Python 3.14+ APIs. Invalid arguments use argparse error handling."
         }
@@ -921,7 +921,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "Implement the intermediate project in a copy of `legacy_report.py` or in your own `report.py`. Keep the sample input unchanged. Add strict validation, correct counting and an optional status filter. Use the acceptance examples to decide expected values before looking at the reference implementation.",
-            "Run unit checks for selection and subprocess checks for the command. Report what you actually ran, including the zero-minute and invalid-filter cases. The supplied reference suite checks the reference module by default; point your own tests at your attempted implementation to demonstrate your work."
+            "Run unit checks for selection and subprocess checks for the command. Report what you actually ran, including the zero-minute and invalid-filter cases. By default, the supplied reference suite checks the reference module. Point your own tests at your own implementation to show your work."
           ]
         },
         {
@@ -954,7 +954,7 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -1013,13 +1013,13 @@
       "id": "change-history",
       "title": "18. Use history to narrow a regression",
       "stage": "advanced",
-      "takeaway": "History identifies a candidate change; a reproduction explains the defect.",
+      "takeaway": "History points to a candidate change. A reproduction explains the defect.",
       "sections": [
         {
           "title": "The mechanism",
           "paragraphs": [
             "When a failure appeared recently, find one known good revision and one known bad revision. In a disposable clone, `git bisect` repeatedly chooses a revision for you to classify with the same reproduction. Keep the test command and environment fixed. A build failure unrelated to the target behavior cannot be treated as evidence that the regression is present.",
-            "After finding the first bad revision, inspect its diff and rerun the minimal example. The result narrows where behavior changed; it does not prove which line or assumption caused it. End the bisect session before doing normal development. This optional drill should never reset or rewrite your main working copy."
+            "After you find the first bad revision, inspect its diff and rerun the minimal example. The result narrows down where the behaviour changed. It does not prove which line or assumption caused it. End the bisect session before you go back to normal development. This optional drill should never reset or rewrite your main working copy."
           ]
         },
         {
@@ -1052,7 +1052,7 @@
         {
           "title": "Git git-bisect",
           "url": "https://git-scm.com/docs/git-bisect",
-          "section": "Basic bisect commands; bisect run",
+          "section": "Basic bisect commands, and bisect run",
           "reviewed": "2026-10-02",
           "scope": "Use a disposable local repository for the optional history exercise. A failing commit still needs diagnosis."
         }
@@ -1162,20 +1162,20 @@
       "id": "refactoring-and-debt",
       "title": "21. Refactor safely and manage technical debt",
       "stage": "advanced",
-      "takeaway": "Refactoring changes structure without changing behaviour, in small steps under tests; technical debt is worth paying down where it slows the changes you are actually making.",
+      "takeaway": "Refactoring changes structure without changing behaviour, in small steps under tests. Technical debt is worth paying down where it slows the changes you are actually making.",
       "sections": [
         {
           "title": "The mechanism",
           "paragraphs": [
-            "A refactoring is a change to internal structure that leaves observable behaviour unchanged: rename, extract a function, replace a condition with a named rule. Do it in small steps, run the tests after each, and commit refactorings separately from behaviour changes so a reviewer (lesson 15) can check each kind on its own terms and history (lesson 18) can isolate a regression.",
+            "A refactoring is a change to internal structure that leaves the behaviour you can observe unchanged. Examples are renaming, extracting a function, and replacing a condition with a named rule. Do it in small steps, and run the tests after each one. Commit refactorings separately from behaviour changes. A reviewer (lesson 15) can then check each kind on its own terms, and history (lesson 18) can isolate a regression.",
             "Before refactoring unfamiliar code, pin its current behaviour with characterization tests (lesson 8), including the bugs you have not yet agreed to fix. A preparatory refactoring reshapes the code so the next change becomes easy, then the behaviour change follows in its own commit: \"make the change easy, then make the easy change\".",
-            "Technical debt is the extra cost future changes pay because of past shortcuts or outdated design. Some debt is deliberate and prudent (ship now, clean up after the release); some is accidental. Track it as concrete items with the cost they cause (\"every status rule change touches four functions\") and pay it down where you are already working, rather than in large unscheduled rewrites."
+            "Technical debt is the extra cost that future changes pay because of past shortcuts or outdated design. Some debt is deliberate and prudent, such as shipping now and cleaning up after the release. Some is accidental. Track it as concrete items, each with the cost it causes, such as \"every status rule change touches four functions\". Pay it down where you are already working, rather than in large unscheduled rewrites."
           ]
         },
         {
           "title": "Worked case",
           "paragraphs": [
-            "The legacy summary repeats the status test and hides the rule. The refactored version names the rule once. The loop checks both versions agree on the existing cases, including the zero-minute ticket the legacy code skips: that bug is preserved here and fixed later in a separate, tested commit."
+            "The legacy summary repeats the status test and hides the rule. The refactored version names the rule once. The loop checks that both versions agree on the existing cases, including the zero-minute ticket the legacy code skips. That bug is kept here, and fixed later in a separate, tested commit."
           ],
           "example": "def legacy_summary(rows):\n    total, count = 0, 0\n    for r in rows:\n        if r[\"status\"] == \"open\" or r[\"status\"] == \"pending\":\n            if r[\"minutes\"]:\n                total = total + int(r[\"minutes\"])\n                count = count + 1\n    return {\"count\": count, \"minutes\": total}\n\nACTIVE = {\"open\", \"pending\"}\n\ndef is_active(row):\n    return row[\"status\"] in ACTIVE\n\ndef summary(rows):                      # same behaviour, clearer structure\n    active = [r for r in rows if is_active(r) and r[\"minutes\"]]\n    return {\"count\": len(active), \"minutes\": sum(int(r[\"minutes\"]) for r in active)}\n\ncases = [\n    [],\n    [{\"status\": \"open\", \"minutes\": \"12\"}, {\"status\": \"closed\", \"minutes\": \"8\"}],\n    [{\"status\": \"pending\", \"minutes\": \"0\"}, {\"status\": \"open\", \"minutes\": \"5\"}],\n]\nfor rows in cases:                      # characterization check before any behaviour change\n    assert summary(rows) == legacy_summary(rows), rows\n    print(summary(rows))\n\n# Expected output:\n# {'count': 0, 'minutes': 0}\n# {'count': 1, 'minutes': 12}\n# {'count': 2, 'minutes': 5}",
           "language": "python"
@@ -1183,7 +1183,7 @@
       ],
       "exercise": {
         "prompt": "You must add an \"archived\" status rule to code where the status check is copied into four functions. Describe the sequence of commits you would make, what each one proves, and how you would record any debt you leave behind.",
-        "solution": "Commit 1: characterization tests for the four functions on current inputs, including known odd behaviour. Commit 2: refactoring only, extracting one is_active rule used by all four; tests unchanged and passing proves behaviour is preserved. Commit 3: the behaviour change, adding archived to the rule with new tests for it; the diff is now one line plus tests. Record leftover debt as an issue with its cost, for example that the CSV parsing is still duplicated and slows every new column, and a trigger for paying it.",
+        "solution": "Commit 1 adds characterization tests for the four functions on current inputs, including known odd behaviour. Commit 2 is refactoring only. It extracts one is_active rule used by all four, and the tests pass unchanged, which shows the behaviour is preserved. Commit 3 is the behaviour change. It adds archived to the rule with new tests, so the diff is now one line plus tests. Record leftover debt as an issue with its cost and a trigger for paying it. For example, the CSV parsing is still duplicated and slows every new column.",
         "solutionFormat": "prose",
         "checks": [
           "Pins behaviour with tests before restructuring.",
@@ -1214,7 +1214,7 @@
           "url": "https://martinfowler.com/articles/preparatory-refactoring-example.html",
           "section": "Preparatory refactoring",
           "reviewed": "2026-11-08",
-          "scope": "Worked example in JavaScript; the technique applies unchanged to this Python lab."
+          "scope": "A worked example in JavaScript. The technique applies unchanged to this Python lab."
         },
         {
           "title": "Martin Fowler: Technical Debt Quadrant",
@@ -1268,7 +1268,7 @@
         {
           "title": "Python unittest",
           "url": "https://docs.python.org/3/library/unittest.html",
-          "section": "Basic example; assert methods; command-line interface",
+          "section": "Basic example, assert methods and the command-line interface",
           "reviewed": "2026-10-02",
           "scope": "Standard-library tests use Python 3.14 or later. No external services are required."
         }
@@ -1333,7 +1333,7 @@
           "title": "The mechanism",
           "paragraphs": [
             "Complete the advanced project by adding `--output` without breaking the default command. Demonstrate validation failure, successful replacement and a simulated replacement error. Include the no-match and zero-minute cases. Keep your handoff short enough for a maintainer to understand which contract changed and why.",
-            "Explain limits in concrete terms. The reference assumes a small trusted local input and a single writer; it does not provide a multi-user service or power-loss recovery. Link each claim to a command or test you ran. If you only read a reference solution, record that honestly and attempt a changed case before treating the skill as demonstrated."
+            "Explain limits in concrete terms. The reference assumes a small, trusted local input and a single writer. It does not provide a multi-user service or recovery from power loss. Link each claim to a command or test you ran. If you only read a reference solution, record that honestly. Try a changed case before you treat the skill as shown."
           ]
         },
         {

@@ -159,7 +159,7 @@ def dependency_change():
     names = {a.name.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names}
     names |= {n.module.split('.')[0] for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)}
     third_party = names - sys.stdlib_module_names
-    return pick(len(third_party), {0: 'None: it uses only the standard library'})
+    return pick(len(third_party), {0: 'None. It uses only the standard library.'})
 
 
 def operational_check():
@@ -167,7 +167,7 @@ def operational_check():
         target = Path(folder) / 'report.json'
         run = cli(FIXTURE, '--output', target)
         written = json.loads(target.read_text(encoding='utf-8'))
-    return pick((run.returncode, run.stdout, written['count']), {(0, '', 4): 'Nothing: the JSON goes to the file'})
+    return pick((run.returncode, run.stdout, written['count']), {(0, '', 4): 'Nothing. The JSON goes to the file.'})
 
 
 def rollback_plan():
@@ -193,7 +193,7 @@ def foundation_legacy_text():
 
 
 def foundation_legacy_status():
-    return pick(tuple(legacy('A,archived,4\n').values()), {(1, 4): 'It counts the row: the starter never reads status'})
+    return pick(tuple(legacy('A,archived,4\n').values()), {(1, 4): 'It counts the row, because the starter never reads status'})
 
 
 def intermediate_digits():

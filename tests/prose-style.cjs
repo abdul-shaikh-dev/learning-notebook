@@ -38,6 +38,7 @@ const CLEAN = [
   'observability-performance',
   'practical-maths-statistics',
   'python-problem-solving',
+  'requirements-maintenance',
 ];
 
 const FILES = [
