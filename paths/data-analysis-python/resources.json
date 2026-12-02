@@ -67,7 +67,7 @@
       ],
       "steps": [
         "Attempt the stage brief in projects.md before opening the reference.",
-        "Run the dataset checks; install optional analysis dependencies for the full lab.",
+        "Run the dataset checks. Install the optional analysis dependencies for the full lab.",
         "Compare your result with the reference and explain the stated limits."
       ],
       "commands": [
@@ -109,7 +109,7 @@
       ],
       "steps": [
         "Attempt the stage brief in projects.md before opening the reference.",
-        "Run the dataset checks; install optional analysis dependencies for the full lab.",
+        "Run the dataset checks. Install the optional analysis dependencies for the full lab.",
         "Compare your result with the reference and explain the stated limits."
       ],
       "commands": [
@@ -151,7 +151,7 @@
       ],
       "steps": [
         "Attempt the stage brief in projects.md before opening the reference.",
-        "Run the dataset checks; install optional analysis dependencies for the full lab.",
+        "Run the dataset checks. Install the optional analysis dependencies for the full lab.",
         "Compare your result with the reference and explain the stated limits."
       ],
       "commands": [

@@ -7,7 +7,7 @@
   "level": "Foundations to reproducible analysis",
   "prerequisites": [
     "Python functions, lists, dictionaries and basic tests.",
-    "Basic averages and percentages; study {path:practical-maths-statistics|practical maths and statistics} alongside this path."
+    "Basic averages and percentages. Study {path:practical-maths-statistics|practical maths and statistics} alongside this path."
   ],
   "outcomes": [
     "Validate a tabular data contract.",
@@ -54,7 +54,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Two tickets take 10 and 30 hours; one has five messages and the other has one. At one row per ticket the mean is 20 hours. Repeating each ticket once per message gives six rows totalling 80 hours, a mean of 80/6 hours. That weights busy tickets more heavily and answers a different question."
+            "Two tickets take 10 and 30 hours. One has five messages, and the other has one. At one row per ticket, the mean is 20 hours. Repeating each ticket once per message gives six rows that total 80 hours, so the mean is 80/6 hours. That gives busy tickets more weight, and answers a different question."
           ],
           "example": "import pandas as pd\n\ntickets = pd.DataFrame({\"ticket_id\": [\"T1\", \"T2\"],\n                        \"hours\": [10, 30],\n                        \"messages\": [5, 1]})\nmessage_rows = tickets.loc[tickets.index.repeat(tickets[\"messages\"])]\n\nprint(tickets[\"hours\"].mean())\nprint(len(message_rows), message_rows[\"hours\"].sum())\nprint(round(message_rows[\"hours\"].mean(), 2))\n\n# Output:\n# 20.0\n# 6 80\n# 13.33"
         }
@@ -84,7 +84,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -104,7 +104,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Run this from the practice folder. The file loads as 24 rows and 8 columns with 24 distinct ticket IDs. Reading it with the wrong delimiter still succeeds, but each line lands in a single column: a shape of `(24, 1)` signals a delimiter problem."
+            "Run this from the practice folder. The file loads as 24 rows and 8 columns, with 24 distinct ticket IDs. Reading it with the wrong delimiter still succeeds, but each line lands in a single column. A shape of `(24, 1)` points to a delimiter problem."
           ],
           "example": "import pandas as pd\n\ndf = pd.read_csv(\"support_tickets.csv\", dtype={\"ticket_id\": \"string\"})\nprint(df.shape)\nprint(df[\"ticket_id\"].nunique())\n\nwrong = pd.read_csv(\"support_tickets.csv\", sep=\";\")\nprint(wrong.shape)\n\n# Output:\n# (24, 8)\n# 24\n# (24, 1)"
         }
@@ -134,7 +134,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -148,13 +148,13 @@
           "title": "Understand the decision",
           "paragraphs": [
             "A NumPy array stores elements with a shared dtype. `np.array([2, 4, 6], dtype=float)` creates a one-dimensional numeric array of shape `(3,)`. Multiplication by 60 converts every hour value to minutes. A Python list multiplied by 60 repeats its contents instead. Check the container before assuming arithmetic semantics.",
-            "For a two-dimensional table, an axis tells a reduction which dimension to collapse. A two-row, three-column array has shape (2, 3). Summing `axis=0` produces one value per column; `axis=1` produces one per row. Broadcasting can combine compatible shapes, but a successful operation may still use the wrong units."
+            "For a two-dimensional table, an axis tells a reduction which dimension to collapse. An array with two rows and three columns has shape (2, 3). Summing with `axis=0` gives one value per column, and `axis=1` gives one per row. Broadcasting can combine compatible shapes, but an operation that succeeds may still use the wrong units."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "Summing `axis=0` collapses the two rows into one value per column; `axis=1` gives one value per row. NumPy prints arrays without commas. Multiplying an array by 60 converts each value, while multiplying a list repeats it. The length of each result is a useful sanity check."
+            "Summing with `axis=0` collapses the two rows into one value per column. `axis=1` gives one value per row. NumPy prints arrays without commas. Multiplying an array by 60 converts each value, while multiplying a list repeats it. The length of each result is a useful sanity check."
           ],
           "example": "import numpy as np\n\ntable = np.array([[1, 2, 3], [4, 5, 6]])\nprint(table.shape)\nprint(table.sum(axis=0))\nprint(table.sum(axis=1))\n\nprint(np.array([2, 4, 6], dtype=float) * 60)\nprint([2, 4] * 2)\n\n# Output:\n# (2, 3)\n# [5 7 9]\n# [ 6 15]\n# [120. 240. 360.]\n# [2, 4, 2, 4]"
         }
@@ -184,7 +184,7 @@
           "url": "https://numpy.org/doc/stable/user/absolute_beginners.html",
           "section": "Array creation, shape, indexing and basic operations",
           "reviewed": "2026-10-02",
-          "scope": "API guidance for the pinned practice libraries; examples use fictional ticket data."
+          "scope": "API guidance for the pinned practice libraries. The examples use made-up ticket data."
         }
       ]
     },
@@ -197,14 +197,14 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "Identifiers are labels even if they contain digits. Keep them as strings so leading zeros survive. Convert numeric columns with `to_numeric` and dates with `to_datetime`. `errors=\"raise\"` stops on malformed values; `errors=\"coerce\"` creates missing values. Coercion needs a separate count and review because it can silently change the population used by later summaries.",
+            "Identifiers are labels, even if they contain digits. Keep them as strings, so leading zeros survive. Convert numeric columns with `to_numeric`, and dates with `to_datetime`. `errors=\"raise\"` stops on malformed values. `errors=\"coerce\"` creates missing values. Coercion needs its own count and review, because it can quietly change the population that later summaries use.",
             "The supplied `created_date` is a calendar date without a timezone or time of day. It supports grouping by date, but it cannot establish elapsed resolution time. `resolution_hours` is a separate measured outcome in this fictional file. In a real event table, normalize timestamp zones and define which start and end events count before subtracting timestamps."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "Coercion turns `\"bad\"` into a missing value and counts one gap; it does not prove the second ticket resolved in zero hours. `errors=\"raise\"` stops instead. Kept as a string, the identifier `007` keeps its leading zeros; converted to a number it becomes 7."
+            "Coercion turns `\"bad\"` into a missing value, and counts one gap. It does not prove that the second ticket was resolved in zero hours. `errors=\"raise\"` stops instead. Kept as a string, the identifier `007` keeps its leading zeros. Converted to a number, it becomes 7."
           ],
           "example": "import pandas as pd\n\nraw = pd.Series([\"8\", \"bad\"])\nhours = pd.to_numeric(raw, errors=\"coerce\")\nprint(hours.tolist())\nprint(hours.isna().sum())\n\ntry:\n    pd.to_numeric(raw, errors=\"raise\")\nexcept ValueError:\n    print(\"errors='raise' stops at 'bad'\")\n\nids = pd.Series([\"007\"])\nprint(ids.iloc[0], pd.to_numeric(ids).iloc[0])\n\n# Output:\n# [8.0, nan]\n# 1\n# errors='raise' stops at 'bad'\n# 007 7"
         }
@@ -221,7 +221,7 @@
       "quiz": {
         "question": "After numeric conversion, durations are [0, 12, missing]. Which report preserves their meaning?",
         "options": [
-          "The two measured durations average 6 hours; one duration is missing.",
+          "The two measured durations average 6 hours, and one duration is missing.",
           "All three tickets average 4 hours.",
           "Zero and missing both mean the ticket was resolved immediately."
         ],
@@ -234,7 +234,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -248,7 +248,7 @@
           "title": "Understand the decision",
           "paragraphs": [
             "Use `df.loc[mask, columns]` to select both rows and columns. A mask is a Boolean Series aligned to the table index. Combine comparisons with `&` or `|` and put each comparison in parentheses. Python `and`/`or` expects single truth values and cannot combine whole pandas Series this way.",
-            "State whether your filter changes the population or only the displayed columns. Keeping high-priority tickets changes the population; hiding the team column does not. Record the number of rows before and after a filter. Use `df.loc[mask, \"column\"]` for assignment rather than chained indexing, which has version-dependent copy behavior and is unsupported for reliable updates."
+            "State whether your filter changes the population, or only the columns shown. Keeping high-priority tickets changes the population. Hiding the team column does not. Record the number of rows before and after a filter. Use `df.loc[mask, \"column\"]` for assignment instead of chained indexing. Chained indexing copies differently between versions, and is not supported for reliable updates."
           ]
         },
         {
@@ -261,7 +261,7 @@
       ],
       "exercise": {
         "prompt": "A high-priority subset has 3 breaches among 4 tickets. What is its breach rate?",
-        "solution": "The subset rate is 3/4 or 75%; it does not describe all tickets.",
+        "solution": "The subset rate is 3/4, or 75%. It does not describe all tickets.",
         "solutionFormat": "prose",
         "checks": [
           "Use the four high-priority tickets as the denominator.",
@@ -284,7 +284,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
           "section": "Boolean indexing and selection by label",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -297,7 +297,7 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "Missing means the value is unavailable. Duplicate means more than one record represents the same intended unit. `isna()` marks unavailable cells with `True`; sum that mask to count them. `duplicated(\"ticket_id\")` tests repeated identifiers. `drop_duplicates()` across all columns removes exact copies, but conflicting records with the same ID need a rule grounded in how the source was collected.",
+            "Missing means the value is not available. Duplicate means more than one record stands for the same intended unit. `isna()` marks unavailable cells with `True`, and summing that mask counts them. `duplicated(\"ticket_id\")` tests for repeated identifiers. `drop_duplicates()` across all columns removes exact copies. Conflicting records with the same ID need a rule based on how the source was collected.",
             "Do not choose the first record just because it makes a test pass. If two versions have explicit update times, the newest validated version may be appropriate. If the source lacks that information, stop and report the conflict. For missing durations, report both total tickets and known durations so readers can see the denominator used by the mean."
           ]
         },
@@ -326,7 +326,7 @@
           "Replace both values with their mean of 7.5."
         ],
         "correct": 0,
-        "explanation": "Here the source provides an ordering rule, so the newer record resolves the conflict. Averaging would invent a measurement; file order need not match update order."
+        "explanation": "Here the source gives an ordering rule, so the newer record settles the conflict. Averaging would invent a measurement, and the file order need not match the order of updates."
       },
       "references": [
         {
@@ -334,7 +334,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/missing_data.html",
           "section": "Detecting missing values and calculations",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -342,12 +342,12 @@
       "id": "text-cleaning",
       "title": "7. Clean text columns before you group them",
       "stage": "foundation",
-      "takeaway": "Free-text categories split one group into many spellings; normalise them with vectorised .str methods and an explicit mapping, and count what you changed.",
+      "takeaway": "Free-text categories split one group into many spellings. Normalise them with vectorised .str methods and an explicit mapping, and count what you changed.",
       "sections": [
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "A channel column typed by agents may contain `Email`, `email `, `E-mail` and `EMAIL`. Grouping it directly reports four channels where there is one. The `.str` accessor applies string methods to a whole column at once: `strip` removes surrounding spaces, `lower` or `casefold` fixes case, `replace` with a regular expression collapses repeated whitespace and `extract` pulls a pattern such as a ticket reference into its own column.",
+            "A channel column typed by agents may contain `Email`, `email `, `E-mail` and `EMAIL`. Grouping it directly reports four channels where there is one. The `.str` accessor applies string methods to a whole column at once. `strip` removes spaces around the text, and `lower` or `casefold` fixes the case. `replace` with a regular expression collapses repeated whitespace. `extract` pulls a pattern, such as a ticket reference, into its own column.",
             "Normalising is a decision, not a cleanup chore. Map known variants to canonical values with an explicit dictionary, leave unknown values visible rather than guessing, and report how many rows each rule changed. Missing values stay missing: `.str` methods return missing for missing input, and `str.contains` needs `na=False` when it feeds a filter."
           ]
         },
@@ -361,7 +361,7 @@
       ],
       "exercise": {
         "prompt": "A `priority` column contains `High`, `high `, `HIGH`, `hi`, `Urgent`, `low` and missing values. Write the cleaning steps, decide what happens to `hi` and `Urgent`, and say what you report alongside the cleaned counts.",
-        "solution": "Strip and lowercase with .str.strip().str.lower(), then map through an explicit dictionary such as {'high': 'high', 'low': 'low'}. Whether 'hi' means high and whether 'urgent' is a separate level or an alias of high must be confirmed with the data owner, not guessed; until then keep them as unmapped values. Report the number of rows changed by each step, the unmapped values with counts, and the missing values separately.",
+        "solution": "Strip and lowercase with .str.strip().str.lower(), then map through an explicit dictionary such as {'high': 'high', 'low': 'low'}. Confirm with the data owner whether 'hi' means high, and whether 'urgent' is a separate level or another name for high. Do not guess. Until then, keep them as unmapped values. Report the number of rows each step changed, the unmapped values with their counts, and the missing values separately.",
         "solutionFormat": "prose",
         "checks": [
           "Strips and normalises case with vectorised .str methods.",
@@ -383,9 +383,9 @@
         {
           "title": "pandas user guide: Working with text data",
           "url": "https://pandas.pydata.org/docs/user_guide/text.html",
-          "section": "String methods; extracting substrings",
+          "section": "String methods, and extracting substrings",
           "reviewed": "2026-11-08",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -399,7 +399,7 @@
           "title": "Understand the decision",
           "paragraphs": [
             "A Series has values and an index. Adding two Series matches index labels rather than blindly adding the first item to the first item. This is useful when rows have been reordered, but it can create missing results when labels do not match. Use iloc for positional selection and loc for label selection.",
-            "Inspect the index after filtering or sorting. A filtered table may retain labels 2 and 5 rather than becoming labels 0 and 1. Resetting the index changes those labels; it does not change the underlying ticket identities. Keep `ticket_id` as the business identifier and choose positional array arithmetic only when you have verified both row orders."
+            "Inspect the index after filtering or sorting. A filtered table may keep the labels 2 and 5, instead of becoming labels 0 and 1. Resetting the index changes those labels. It does not change which tickets the rows are. Keep `ticket_id` as the business identifier. Use arithmetic by array position only after you have checked that both row orders match."
           ]
         },
         {
@@ -435,7 +435,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/indexing.html",
           "section": "Selection by label and position",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -485,7 +485,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -493,26 +493,26 @@
       "id": "vectorize-not-apply",
       "title": "10. Prefer vectorised operations to row-wise apply",
       "stage": "intermediate",
-      "takeaway": "Whole-column operations run in compiled code; row-wise apply calls Python once per row. Use vectorised arithmetic, np.where and np.select, and keep apply for logic that cannot be expressed on columns.",
+      "takeaway": "Operations on whole columns run in compiled code. Row-wise apply calls Python once per row. Use vectorised arithmetic, np.where and np.select, and keep apply for logic you cannot express on columns.",
       "sections": [
         {
           "title": "Understand the decision",
           "paragraphs": [
             "`df.apply(f, axis=1)` builds a Series for each row and calls a Python function on it, so its cost grows with Python overhead per row. Column arithmetic, comparisons, `.str` and `.dt` methods operate on whole arrays in compiled code. For conditional values use `np.where` for two outcomes and `np.select` for several, with conditions checked in order and an explicit default.",
-            "Vectorised code is not only faster; it states the rule once for the column, which makes boundary checks (lesson 9) easier to test. Keep apply (or a plain loop) for logic that genuinely needs per-row Python, such as calling a parser that has no vectorised form, and measure before optimising anything else."
+            "Vectorised code is not only faster. It states the rule once for the whole column, which makes boundary checks (lesson 9) easier to test. Keep apply, or a plain loop, for logic that really needs Python for each row, such as calling a parser with no vectorised form. Measure before you optimise anything else."
           ]
         },
         {
           "title": "Worked example",
           "paragraphs": [
-            "Both versions assign the same service level to 100,000 tickets. The row-wise version is many times slower; the exact ratio depends on the machine, so the example prints only whether the vectorised version was at least five times faster."
+            "Both versions give the same service level to 100,000 tickets. The row-wise version is many times slower. The exact ratio depends on the machine, so the example prints only whether the vectorised version was at least five times faster."
           ],
           "example": "import time\nimport numpy as np\nimport pandas as pd\n\nrng = np.random.default_rng(7)\ndf = pd.DataFrame({\"hours\": rng.integers(0, 100, 100_000),\n                   \"priority\": rng.choice([\"high\", \"low\"], 100_000)})\n\ndef level(row):\n    if row[\"priority\"] == \"high\" and row[\"hours\"] > 8:\n        return \"breach\"\n    if row[\"hours\"] > 48:\n        return \"breach\"\n    return \"ok\" if row[\"hours\"] <= 24 else \"late\"\n\nstart = time.perf_counter()\nby_row = df.apply(level, axis=1)\nrow_seconds = time.perf_counter() - start\n\nstart = time.perf_counter()\nbreach = ((df[\"priority\"] == \"high\") & (df[\"hours\"] > 8)) | (df[\"hours\"] > 48)\nby_column = pd.Series(np.select([breach, df[\"hours\"] <= 24], [\"breach\", \"ok\"], default=\"late\"))\ncolumn_seconds = time.perf_counter() - start\n\nprint(by_row.equals(by_column), by_column.value_counts().sort_index().to_dict())\nprint(\"vectorised at least 5x faster:\", row_seconds > 5 * column_seconds)\n\n# Output:\n# True {'breach': 71283, 'late': 11868, 'ok': 16849}\n# vectorised at least 5x faster: True"
         }
       ],
       "exercise": {
         "prompt": "A report labels each ticket `quick` (under 2 hours), `normal` (2 to 24 hours) or `slow` (over 24 hours), and missing durations must stay unlabelled. The current code uses apply with if statements and takes minutes on a large file. Rewrite the rule with vectorised operations and say how you would show the result is unchanged.",
-        "solution": "Use np.select with conditions [hours < 2, hours <= 24, hours > 24] and choices ['quick', 'normal', 'slow'], with default set to a missing value so missing durations, which fail every comparison, stay unlabelled (or pd.cut with bins [0, 2, 24, inf] and right edges chosen to match the rule exactly). Check boundaries 2 and 24 explicitly. Show equivalence by running both versions on the same sample, including boundary and missing values, and asserting the Series are equal before replacing the old code.",
+        "solution": "Use np.select with conditions [hours < 2, hours <= 24, hours > 24] and choices ['quick', 'normal', 'slow']. Set the default to a missing value, so that missing durations, which fail every comparison, stay unlabelled. Or use pd.cut with bins [0, 2, 24, inf], with right edges chosen to match the rule exactly. Check the boundaries 2 and 24 explicitly. Show the two versions agree by running both on the same sample, including boundary and missing values. Assert that the Series are equal before you replace the old code.",
         "solutionFormat": "prose",
         "checks": [
           "Expresses the rule with np.select or pd.cut on whole columns.",
@@ -534,16 +534,16 @@
         {
           "title": "pandas user guide: Enhancing performance",
           "url": "https://pandas.pydata.org/docs/user_guide/enhancingperf.html",
-          "section": "Cython (writing C extensions for pandas); vectorisation advice",
+          "section": "Cython (writing C extensions for pandas), and advice on vectorisation",
           "reviewed": "2026-11-08",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         },
         {
           "title": "NumPy: numpy.select",
           "url": "https://numpy.org/doc/stable/reference/generated/numpy.select.html",
           "section": "numpy.select",
           "reviewed": "2026-11-08",
-          "scope": "NumPy 2.5 API; the practice environment pins its own NumPy version."
+          "scope": "The NumPy 2.5 API. The practice environment pins its own NumPy version."
         }
       ]
     },
@@ -556,8 +556,8 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "groupby splits rows by a key and computes an aggregate for each group. size counts rows; count on a column counts its nonmissing values. For validated zero-or-one breach flags, mean is the fraction of ones. Include ticket count, breach count and mean duration so the reader can check the rate and see how much data supports it.",
-            "A mean of group rates gives every group equal weight. An overall ticket rate must weight groups by ticket count. This difference matters when teams handle different volumes. Missing group labels also need a policy because `groupby` normally excludes missing keys; use `dropna=False` when auditing unclassified rows."
+            "groupby splits rows by a key, and computes an aggregate for each group. size counts rows. count on a column counts its values that are not missing. For breach flags already checked to be zero or one, the mean is the fraction of ones. Include the ticket count, the breach count and the mean duration, so the reader can check the rate and see how much data supports it.",
+            "A mean of group rates gives every group equal weight. An overall rate per ticket must weight groups by their ticket counts. This difference matters when teams handle different volumes. Missing group labels also need a policy, because `groupby` normally leaves out missing keys. Use `dropna=False` when you audit rows with no group."
           ]
         },
         {
@@ -578,14 +578,14 @@
         ]
       },
       "quiz": {
-        "question": "Team A has 1 breach among 2 tickets; team B has 3 among 18. What is the overall ticket breach rate?",
+        "question": "Team A has 1 breach among 2 tickets, and team B has 3 among 18. What is the overall breach rate per ticket?",
         "options": [
           "4/20, or 20%.",
           "The unweighted mean of 50% and 16.7%, about 33.3%.",
           "3/18, about 16.7%."
         ],
         "correct": 0,
-        "explanation": "Add the four breaches and all 20 tickets before dividing. Averaging team rates equally gives a small team too much weight; using only team B drops team A."
+        "explanation": "Add up the four breaches and all 20 tickets before dividing. Averaging the team rates equally gives a small team too much weight. Using only team B drops team A."
       },
       "references": [
         {
@@ -593,7 +593,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/groupby.html",
           "section": "Aggregation and missing group keys",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -606,7 +606,7 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "A left merge can attach a team owner to every ticket. The ticket table contains many rows for each team; the lookup must contain one row for each team. `merge(..., validate=\"many_to_one\")` rejects duplicate lookup keys. A duplicate right-side key otherwise repeats matching ticket rows and changes later counts and sums.",
+            "A left merge can attach a team owner to every ticket. The ticket table has many rows for each team, so the lookup must have one row for each team. `merge(..., validate=\"many_to_one\")` rejects duplicate lookup keys. Without it, a duplicate key on the right repeats the matching ticket rows, and changes later counts and sums.",
             "Cardinality validation does not prove every key matched. Use `indicator=True` and inspect `left_only` rows. Decide whether an unknown team should stop the report or appear as unassigned. pandas matches null join keys to each other, unlike the usual SQL null comparison, so reject missing required keys rather than assuming SQL behavior."
           ]
         },
@@ -643,7 +643,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/merging.html",
           "section": "Merge key uniqueness and indicator",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -694,7 +694,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -702,13 +702,13 @@
       "id": "correlation-and-outliers",
       "title": "14. Measure association and flag outliers with explicit rules",
       "stage": "intermediate",
-      "takeaway": "Pearson correlation measures linear association and is pulled by a few extreme values; Spearman uses ranks. Flag outliers with a stated rule such as the IQR fences and report results with and without them.",
+      "takeaway": "Pearson correlation measures linear association, and a few extreme values pull it. Spearman uses ranks. Flag outliers with a stated rule, such as the IQR fences, and report results with and without them.",
       "sections": [
         {
           "title": "Understand the decision",
           "paragraphs": [
             "A correlation coefficient summarises how two columns move together, from -1 to 1. Pearson's coefficient measures linear association and can be dominated by one extreme point. Spearman's coefficient correlates ranks, so it measures any monotonic relationship and resists outliers. Neither says one variable causes the other (lesson 18), and a near-zero value can hide a strong curved relationship, so plot the data first (lesson 16).",
-            "Lesson 13 asked whether a long duration is real before excluding it. To flag candidates consistently, use a stated rule: the interquartile range (IQR) fences mark values below Q1 - 1.5 × IQR or above Q3 + 1.5 × IQR. Flag them in a column, investigate, and show the result with and without them; do not delete rows silently."
+            "Lesson 13 asked whether a long duration is real before excluding it. To flag candidates the same way every time, use a stated rule. The interquartile range (IQR) fences mark values below Q1 − 1.5 × IQR or above Q3 + 1.5 × IQR. Flag them in a column, look into them, and show the result with and without them. Do not delete rows quietly."
           ]
         },
         {
@@ -721,7 +721,7 @@
       ],
       "exercise": {
         "prompt": "A manager reads a Pearson correlation of 0.05 between ticket length (characters) and resolution hours and concludes that length does not matter. List what you would check before agreeing and how you would report the result.",
-        "solution": "Plot length against hours to look for a curved or clustered relationship that Pearson misses. Compute Spearman as well. Flag outliers with the IQR rule and recompute both coefficients with and without them, because a few extreme tickets can hide or create an association. Check groups (priority, channel) separately, since mixing groups can cancel a relationship. Report the coefficients with their method and row count, the outlier rule and its effect, and state that correlation describes association in this data, not whether making tickets shorter would change resolution time.",
+        "solution": "Plot length against hours, to look for a curved or clustered relationship that Pearson misses. Compute Spearman as well. Flag outliers with the IQR rule, and compute both coefficients again with and without them, because a few extreme tickets can hide or create an association. Check groups, such as priority and channel, separately, since mixing groups can cancel out a relationship. Report each coefficient with its method and row count, plus the outlier rule and its effect. State that correlation describes association in this data. It does not say whether making tickets shorter would change the resolution time.",
         "solutionFormat": "prose",
         "checks": [
           "Plots the data and compares Pearson with Spearman.",
@@ -743,16 +743,16 @@
         {
           "title": "pandas API: DataFrame.corr",
           "url": "https://pandas.pydata.org/docs/reference/api/pandas.DataFrame.corr.html",
-          "section": "method: pearson, kendall, spearman",
+          "section": "Methods: pearson, kendall and spearman",
           "reviewed": "2026-11-08",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         },
         {
           "title": "pandas API: Series.quantile",
           "url": "https://pandas.pydata.org/docs/reference/api/pandas.Series.quantile.html",
           "section": "interpolation",
           "reviewed": "2026-11-08",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -765,8 +765,8 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "Parse dates, sort them and choose a reporting interval before resampling. A daily ticket count measures tickets created each day; a daily mean duration groups their eventual outcomes by creation day. It is not the same as tickets resolved that day. Explain which event establishes the date group.",
-            "An absent date may mean no activity or an incomplete export. Reindexing a date range can reveal gaps, but filling them with zero requires evidence that collection was complete. For an average duration on a day with no completed tickets, zero is usually misleading; there is no observed duration to average."
+            "Parse the dates, sort them, and choose a reporting interval before resampling. A daily ticket count measures the tickets created each day. A daily mean duration groups their eventual outcomes by the day they were created. That is not the same as the tickets resolved that day. Explain which event decides the date group.",
+            "A missing date may mean no activity, or an incomplete export. Reindexing over a date range can reveal gaps. Filling them with zero needs evidence that the collection was complete. For an average duration on a day with no completed tickets, zero is usually misleading, because there is no observed duration to average."
           ]
         },
         {
@@ -802,7 +802,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -816,7 +816,7 @@
           "title": "Understand the decision",
           "paragraphs": [
             "Use a bar chart for counts by team, a histogram for a duration distribution and a line chart for an ordered time series. These forms answer different questions. Matplotlib separates a Figure, the output container, from an Axes, where data and labels appear. The explicit `fig, ax = plt.subplots()` style helps when adding labels or several plots.",
-            "A bar chart compares lengths, so a zero baseline usually matters. Label hours as hours and rates as fractions or percentages consistently. A chart needs a text summary and accessible labels; color alone should not encode the conclusion. Keep categories in a stable order so two generated reports can be compared."
+            "A bar chart compares lengths, so a zero baseline usually matters. Label hours as hours, and show rates as fractions or percentages, consistently. A chart needs a text summary and accessible labels. Colour alone should not carry the conclusion. Keep categories in a stable order, so that two generated reports can be compared."
           ]
         },
         {
@@ -852,7 +852,7 @@
           "url": "https://matplotlib.org/stable/users/explain/quick_start.html",
           "section": "Figure, Axes and explicit plotting interface",
           "reviewed": "2026-10-02",
-          "scope": "API guidance for the pinned practice libraries; examples use fictional ticket data."
+          "scope": "API guidance for the pinned practice libraries. The examples use made-up ticket data."
         }
       ]
     },
@@ -865,7 +865,7 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "A long table stores a category in a column; a wide table gives selected categories their own columns. A team-by-priority count table can make comparisons easier. Group and count first, then unstack or pivot the summary. The reshaping step changes presentation, not what counts as one ticket.",
+            "A long table stores a category in a column. A wide table gives chosen categories their own columns. A count table of team by priority can make comparisons easier. Group and count first, then unstack or pivot the summary. Reshaping changes the presentation. It does not change what counts as one ticket.",
             "`pivot` requires unique index-and-column combinations. Repeated team-priority rows in a raw ticket table are expected, so a direct pivot of duration can fail. `pivot_table` can aggregate them, but specify the aggregation rather than accepting a mean that may answer the wrong question. Filling missing count combinations with zero needs confidence that the input population is complete."
           ]
         },
@@ -902,7 +902,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/reshaping.html",
           "section": "Pivot and pivot tables",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -922,7 +922,7 @@
         {
           "title": "Worked example",
           "paragraphs": [
-            "Email averages 24 hours and chat 12. Within each priority, the two channels take the same time: email simply carries more high-priority tickets. Switching everyone to chat is not a justified recommendation, because the data does not show what would happen to the same cases under a different channel."
+            "Email averages 24 hours, and chat 12. Within each priority, the two channels take the same time. Email just carries more high-priority tickets. Moving everyone to chat is not a justified recommendation, because the data does not show what would happen to the same cases on a different channel."
           ],
           "example": "import pandas as pd\n\ndf = pd.DataFrame({\n    \"channel\":  [\"email\"] * 4 + [\"chat\"] * 4,\n    \"priority\": [\"high\", \"high\", \"high\", \"low\", \"high\", \"low\", \"low\", \"low\"],\n    \"hours\":    [30, 30, 30, 6, 30, 6, 6, 6],\n})\nprint(df.groupby(\"channel\")[\"hours\"].mean().to_dict())\nprint(df.pivot_table(index=\"priority\", columns=\"channel\",\n                     values=\"hours\", aggfunc=\"mean\"))\n\n# Output:\n# {'chat': 12.0, 'email': 24.0}\n# channel   chat  email\n# priority\n# high      30.0   30.0\n# low        6.0    6.0"
         }
@@ -952,7 +952,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         },
         {
           "title": "OpenStax experimental design",
@@ -1009,7 +1009,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -1059,7 +1059,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -1067,13 +1067,13 @@
       "id": "reproducible-notebooks",
       "title": "21. Keep notebooks reproducible",
       "stage": "advanced",
-      "takeaway": "A notebook's kernel remembers every cell you ran, in the order you ran it; a result counts only if a fresh kernel reproduces it by running all cells from the top.",
+      "takeaway": "A notebook's kernel remembers every cell you ran, in the order you ran it. A result counts only if a fresh kernel reproduces it by running all the cells from the top.",
       "sections": [
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "Jupyter notebooks are good for exploration: code, output, charts and notes sit together. The kernel, however, keeps every variable you created in any order. Re-running an earlier cell after a later one, deleting a cell whose variable still exists, or editing a cell without re-running its dependants all produce outputs that the saved notebook cannot reproduce.",
-            "Before sharing a result, restart the kernel and run all cells, or execute the notebook from the command line (for example `jupyter nbconvert --to notebook --execute`). Read inputs from files with fixed paths and seeds, pin library versions, keep reusable transformations in a tested module (lesson 20) that the notebook imports, and clear large or sensitive outputs before committing. Use the notebook to explain; let the report command (lesson 23) produce the final numbers."
+            "Jupyter notebooks are good for exploring, because code, output, charts and notes sit together. The kernel, however, keeps every variable you created, in any order. Some actions produce output that the saved notebook cannot reproduce. Examples are running an earlier cell again after a later one, deleting a cell whose variable still exists, or editing a cell without running the cells that depend on it.",
+            "Before you share a result, restart the kernel and run all cells. Or run the notebook from the command line, for example with `jupyter nbconvert --to notebook --execute`. Read inputs from files with fixed paths and seeds, and pin library versions. Keep reusable transformations in a tested module (lesson 20) that the notebook imports. Clear large or sensitive outputs before committing. Use the notebook to explain, and let the report command (lesson 23) produce the final numbers."
           ]
         },
         {
@@ -1086,7 +1086,7 @@
       ],
       "exercise": {
         "prompt": "A colleague shares a notebook whose final chart shows 412 late tickets, but when you run it you get an error in cell 6 and, after fixing it, 388. Describe how you find out which result is right and what you change so this cannot recur.",
-        "solution": "Trust neither number until a fresh kernel reproduces one. Check the execution counts in the saved notebook for out-of-order runs, then restart and run all from the original input file and pinned environment, fixing cell 6 in the open. Compare intermediate row counts with the colleague's outputs to find where they diverge, often a variable defined by a deleted cell or a filter applied twice. Then move the transformations into a tested module, run the notebook headless in CI with nbconvert --execute, fix seeds and paths, pin versions, and have the report command produce the published count.",
+        "solution": "Trust neither number until a fresh kernel reproduces one. Check the execution counts in the saved notebook for cells run out of order. Then restart, and run all cells from the original input file in the pinned environment, fixing cell 6 openly. Compare row counts along the way with the colleague's outputs, to find where they split. The cause is often a variable defined by a deleted cell, or a filter applied twice. Then move the transformations into a tested module, and run the notebook without a display in CI with nbconvert --execute. Fix seeds and paths, pin versions, and have the report command produce the published count.",
         "solutionFormat": "prose",
         "checks": [
           "Reproduces the result from a fresh kernel before choosing one.",
@@ -1110,7 +1110,7 @@
           "url": "https://nbconvert.readthedocs.io/en/latest/execute_api.html",
           "section": "Executing notebooks from the command line",
           "reviewed": "2026-11-08",
-          "scope": "nbconvert 7 documentation; the course practice uses a report command, and Jupyter is optional."
+          "scope": "nbconvert 7 documentation. The course practice uses a report command, and Jupyter is optional."
         },
         {
           "title": "Rule et al. (2019): Ten simple rules for writing and sharing computational analyses in Jupyter Notebooks",
@@ -1159,7 +1159,7 @@
           "30 hours."
         ],
         "correct": 0,
-        "explanation": "The first chunk contributes a sum of 30 and the second contributes 30. Divide their combined sum of 60 by four observations to get 15; do not average unequal-size chunk means equally."
+        "explanation": "The first chunk adds a sum of 30, and the second adds 30. Divide their combined sum of 60 by four observations to get 15. Do not average the means of chunks of different sizes equally."
       },
       "references": [
         {
@@ -1167,7 +1167,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/scale.html",
           "section": "Use chunking",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; chunk means must be weighted by their observation counts."
+          "scope": "The pandas 3.0.6 API. Chunk means must be weighted by their observation counts."
         }
       ]
     },
@@ -1180,7 +1180,7 @@
         {
           "title": "Understand the decision",
           "paragraphs": [
-            "A reproducible report starts from named input files and runs without manual edits to intermediate tables. Save a source hash, row count and library versions beside the results. A hash identifies the exact bytes used; it does not certify data accuracy. Stable sort order and consistent numeric formatting make differences between runs easier to inspect.",
+            "A reproducible report starts from named input files, and runs without manual edits to tables along the way. Save a source hash, the row count and the library versions next to the results. A hash identifies the exact bytes used. It does not certify that the data is accurate. A stable sort order and consistent number formatting make differences between runs easier to inspect.",
             "The kit writes `report.json` and `counts.png` into a chosen output folder. The JSON includes the fictional-data limitation and the table behind the chart. Run it from a fresh folder and inspect the output before sharing. If dependency versions change, rerun the tests and compare the table, rather than assuming an image that looks similar proves equivalence."
           ]
         },
@@ -1209,7 +1209,7 @@
           "Keep whichever report has the newer file timestamp."
         ],
         "correct": 0,
-        "explanation": "Identical inputs can produce different results when calculation rules change. Recorded code and parameters help explain the difference; file timestamps do not establish correctness."
+        "explanation": "The same inputs can give different results when the calculation rules change. Recorded code and parameters help explain the difference. File timestamps do not prove anything is correct."
       },
       "references": [
         {
@@ -1217,7 +1217,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         },
         {
           "title": "Python hashlib",
@@ -1251,7 +1251,7 @@
       ],
       "exercise": {
         "prompt": "At a threshold of 24 hours, how many of [8, 24, 40, 60] breach?",
-        "solution": "Two of four breach, giving 50%; exactly 24 does not breach.",
+        "solution": "Two of four breach, which gives 50%. Exactly 24 does not breach.",
         "solutionFormat": "prose",
         "checks": [
           "Count 40 and 60 as the only values above 24.",
@@ -1274,7 +1274,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     },
@@ -1301,7 +1301,7 @@
       ],
       "exercise": {
         "prompt": "Which of resolution_hours and channel is available for intake prediction?",
-        "solution": "Channel is available at intake; resolution_hours is an outcome and must be excluded.",
+        "solution": "Channel is known at intake. resolution_hours is an outcome, and must be left out.",
         "solutionFormat": "prose",
         "checks": [
           "Identify when each candidate feature becomes available.",
@@ -1324,7 +1324,7 @@
           "url": "https://pandas.pydata.org/docs/user_guide/10min.html",
           "section": "Selection, missing data, operations and merge",
           "reviewed": "2026-10-02",
-          "scope": "pandas 3.0.6 API; examples use fictional ticket data."
+          "scope": "The pandas 3.0.6 API. The examples use made-up ticket data."
         }
       ]
     }
@@ -1352,7 +1352,7 @@
           "Calculate known duration count without replacing missing values with zero.",
           "Demonstrate how one conflicting duplicate changes validation."
         ],
-        "solution": "The supplied clean file has 24 unique tickets and no missing required values. Keep its raw bytes unchanged. Reject the conflicting duplicate; do not choose a duration silently.",
+        "solution": "The supplied clean file has 24 unique tickets, and no missing required values. Keep its raw bytes unchanged. Reject the conflicting duplicate. Do not quietly choose a duration.",
         "solutionFormat": "prose"
       }
     },
@@ -1378,7 +1378,7 @@
           "Calculate the overall rate from ticket counts.",
           "Show a histogram separately from the category comparison."
         ],
-        "solution": "Use validate=\"many_to_one\" plus merge indicator checks. Each team has 12 tickets. Keep the all-ticket denominator at 24. Report the actual calculated breach counts; the chart labels ticket counts, not hours.",
+        "solution": "Use validate=\"many_to_one\", plus checks with the merge indicator. Each team has 12 tickets. Keep the denominator of all tickets at 24. Report the breach counts you really calculated. The chart labels ticket counts, not hours.",
         "solutionFormat": "prose"
       }
     },
@@ -1407,7 +1407,7 @@
           "Compare strict thresholds of 12, 24 and 48 hours without changing rows.",
           "Identify fields unavailable at prediction time."
         ],
-        "solution": "Run the independent tests before generating output. Include the 24-row count, table, source hash and limitation in report.json. Treat alternate thresholds as sensitivity checks; exclude outcome fields from intake prediction.",
+        "solution": "Run the independent tests before you generate output. Include the count of 24 rows, the table, the source hash and the limits in report.json. Treat other thresholds as sensitivity checks. Leave outcome fields out of intake prediction.",
         "solutionFormat": "prose"
       }
     }
