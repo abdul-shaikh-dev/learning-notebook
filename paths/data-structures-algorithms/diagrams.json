@@ -1,7 +1,7 @@
 {
   "binary-search": {
     "title": "Shrink the remaining sorted range",
-    "summary": "Arrows show the inclusive-range algorithm. Sorted input under the same comparison is a precondition; a matching index need not be the first duplicate.",
+    "summary": "The steps show the algorithm with an inclusive range. The input must be sorted by the same comparison. A matching index need not be the first duplicate.",
     "nodes": [
       {
         "id": "n0",
@@ -26,7 +26,7 @@
       {
         "id": "n4",
         "label": "Shrink range",
-        "description": "Below target: low=mid+1. Above target: high=mid-1."
+        "description": "Below the target, low=mid+1. Above the target, high=mid-1."
       },
       {
         "id": "n5",
@@ -93,7 +93,7 @@
           3,
           4
         ],
-        "explanation": "Return on equality; otherwise discard the middle and the side that cannot contain the target."
+        "explanation": "Return on equality. Otherwise discard the middle and the side that cannot contain the target."
       },
       {
         "title": "Repeat on a smaller range",
@@ -130,7 +130,7 @@
       {
         "id": "n3",
         "label": "Remove outgoing dependencies",
-        "description": "Decrement each neighbor indegree; enqueue neighbors that reach zero."
+        "description": "Reduce each neighbour's indegree by one, and enqueue neighbours that reach zero."
       },
       {
         "id": "n4",
@@ -224,7 +224,7 @@
           5,
           6
         ],
-        "explanation": "A partial order is not success: un-emitted vertices reveal a directed cycle."
+        "explanation": "A partial order is not success. Vertices that were never emitted reveal a directed cycle."
       }
     ]
   },
@@ -352,7 +352,7 @@
       {
         "id": "n4",
         "label": "Move one endpoint",
-        "description": "Too small: left+=1. Too large: right-=1."
+        "description": "Too small, left+=1. Too large, right-=1."
       },
       {
         "id": "n5",
@@ -419,7 +419,7 @@
           3,
           4
         ],
-        "explanation": "A too-small sum needs a larger left value; a too-large sum needs a smaller right value."
+        "explanation": "A sum that is too small needs a larger left value. A sum that is too large needs a smaller right value."
       },
       {
         "title": "Terminate as the interval shrinks",
@@ -430,7 +430,7 @@
         "activeEdges": [
           5
         ],
-        "explanation": "Each move shortens the interval; the loop ends with a pair or None."
+        "explanation": "Each move shortens the interval. The loop ends with a pair or None."
       }
     ]
   },
@@ -542,7 +542,7 @@
     "nodes": [
       {
         "id": "n0",
-        "label": "Previous dp: all zero",
+        "label": "Previous dp, all zero",
         "description": "Before the only item, every capacity allows the empty selection."
       },
       {
@@ -628,7 +628,7 @@
   },
   "algorithm-review": {
     "title": "Three kinds of algorithm evidence",
-    "summary": "The lesson review checklist asks for a correctness argument, a cost argument and tests. The diagram organizes evidence; benchmarks alone prove neither correctness nor asymptotic growth.",
+    "summary": "The lesson's review checklist asks for a correctness argument, a cost argument and tests. The diagram organises the evidence. Benchmarks alone prove neither correctness nor asymptotic growth.",
     "nodes": [
       {
         "id": "n0",
@@ -648,7 +648,7 @@
       {
         "id": "n3",
         "label": "Independent checks",
-        "description": "Compare a bounded simple oracle and adversarial cases; state resource limits."
+        "description": "Compare against a bounded simple oracle and adversarial cases. State the resource limits."
       }
     ],
     "edges": [
@@ -700,7 +700,7 @@
         "activeEdges": [
           2
         ],
-        "explanation": "Compare a bounded simple oracle and adversarial cases; state resource limits."
+        "explanation": "Compare against a bounded simple oracle and adversarial cases. State the resource limits."
       }
     ],
     "textExampleSections": [
