@@ -41,6 +41,7 @@ const CLEAN = [
   'requirements-maintenance',
   'self-awareness-communication',
   'system-design',
+  'task-project-management',
 ];
 
 const FILES = [

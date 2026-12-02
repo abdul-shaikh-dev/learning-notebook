@@ -1,6 +1,6 @@
 # Make blocked work actionable: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -14,7 +14,7 @@ Your blocker note: ________________________________
 
 ## Worked example
 
-Waiting for seated capacity from venue contact; owner Mira; follow up today at 14:00; if no reply by 17:00, ask Jo to select the backup venue. Publication remains blocked meanwhile.
+Waiting for seated capacity from the venue contact. The owner is Mira, who follows up today at 14:00. If there is no reply by 17:00, Mira asks Jo to choose the backup venue. Publication stays blocked in the meantime.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ Waiting for seated capacity from venue contact; owner Mira; follow up today at 1
 
 ## Source and scope
 
-[The Kanban Guide, May 2025](https://kanbanguides.org/the-kanban-guide/2025.5/) — Definition of Workflow and Flow Metrics; normative method rather than controlled causal evidence. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[The Kanban Guide, May 2025](https://kanbanguides.org/the-kanban-guide/2025.5/). Definition of Workflow and Flow Metrics. This is a method that sets rules, not controlled evidence of cause and effect. Reviewed 2026-09-30. Original synthetic exercise and worked example.

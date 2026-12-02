@@ -1,10 +1,10 @@
 # Distinguish risks from issues: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
-A risk is an uncertain future event; an issue has occurred. Record likelihood qualitatively when data are weak, describe impact and choose a response. A long register with no owner or trigger is less useful than a short list tied to decisions.
+A risk is an uncertain future event. An issue has already happened. Record likelihood in words when the data are weak, describe the impact and choose a response. A long register with no owner or trigger is less useful than a short list tied to decisions.
 
 ## Try before reading the answer
 
@@ -14,7 +14,7 @@ Your classifications and responses: ________________________________
 
 ## Worked example
 
-Projector failure is a risk: test equipment and bring printable materials. Venue cancellation is an issue: choose the backup venue now. Each response has an owner and deadline.
+A projector failure is a risk. Test the equipment and bring printable materials. A venue cancellation is an issue. Choose the backup venue now. Each response has an owner and a deadline.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ Projector failure is a risk: test equipment and bring printable materials. Venue
 
 ## Source and scope
 
-[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/) — Technical planning, risk and decision analysis; adapted educational heuristics, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/). Technical planning, risk and decision analysis. These are adapted educational rules of thumb, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.

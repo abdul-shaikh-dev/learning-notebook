@@ -1,6 +1,6 @@
 # Improve one workflow constraint: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -14,7 +14,7 @@ One change and review date: ________________________________
 
 ## Worked example
 
-Reserve a short review window twice weekly, limit review queue size and assign an owner to monitor waiting. After two weeks compare item age and quality; revise if the new window simply moves the bottleneck.
+Reserve a short review window twice a week, cap the size of the review queue, and give someone the job of watching the waiting. After two weeks, compare item age and quality. Revise it if the new window just moves the bottleneck.
 
 ## Check your answer
 
@@ -24,4 +24,4 @@ Reserve a short review window twice weekly, limit review queue size and assign a
 
 ## Source and scope
 
-[The Scrum Guide, November 2020](https://scrumguides.org/scrum-guide.html) — Goals, inspection, adaptation and Definition of Done; selected ideas do not constitute full Scrum. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[The Scrum Guide, November 2020](https://scrumguides.org/scrum-guide.html). Goals, inspection, adaptation and the Definition of Done. These selected ideas are not the whole of Scrum. Reviewed 2026-09-30. Original synthetic exercise and worked example.

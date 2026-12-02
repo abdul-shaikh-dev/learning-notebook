@@ -1,6 +1,6 @@
 # Coordinate parallel branches and handoffs: printable worksheet
 
-Use this fictional case. You can answer aloud or make a short note; the space below is optional.
+Use this fictional case. You can answer aloud or make a short note. The space below is optional.
 
 ## Read
 
@@ -8,7 +8,7 @@ Independent branches can progress together, but integration work still consumes 
 
 ## Try before reading the answer
 
-Two people draft exercises and invitations independently; plan their integration.
+Two people draft exercises and invitations independently. Plan how their work comes together.
 
 Your shared details and final check: ________________________________
 
@@ -24,4 +24,4 @@ Agree the workshop date, audience and terminology first. Use stable file links, 
 
 ## Source and scope
 
-[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/) — Technical planning, risk and decision analysis; adapted educational heuristics, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
+[NASA Systems Engineering Handbook](https://www.nasa.gov/reference/6-0-crosscutting-technical-management/). Technical planning, risk and decision analysis. These are adapted educational rules of thumb, not NASA compliance. Reviewed 2026-09-30. Original synthetic exercise and worked example.
