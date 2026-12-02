@@ -4,7 +4,7 @@
   "category": "Programming",
   "status": "ready",
   "description": "Choose data structures and algorithms using their preconditions, invariants and costs. Practise graph traversal, greedy reasoning and dynamic programming in tested projects.",
-  "level": "Foundations → intermediate → selected advanced topics",
+  "level": "Foundations, then intermediate, then selected advanced topics",
   "runExamples": true,
   "prerequisites": [
     "Complete the variables, loops, functions and collections lessons of {path:python|Python} first, or translate the examples into a language you know.",
@@ -23,7 +23,7 @@
   ],
   "nextSteps": [
     "Study balanced trees, union-find and string algorithms.",
-    "Explore Bellman–Ford, all-pairs paths and network flow.",
+    "Explore Bellman-Ford, all-pairs paths and network flow.",
     "Deepen amortized analysis, randomized algorithms and formal proofs."
   ],
   "sources": [
@@ -132,7 +132,7 @@
           "url": "https://algs4.cs.princeton.edu/14analysis/",
           "section": "Analysis of Algorithms",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -158,7 +158,7 @@
         {
           "title": "Amortized cost of appending",
           "paragraphs": [
-            "A dynamic array such as a Python list reserves spare capacity. When it is full, it allocates a larger block and copies every item, an O(n) step. Because capacity grows by a constant factor, those copies are rare: over n appends the total copying is less than 2n, so each append is O(1) amortized, meaning averaged over the whole sequence rather than guaranteed for every call.",
+            "A dynamic array such as a Python list keeps spare capacity. When it is full, it allocates a larger block and copies every item, which is an O(n) step. Capacity grows by a constant factor, so those copies are rare. Over n appends the total copying is less than 2n, so each append is O(1) amortized. That means it is averaged over the whole sequence, not guaranteed for every call.",
             "Growing by a fixed amount instead, say 10 slots, makes n appends cost O(n²) in total. Amortized bounds also explain why a single append can occasionally be slow even though the average is constant."
           ],
           "example": "capacity, size, copies = 1, 0, 0\nfor _ in range(1000):\n    if size == capacity:\n        copies += size   # move every item into a block twice as large\n        capacity *= 2\n    size += 1\nprint(size, capacity, copies, copies < 2 * size)\n\n# Expected output:\n# 1000 1024 1023 True"
@@ -189,7 +189,7 @@
           "url": "https://algs4.cs.princeton.edu/13stacks/",
           "section": "Resizing arrays and linked lists",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -201,13 +201,13 @@
         {
           "title": "Mental model",
           "paragraphs": [
-            "A hash map works like a coat check. The key's hash picks a numbered hook, so finding a coat means walking to one hook instead of searching every coat. Two keys can land on the same hook, called a collision; the map then compares keys with `==` to find the right one. That is why a key must keep the same hash while it is stored, and why Python rejects mutable lists as keys."
+            "A hash map works like a coat check. The key's hash picks a numbered hook, so finding a coat means walking to one hook instead of searching every coat. Two keys can land on the same hook, which is called a collision. The map then compares keys with `==` to find the right one. That is why a key must keep the same hash while it is stored, and why Python rejects mutable lists as keys."
           ]
         },
         {
           "title": "Concept",
           "paragraphs": [
-            "A dictionary associates keys with values; a set records unique membership. For well-behaved hashes, lookups have expected constant time, but collision behavior can worsen the cost. Hashing a long key itself may also cost time.",
+            "A dictionary links keys to values, and a set records which items are present. With well-behaved hashes, lookups take expected constant time, but collisions can make them slower. Hashing a long key can also take time.",
             "A frequency table is a natural dictionary problem. Store the count seen so far for each item rather than repeatedly scanning the entire list."
           ],
           "example": "counts = {}\nfor topic in ['sql', 'python', 'sql']:\n    counts[topic] = counts.get(topic, 0) + 1\nprint(counts)  # {'sql': 2, 'python': 1}"
@@ -215,14 +215,14 @@
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "A map can use more memory than a scan. Keys need valid hashing/equality behavior; Python lists are not dictionary keys."
+            "A map can use more memory than a scan. Keys need valid hashing and equality. Python lists cannot be dictionary keys."
           ]
         },
         {
           "title": "Worked example: a pair with a given sum",
           "paragraphs": [
-            "To find two numbers that add up to a target, checking every pair takes about n²/2 comparisons. A map can remember each value already seen, with its position, so each new number asks a single question: has my partner appeared yet?",
-            "With `[4, 7, 1, 5]` and target 6: 4 needs 2, not seen; 7 needs -1, not seen; 1 needs 5, not seen. Then 5 needs 1, which the map has at index 2, so the answer is `(2, 3)`. One pass and one lookup per item."
+            "To find two numbers that add up to a target, checking every pair takes about n²/2 comparisons. A map can remember each value already seen, with its position. Then each new number asks a single question: has my partner appeared yet?",
+            "Take `[4, 7, 1, 5]` and target 6. 4 needs 2, which has not been seen. 7 needs -1, which has not been seen. 1 needs 5, which has not been seen. Then 5 needs 1, which the map has at index 2, so the answer is `(2, 3)`. That is one pass, with one lookup per item."
           ],
           "example": "def pair_with_sum(nums, target):\n    seen = {}                      # value -> index where it appeared\n    for i, n in enumerate(nums):\n        if target - n in seen:\n            return seen[target - n], i\n        seen[n] = i\n    return None\n\nprint(pair_with_sum([4, 7, 1, 5], 6))\n# Expected output:\n# (2, 3)"
         },
@@ -239,7 +239,7 @@
         "checks": [
           "Returns the first repetition in traversal order.",
           "Expected O(n) time and O(n) extra space.",
-          "Contract: hashable items; None is the no-result sentinel."
+          "Contract: items are hashable, and None means there is no result."
         ]
       },
       "quiz": {
@@ -259,26 +259,26 @@
           "url": "https://algs4.cs.princeton.edu/34hash/",
           "section": "Hash tables",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
     {
       "id": "stacks-queues",
       "title": "4. Stacks and queues",
-      "takeaway": "A stack removes the newest item; a queue removes the oldest.",
+      "takeaway": "A stack removes the newest item. A queue removes the oldest.",
       "sections": [
         {
           "title": "Mental model",
           "paragraphs": [
-            "Picture a stack as a pile of plates: you add and remove at the top, so the next item you touch is the one you put down last. Picture a queue as a line at a counter: people join at the back and are served from the front, so whoever waited longest goes next. Both structures restrict access on purpose. The restriction is the point: it makes the order of work predictable without searching."
+            "Picture a stack as a pile of plates. You add and remove at the top, so the next item you touch is the one you put down last. Picture a queue as a line at a counter. People join at the back and are served from the front, so whoever waited longest goes next. Both structures limit access on purpose. The limit is the point, because it makes the order of work predictable without searching."
           ]
         },
         {
           "title": "Concept",
           "paragraphs": [
             "A stack models last-in-first-out behavior such as undo. A queue models first-in-first-out behavior such as requests awaiting service. Name both ends explicitly when tracing operations.",
-            "Python list `append`/`pop` work well for a stack. Use `collections.deque` for removing from the front of a queue; repeatedly using `list.pop(0)` adds shifting work."
+            "Python list `append` and `pop` work well for a stack. Use `collections.deque` to remove from the front of a queue. Calling `list.pop(0)` again and again adds the work of shifting."
           ],
           "example": "from collections import deque\nqueue = deque(['A', 'B'])\nqueue.append('C')\nprint(queue.popleft())  # A\nstack = ['A', 'B']\nprint(stack.pop())      # B"
         },
@@ -292,14 +292,14 @@
           "title": "Worked example: undo and redo",
           "paragraphs": [
             "An editor's undo needs the most recent edit first, so edits go on a stack. Undoing pops an edit and pushes it onto a second stack, redo, so redo also returns the most recently undone edit first. Typing something new clears redo, because the undone future no longer applies.",
-            "Trace it: type three words, undo twice, redo once. After the two undos the document is `['heap']` and redo holds `['queue', 'stack']`. Redo pops `stack`, the newest undo, and the document becomes `['heap', 'stack']`."
+            "Trace it. Type three words, undo twice and redo once. After the two undos the document is `['heap']`, and redo holds `['queue', 'stack']`. Redo pops `stack`, the newest undo, and the document becomes `['heap', 'stack']`."
           ],
           "example": "doc, undo, redo = [], [], []\nfor word in ['heap', 'stack', 'queue']:\n    doc.append(word)\n    undo.append(word)\n    redo.clear()\nfor _ in range(2):               # undo twice\n    redo.append(undo.pop())\n    doc.pop()\nword = redo.pop()                # redo once\ndoc.append(word)\nundo.append(word)\nprint(doc, redo)\n# Expected output:\n# ['heap', 'stack'] ['queue']"
         },
         {
           "title": "Common misconception",
           "paragraphs": [
-            "A Python list looks like a fine queue, but `list.pop(0)` shifts every remaining element one place left. Draining n items that way does work proportional to n squared overall, while `deque.popleft()` takes constant time per item. The opposite mistake is worse: using a queue where the problem needs the newest item first, such as matching brackets, gives wrong answers, not just slow ones."
+            "A Python list looks like a fine queue, but `list.pop(0)` shifts every remaining element one place left. Draining n items that way does work proportional to n squared overall. `deque.popleft()` takes constant time per item. The opposite mistake is worse. Using a queue where the problem needs the newest item first, such as matching brackets, gives wrong answers, not just slow ones."
           ]
         }
       ],
@@ -309,7 +309,7 @@
         "checks": [
           "Handles empty text as balanced.",
           "Other characters are ignored by this contract.",
-          "One bracket type only; multiple types require a stack of opening brackets."
+          "This handles one bracket type only. Several types need a stack of opening brackets."
         ]
       },
       "quiz": {
@@ -328,7 +328,7 @@
           "url": "https://algs4.cs.princeton.edu/13stacks/",
           "section": "Stacks and queues",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -341,14 +341,14 @@
           "title": "Concept",
           "paragraphs": [
             "Binary search requires data sorted under the same comparison used by the search. Maintain inclusive low and high indexes. If the middle value is below the target, all values at or left of it can be excluded.",
-            "The invariant is: if the target exists and has not been found, it lies in the remaining range. Each update must shrink that range. This version returns any matching index, not necessarily the first duplicate."
+            "The invariant is that if the target exists and has not been found, it lies in the remaining range. Each update must shrink that range. This version returns any matching index, not always the first duplicate."
           ],
           "example": "def binary_search(values, target):\n    low, high = 0, len(values) - 1\n    while low <= high:\n        mid = (low + high) // 2\n        if values[mid] == target:\n            return mid\n        if values[mid] < target:\n            low = mid + 1\n        else:\n            high = mid - 1\n    return -1\n\nassert binary_search([2, 5, 8, 12, 16], 12) == 3"
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Sorting an unsorted list first has a cost. For one search, a linear scan may be simpler; binary search is valuable when sorted data already exists or is reused."
+            "Sorting an unsorted list first has a cost. For one search, a linear scan may be simpler. Binary search pays off when sorted data already exists or is reused."
           ]
         }
       ],
@@ -379,16 +379,16 @@
             "items": [
               "2",
               "5",
-              "8 ← mid",
+              "8 (mid)",
               "12",
               "16"
             ],
-            "explanation": "low=0, high=4, mid=2. Since 8 < 12, indexes 0–2 can be discarded."
+            "explanation": "low=0, high=4, mid=2. Since 8 < 12, indexes 0 to 2 can be discarded."
           },
           {
             "label": "Keep the upper half",
             "items": [
-              "12 ← mid",
+              "12 (mid)",
               "16"
             ],
             "explanation": "low=3, high=4, mid=3. The middle value equals the target."
@@ -398,7 +398,7 @@
             "items": [
               "index = 3"
             ],
-            "explanation": "Two loop iterations found the target. The code performs three value comparisons: equality and less-than for 8, then equality for 12. Other searches can take more iterations."
+            "explanation": "Two loop iterations found the target. The code makes three value comparisons. It checks equality and less-than for 8, then equality for 12. Other searches can take more iterations."
           }
         ]
       },
@@ -409,7 +409,7 @@
           "url": "https://algs4.cs.princeton.edu/11model/",
           "section": "Binary search",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -421,15 +421,15 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "Sorting enables grouped display, merging and efficient search. Python's `sorted` returns a new list; `list.sort` modifies the existing list. A key function expresses what should be compared.",
-            "A stable sort preserves the prior order of items with equal keys. This helps when records have ties. For general comparison sorting, O(n log n) is a common efficient bound; simple insertion sort has O(n²) worst-case time."
+            "Sorting makes grouped display, merging and fast search possible. Python's `sorted` returns a new list, and `list.sort` changes the existing list. A key function says what should be compared.",
+            "A stable sort keeps the earlier order of items with equal keys. This helps when records have ties. For general comparison sorting, O(n log n) is a common efficient bound. Simple insertion sort takes O(n²) time in the worst case."
           ],
           "example": "rows = [('SQL', 20), ('Python', 10), ('React', 20)]\nprint(sorted(rows, key=lambda row: row[1]))\n# [('Python', 10), ('SQL', 20), ('React', 20)]"
         },
         {
           "title": "Read a key function and a tie-break",
           "paragraphs": [
-            "`key` receives a function, not its result. `def duration(row): return row[1]` and `lambda row: row[1]` express the same key here. `sorted` calls that function for each row and orders by its returned value.",
+            "`key` receives a function, not its result. `def duration(row): return row[1]` and `lambda row: row[1]` express the same key here. `sorted` calls that function for each row and orders the rows by the value it returns.",
             "A tuple key compares its first position first, then later positions only on ties. For `(-priority, title)`, priority 3 gives -3 and sorts before priority 2 giving -2. Equal priorities then use title in ascending order. The original records are returned, not the key tuples."
           ],
           "example": "def duration(row):\n    return row[1]\nrows = [(\"SQL\", 20), (\"Python\", 10), (\"React\", 20)]\nassert sorted(rows, key=duration) == sorted(rows, key=lambda row: row[1])"
@@ -467,7 +467,7 @@
           "url": "https://algs4.cs.princeton.edu/21elementary/",
           "section": "Sorting stability and comparison model",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -480,7 +480,7 @@
           "title": "Concept",
           "paragraphs": [
             "Recursion expresses a problem in terms of smaller instances. A base case stops expansion. A recursive algorithm can still consume substantial stack space even if its code is short.",
-            "A tree represents parent-child relationships without cycles. A recursive traversal can process a node and then its children. A highly skewed tree may have depth n; Python recursion has practical limits, so an explicit stack is often safer for deep input."
+            "A tree represents parent and child relationships without cycles. A recursive traversal can process a node and then its children. A very skewed tree may have depth n. Python recursion has practical limits, so an explicit stack is often safer for deep input."
           ],
           "example": "def total(tree):\n    return tree['minutes'] + sum(total(child) for child in tree['children'])\n\ntree = {'minutes': 10, 'children': [{'minutes': 20, 'children': []}]}\nassert total(tree) == 30"
         },
@@ -493,7 +493,7 @@
         {
           "title": "Implemented tree practice",
           "paragraphs": [
-            "The new binary-search-tree lesson and `trees_graphs.py` supply an actual search tree; compare its explicit stack with recursive traversal and its height-dependent costs."
+            "The new binary search tree lesson and `trees_graphs.py` give you a real search tree. Compare its explicit stack with recursive traversal, and note how its costs depend on height."
           ]
         }
       ],
@@ -523,7 +523,7 @@
           "url": "https://algs4.cs.princeton.edu/32bst/",
           "section": "Recursive tree search and inorder traversal",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -531,27 +531,27 @@
       "id": "binary-search-tree",
       "title": "8. Implemented binary search tree: ordering and deletion",
       "stage": "intermediate",
-      "takeaway": "An unbalanced BST preserves ordering; its cost depends on height.",
+      "takeaway": "An unbalanced BST keeps keys in order, but its cost depends on its height.",
       "sections": [
         {
           "title": "Connect a tree picture to node references",
           "paragraphs": [
             "A node is a record containing a key and references to its left and right children. `None` means that child is absent. A class constructor uses `self` to attach these fields to the new object. Child references point to other nodes rather than copying their entire subtrees.",
-            "Before deletion, trace search only: compare with the current key, follow left for a smaller target or right for a larger one, and stop at equality or `None`. In the example, searching 7 visits 10 then 5 then `None`. The later linked-nodes lesson practises changing a single link before larger tree edits."
+            "Before you look at deletion, trace search only. Compare with the current key. Go left for a smaller target or right for a larger one, and stop at equality or `None`. In the example, searching for 7 visits 10, then 5, then `None`. The later linked-nodes lesson practises changing a single link before larger tree edits."
           ],
           "example": "class Node:\n    def __init__(self, key):\n        self.key = key\n        self.left = None\n        self.right = None\nroot = Node(10)\nroot.left = Node(5)\nroot.right = Node(20)\nassert root.left.key == 5\nassert root.left.right is None"
         },
         {
           "title": "Contract and collaboration",
           "paragraphs": [
-            "The downloadable `trees_graphs.py` implements insert, contains, delete and inorder keys with integer keys (`bool` rejected). Every left subtree key is smaller and every right subtree key is larger than its ancestor. Duplicate insertion is a no-op; deleting a missing key returns `False`. Deletion of a two-child node copies the inorder successor and removes its original node, preserving a successor right child.",
-            "Operations are iterative. Search, insert and delete take O(h), worst O(n) in a skewed tree; inorder traversal takes O(n) with O(h) stack. There is no balancing guarantee. The exhaustive four-key insertion/deletion tests compare against a set and independently check global ancestor bounds after every mutation."
+            "The downloadable `trees_graphs.py` implements insert, contains, delete and inorder keys with integer keys, and it rejects `bool`. Every key in a left subtree is smaller than its ancestor, and every key in a right subtree is larger. Inserting a duplicate does nothing. Deleting a missing key returns `False`. To delete a node with two children, it copies the inorder successor and removes that successor's original node, keeping the successor's right child.",
+            "The operations are iterative. Search, insert and delete take O(h), which is O(n) at worst in a skewed tree. Inorder traversal takes O(n) with an O(h) stack. Nothing keeps the tree balanced. The tests try every insertion and deletion order of four keys. They compare against a set, and after every change they check the bounds from all ancestors separately."
           ]
         },
         {
           "title": "Trace a two-child deletion",
           "paragraphs": [
-            "Insert 10, 5, 20, 15, 17 and 30. To delete root 10, find the smallest key in its right subtree: 15. Copy 15 into the root, then replace the original 15 link with its right child 17. Copying a key without removing its old node would introduce a duplicate; removing that node without reconnecting 17 would lose an entire subtree."
+            "Insert 10, 5, 20, 15, 17 and 30. To delete the root 10, find the smallest key in its right subtree, which is 15. Copy 15 into the root, then replace the link to the original 15 with its right child 17. Copying a key without removing its old node would create a duplicate. Removing that node without reconnecting 17 would lose a whole subtree."
           ],
           "example": "from trees_graphs import BinarySearchTree\ntree = BinarySearchTree()\nfor key in [10, 5, 20, 15, 17, 30]:\n    tree.insert(key)\nassert tree.delete(10)\nassert tree.keys() == [5, 15, 17, 20, 30]\nassert not tree.insert(15)\nassert not tree.delete(99)",
           "exampleFiles": [
@@ -561,14 +561,14 @@
         {
           "title": "Verify the invariant beyond a sample",
           "paragraphs": [
-            "Use `test_trees_graphs.py` to compare every four-key insertion/deletion order against a set. Check global ancestor bounds, not only immediate parent-child comparisons: a misplaced descendant can satisfy its immediate parent while violating the root bound. The successor-with-right-child fixture tests the splice above. Sorted insertion creates a chain; iterative traversal avoids recursion failure but does not improve that chain's linear search cost."
+            "Use `test_trees_graphs.py` to compare every insertion and deletion order of four keys against a set. Check the bounds from all ancestors, not only the comparison with the direct parent. A misplaced descendant can satisfy its parent while breaking the root's bound. The fixture where the successor has a right child tests the splice above. Inserting sorted keys creates a chain. Iterative traversal avoids recursion failures, but it does not make searching that chain any faster than linear."
           ]
         },
         {
           "title": "Why search trees need balancing",
           "paragraphs": [
-            "Search, insertion and deletion in a binary search tree cost O(h) for a tree of height h. Inserting already sorted keys builds a chain where h = n; random insertion order gives a height close to the O(log n) of a balanced tree, but real data is often sorted.",
-            "Self-balancing trees repair the shape after each change with local rotations. AVL trees keep subtree heights within one of each other; red-black trees allow a little more imbalance in exchange for fewer rotations. Databases use B-trees, whose wide nodes hold many keys per disk page. Python has no built-in balanced tree: use a `dict` for exact lookups and `bisect` on a sorted list for ordered queries."
+            "Search, insertion and deletion in a binary search tree cost O(h) for a tree of height h. Inserting keys that are already sorted builds a chain where h = n. A random insertion order gives a height close to the O(log n) of a balanced tree, but real data is often sorted.",
+            "Self-balancing trees repair their shape after each change with local rotations. AVL trees keep the heights of sibling subtrees within one of each other. Red-black trees allow a little more imbalance in exchange for fewer rotations. Databases use B-trees, whose wide nodes hold many keys per disk page. Python has no built-in balanced tree. Use a `dict` for exact lookups, and `bisect` on a sorted list for ordered queries."
           ],
           "example": "import random\n\ndef bst_height(values):\n    def insert(node, value):\n        if node is None:\n            return [value, None, None]\n        side = 1 if value < node[0] else 2\n        node[side] = insert(node[side], value)\n        return node\n\n    def height(node):\n        return 0 if node is None else 1 + max(height(node[1]), height(node[2]))\n\n    root = None\n    for value in values:\n        root = insert(root, value)\n    return height(root)\n\nn = 127\nordered = list(range(n))\nshuffled = ordered[:]\nrandom.Random(4).shuffle(shuffled)\nprint(\"sorted inserts:\", bst_height(ordered))\nprint(\"random inserts:\", bst_height(shuffled))\nprint(\"balanced:\", n.bit_length())\n\n# Expected output:\n# sorted inserts: 127\n# random inserts: 13\n# balanced: 7"
         }
@@ -598,7 +598,7 @@
           "url": "https://algs4.cs.princeton.edu/32bst/",
           "section": "Order-based methods and deletion",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -610,7 +610,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A graph stores vertices and edges. Unlike a tree, it can contain cycles and multiple routes. An adjacency list maps each vertex to its neighbors; directed edges have a direction.",
+            "A graph stores vertices and edges. Unlike a tree, it can contain cycles and more than one route. An adjacency list maps each vertex to its neighbours. Directed edges have a direction.",
             "Breadth-first search discovers vertices in increasing edge distance from the start. Mark a vertex seen when enqueuing it, not after repeated enqueues. It finds shortest paths by number of edges in an unweighted graph, not cheapest routes with arbitrary weights."
           ],
           "example": "from collections import deque\n\ndef distances(graph, start):\n    distance = {start: 0}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        for neighbor in graph.get(node, []):\n            if neighbor not in distance:\n                distance[neighbor] = distance[node] + 1\n                queue.append(neighbor)\n    return distance\n\nassert distances({'A':['B'], 'B':['C'], 'C':['A']}, 'A') == {'A':0, 'B':1, 'C':2}"
@@ -624,7 +624,7 @@
         {
           "title": "Changing the question changes the algorithm",
           "paragraphs": [
-            "A has a direct edge to B costing nine and an edge to C costing one; C reaches B for one more. BFS reports one hop to B, correctly answering fewest edges. It does not choose the cheapest two-edge route. Before tracing a queue, say whether you minimize hops, weight, elapsed time or some other quantity.",
+            "A has a direct edge to B that costs nine, and an edge to C that costs one. C reaches B for one more. BFS reports one hop to B, which correctly answers the question of fewest edges. It does not choose the cheaper route with two edges. Before you trace a queue, say whether you minimise hops, weight, elapsed time or something else.",
             "The method-selection lab runs both BFS and Dijkstra on this same graph. An unreachable Z is absent from both reachable-distance maps. Reporting zero for Z would confuse unreachable with the legitimate zero distance from A to itself. Use the result representation to preserve that distinction."
           ]
         }
@@ -654,7 +654,7 @@
           "url": "https://algs4.cs.princeton.edu/41graph/",
           "section": "Breadth-first search",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -666,7 +666,7 @@
         {
           "title": "Concept",
           "paragraphs": [
-            "A min-heap keeps the smallest element at its root. In Python `heapq` operates on a list. Pushing or popping has logarithmic time in heap size; reading the minimum has constant time when nonempty.",
+            "A min-heap keeps the smallest element at its root. In Python, `heapq` works on a list. Pushing or popping takes time logarithmic in the heap's size. Reading the minimum takes constant time when the heap is not empty.",
             "A scheduler can use (priority, sequence, task) entries. A sequence number provides a defined tie-breaker and avoids comparing task objects when priorities tie. Real schedulers also need cancellation and fairness policies."
           ],
           "example": "import heapq\nheap = []\nheapq.heappush(heap, (2, 0, 'SQL'))\nheapq.heappush(heap, (1, 1, 'Python'))\nprint(heapq.heappop(heap)[2])  # Python"
@@ -674,7 +674,7 @@
         {
           "title": "The heap property and the array layout",
           "paragraphs": [
-            "In a min-heap every parent is less than or equal to its children. Nothing is promised about siblings, so the list is only partly ordered. The tree is complete, filled level by level from the left, which lets it live in a plain list with no pointers: the children of index i sit at 2i + 1 and 2i + 2, and the parent of i sits at (i - 1) // 2.",
+            "In a min-heap every parent is less than or equal to its children. Nothing is promised about siblings, so the list is only partly ordered. The tree is complete, filled level by level from the left. That lets it live in a plain list with no pointers. The children of index i sit at 2i + 1 and 2i + 2, and the parent of i sits at (i - 1) // 2.",
             "Two repair moves keep the property. Sifting up moves a new item from the end toward the root while it is smaller than its parent. Sifting down moves an item from the root toward the leaves, swapping with the smaller child, while a child is smaller. Each move does at most one swap per level, and a complete tree of n items has about log₂ n levels."
           ]
         },
@@ -687,7 +687,7 @@
         {
           "title": "Worked example: one push, one pop",
           "paragraphs": [
-            "Push 3 into `[2, 5, 4, 9, 6]`. It lands at index 5, whose parent is index 2, holding 4. Since 3 < 4 they swap, giving `[2, 5, 3, 9, 6, 4]`. Now 3 sits at index 2 with parent index 0, holding 2; 2 ≤ 3, so it stops.",
+            "Push 3 into `[2, 5, 4, 9, 6]`. It lands at index 5, whose parent is index 2, holding 4. Since 3 < 4 they swap, giving `[2, 5, 3, 9, 6, 4]`. Now 3 sits at index 2, with parent index 0 holding 2. 2 ≤ 3, so it stops.",
             "Pop returns the root, 2. The last item, 4, moves to the root and sifts down past its smaller child, 3, leaving `[3, 5, 4, 9, 6]`. Both operations touched one path from root to leaf, never the whole list."
           ],
           "example": "import heapq\nheap = [2, 5, 4, 9, 6]\nheapq.heappush(heap, 3)\nprint(heap)\nprint(heapq.heappop(heap), heap)\n# Expected output:\n# [2, 5, 3, 9, 6, 4]\n# 2 [3, 5, 4, 9, 6]"
@@ -695,7 +695,7 @@
         {
           "title": "Common misconception",
           "paragraphs": [
-            "A heap is not a good search structure. Finding an arbitrary item, or checking whether it is present, still means scanning the list, because only parent and child are ordered. Also note that `heapq` functions are min-heap functions; the usual way to get the largest first is to push negated priorities, such as `(-priority, sequence, task)`."
+            "A heap is a poor structure for searching. Finding any given item, or checking whether it is present, still means scanning the list, because only parents and children are ordered. Note also that the `heapq` functions work on a min-heap. The usual way to get the largest first is to push negated priorities, such as `(-priority, sequence, task)`."
           ]
         }
       ],
@@ -715,7 +715,7 @@
           "No, only the heap ordering invariant is guaranteed"
         ],
         "correct": 1,
-        "explanation": "The smallest is at the root; siblings and subtrees are not globally sorted."
+        "explanation": "The smallest is at the root. Siblings and subtrees are not sorted overall."
       },
       "stage": "intermediate",
       "references": [
@@ -724,7 +724,7 @@
           "url": "https://algs4.cs.princeton.edu/24pq/",
           "section": "Binary heaps",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -737,30 +737,30 @@
           "title": "Concept",
           "paragraphs": [
             "Dynamic programming stores answers to repeated subproblems. Define what each state means before writing a recurrence. For ways to climb n steps using moves of one or two, ways(n)=ways(n−1)+ways(n−2).",
-            "Set ways(0)=1 for the empty sequence and ways(1)=1. The iterative version retains only two prior counts. It uses O(n) additions and a constant number of integer variables; exact large-integer arithmetic still grows as the result gets larger."
+            "Set ways(0)=1 for the empty sequence, and ways(1)=1. The iterative version keeps only the two previous counts. It uses O(n) additions and a constant number of integer variables. Exact arithmetic on large integers still costs more as the result grows."
           ],
           "example": "def ways(n):\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\n        raise ValueError('nonnegative integer required')\n    previous, current = 1, 1\n    for _ in range(n):\n        previous, current = current, previous + current\n    return previous\n\nassert ways(0) == 1\nassert ways(4) == 5"
         },
         {
           "title": "Tradeoffs",
           "paragraphs": [
-            "Memoization is not a substitute for a valid recurrence. Test base cases separately. A greedy choice needs a proof; it does not follow from having a short implementation."
+            "Memoization does not replace a valid recurrence. Test the base cases separately. A greedy choice needs a proof. It does not follow from having a short implementation."
           ]
         },
         {
           "title": "Derive a second recurrence rather than memorising stairs",
           "paragraphs": [
-            "For unlimited coins of values 1, 3 and 4, define best[a] as the minimum coin count for amount a. The last coin c leaves amount a-c, so each reachable best[a-c]+1 is a candidate. Start best[0]=0; represent unreachable amounts with `None`, not zero. At six, using three after three yields two coins, while a greedy four leaves two ones.",
-            "The reference computes states in increasing amount because every positive coin leads to a smaller amount. For target T and k denominations it uses O(Tk) candidate work and O(T) storage. T is the numeric amount, so a huge value can be expensive even if its decimal input is short. The exercise oracle instead explores reachable amounts with BFS; agreement across small cases is evidence from a different mechanism."
+            "With unlimited coins of values 1, 3 and 4, define best[a] as the fewest coins for amount a. The last coin c leaves amount a-c, so each reachable best[a-c]+1 is a candidate. Start with best[0]=0. Represent amounts you cannot reach with `None`, not zero. At six, using three after three gives two coins, while a greedy four leaves two ones.",
+            "The reference computes states in increasing order of amount, because every positive coin leads to a smaller amount. For target T and k denominations it does O(Tk) candidate work and uses O(T) storage. T is the numeric amount, so a huge value can be expensive even when its decimal input is short. The exercise oracle explores reachable amounts with BFS instead. When the two agree on small cases, that is evidence from a different mechanism."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Change the stair-count problem to allow moves of one or three steps. Write ways_one_or_three(n) for a nonnegative integer n, using a table where counts[i] is the number of ordered move sequences that reach step i. Start with counts[0]=1; each state adds counts[i-1] and, when i >= 3, counts[i-3].",
+        "prompt": "Change the stair-count problem to allow moves of one or three steps. Write ways_one_or_three(n) for a nonnegative integer n. Use a table where counts[i] is the number of ordered move sequences that reach step i. Start with counts[0]=1. Each state adds counts[i-1], and also counts[i-3] when i >= 3.",
         "solution": "def ways_one_or_three(n):\n    if not isinstance(n, int) or isinstance(n, bool) or n < 0:\n        raise ValueError('nonnegative integer required')\n    counts = [0] * (n + 1)\n    counts[0] = 1\n    for i in range(1, n + 1):\n        counts[i] = counts[i - 1]\n        if i >= 3:\n            counts[i] += counts[i - 3]\n    return counts[n]\n\nassert [ways_one_or_three(n) for n in range(7)] == [1, 1, 1, 2, 3, 4, 6]\n# For four steps: 1+1+1+1, 1+3 and 3+1 are the three sequences.\n# O(n) additions and O(n) stored counts; integer sizes grow with n.",
         "checks": [
-          "For n=0 through n=6, the results are 1, 1, 1, 2, 3, 4, 6; n=4 counts 1+3 and 3+1 separately.",
-          "Negative numbers, booleans and non-integers raise ValueError; no negative table index is used to handle the first two steps."
+          "For n=0 through n=6, the results are 1, 1, 1, 2, 3, 4, 6. For n=4, 1+3 and 3+1 count separately.",
+          "Negative numbers, booleans and non-integers raise ValueError. The first two steps are handled without using a negative table index."
         ],
         "hints": [
           "Write `counts[0]`, `counts[1]` and `counts[2]` by hand before coding the loop.",
@@ -779,22 +779,22 @@
           "Use recursion"
         ],
         "correct": 0,
-        "explanation": "State meaning and base cases make the recurrence assessable; recursion is optional."
+        "explanation": "The meaning of each state and the base cases make the recurrence possible to check. Recursion is optional."
       },
       "stage": "intermediate",
       "references": [
         {
           "title": "Primary reference: Dynamic programming lectures 19–22",
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/",
-          "section": "Dynamic programming lectures 19–22",
+          "section": "Dynamic programming lectures 19 to 22",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "For coins 1, 3 and 4, `best` starts `[0, 1, 2, 1, 1]` for amounts 0 to 4. Supply `best[5]` and `best[6]` using `best[a] = min(best[a - c] + 1)` over the coins.",
+          "prompt": "For coins 1, 3 and 4, `best` starts as `[0, 1, 2, 1, 1]` for amounts 0 to 4. Work out `best[5]` and `best[6]` with `best[a] = min(best[a - c] + 1)` over the coins.",
           "hints": [
             "Each candidate is a smaller amount's best plus one coin."
           ],
@@ -812,7 +812,7 @@
           "hints": [
             "The last move can be 1, 2 or 3 steps."
           ],
-          "solution": "`ways(n) = ways(n - 1) + ways(n - 2) + ways(n - 3)`, with `ways(0) = 1` and negative indices counting 0. The table for 0 to 4 is 1, 1, 2, 4, 7, so there are 7 ways. Check by listing them for small n: for 3 they are 1+1+1, 1+2, 2+1 and 3.",
+          "solution": "`ways(n) = ways(n - 1) + ways(n - 2) + ways(n - 3)`, with `ways(0) = 1` and negative indices counting 0. The table for 0 to 4 is 1, 1, 2, 4, 7, so there are 7 ways. Check by listing them for small n. For 3 they are 1+1+1, 1+2, 2+1 and 3.",
           "solutionFormat": "prose",
           "checks": [
             "Adds a third term.",
@@ -826,7 +826,7 @@
           "hints": [
             "Each cell can be entered only from above or from the left."
           ],
-          "solution": "Let `paths[r][c] = paths[r - 1][c] + paths[r][c - 1]`, with the first row and column all 1. The table gives 6 paths, the same as choosing 2 of 4 moves to be right. Setting the centre to 0 and recomputing leaves 2 paths: around the top-right edge or around the bottom-left edge.",
+          "solution": "Let `paths[r][c] = paths[r - 1][c] + paths[r][c - 1]`, with the first row and column all 1. The table gives 6 paths, the same as choosing 2 of 4 moves to be right. Setting the centre to 0 and recomputing leaves 2 paths. One goes around the top-right edge and the other around the bottom-left edge.",
           "solutionFormat": "prose",
           "checks": [
             "Defines the state as paths to a cell.",
@@ -840,7 +840,7 @@
           "hints": [
             "Try 6 with coins 1, 3 and 4 under the greedy rule."
           ],
-          "solution": "For this coin system, greedy is optimal for every amount: it is a canonical system, and it is O(number of coins). For an arbitrary system such as 1, 3 and 4, greedy fails at 6, so use dynamic programming. If the coins can change, use dynamic programming or prove the system canonical first.",
+          "solution": "For this coin system, greedy is optimal for every amount, because it is a canonical system, and it takes O(number of coins). For other systems such as 1, 3 and 4, greedy fails at 6, so use dynamic programming. If the coins can change, use dynamic programming or prove first that the system is canonical.",
           "solutionFormat": "prose",
           "checks": [
             "Decides for this coin system with a reason.",
@@ -854,7 +854,7 @@
       "id": "linked-nodes",
       "title": "12. Linked nodes and ownership",
       "stage": "intermediate",
-      "takeaway": "Changing a link changes reachability; finding the link is often the expensive part.",
+      "takeaway": "Changing a link changes what is reachable. Finding the link is often the expensive part.",
       "sections": [
         {
           "title": "Model",
@@ -872,7 +872,7 @@
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Insertion after an already-known node takes O(1) time. Searching by value takes O(n). The traversal assumes an acyclic chain; a cycle needs a detection policy. A Python list is usually simpler when indexed access and locality matter."
+            "Inserting after a node you already hold takes O(1) time. Searching by value takes O(n). The traversal assumes a chain with no cycle. A cycle needs a detection policy. A Python list is usually simpler when indexed access and locality matter."
           ]
         }
       ],
@@ -882,7 +882,7 @@
         "checks": [
           "Removing a successor preserves the tail.",
           "Removing after the last node returns None.",
-          "The sentinel None is ambiguous if None is a valid stored value; document the contract."
+          "The None value is ambiguous if None is a valid stored value. Document the contract."
         ]
       },
       "quiz": {
@@ -892,7 +892,7 @@
           "Every link update is O(n)"
         ],
         "correct": 0,
-        "explanation": "Only the pointer update is constant-time; locating the node can dominate."
+        "explanation": "Only the pointer update takes constant time. Finding the node can cost far more."
       },
       "references": [
         {
@@ -900,7 +900,7 @@
           "url": "https://algs4.cs.princeton.edu/13stacks/",
           "section": "Linked lists",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -919,14 +919,14 @@
         {
           "title": "Implementation",
           "paragraphs": [
-            "Each recursive call sorts a smaller half. During merging, i and j mark the unconsumed suffixes; choosing the left value on equality preserves stability."
+            "Each recursive call sorts a smaller half. During merging, i and j mark the parts not yet used. Taking the left value when the two are equal keeps the sort stable."
           ],
           "example": "def merge_sort(items):\n    if len(items) < 2:\n        return list(items)\n    mid = len(items) // 2\n    left, right = merge_sort(items[:mid]), merge_sort(items[mid:])\n    out, i, j = [], 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            out.append(left[i]); i += 1\n        else:\n            out.append(right[j]); j += 1\n    return out + left[i:] + right[j:]\n\nassert merge_sort([3, 1, 2, 1]) == [1, 1, 2, 3]"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Each recursion level merges O(n) values, and there are O(log n) levels. Time is O(n log n) under constant-cost comparisons. This copying implementation uses O(n) peak auxiliary storage plus recursion bookkeeping; cumulative allocation is larger. Built-in sorting is preferable in most Python applications."
+            "Each level of recursion merges O(n) values, and there are O(log n) levels. The time is O(n log n) when comparisons cost a constant amount. This copying implementation uses O(n) extra storage at its peak, plus recursion bookkeeping. The total allocated over the run is larger. In most Python applications the built-in sort is the better choice."
           ]
         }
       ],
@@ -954,7 +954,7 @@
           "url": "https://algs4.cs.princeton.edu/22mergesort/",
           "section": "Top-down mergesort",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -962,12 +962,12 @@
       "id": "quicksort",
       "stage": "intermediate",
       "title": "14. Quicksort, partitioning and quickselect",
-      "takeaway": "Partitioning puts one value in its final place; recursing on both sides sorts, recursing on one side selects.",
+      "takeaway": "Partitioning puts one value in its final place. Recursing on both sides sorts the list. Recursing on one side selects a value.",
       "sections": [
         {
           "title": "Model",
           "paragraphs": [
-            "Divide and conquer splits a problem, solves the parts and combines the answers. Merge sort does its work in the combine step. Quicksort does it in the split: it partitions around a pivot so smaller values sit to the left and larger values to the right, then sorts each side. Nothing needs combining.",
+            "Divide and conquer splits a problem, solves the parts and combines the answers. Merge sort does its work in the combine step. Quicksort does it in the split. It partitions around a pivot so smaller values sit to the left and larger values to the right, then sorts each side. Nothing needs combining.",
             "Picking the pivot at random makes bad splits unlikely for any input. Grouping values equal to the pivot, as below, keeps many duplicates from causing deep recursion."
           ],
           "example": "import random\n\ndef quicksort(values, rng):\n    if len(values) <= 1:\n        return list(values)\n    pivot = values[rng.randrange(len(values))]\n    less = [v for v in values if v < pivot]\n    equal = [v for v in values if v == pivot]\n    greater = [v for v in values if v > pivot]\n    return quicksort(less, rng) + equal + quicksort(greater, rng)\n\ndata = [5, 3, 8, 3, 1, 9, 3]\nprint(quicksort(data, random.Random(7)))\nprint(data)\n\n# Expected output:\n# [1, 3, 3, 3, 5, 8, 9]\n# [5, 3, 8, 3, 1, 9, 3]"
@@ -975,7 +975,7 @@
         {
           "title": "Implementation",
           "paragraphs": [
-            "In-place quicksort uses a partition with an invariant. Lomuto's scheme keeps `a[lo:p]` below the pivot while `i` scans; a swap extends that region. At the end the pivot moves to index `p`, which is exactly where it belongs in sorted order.",
+            "In-place quicksort uses a partition with an invariant. Lomuto's scheme keeps `a[lo:p]` below the pivot while `i` scans, and a swap grows that region. At the end the pivot moves to index `p`, which is exactly where it belongs in sorted order.",
             "Quickselect reuses partition to find the k-th smallest value. After partitioning, `k` lies on one side only, so it continues there and ignores the other. That is how you find a median or the top k without sorting everything."
           ],
           "example": "def partition(a, lo, hi):\n    \"\"\"Move a[hi] to its final index p: a[lo:p] < pivot <= a[p+1:hi+1].\"\"\"\n    pivot = a[hi]\n    p = lo\n    for i in range(lo, hi):\n        if a[i] < pivot:\n            a[i], a[p] = a[p], a[i]\n            p += 1\n    a[p], a[hi] = a[hi], a[p]\n    return p\n\ndef quickselect(a, k):\n    \"\"\"Return the k-th smallest value (0-based). Reorders a.\"\"\"\n    lo, hi = 0, len(a) - 1\n    while True:\n        p = partition(a, lo, hi)\n        if p == k:\n            return a[p]\n        if k < p:\n            hi = p - 1\n        else:\n            lo = p + 1\n\nscores = [42, 7, 19, 88, 3, 61, 25]\nprint(quickselect(scores[:], 3), sorted(scores)[3])\n\n# Expected output:\n# 25 25"
@@ -984,7 +984,7 @@
           "title": "Correctness and cost",
           "paragraphs": [
             "Each partition places one pivot correctly and leaves two independent subproblems, so quicksort is correct by induction on their size. With random pivots the expected cost is O(n log n). If the pivot is always the smallest or largest value, as with a last-element pivot on already sorted input, every split removes one item and the cost becomes O(n²). Recursing into the smaller side first keeps the stack depth O(log n).",
-            "Quickselect averages O(n) and has the same quadratic worst case. Quicksort is not stable. No comparison sort can beat O(n log n) in the worst case; counting sort avoids comparisons and runs in O(n + k) when keys are small integers below k. Python's `sorted` uses Timsort, which is stable, O(n log n) and fast on partly sorted data, so write your own sort only to learn or for a special case."
+            "Quickselect takes O(n) on average and has the same quadratic worst case. Quicksort is not stable. No comparison sort can beat O(n log n) in the worst case. Counting sort avoids comparisons and runs in O(n + k) when the keys are small integers below k. Python's `sorted` uses Timsort, which is stable, O(n log n) and fast on partly sorted data. Write your own sort only to learn or for a special case."
           ],
           "example": "import random\n\ndef comparisons(a):\n    count = 0\n    def sort(lo, hi):\n        nonlocal count\n        while lo < hi:\n            pivot, p = a[hi], lo\n            for i in range(lo, hi):\n                count += 1\n                if a[i] < pivot:\n                    a[i], a[p] = a[p], a[i]\n                    p += 1\n            a[p], a[hi] = a[hi], a[p]\n            if p - lo < hi - p:        # recurse into the smaller side\n                sort(lo, p - 1)\n                lo = p + 1\n            else:\n                sort(p + 1, hi)\n                hi = p - 1\n    sort(0, len(a) - 1)\n    return count\n\nn = 400\nshuffled = list(range(n))\nrandom.Random(1).shuffle(shuffled)\nprint(\"already sorted:\", comparisons(list(range(n))))\nprint(\"shuffled:\", comparisons(shuffled))\nprint(\"n(n-1)/2 =\", n * (n - 1) // 2)\n\n# Expected output:\n# already sorted: 79800\n# shuffled: 3476\n# n(n-1)/2 = 79800"
         }
@@ -1003,7 +1003,7 @@
         "options": [
           "On already sorted input",
           "Only when the input has duplicates",
-          "Never; quicksort is always O(n log n)"
+          "Never. Quicksort is always O(n log n)"
         ],
         "correct": 0,
         "explanation": "Each partition then removes only the pivot, so the sizes are n, n-1, n-2 and so on. Random pivots make this unlikely."
@@ -1014,7 +1014,7 @@
           "url": "https://algs4.cs.princeton.edu/23quicksort/",
           "section": "Quicksort",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1027,13 +1027,13 @@
         {
           "title": "Model",
           "paragraphs": [
-            "Given sorted numbers and a target sum, place pointers at opposite ends. If the sum is too small, increasing the left value is the only useful move; decreasing the right would make it smaller. The symmetric argument applies when the sum is too large."
+            "Given sorted numbers and a target sum, put pointers at opposite ends. If the sum is too small, increasing the left value is the only useful move, because decreasing the right would make it smaller. The same argument in reverse applies when the sum is too large."
           ]
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "For sorted values, a sum below the target advances left; a sum above it retreats right. The example finds indices 1 and 2, whose values sum to 6."
+            "For sorted values, a sum below the target moves left forward, and a sum above it moves right back. The example finds indices 1 and 2, whose values sum to 6."
           ],
           "example": "def pair_sum(values, target):\n    left, right = 0, len(values) - 1\n    while left < right:\n        total = values[left] + values[right]\n        if total == target:\n            return left, right\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return None\n\nassert pair_sum([1, 2, 4, 7], 6) == (1, 2)"
         },
@@ -1068,7 +1068,7 @@
           "url": "https://introcs.cs.princeton.edu/java/42sort/",
           "section": "Binary search and ordered data",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1076,34 +1076,34 @@
       "id": "prefix-sums-bits",
       "stage": "intermediate",
       "title": "16. Prefix sums and bit manipulation",
-      "takeaway": "A prefix array answers any range sum with one subtraction; an integer's bits can store a small set and combine sets in one operation.",
+      "takeaway": "A prefix array answers any range sum with one subtraction. An integer's bits can store a small set and combine sets in one operation.",
       "sections": [
         {
           "title": "Model",
           "paragraphs": [
-            "A prefix array stores running totals with a leading zero: `prefix[i]` is the sum of the first `i` values. The sum of `values[i:j]` is then `prefix[j] - prefix[i]`, an O(1) answer after an O(n) build. The leading zero removes the special case for ranges that start at 0.",
-            "Prefix sums also count subarrays with a target sum when values can be negative, which breaks the sliding window from lesson 17. A range ending here sums to the target exactly when an earlier prefix equals `running - target`, so a Counter of earlier prefixes answers it in one pass. A difference array runs the idea backwards: record each range update at its two ends, then a prefix sum applies all of them."
+            "A prefix array stores running totals with a leading zero, so `prefix[i]` is the sum of the first `i` values. The sum of `values[i:j]` is then `prefix[j] - prefix[i]`. That is an O(1) answer after an O(n) build. The leading zero removes the special case for ranges that start at 0.",
+            "Prefix sums also count subarrays with a target sum when values can be negative, which breaks the sliding window from lesson 17. A range ending here sums to the target exactly when an earlier prefix equals `running - target`. So a Counter of earlier prefixes answers it in one pass. A difference array runs the idea backwards. Record each range update at its two ends, and a prefix sum then applies all of them."
           ],
           "example": "from collections import Counter\nfrom itertools import accumulate\n\nminutes = [30, 0, 45, 15, 60, 20, 10]\nprefix = [0, *accumulate(minutes)]\nprint(prefix)\nprint(prefix[5] - prefix[2], sum(minutes[2:5]))\n\ndef count_subarrays(values, target):\n    seen, running, count = Counter({0: 1}), 0, 0\n    for value in values:\n        running += value\n        count += seen[running - target]\n        seen[running] += 1\n    return count\n\nprint(count_subarrays([3, -1, 4, -3, 2, 1], 3))\n\ndef apply_ranges(n, updates):\n    diff = [0] * (n + 1)\n    for start, stop, amount in updates:  # add amount to positions start..stop-1\n        diff[start] += amount\n        diff[stop] -= amount\n    return list(accumulate(diff[:-1]))\n\nprint(apply_ranges(6, [(0, 3, 10), (2, 6, 5)]))\n\n# Expected output:\n# [0, 30, 30, 75, 90, 150, 170, 180]\n# 120 120\n# 6\n# [10, 10, 15, 5, 5, 5]"
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "An integer can represent a set drawn from a small fixed universe: bit `i` is 1 when item `i` is present. `|` is union, `&` intersection, `^` symmetric difference, and `1 << i` builds a one-item set. Test membership with `mask >> i & 1` and count members with `int.bit_count()`.",
-            "`n & (n - 1)` clears the lowest set bit, so it is 0 exactly for powers of two (and 0 itself). XOR cancels equal values, which finds the one value that appears an odd number of times. Counting from 0 to `2**k - 1` enumerates every subset of k items."
+            "An integer can represent a set drawn from a small fixed universe. Bit `i` is 1 when item `i` is present. `|` is union, `&` is intersection, `^` is symmetric difference, and `1 << i` builds a set with one item. Test membership with `mask >> i & 1`, and count members with `int.bit_count()`.",
+            "`n & (n - 1)` clears the lowest set bit, so it is 0 exactly for powers of two, and for 0 itself. XOR cancels equal values, which finds the one value that appears an odd number of times. Counting from 0 to `2**k - 1` lists every subset of k items."
           ],
           "example": "DAYS = [\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]\n\ndef mask(*days):\n    m = 0\n    for day in days:\n        m |= 1 << DAYS.index(day)\n    return m\n\nada, lin = mask(\"Mon\", \"Wed\", \"Fri\"), mask(\"Wed\", \"Thu\", \"Fri\", \"Sat\")\nboth = ada & lin\nprint(bin(both), [d for i, d in enumerate(DAYS) if both >> i & 1])\nprint((ada | lin).bit_count(), ada ^ lin == mask(\"Mon\", \"Thu\", \"Sat\"))\nprint([n for n in [1, 6, 8, 12, 64] if n & (n - 1) == 0])\n\nodd_one = 0\nfor n in [4, 9, 4, 7, 9]:\n    odd_one ^= n\nprint(odd_one)\n\nitems = [\"a\", \"b\", \"c\"]\nprint([[x for i, x in enumerate(items) if m >> i & 1] for m in range(1 << len(items))])\n\n# Expected output:\n# 0b10100 ['Wed', 'Fri']\n# 5 True\n# [1, 8, 64]\n# 7\n# [[], ['a'], ['b'], ['a', 'b'], ['c'], ['a', 'c'], ['b', 'c'], ['a', 'b', 'c']]"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Most prefix-sum bugs are off by one. Keep the convention that `prefix` has `n + 1` entries and ranges are half-open, `[i, j)`, and test empty ranges and ranges touching either end. A prefix array is fixed once built; if values change between queries, a Fenwick or segment tree supports updates and range sums in O(log n) each.",
-            "Python integers have no fixed width, so shifts never overflow and `~x` is `-x - 1`; in C#, Java or SQL, shifting past the type's width does something else. Use a `set` unless the universe is small and fixed, or you need many fast set operations, as in dynamic programming over subsets with its O(2^n) states."
+            "Most prefix-sum bugs are off by one. Keep the rule that `prefix` has `n + 1` entries and that ranges are half-open, `[i, j)`. Test empty ranges and ranges that touch either end. A prefix array is fixed once it is built. If values change between queries, a Fenwick tree or segment tree supports updates and range sums in O(log n) each.",
+            "Python integers have no fixed width, so shifts never overflow and `~x` is `-x - 1`. In C#, Java or SQL, shifting past the type's width does something else. Use a `set` unless the universe is small and fixed, or you need many fast set operations, as in dynamic programming over subsets with its O(2^n) states."
           ]
         }
       ],
       "exercise": {
-        "prompt": "Write answer(values, queries) that returns sum(values[i:j]) for each (i, j) query using one prefix array. Check it against direct sums for 500 random half-open ranges over 100 values that include negatives, including empty ranges, then print the answers for [30, 0, 45, 15] with queries (0, 4), (1, 3) and (2, 2).",
+        "prompt": "Write answer(values, queries), which returns sum(values[i:j]) for each (i, j) query using one prefix array. Check it against direct sums for 500 random half-open ranges over 100 values that include negatives, and include empty ranges. Then print the answers for [30, 0, 45, 15] with queries (0, 4), (1, 3) and (2, 2).",
         "solution": "import random\nfrom itertools import accumulate\n\ndef answer(values, queries):\n    prefix = [0, *accumulate(values)]\n    return [prefix[j] - prefix[i] for i, j in queries]\n\nrng = random.Random(5)\nvalues = [rng.randint(-50, 50) for _ in range(100)]\nqueries = [tuple(sorted((rng.randint(0, 100), rng.randint(0, 100)))) for _ in range(500)]\nassert answer(values, queries) == [sum(values[i:j]) for i, j in queries]\nprint(answer([30, 0, 45, 15], [(0, 4), (1, 3), (2, 2)]))",
         "checks": [
           "Output is [90, 45, 0].",
@@ -1127,14 +1127,14 @@
           "url": "https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types",
           "section": "Bitwise operations on integer types",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         },
         {
           "title": "Primary reference: itertools.accumulate",
           "url": "https://docs.python.org/3/library/itertools.html#itertools.accumulate",
           "section": "itertools.accumulate",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1153,14 +1153,14 @@
         {
           "title": "Implementation",
           "paragraphs": [
-            "last records the most recent index of each character. max prevents left from moving backward when a repeated character lies outside the current window; abba has a longest unique span of length 2."
+            "last records the most recent index of each character. max stops left from moving backward when a repeated character lies outside the current window. abba has a longest span without repeats of length 2."
           ],
           "example": "def longest_unique(text):\n    last, left, best = {}, 0, 0\n    for right, char in enumerate(text):\n        left = max(left, last.get(char, -1) + 1)\n        last[char] = right\n        best = max(best, right - left + 1)\n    return best\n\nassert longest_unique(\"abba\") == 2"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "The max prevents the left edge moving backward. Expected time O(n) uses hashing assumptions; extra space depends on distinct characters. Python iterates Unicode code points, not user-perceived grapheme clusters. Define the character model for human-language applications."
+            "The max stops the left edge from moving backward. The expected O(n) time relies on assumptions about hashing. The extra space depends on the number of distinct characters. Python iterates over Unicode code points, not the grapheme clusters a person sees as characters. Define what a character means for applications that handle human language."
           ]
         },
         {
@@ -1180,7 +1180,7 @@
           "State the hashing and character assumptions."
         ],
         "hints": [
-          "The oracle checks every substring; it is slow but obviously correct.",
+          "The oracle checks every substring. It is slow, but clearly correct.",
           "`itertools.product('ab', repeat=size)` gives every string of that length."
         ],
         "pitfalls": [
@@ -1203,7 +1203,7 @@
           "url": "https://docs.python.org/3.14/builtins/stdtypes.html#mapping-types-dict",
           "section": "Dictionary operations supporting maintained state",
           "reviewed": "2026-11-07",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
@@ -1235,7 +1235,7 @@
         },
         {
           "kind": "transfer",
-          "prompt": "Find the largest sum of 3 consecutive numbers in `[2, 1, 5, 1, 3, 2]` with a fixed-size window: add the new number and subtract the one that leaves.",
+          "prompt": "Find the largest sum of 3 consecutive numbers in `[2, 1, 5, 1, 3, 2]` with a fixed-size window. Add the new number and subtract the one that leaves.",
           "hints": [
             "Start with the sum of the first three numbers."
           ],
@@ -1266,28 +1266,28 @@
       "id": "tries-strings",
       "stage": "intermediate",
       "title": "18. Tries and string search",
-      "takeaway": "A trie shares common prefixes so a prefix lookup costs the prefix's length; a rolling hash slides a fingerprint across text and verifies each candidate.",
+      "takeaway": "A trie shares common prefixes, so a prefix lookup costs the length of the prefix. A rolling hash slides a fingerprint across the text and checks each candidate.",
       "sections": [
         {
           "title": "Model",
           "paragraphs": [
-            "A trie stores words as paths from the root, one character per edge, with a marker where a word ends. Words with a common prefix share its nodes. Inserting or finding a word of length L takes L steps however many words are stored, and the node at the end of a prefix leads to every word that starts with it, which is what autocomplete needs."
+            "A trie stores words as paths from the root, one character per edge, with a marker where a word ends. Words with a common prefix share its nodes. Inserting or finding a word of length L takes L steps, however many words are stored. The node at the end of a prefix leads to every word that starts with it, which is what autocomplete needs."
           ],
           "example": "class Trie:\n    def __init__(self):\n        self.root = {}\n\n    def insert(self, word):\n        node = self.root\n        for ch in word:\n            node = node.setdefault(ch, {})\n        node[\"$\"] = True  # end-of-word marker; the words here never contain \"$\"\n\n    def starts_with(self, prefix):\n        node = self.root\n        for ch in prefix:\n            if ch not in node:\n                return []\n            node = node[ch]\n        found, stack = [], [(node, prefix)]\n        while stack:\n            node, text = stack.pop()\n            for ch, child in node.items():\n                if ch == \"$\":\n                    found.append(text)\n                else:\n                    stack.append((child, text + ch))\n        return sorted(found)\n\nwords = Trie()\nfor w in [\"sort\", \"sorted\", \"sorting\", \"stack\", \"set\"]:\n    words.insert(w)\nprint(words.starts_with(\"sort\"))\nprint(words.starts_with(\"st\"), words.starts_with(\"x\"))\n\n# Expected output:\n# ['sort', 'sorted', 'sorting']\n# ['stack'] []"
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "Checking a pattern of length m at every position of a text of length n costs O(n·m) in the worst case. Rabin–Karp keeps a hash of the current window and updates it in O(1) as the window slides: remove the leftmost character's contribution, shift, add the new character. Only windows whose hash equals the pattern's are compared character by character, because different strings can share a hash.",
-            "KMP reaches O(n + m) in every case by precomputing how far the pattern can shift after a mismatch. In everyday Python, `pattern in text`, `str.find` and `re` are already optimized; implement these algorithms to understand them or for special cases such as searching many patterns at once."
+            "Checking a pattern of length m at every position of a text of length n costs O(n·m) in the worst case. Rabin-Karp keeps a hash of the current window and updates it in O(1) as the window slides. It removes the leftmost character's share, shifts, and adds the new character. Only windows whose hash equals the pattern's hash are compared character by character, because different strings can share a hash.",
+            "KMP reaches O(n + m) in every case by working out in advance how far the pattern can shift after a mismatch. In everyday Python, `pattern in text`, `str.find` and `re` are already optimised. Implement these algorithms to understand them, or for special cases such as searching for many patterns at once."
           ],
           "example": "def find_all(text, pattern, base=256, mod=1_000_000_007):\n    n, m = len(text), len(pattern)\n    if m == 0 or m > n:\n        return []\n    high = pow(base, m - 1, mod)\n    target = window = 0\n    for i in range(m):\n        target = (target * base + ord(pattern[i])) % mod\n        window = (window * base + ord(text[i])) % mod\n    hits = []\n    for start in range(n - m + 1):\n        if window == target and text[start:start + m] == pattern:  # verify: hashes can collide\n            hits.append(start)\n        if start + m < n:\n            window = ((window - ord(text[start]) * high) * base + ord(text[start + m])) % mod\n    return hits\n\ntext = \"abracadabra\"\nprint(find_all(text, \"abra\"))\nprint([i for i in range(len(text)) if text.startswith(\"abra\", i)])\n\n# Expected output:\n# [0, 7]\n# [0, 7]"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "A trie trades memory for prefix speed: every node is a dictionary. For a fixed word list, a sorted list with `bisect` finds the block of words with a prefix in O(log n + k) using far less memory. Normalise text before inserting, for example with `casefold()`, or \"Sort\" and \"sort\" become different paths.",
-            "Rabin–Karp's expected time is O(n + m); many hash collisions push it towards O(n·m), which the final comparison keeps correct but slow. Decide whether matches may overlap: \"aa\" occurs at 0, 1 and 2 in \"aaaa\", but `str.count` reports 2 non-overlapping matches."
+            "A trie trades memory for fast prefix lookups, because every node is a dictionary. For a fixed word list, a sorted list with `bisect` finds the block of words with a prefix in O(log n + k), with far less memory. Normalise text before inserting it, for example with `casefold()`. Otherwise \"Sort\" and \"sort\" become different paths.",
+            "Rabin-Karp's expected time is O(n + m). Many hash collisions push it towards O(n·m). The final comparison keeps it correct, but slow. Decide whether matches may overlap. \"aa\" occurs at 0, 1 and 2 in \"aaaa\", but `str.count` reports 2 matches that do not overlap."
           ]
         }
       ],
@@ -1308,7 +1308,7 @@
           "O(log n) for n stored words"
         ],
         "correct": 0,
-        "explanation": "The lookup follows one edge per character of the prefix; the number of stored words does not change the path length."
+        "explanation": "The lookup follows one edge for each character of the prefix. The number of stored words does not change the length of the path."
       },
       "references": [
         {
@@ -1316,14 +1316,14 @@
           "url": "https://algs4.cs.princeton.edu/52trie/",
           "section": "Tries",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         },
         {
           "title": "Primary reference: Substring search",
           "url": "https://algs4.cs.princeton.edu/53substring/",
           "section": "Substring search",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1336,26 +1336,26 @@
         {
           "title": "Model",
           "paragraphs": [
-            "An edge A→B means A must precede B. Kahn's algorithm counts incoming edges, starts with nodes having no remaining prerequisites, then removes their outgoing dependencies. Include nodes appearing only as neighbors in the vertex set."
+            "An edge from A to B means A must come before B. Kahn's algorithm counts incoming edges and starts with the nodes that have no remaining prerequisites. It then removes their outgoing dependencies. Include nodes that appear only as neighbours in the vertex set."
           ]
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "indegree counts remaining prerequisites. Each dequeued vertex removes its outgoing constraints; fewer emitted vertices than known vertices indicates a cycle."
+            "indegree counts the remaining prerequisites. Each vertex taken from the queue removes its outgoing constraints. If fewer vertices come out than are known, there is a cycle."
           ],
           "example": "from collections import deque\n\ndef topological(graph):\n    indegree = {v: 0 for v in graph}\n    for neighbors in graph.values():\n        for v in neighbors:\n            indegree[v] = indegree.get(v, 0) + 1\n    queue = deque(v for v, degree in indegree.items() if degree == 0)\n    order = []\n    while queue:\n        node = queue.popleft(); order.append(node)\n        for neighbor in graph.get(node, []):\n            indegree[neighbor] -= 1\n            if indegree[neighbor] == 0:\n                queue.append(neighbor)\n    if len(order) != len(indegree):\n        raise ValueError(\"dependency cycle\")\n    return order\n\nassert topological({\"A\":[\"B\"],\"B\":[\"C\"]}) == [\"A\",\"B\",\"C\"]"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Time and space are O(V+E) and O(V) beyond the input adjacency lists respectively. Multiple valid orders can exist. A DFS alternative uses unseen/active/finished states; encountering an active vertex detects a cycle. Reachability alone does not prove every prerequisite is complete."
+            "Time is O(V+E), and space is O(V) beyond the input adjacency lists. There can be several valid orders. A DFS alternative marks vertices as unseen, active or finished, and meeting an active vertex reveals a cycle. Being reachable does not prove that every prerequisite is complete."
           ]
         },
         {
           "title": "DFS with a directed cycle witness",
           "paragraphs": [
-            "Run `directed_dfs` in `trees_graphs.py`. It returns preorder across every component, including isolated and neighbor-only vertices, and a directed cycle witness `[v, ..., v]` or an empty list. White is unseen, gray is on the active path, black is finished. Only an edge to gray proves a directed cycle; an edge to a finished shared prerequisite does not.",
+            "Run `directed_dfs` in `trees_graphs.py`. It returns the preorder across every component, including isolated vertices and vertices that appear only as neighbours. It also returns a directed cycle `[v, ..., v]` as a witness, or an empty list. White is unseen, gray is on the active path, and black is finished. Only an edge to a gray vertex proves a directed cycle. An edge to a finished shared prerequisite does not.",
             "An explicit stack retains each adjacency iterator and active-path index. Each vertex/edge is processed once: O(V+E) time and space including normalized adjacency. The tests compare all 512 directed three-vertex graphs with an independent transitive-closure oracle, check witness edges, and cover a 3,000-edge chain without recursion."
           ],
           "example": "from trees_graphs import directed_dfs\nassert directed_dfs({'A':['B'],'B':['A']})[1] == ['A','B','A']\nassert directed_dfs({'A':['B','C'],'C':['B']})[1] == []",
@@ -1365,7 +1365,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Write a validator checking that every dependency precedes its target, and reject A→B→A. Run the iterative DFS reference and verify each edge of its cycle witness; contrast a gray back edge with a black shared dependency.",
+        "prompt": "Write a validator that checks that every dependency comes before its target, and reject A to B to A. Run the iterative DFS reference and check each edge of the cycle it reports. Compare a gray back edge with a black shared dependency.",
         "solution": "graph = {\"A\":[\"C\"], \"B\":[\"C\"], \"C\":[]}\norder = topological(graph)\npositions = {node:i for i,node in enumerate(order)}\nassert all(positions[u] < positions[v] for u,vs in graph.items() for v in vs)\ntry:\n    topological({\"A\":[\"B\"],\"B\":[\"A\"]})\nexcept ValueError:\n    pass\nelse:\n    raise AssertionError(\"cycle accepted\")",
         "checks": [
           "Validate constraints rather than one arbitrary order.",
@@ -1388,7 +1388,7 @@
           "url": "https://algs4.cs.princeton.edu/42digraph/",
           "section": "Directed cycles and topological sort",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1401,20 +1401,20 @@
         {
           "title": "Model",
           "paragraphs": [
-            "Maintain the best known cost to each vertex. Pop the cheapest candidate from a min-heap; if it is stale, skip it. Relax outgoing edges by proposing a cheaper cost. Nonnegative weights ensure a later detour cannot improve an already settled smallest distance."
+            "Keep the best known cost to each vertex. Pop the cheapest candidate from a min-heap, and skip it if it is stale. Relax the outgoing edges by proposing a cheaper cost. Because the weights are not negative, a later detour cannot improve a smallest distance that is already settled."
           ]
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "The route A → C → B costs 3 instead of the direct cost 8. Improved distances enter the heap, and stale entries are skipped; a ticket breaks ties without comparing vertex objects."
+            "The route A to C to B costs 3, instead of the direct cost of 8. Improved distances go into the heap, and stale entries are skipped. A ticket breaks ties without comparing vertex objects."
           ],
           "example": "import heapq\nfrom itertools import count\n\ndef dijkstra(graph, start):\n    if any(weight < 0 for edges in graph.values() for _, weight in edges):\n        raise ValueError(\"negative weight\")\n    ticket = count()\n    distance = {start: 0}\n    heap = [(0, next(ticket), start)]\n    while heap:\n        cost, _, node = heapq.heappop(heap)\n        if cost != distance[node]:\n            continue\n        for neighbor, weight in graph.get(node, []):\n            proposed = cost + weight\n            if proposed < distance.get(neighbor, float(\"inf\")):\n                distance[neighbor] = proposed\n                heapq.heappush(heap, (proposed, next(ticket), neighbor))\n    return distance\n\nassert dijkstra({\"A\":[(\"B\",8),(\"C\",2)],\"C\":[(\"B\",1)]},\"A\")[\"B\"] == 3"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Contract: finite nonnegative numeric weights. This lazy-duplicate heap can store O(E) candidates and has O((V+E) log(V+E)) time as a conservative bound, rather than claiming a decrease-key implementation's space bound. The sequence ticket avoids comparing vertex objects on ties."
+            "Contract: weights are finite, nonnegative numbers. This heap allows duplicate entries, so it can store O(E) candidates. Its time is O((V+E) log(V+E)) as a cautious bound. It does not claim the space bound of a decrease-key implementation. The sequence ticket avoids comparing vertex objects when there is a tie."
           ]
         },
         {
@@ -1456,13 +1456,13 @@
           "url": "https://algs4.cs.princeton.edu/44sp/",
           "section": "Dijkstra algorithm and nonnegative weights",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
         {
           "kind": "completion",
-          "prompt": "Run the lesson's `dijkstra` on A→B 8, A→C 2, C→B 1, B→D 1 and C→D 7, starting from A. Supply the final distances.",
+          "prompt": "Run the lesson's `dijkstra` from A, on edges A to B 8, A to C 2, C to B 1, B to D 1 and C to D 7. Give the final distances.",
           "hints": [
             "Pop the cheapest candidate each time and relax its edges."
           ],
@@ -1489,7 +1489,7 @@
         },
         {
           "kind": "transfer",
-          "prompt": "With edges A→B 2, A→C 3 and C→B −2, what is the true shortest distance to B, and what would Dijkstra report without its negative-weight check?",
+          "prompt": "With edges A to B 2, A to C 3 and C to B −2, what is the true shortest distance to B? What would Dijkstra report without its check for negative weights?",
           "hints": [
             "Which vertex is popped first, B or C?"
           ],
@@ -1525,24 +1525,24 @@
         {
           "title": "Model",
           "paragraphs": [
-            "A disjoint-set (union-find) structure keeps items in groups. Each item points towards a parent, and the root names the group. `find` follows parents to the root; `union` links one root under the other. Two items are connected exactly when they have the same root.",
-            "Two rules keep the trees shallow: union by size attaches the smaller tree under the larger, and path halving makes nodes skip a level as `find` walks. Together the amortized cost per operation is almost constant. Groups can merge but never split."
+            "A disjoint-set structure, also called union-find, keeps items in groups. Each item points towards a parent, and the root names the group. `find` follows parents to the root. `union` links one root under the other. Two items are connected exactly when they have the same root.",
+            "Two rules keep the trees shallow. Union by size attaches the smaller tree under the larger. Path halving makes nodes skip a level as `find` walks. Together they make the amortized cost per operation almost constant. Groups can merge but never split."
           ],
           "example": "class DisjointSet:\n    def __init__(self, items):\n        self.parent = {x: x for x in items}\n        self.size = {x: 1 for x in items}\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]  # path halving\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.size[ra] < self.size[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        self.size[ra] += self.size[rb]\n        return True\n\ngroups = DisjointSet(\"ABCDE\")\nprint(groups.union(\"A\", \"B\"), groups.union(\"C\", \"D\"), groups.union(\"B\", \"A\"))\nprint(groups.find(\"A\") == groups.find(\"B\"), groups.find(\"A\") == groups.find(\"C\"))\ngroups.union(\"B\", \"D\")\nprint(len({groups.find(x) for x in \"ABCDE\"}))\n\n# Expected output:\n# True True False\n# True False\n# 2"
         },
         {
           "title": "Implementation",
           "paragraphs": [
-            "A minimum spanning tree connects every node of a weighted, undirected graph using the smallest possible total weight. Kruskal's algorithm sorts edges by weight and adds each one unless both ends are already connected; union-find makes that test cheap. A connected graph of n nodes ends with exactly n - 1 edges.",
-            "Prim's algorithm grows one tree from a start node, always adding the cheapest edge that leaves it, using a heap as Dijkstra does. Kruskal suits sparse edge lists; Prim suits dense graphs held as adjacency lists."
+            "A minimum spanning tree connects every node of a weighted, undirected graph with the smallest possible total weight. Kruskal's algorithm sorts the edges by weight and adds each one unless both ends are already connected. Union-find makes that test cheap. A connected graph of n nodes ends with exactly n - 1 edges.",
+            "Prim's algorithm grows one tree from a start node. It always adds the cheapest edge that leaves the tree, using a heap as Dijkstra does. Kruskal suits sparse edge lists. Prim suits dense graphs stored as adjacency lists."
           ],
           "example": "class DisjointSet:\n    def __init__(self, items):\n        self.parent = {x: x for x in items}\n        self.size = {x: 1 for x in items}\n\n    def find(self, x):\n        while self.parent[x] != x:\n            self.parent[x] = self.parent[self.parent[x]]  # path halving\n            x = self.parent[x]\n        return x\n\n    def union(self, a, b):\n        ra, rb = self.find(a), self.find(b)\n        if ra == rb:\n            return False\n        if self.size[ra] < self.size[rb]:\n            ra, rb = rb, ra\n        self.parent[rb] = ra\n        self.size[ra] += self.size[rb]\n        return True\n\ndef kruskal(nodes, edges):\n    groups = DisjointSet(nodes)\n    chosen = [(w, a, b) for w, a, b in sorted(edges) if groups.union(a, b)]\n    if len(chosen) != len(nodes) - 1:\n        raise ValueError(\"graph is not connected\")\n    return chosen\n\nedges = [(4, \"A\", \"B\"), (1, \"A\", \"C\"), (3, \"B\", \"C\"), (2, \"B\", \"D\"),\n         (5, \"C\", \"D\"), (7, \"D\", \"E\"), (6, \"C\", \"E\")]\ntree = kruskal(\"ABCDE\", edges)\nprint(tree)\nprint(sum(w for w, _, _ in tree))\n\n# Expected output:\n# [(1, 'A', 'C'), (2, 'B', 'D'), (3, 'B', 'C'), (6, 'C', 'E')]\n# 12"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Kruskal is correct by the cut property: for any split of the nodes into two sides, the cheapest edge crossing it belongs to some minimum spanning tree. Each edge Kruskal accepts is the cheapest one joining its two current groups. Sorting dominates, so the cost is O(E log E).",
-            "A minimum spanning tree minimises the total weight of the network, not the distance between any particular pair; for that, use Dijkstra from lesson 20. Equal weights can give several valid trees with the same total, so tests should compare totals and the edge count rather than one exact edge list. Negative weights are fine here, unlike for Dijkstra."
+            "Kruskal is correct because of the cut property. Split the nodes into two sides in any way, and the cheapest edge crossing between them belongs to some minimum spanning tree. Each edge Kruskal accepts is the cheapest one joining its two current groups. Sorting takes the most time, so the cost is O(E log E).",
+            "A minimum spanning tree minimises the total weight of the network, not the distance between any particular pair. For that, use Dijkstra from lesson 20. Equal weights can give several valid trees with the same total. So tests should compare totals and the edge count, not one exact edge list. Negative weights are fine here, unlike with Dijkstra."
           ]
         }
       ],
@@ -1579,14 +1579,14 @@
           "url": "https://algs4.cs.princeton.edu/15uf/",
           "section": "Union-find",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         },
         {
           "title": "Primary reference: Minimum spanning trees",
           "url": "https://algs4.cs.princeton.edu/43mst/",
           "section": "Minimum spanning trees",
           "reviewed": "2026-11-08",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
@@ -1596,7 +1596,7 @@
           "hints": [
             "Before each edge, ask whether its ends already share a root."
           ],
-          "solution": "Accepted: (1, A, C), (2, B, D), (3, B, C) and (6, C, E). Rejected: (4, A, B), because A and B are already joined through C; (5, C, D), because C and D are already joined through B; and (7, D, E), because E joined at weight 6. Each rejected edge would close a cycle.",
+          "solution": "Accepted: (1, A, C), (2, B, D), (3, B, C) and (6, C, E). Rejected: (4, A, B), (5, C, D) and (7, D, E). A and B are already joined through C. C and D are already joined through B. E already joined at weight 6. Each rejected edge would close a cycle.",
           "solutionFormat": "prose",
           "checks": [
             "Lists the rejected edges.",
@@ -1609,7 +1609,7 @@
           "hints": [
             "Which edges can still connect E?"
           ],
-          "solution": "E is now reachable only through (7, D, E), so the tree is (1, A, C), (2, B, D), (3, B, C) and (7, D, E), with total 1 + 2 + 3 + 7 = 13. A minimum spanning tree must include every node's only connection, whatever its weight.",
+          "solution": "E can now be reached only through (7, D, E). So the tree is (1, A, C), (2, B, D), (3, B, C) and (7, D, E), with total 1 + 2 + 3 + 7 = 13. A minimum spanning tree must include any node's only connection, whatever its weight.",
           "solutionFormat": "prose",
           "checks": [
             "Lists the new tree.",
@@ -1618,11 +1618,11 @@
         },
         {
           "kind": "transfer",
-          "prompt": "Nodes A to F have cables A–B, C–D and D–E. How many separate groups are there, and how many extra cables are needed to connect everything?",
+          "prompt": "Nodes A to F have cables A-B, C-D and D-E. How many separate groups are there, and how many extra cables do you need to connect everything?",
           "hints": [
             "After all unions, how many different roots remain?"
           ],
-          "solution": "Union the three cables: the groups are {A, B}, {C, D, E} and {F}, so there are 3 groups. Connecting g groups needs g − 1 cables, here 2. Count groups as the number of distinct roots after all unions.",
+          "solution": "Union the three cables. The groups are {A, B}, {C, D, E} and {F}, so there are 3 groups. Connecting g groups needs g − 1 cables, here 2. Count the groups as the number of distinct roots after all the unions.",
           "solutionFormat": "prose",
           "checks": [
             "Counts groups as distinct roots.",
@@ -1635,7 +1635,7 @@
           "hints": [
             "What does a minimum spanning tree minimise?"
           ],
-          "solution": "No. A minimum spanning tree minimises the total weight of connecting every city, not the distance between a particular pair; the tree path between two cities can be much longer than the shortest route. Use Dijkstra from the start city.",
+          "solution": "No. A minimum spanning tree minimises the total weight of connecting every city, not the distance between a particular pair. The tree path between two cities can be much longer than the shortest route. Use Dijkstra from the start city.",
           "solutionFormat": "prose",
           "checks": [
             "Distinguishes total network weight from a pair's distance.",
@@ -1659,21 +1659,21 @@
         {
           "title": "Implementation",
           "paragraphs": [
-            "Sorting by finish time leaves room for later compatible intervals. The sample chooses three positive-duration intervals; start >= end permits adjacent intervals."
+            "Sorting by finish time leaves room for later intervals that fit. The sample chooses three intervals with positive duration. The test start >= end allows intervals that touch."
           ],
           "example": "def schedule(intervals):\n    chosen, end = [], None\n    for start, finish in sorted(intervals, key=lambda x: x[1]):\n        if finish <= start:\n            raise ValueError(\"positive-duration intervals required\")\n        if end is None or start >= end:\n            chosen.append((start, finish)); end = finish\n    return chosen\n\nassert len(schedule([(0,4),(0,2),(2,3),(3,5)])) == 3"
         },
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Each interval must have positive duration: finish > start. Zero-duration and reversed intervals raise `ValueError`. Intervals use half-open boundaries, so one interval may start exactly when another finishes. Empty input returns an empty schedule. Sorting costs O(n log n). Maximizing profit rather than count is a different problem; earliest finish need not maximize total weight. State the objective before selecting a heuristic."
+            "Each interval must have a positive duration, so finish > start. Intervals with zero duration or reversed ends raise `ValueError`. Intervals are half-open, so one interval may start exactly when another finishes. Empty input returns an empty schedule. Sorting costs O(n log n). Maximising profit instead of count is a different problem, and the earliest finish need not maximise the total weight. State the objective before you choose a heuristic."
           ]
         },
         {
           "title": "Use a small counterexample to reject a tempting rule",
           "paragraphs": [
-            "Taking the largest coin seems reasonable on 1, 5 and 10, but that observation is not a proof for arbitrary denominations. On 1, 3, 4 with target 6, greedy takes 4+1+1 while 3+3 is better. A counterexample is enough to reject the universal rule; thousands of successful random examples would not prove it.",
-            "The supplied method-selection tests keep the failing greedy case as a comparison, not a failing regression. The production answer in that lab is the DP result. Transfer the habit to interval scheduling: a shortest-duration or earliest-start rule needs its own argument, not the proof for earliest finish."
+            "Taking the largest coin seems reasonable for 1, 5 and 10, but that observation is not a proof for every set of denominations. For 1, 3, 4 with target 6, greedy takes 4+1+1, while 3+3 is better. One counterexample is enough to reject the general rule. Thousands of successful random examples would not prove it.",
+            "The method-selection tests keep the failing greedy case for comparison. It is not a failing regression. The production answer in that lab is the DP result. Carry the habit over to interval scheduling. A rule based on shortest duration or earliest start needs its own argument. The proof for earliest finish does not cover it."
           ]
         }
       ],
@@ -1683,7 +1683,7 @@
         "checks": [
           "Long interval blocks three short compatible intervals.",
           "Touching intervals are allowed.",
-          "Empty input returns []; zero-duration and reversed intervals are rejected.",
+          "Empty input returns []. Intervals with zero duration or reversed ends are rejected.",
           "A weighted objective needs a different analysis."
         ]
       },
@@ -1702,7 +1702,7 @@
           "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/ff2a7015ff913fc01f0381d8f5126a9a_MIT6_046JS15_lec01.pdf",
           "section": "Lecture 1, pages 2-4: interval scheduling and the exchange proof",
           "reviewed": "2026-10-02",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     },
@@ -1728,7 +1728,7 @@
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "There are 2^n subsets; copying each output costs up to n. Output construction therefore costs O(n·2^n), with O(n) recursion state excluding the output. Pruning helps only when a valid condition rules out an entire branch. Duplicate input values may yield duplicate value-subsets."
+            "There are 2^n subsets, and copying each output costs up to n. Building the output therefore costs O(n·2^n), with O(n) recursion state not counting the output. Pruning helps only when a valid condition rules out a whole branch. Duplicate input values may give duplicate subsets of values."
           ]
         }
       ],
@@ -1764,7 +1764,7 @@
           "url": "https://introcs.cs.princeton.edu/java/23recursion/",
           "section": "Recursive backtracking",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
@@ -1774,7 +1774,7 @@
           "hints": [
             "Draw the recursion tree with exclude on the left."
           ],
-          "solution": "The exclude branch runs first at each level, so the output is `[[], [2], [1], [1, 2]]`. Index 0 excludes 1 and then excludes 2, giving `[]`; then includes 2, giving `[2]`; then the include-1 branch repeats the pattern, giving `[1]` and `[1, 2]`.",
+          "solution": "The exclude branch runs first at each level, so the output is `[[], [2], [1], [1, 2]]`. At index 0 it excludes 1 and then excludes 2, giving `[]`. Then it includes 2, giving `[2]`. Then the branch that includes 1 repeats the pattern, giving `[1]` and `[1, 2]`.",
           "solutionFormat": "prose",
           "checks": [
             "Follows the exclude-first order.",
@@ -1800,7 +1800,7 @@
           "hints": [
             "Equal letters swapped with each other give the same string."
           ],
-          "solution": "`'abc'` has 3! = 6 orderings. `'aab'` has 3! / 2! = 3 distinct ones: `aab`, `aba` and `baa`. Sort the characters, and at each position skip a character equal to the previous one when that previous one is not in use, so equal letters are always used in a fixed order.",
+          "solution": "`'abc'` has 3! = 6 orderings. `'aab'` has 3! / 2! = 3 distinct ones: `aab`, `aba` and `baa`. Sort the characters. At each position, skip a character equal to the previous one when that previous one is not in use. That way equal letters are always used in a fixed order.",
           "solutionFormat": "prose",
           "checks": [
             "Computes both counts.",
@@ -1813,7 +1813,7 @@
           "hints": [
             "How many subsets does each extra item multiply by?"
           ],
-          "solution": "There are 2^40, about 1.1 trillion, subsets. Even at 100 million subsets a second that takes about 3 hours, before copying results. Look for structure: dynamic programming if a capacity or sum is small, meet-in-the-middle, which needs about 2 × 2^20 work, or pruning with a valid bound.",
+          "solution": "There are 2^40 subsets, about 1.1 trillion. Even at 100 million subsets a second, that takes about 3 hours before copying any results. Look for structure instead. Use dynamic programming if a capacity or sum is small. Use meet-in-the-middle, which needs about 2 × 2^20 work. Or prune with a valid bound.",
           "solutionFormat": "prose",
           "checks": [
             "Computes the subset count.",
@@ -1845,14 +1845,14 @@
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Contract: integer capacity ≥0, positive integer weights and numeric values. Empty selection is permitted. Complexity O(nW) time and O(W) space is pseudo-polynomial: W's numeric value can be large relative to its digit count. Reconstructing the selected items requires additional bookkeeping."
+            "Contract: capacity is an integer ≥0, weights are positive integers and values are numbers. An empty selection is allowed. The cost of O(nW) time and O(W) space is pseudo-polynomial, because the numeric value of W can be large compared with its number of digits. Rebuilding the list of selected items needs extra bookkeeping."
           ]
         },
         {
           "title": "Preconditions versus boundary validation",
           "paragraphs": [
-            "Capacity must be a nonnegative integer and every weight a positive integer; values must be finite numeric values in the stated optimization contract. These are caller preconditions. The function rejects negative capacity and nonpositive weights. Before using external data, also reject fractional capacity or weights, malformed pairs and nonfinite values.",
-            "Use `advanced-reasoning.md` and `test_advanced_oracles.py` for the learner extension: explain the invariant and recurrence, run the bounded independent oracles, and test a deliberately wrong implementation."
+            "Capacity must be a nonnegative integer, and every weight must be a positive integer. Values must be finite numbers, as the optimisation contract states. These are the caller's preconditions. The function rejects a negative capacity and weights that are not positive. Before you use external data, also reject fractional capacity or weights, malformed pairs and values that are not finite.",
+            "Use `advanced-reasoning.md` and `test_advanced_oracles.py` for the extension. Explain the invariant and the recurrence, run the bounded independent oracles, and test an implementation that is wrong on purpose."
           ]
         }
       ],
@@ -1866,7 +1866,7 @@
         ],
         "hints": [
           "Run the loop by hand for capacity 4: which `dp` cells change?",
-          "With descending capacities, does `dp[c - weight]` already include this item?"
+          "With capacities in descending order, does `dp[c - weight]` already include this item?"
         ],
         "pitfalls": [
           "Looping capacities upwards for 0/1 knapsack.",
@@ -1888,7 +1888,7 @@
           "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/pages/lecture-notes/",
           "section": "Dynamic programming and knapsack",
           "reviewed": "2026-09-27",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ],
       "practice": [
@@ -1925,7 +1925,7 @@
           "hints": [
             "The one-row array loses which item caused each improvement."
           ],
-          "solution": "Keep the full table `dp[i][c]` for the first i items, or record a 'taken' flag for each item and capacity. Walk back from the last item: if `dp[i][c]` differs from `dp[i - 1][c]`, item i was taken, so subtract its weight. For capacity 5 that finds the items with weights 3 and 2. The one-row version saves memory but cannot reconstruct the choice.",
+          "solution": "Keep the full table `dp[i][c]` for the first i items, or record a 'taken' flag for each item and capacity. Walk back from the last item. If `dp[i][c]` differs from `dp[i - 1][c]`, item i was taken, so subtract its weight. For capacity 5 that finds the items with weights 3 and 2. The one-row version saves memory, but it cannot rebuild the choice.",
           "solutionFormat": "prose",
           "checks": [
             "Keeps per-item information.",
@@ -1938,7 +1938,7 @@
           "hints": [
             "How big is the `dp` array?"
           ],
-          "solution": "No. It would need a billion-cell array and 50 billion updates. Switch the state to value, if values are small, finding the least weight for each total value; or use branch and bound, or meet-in-the-middle on 25 + 25 items. O(nW) is pseudo-polynomial: fast only when W itself is small.",
+          "solution": "No. It would need an array of a billion cells and 50 billion updates. If the values are small, switch the state to value and find the least weight for each total value. Or use branch and bound, or meet-in-the-middle on 25 + 25 items. O(nW) is pseudo-polynomial, which means it is fast only when W itself is small.",
           "solutionFormat": "prose",
           "checks": [
             "Estimates the table size.",
@@ -1962,7 +1962,7 @@
         {
           "title": "Implementation",
           "paragraphs": [
-            "The review separates correctness from cost and evidence: establish the contract, invariant and termination, then justify the bound and test against an oracle and adversarial cases."
+            "The review keeps correctness apart from cost and evidence. Establish the contract, the invariant and termination. Then justify the bound, and test against an oracle and adversarial cases."
           ],
           "example": "Review checklist:\nContract → invariant → termination → result correctness\nRepresentation → operations counted → worst-case bound\nTests → oracle → adversarial cases → resource limits",
           "exampleFormat": "text"
@@ -1970,14 +1970,14 @@
         {
           "title": "Correctness and cost",
           "paragraphs": [
-            "Benchmarks measure a particular workload and environment. They cannot establish asymptotic complexity by themselves. Separate setup, sorting and parsing from the operation being measured; report input sizes and distributions. Avoid recursive depth claims based on balanced-tree examples alone."
+            "Benchmarks measure one workload in one environment. On their own they cannot establish asymptotic complexity. Keep setup, sorting and parsing out of the operation you measure. Report the input sizes and distributions. Do not claim recursion depths based only on examples with balanced trees."
           ]
         },
         {
           "title": "Select state and method for a changed constraint",
           "paragraphs": [
-            "Try a route problem with one optional half-price edge. A location alone is no longer enough state: arriving at B with the discount unused has different future choices from arriving there after spending it. Model (location, `used_discount`), and choose transitions that preserve the resource constraint before selecting a shortest-path method.",
-            "This extension is not implemented in `method_selection.py`. A useful concrete case has A→B cost 8, A→C cost 3, C→B cost 3: ordinary cheapest cost is 6, but one half-price edge permits the direct cost 4. Test an unreachable destination and a zero-cost edge too. A passing coin lab does not demonstrate this richer state model."
+            "Try a route problem with one optional half-price edge. A location alone is no longer enough state. Arriving at B with the discount unused leaves different choices from arriving there after spending it. Model (location, `used_discount`), and choose transitions that respect the resource limit before you pick a shortest-path method.",
+            "`method_selection.py` does not implement this extension. A useful concrete case has A to B costing 8, A to C costing 3 and C to B costing 3. The ordinary cheapest cost is 6, but one half-price edge allows the direct route for 4. Test an unreachable destination and an edge with zero cost too. Passing the coin lab does not show that you can handle this richer state model."
           ]
         }
       ],
@@ -2006,7 +2006,7 @@
           "url": "https://docs.python.org/3.14/library/unittest.html",
           "section": "Test cases and assertions",
           "reviewed": "2026-11-07",
-          "scope": "Stable algorithm concepts; Python 3.14+ teaching translations. Local exercises are original examples, not source quotations; executable checks listed in task kit."
+          "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."
         }
       ]
     }
@@ -2026,9 +2026,9 @@
         "brief": "Process add and undo commands for study events. Build it independently using the concrete contract below.",
         "requirements": [
           "An add command supplies a nonempty event ID, topic and nonnegative integer minutes. Inputs meet these shape rules. Count accepted minutes per topic.",
-          "Ignore an add whose ID was accepted previously, even if that event was later undone. Undo reverses the most recent still-active accepted add; undo on an empty history does nothing.",
+          "Ignore an add whose ID was accepted before, even if that event was later undone. Undo reverses the most recent accepted add that is still active. Undo on an empty history does nothing.",
           "Keep a topic in the totals once first accepted, including when its total returns to zero. Preserve caller-owned command data.",
-          "For add(a, Python, 20), add(b, SQL, 10), add(a, Python, 99), undo, expect {Python:20, SQL:0}. A second undo gives both totals zero; adding ID a again changes nothing.",
+          "For add(a, Python, 20), add(b, SQL, 10), add(a, Python, 99), undo, expect {Python:20, SQL:0}. A second undo makes both totals zero. Adding ID a again changes nothing.",
           "Use separate totals, seen IDs and active history. Explain why removing an ID from history does not remove it from the seen set."
         ],
         "rubric": [
@@ -2084,7 +2084,7 @@
         "brief": "Implement scheduling, weighted routing and knapsack. Choose an algorithm for each task and test the assumptions it requires.",
         "requirements": [
           "Find routes on a nonnegative weighted graph and reject unsupported weights.",
-          "Schedule the maximum number of compatible positive-duration unweighted intervals; reject zero-duration and reversed intervals.",
+          "Schedule the largest number of compatible unweighted intervals with positive duration. Reject intervals with zero duration or reversed ends.",
           "Choose items under an integer budget with each item used at most once.",
           "Compare small cases against independent brute-force oracles.",
           "Write invariants, termination arguments and representation-specific complexity.",

@@ -10,7 +10,7 @@ const fs = require('node:fs'),
 process.chdir(process.env.LEARNING_REPO || path.resolve(__dirname, '..'));
 
 // Courses already rewritten to the rules. Add each course here in the pull request that cleans it.
-const CLEAN = ['financial-foundations', 'react', 'python', 'sql-server', 'dotnet'];
+const CLEAN = ['financial-foundations', 'react', 'python', 'sql-server', 'dotnet', 'data-structures-algorithms'];
 
 const FILES = [
   'path.json',
@@ -51,11 +51,13 @@ const quotedTitle = (key, parent) => key === 'title' && parent && typeof parent.
 function walk(value, key, parent, where, out) {
   if (typeof value === 'string') {
     if (!isProse(key, parent) || quotedTitle(key, parent)) return;
+    // Inline code keeps its own operators, such as a - b, as the Markdown check does.
+    const text = value.replace(/`[^`]*`/g, ' ');
     for (const [name, re] of RULES) {
-      const m = value.match(re);
+      const m = text.match(re);
       if (m)
         out.push(
-          `${where} ${key}: ${name}: …${value.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\n/g, ' ')}…`,
+          `${where} ${key}: ${name}: …${text.slice(Math.max(0, m.index - 30), m.index + 30).replace(/\n/g, ' ')}…`,
         );
     }
   } else if (Array.isArray(value)) value.forEach(v => walk(v, key, parent, where, out));

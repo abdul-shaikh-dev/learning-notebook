@@ -2,11 +2,11 @@
   "linked-nodes": {
     "title": "Follow the links",
     "intro": "Compare traversal with insertion into a singly linked list.",
-    "scope": "Single-threaded singly linked list; allocation and ownership are omitted. Insertion is O(1) once the preceding node is known.",
+    "scope": "A singly linked list on one thread. Allocation and ownership are left out. Insertion is O(1) once you know the node before it.",
     "scenarios": [
       {
         "id": "0",
-        "label": "Traverse A → B → C",
+        "label": "Traverse A, then B, then C",
         "steps": [
           {
             "title": "Start at head",
@@ -55,7 +55,7 @@
             "focus": [
               "B"
             ],
-            "explanation": "Read A.next to reach B; a linked list does not provide constant-time access by index.",
+            "explanation": "Read A.next to reach B. A linked list does not give constant-time access by index.",
             "nodes": [
               {
                 "id": "0",
@@ -121,7 +121,7 @@
               {
                 "id": "2",
                 "label": "C",
-                "detail": "cursor; stop at null",
+                "detail": "cursor, stop at null",
                 "x": 700,
                 "y": 40,
                 "tone": "neutral"
@@ -233,7 +233,7 @@
             "focus": [
               "A"
             ],
-            "explanation": "Set A.next = X. The chain is now A → X → B, with no nodes lost.",
+            "explanation": "Set A.next = X. The chain is now A, then X, then B, and no nodes are lost.",
             "nodes": [
               {
                 "id": "0",
@@ -280,11 +280,11 @@
   "stacks-queues": {
     "title": "Same arrivals, different departures",
     "intro": "A, B and C arrive in that order. Predict which leaves first.",
-    "scope": "Abstract push/pop and enqueue/dequeue behavior; storage strategy and thread safety are separate choices.",
+    "scope": "Abstract push and pop, and enqueue and dequeue, behaviour. The storage strategy and thread safety are separate choices.",
     "scenarios": [
       {
         "id": "0",
-        "label": "Stack: last in, first out",
+        "label": "Stack, last in, first out",
         "steps": [
           {
             "title": "Three arrivals",
@@ -372,12 +372,12 @@
               "B",
               "A"
             ],
-            "explanation": "The complete departure order is C → B → A.",
+            "explanation": "The full departure order is C, then B, then A.",
             "nodes": [
               {
                 "id": "0",
                 "label": "Departure order",
-                "detail": "C → B → A",
+                "detail": "C, B, A",
                 "x": 40,
                 "y": 40,
                 "tone": "active"
@@ -397,7 +397,7 @@
       },
       {
         "id": "1",
-        "label": "Queue: first in, first out",
+        "label": "Queue, first in, first out",
         "steps": [
           {
             "title": "Three arrivals",
@@ -485,12 +485,12 @@
               "B",
               "C"
             ],
-            "explanation": "The complete departure order is A → B → C.",
+            "explanation": "The full departure order is A, then B, then C.",
             "nodes": [
               {
                 "id": "0",
                 "label": "Departure order",
-                "detail": "A → B → C",
+                "detail": "A, B, C",
                 "x": 40,
                 "y": 40,
                 "tone": "active"
@@ -512,12 +512,12 @@
   },
   "recursion": {
     "title": "Walk a small tree",
-    "intro": "Compare preorder and postorder: the shape is unchanged, but when we emit each node changes.",
-    "scope": "Binary tree with three nodes. These snapshots group calls together; traversal time is O(n), and call-stack space depends on tree height.",
+    "intro": "Compare preorder and postorder. The shape stays the same, but the moment each node is emitted changes.",
+    "scope": "A binary tree with three nodes. These snapshots group calls together. Traversal time is O(n), and call-stack space depends on the tree's height.",
     "scenarios": [
       {
         "id": "0",
-        "label": "Preorder: root before children",
+        "label": "Preorder, root before children",
         "steps": [
           {
             "title": "Begin at root",
@@ -700,7 +700,7 @@
       },
       {
         "id": "1",
-        "label": "Postorder: root after children",
+        "label": "Postorder, root after children",
         "steps": [
           {
             "title": "Begin at root",
@@ -887,7 +887,7 @@
   "sorting": {
     "title": "Watch insertion sort grow a sorted prefix",
     "intro": "Compare how input order changes the amount of shifting.",
-    "scope": "Each step is one outer-loop insertion, not one comparison. Insertion sort is O(n²) in the worst case; sorted input takes O(n) comparisons with this implementation.",
+    "scope": "Each step is one insertion by the outer loop, not one comparison. Insertion sort is O(n²) in the worst case. Sorted input takes O(n) comparisons with this implementation.",
     "scenarios": [
       {
         "id": "0",
@@ -1268,7 +1268,7 @@
   "graphs": {
     "title": "Breadth-first search keeps a frontier",
     "intro": "Watch a FIFO queue find the shortest unweighted path, or exhaust the reachable component.",
-    "scope": "Directed, unweighted graph. Early exit occurs when the target is discovered; weighted shortest paths need different reasoning.",
+    "scope": "A directed, unweighted graph. The search stops early when it finds the target. Shortest paths on weighted graphs need different reasoning.",
     "scenarios": [
       {
         "id": "0",
@@ -1341,7 +1341,7 @@
               "graph-B",
               "queue-B"
             ],
-            "explanation": "Remove A and discover B. Record B’s parent as A.",
+            "explanation": "Remove A and discover B. Record A as B's parent.",
             "nodes": [
               {
                 "id": "0",
@@ -1405,7 +1405,7 @@
             "focus": [
               "graph-C"
             ],
-            "explanation": "Discover C from B, record its parent, and reconstruct A → B → C.",
+            "explanation": "Discover C from B, record its parent, and rebuild the path A, B, C.",
             "nodes": [
               {
                 "id": "0",
@@ -1426,7 +1426,7 @@
               {
                 "id": "2",
                 "label": "C",
-                "detail": "discovered; parent B",
+                "detail": "discovered, parent B",
                 "x": 700,
                 "y": 40,
                 "tone": "neutral"
@@ -1528,7 +1528,7 @@
               "graph-B",
               "queue-B"
             ],
-            "explanation": "Remove A and discover B. Record B’s parent as A.",
+            "explanation": "Remove A and discover B. Record A as B's parent.",
             "nodes": [
               {
                 "id": "0",
@@ -1644,7 +1644,7 @@
   "binary-search-tree": {
     "title": "Use ordering to choose a branch",
     "intro": "At every node, compare the target with the stored key.",
-    "scope": "Distinct keys and a valid binary-search-tree ordering. Search is O(h); an unbalanced tree can have height n.",
+    "scope": "Keys are distinct, and the tree keeps a valid binary search tree order. Search is O(h). An unbalanced tree can have height n.",
     "scenarios": [
       {
         "id": "0",

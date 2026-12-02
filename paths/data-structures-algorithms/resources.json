@@ -90,7 +90,7 @@
       ],
       "notes": [
         "Python 3.14 or newer and basic functions, lists and dictionaries.",
-        "The original algorithm references include executable checks; the added tree/DFS module has an independent unittest suite. They are algorithm examples, not complete implementations of every stage project. Add independent small-input oracles for your own solution.",
+        "The original algorithm references include runnable checks. The added tree and DFS module has its own independent unittest suite. They are examples of algorithms, not complete implementations of every stage project. Add independent oracles for small inputs to your own solution.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -114,7 +114,7 @@
         "Given topics and directed prerequisite edges, produce a valid study order and diagnose cycles.",
         "Build the project described in the lesson. Preserve isolated topics and neighbor-only vertices. Return an order satisfying every dependency or an explicit cycle error. Use BFS separately to explain reachability, not prerequisite completion. Test multiple valid orders without asserting one arbitrary sequence. Document complexity for your chosen representation.",
         "Check the following results. Every edge is checked against the output order. Cycles fail reliably. Disconnected topics are not lost. Tests cover empty input, one vertex and shared prerequisites.",
-        "Run the tree/DFS tests; explain successor deletion and verify a directed cycle witness edge by edge.",
+        "Run the tree and DFS tests. Explain successor deletion, and check a directed cycle witness edge by edge.",
         "Use method-selection.md for the BFS and coin examples. Defer its weighted route extension until the advanced Dijkstra and algorithm-review lessons."
       ],
       "commands": [
@@ -142,7 +142,7 @@
       ],
       "notes": [
         "Python 3.14 or newer and basic functions, lists and dictionaries.",
-        "The original algorithm references include executable checks; the added tree/DFS module has an independent unittest suite. They are algorithm examples, not complete implementations of every stage project. Add independent small-input oracles for your own solution.",
+        "The original algorithm references include runnable checks. The added tree and DFS module has its own independent unittest suite. They are examples of algorithms, not complete implementations of every stage project. Add independent oracles for small inputs to your own solution.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     },
@@ -166,9 +166,9 @@
         "Read the reference source and its input contracts before running its checks.",
         "Run the reference and check its output.",
         "Implement and review three different optimization tasks rather than applying one favorite algorithm everywhere.",
-        "Build the project described in the lesson. Find routes on a nonnegative weighted graph and reject unsupported weights. Schedule the maximum number of compatible positive-duration unweighted intervals; reject zero-duration and reversed intervals. Choose items under an integer budget with each item used at most once. Compare small cases against independent brute-force oracles. Write invariants, termination arguments and representation-specific complexity. Define input size limits and document remaining limitations.",
+        "Build the project described in the lesson. Find routes on a weighted graph with nonnegative weights, and reject weights it does not support. Schedule the largest number of compatible unweighted intervals with positive duration, and reject intervals with zero duration or reversed ends. Choose items under an integer budget, using each item at most once. Compare small cases against independent brute-force oracles. Write invariants, termination arguments and complexity for your chosen representation. Define limits on input size and document the limits that remain.",
         "Check the following results. Each task uses the correct objective and preconditions. Counterexamples explain why plausible alternatives fail. Tests include ties, duplicates, empty input, rejected nonpositive interval durations, zero-cost edges and disconnected inputs. Explain which costs are pseudo-polynomial or exponential and what that means for input size. Results remain correct without performance optimizations.",
-        "Use advanced-reasoning.md and test_advanced_oracles.py for the learner extension: explain the invariant and recurrence, run the bounded independent oracles, and test a deliberately wrong implementation.",
+        "Use advanced-reasoning.md and test_advanced_oracles.py for the extension. Explain the invariant and the recurrence, run the bounded independent oracles, and test an implementation that is wrong on purpose.",
         "Run method-selection.md, then implement the one-discount route extension with an explicit state model."
       ],
       "commands": [
@@ -191,7 +191,7 @@
       ],
       "notes": [
         "Python 3.14 or newer and basic functions, lists and dictionaries.",
-        "The original algorithm references include executable checks; the added tree/DFS module has an independent unittest suite. They are algorithm examples, not complete implementations of every stage project. Add independent small-input oracles for your own solution.",
+        "The original algorithm references include runnable checks. The added tree and DFS module has its own independent unittest suite. They are examples of algorithms, not complete implementations of every stage project. Add independent oracles for small inputs to your own solution.",
         "Use the supplied code as a reference. Test your own project and report its results separately."
       ]
     }
