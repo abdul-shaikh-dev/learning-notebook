@@ -32,6 +32,7 @@ const CLEAN = [
   'habits-behaviour-change',
   'kubernetes',
   'learning-how-to-learn',
+  'linux-operating-systems',
 ];
 
 const FILES = [

@@ -88,7 +88,7 @@ def text_pipelines():
 
 def shell_scripts():
     printed = bash("bash -c 'set -e; false | true; echo reached'; echo \"status $?\"")
-    return pick(printed, {'reached\nstatus 0\n': "It prints reached: the pipeline's status is true's 0",
+    return pick(printed, {'reached\nstatus 0\n': "It prints reached, because the pipeline's status is true's 0",
                           'status 1\n': 'The script exits at the pipeline'})
 
 
@@ -144,7 +144,7 @@ def environment_and_path():
             del os.environ['NOTEBOOK_LAB']
         else:
             os.environ['NOTEBOOK_LAB'] = previous
-    return pick(printed, {'on': 'on: the child inherits the environment at start'})
+    return pick(printed, {'on': 'on, because the child inherits the environment at start'})
 
 
 def process_lifetimes():
@@ -183,7 +183,7 @@ def operating_systems_capstone():
     ran = next(line for line in run.stderr.splitlines() if line.startswith('Ran '))
     drill_in_suite = 'linux_fd_drill' in (PRACTICE / 'test_os_labs.py').read_text(encoding='utf-8')
     return pick((ran.split()[1], run.returncode, drill_in_suite),
-                {('8', 0, False): '8 portable tests; the Linux descriptor drill is separate'})
+                {('8', 0, False): '8 portable tests. The Linux descriptor drill is separate'})
 
 
 def foundation_bool():

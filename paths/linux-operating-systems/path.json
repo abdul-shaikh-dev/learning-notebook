@@ -4,10 +4,10 @@
   "category": "Infrastructure & operations",
   "status": "ready",
   "description": "Follow 25 lessons from Linux paths, shell arguments and permission bits to process lifetimes, memory, resource limits, containers and incident diagnosis. Includes portable child-process tests and an optional Windows-to-WSL observation guide.",
-  "level": "Foundations → intermediate practice with optional systems labs",
+  "level": "Foundations, then intermediate practice with optional systems labs",
   "prerequisites": [
     "Comfort creating files and opening a terminal.",
-    "Python functions, lists, exceptions and context managers for the optional portable kit; Python 3.14+ with no external packages. You can read the operating-system lessons without running it.",
+    "Python functions, lists, exceptions and context managers for the optional portable kit. It needs Python 3.14 or later and no external packages. You can read the operating-system lessons without running it.",
     "Optional Linux observations require an existing disposable Linux/WSL environment."
   ],
   "outcomes": [
@@ -17,7 +17,7 @@
   ],
   "setup": [
     "On Windows run the portable Python kit in PowerShell. For Linux-only commands, open your existing WSL distribution with wsl (if already installed), then run commands in that Linux Bash terminal. PowerShell and Bash syntax differ. Installing WSL is optional and outside this baseline.",
-    "If no Linux environment is installed, complete the portable kit first; keep Linux observation tasks marked unexecuted. If choosing WSL later, use the official Microsoft installation guide and a disposable user practice folder.",
+    "If you have no Linux environment installed, complete the portable kit first, and keep the Linux observation tasks marked as not run. If you choose WSL later, use the official Microsoft installation guide and a disposable practice folder for your user.",
     "Download the practice bundle and extract its named folder.",
     "Run the README baseline commands before attempting independent extensions.",
     "No credentials, cloud accounts or administrator actions are required for the local baseline."
@@ -103,13 +103,13 @@
         {
           "title": "Kernel, shell and distribution",
           "paragraphs": [
-            "An operating system coordinates hardware and programs. The kernel mediates memory, CPU time, devices and system calls; user-space programs include shells, browsers and service managers. A Linux distribution combines the kernel with utilities and packages. A terminal displays interaction; a shell interprets commands."
+            "An operating system coordinates hardware and programs. The kernel controls access to memory, CPU time, devices and system calls. User-space programs include shells, browsers and service managers. A Linux distribution combines the kernel with utilities and packages. A terminal shows the interaction, and a shell interprets the commands."
           ]
         },
         {
           "title": "An importer's file read",
           "paragraphs": [
-            "Imagine a notebook importer opening a CSV. Its Python code requests a file read through a library; the kernel checks access and supplies bytes from the filesystem. A missing file is an operating-system error that the application should report, not proof that Python is broken."
+            "Imagine a notebook importer opening a CSV. Its Python code asks a library to read the file, and the kernel checks access and supplies bytes from the filesystem. A missing file is an operating-system error that the application should report. It does not prove that Python is broken."
           ],
           "example": "# Run inside Linux or WSL, not PowerShell\nuname -s\ncat /etc/os-release\n# Expect Linux and distribution-specific metadata."
         },
@@ -122,7 +122,7 @@
       ],
       "exercise": {
         "prompt": "Draw where Python, Bash and a filesystem driver belong. Explain how a container differs from a VM.",
-        "solution": "Python and Bash run in user space. The filesystem driver participates in kernel-managed I/O. Containers share a kernel; a VM runs a guest kernel.",
+        "solution": "Python and Bash run in user space. The filesystem driver takes part in I/O that the kernel manages. Containers share a kernel, while a VM runs a guest kernel.",
         "checks": [
           "Place Python and Bash in user space and the filesystem driver in kernel-managed I/O.",
           "Distinguish a shared container kernel from a VM guest kernel."
@@ -158,13 +158,13 @@
         {
           "title": "Absolute and relative paths",
           "paragraphs": [
-            "An absolute Linux path starts at `/`. A relative path starts at the process working directory. The home directory is a user-specific location; `~` is expanded by the shell. Case matters on typical Linux filesystems, so `Report.csv` and `report.csv` may be different names."
+            "An absolute Linux path starts at `/`. A relative path starts at the process's working directory. The home directory is a location for each user, and the shell expands `~`. Case matters on typical Linux filesystems, so `Report.csv` and `report.csv` may be different names."
           ]
         },
         {
           "title": "A service launched from /",
           "paragraphs": [
-            "A service launched from `/` reads `./data.csv` there, even if the script is stored in `/home/learner/app`. Locate both the working directory and the configured data path before changing code. `..` moves to the parent; `.` names the current directory."
+            "A service launched from `/` reads `./data.csv` there, even if the script is stored in `/home/learner/app`. Find both the working directory and the configured data path before you change code. `..` moves to the parent, and `.` names the current directory."
           ],
           "example": "pwd\nmkdir -p notebook-lab/input\ncd notebook-lab\nprintf \"id,name\\n1,Asha\\n\" > input/sample.csv\nls -l input\n# All changes stay in notebook-lab."
         },
@@ -177,7 +177,7 @@
       ],
       "exercise": {
         "prompt": "From notebook-lab, explain input/sample.csv and ../notebook-lab/input/sample.csv. Predict what happens after cd input.",
-        "solution": "Initially both identify the sample. After cd input, input/sample.csv looks for a nested input directory; sample.csv is the correct relative path.",
+        "solution": "At first both name the sample. After cd input, input/sample.csv looks for a nested input directory, so sample.csv is the correct relative path.",
         "checks": [
           "Resolve both supplied paths to the sample while in notebook-lab.",
           "After cd input, identify sample.csv as the relative path and input/sample.csv as a nested lookup."
@@ -231,7 +231,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Write a three-step checklist before overwriting backup.csv; distinguish local copy from recovery backup.",
+        "prompt": "Write a three-step checklist to follow before you overwrite backup.csv. Tell a local copy apart from a backup you can recover from.",
         "solution": "Verify the target path, retain a separate prior version, and compare after writing. Recovery backup also needs independent storage and a restore check.",
         "checks": [
           "Verify the target, retain a prior version and compare the result after overwriting.",
@@ -268,13 +268,13 @@
         {
           "title": "Arguments and shell expansion",
           "paragraphs": [
-            "A command receives an argument vector. Bash performs expansion before launching it: unquoted variables can undergo word splitting and filename expansion. Double quotes preserve spaces while allowing variable expansion; single quotes generally preserve literal text. User input should be data rather than shell source."
+            "A command receives a list of arguments. Bash expands the command before it launches it. Unquoted variables can be split into words and expanded as filenames. Double quotes keep spaces while still expanding variables. Single quotes generally keep the text literal. Treat user input as data, not as shell source."
           ]
         },
         {
           "title": "A filename containing spaces",
           "paragraphs": [
-            "The filename `quarterly report.csv` contains a space. An unquoted variable can become two arguments; a quoted variable supplies one. A subprocess argument list avoids shell parsing altogether and is a better default for application code."
+            "The filename `quarterly report.csv` contains a space. An unquoted variable can become two arguments, while a quoted variable gives one. A list of arguments to a subprocess avoids shell parsing altogether, and is a better default for application code."
           ],
           "example": "name=\"quarterly report.csv\"\nprintf \"%s\\n\" \"$name\"\n# One line containing the complete name.\n# Application equivalent: subprocess.run([\"tool\", name], shell=False)"
         },
@@ -310,7 +310,7 @@
           "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
           "section": "QUOTING and EXPANSION",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "subprocess argument sequences",
@@ -330,7 +330,7 @@
         {
           "title": "Descriptors, pipes and redirects",
           "paragraphs": [
-            "Programs conventionally receive input on descriptor 0, write normal output on 1 and diagnostics on 2. A pipe connects one process output to another process input. Redirection sends a stream to a file. > replaces file contents; >> appends."
+            "By convention, programs read input on descriptor 0, write normal output on 1 and write diagnostics on 2. A pipe connects one process's output to another process's input. Redirection sends a stream to a file. > replaces the file's contents, and >> appends."
           ]
         },
         {
@@ -343,7 +343,7 @@
         {
           "title": "Pipeline status and parsers",
           "paragraphs": [
-            "Bash pipeline status normally follows the last command. `set -o pipefail` changes that rule. Binary data and CSV quoting require suitable parsers; a simple `grep` pipeline is not a CSV importer."
+            "A Bash pipeline's status normally comes from the last command. `set -o pipefail` changes that rule. Binary data and CSV quoting need suitable parsers. A simple `grep` pipeline is not a CSV importer."
           ]
         }
       ],
@@ -372,7 +372,7 @@
           "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
           "section": "Pipelines and REDIRECTION",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "File descriptors",
@@ -387,13 +387,13 @@
       "id": "text-pipelines",
       "title": "6. Search and transform text with pipelines",
       "stage": "foundation",
-      "takeaway": "Small tools joined by pipes answer most log and file questions; quote patterns and pass file names with NUL separators.",
+      "takeaway": "Small tools joined by pipes answer most questions about logs and files. Quote patterns, and pass file names separated by NUL bytes.",
       "sections": [
         {
           "title": "Filters that do one job",
           "paragraphs": [
-            "Most text tools read lines from files or standard input and write lines to standard output, so they can be joined with `|`. `grep` selects lines that match a pattern (`-c` counts them, `-l` lists matching files, `-v` inverts, `-E` enables extended regular expressions). `cut` takes fields by a delimiter, `sort` orders lines (`-n` numerically, `-r` reversed, `-k` by field), and `uniq -c` counts runs of identical adjacent lines, which is why it almost always follows `sort`.",
-            "`awk` splits each line into fields `$1`, `$2` and so on, and runs a pattern-and-action program: `$4 >= 500 {n++}` counts lines whose fourth field is at least 500, and an `END` block runs after the last line, where `NR` holds the number of lines read. `sed` edits a stream: `s/old/new/` substitutes, `-E` enables extended regular expressions, and `-i` edits a file in place.",
+            "Most text tools read lines from files or standard input and write lines to standard output, so you can join them with `|`. `grep` selects lines that match a pattern (`-c` counts them, `-l` lists matching files, `-v` inverts, `-E` enables extended regular expressions). `cut` takes fields by a delimiter, and `sort` orders lines (`-n` numerically, `-r` reversed, `-k` by field). `uniq -c` counts runs of identical adjacent lines, which is why it almost always follows `sort`.",
+            "`awk` splits each line into fields `$1`, `$2` and so on, and runs a program of patterns and actions. For example, `$4 >= 500 {n++}` counts lines whose fourth field is at least 500. An `END` block runs after the last line, where `NR` holds the number of lines read. `sed` edits a stream. `s/old/new/` substitutes, `-E` enables extended regular expressions, and `-i` edits a file in place.",
             "Put patterns and programs in single quotes so the shell passes `$4` and `*` to the tool instead of expanding them itself, as lesson 4 explained."
           ]
         },
@@ -409,7 +409,7 @@
           "title": "File names, find and xargs",
           "paragraphs": [
             "`find` walks a directory tree and tests each entry: `-type f`, `-name '*.log'`, `-mtime +7` (modified more than seven days ago), `-size +100M`. It can run a command itself with `-exec cmd {} +`, or pass names to `xargs`, which builds command lines from its input.",
-            "By default `xargs` splits its input on spaces and newlines, so a file named `day one.log` becomes two arguments. `find -print0` with `xargs -0` separates names with a NUL byte, which cannot appear in a file name, and keeps every name intact. The first command below finds the failing log; the second, without NUL separators, breaks the name in two.",
+            "By default, `xargs` splits its input on spaces and newlines, so a file named `day one.log` becomes two arguments. `find -print0` with `xargs -0` separates names with a NUL byte, which cannot appear in a file name, and keeps every name whole. The first command below finds the failing log. The second, without NUL separators, breaks the name in two.",
             "`sed -i` rewrites a file. Keep a backup suffix (`-i.bak`) or work on a copy until the expression is proven, and test the command without `-i` first so its output appears on screen."
           ],
           "example": "mkdir -p logs/old\ncp access.log \"logs/old/day one.log\"\nprintf 'nothing failed\\n' > logs/today.log\nfind logs -type f -name '*.log' -print0 | xargs -0 grep -l ' 500 '\n# logs/old/day one.log\nfind logs -type f -name '*.log' | xargs grep -l ' 500 '\n# grep: logs/old/day: No such file or directory\n# grep: one.log: No such file or directory\n\nprintf 'host=old.example.test\\nport=80\\n' > app.conf\nsed -i.bak 's/^host=.*/host=new.example.test/' app.conf\ncat app.conf\n# host=new.example.test\n# port=80\nls app.conf*\n# app.conf\n# app.conf.bak"
@@ -440,35 +440,35 @@
           "url": "https://www.gnu.org/software/grep/manual/grep.html",
           "section": "Command-line options",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "GNU sed manual",
           "url": "https://www.gnu.org/software/sed/manual/sed.html",
           "section": "The s command and in-place editing",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "GNU awk manual",
           "url": "https://www.gnu.org/software/gawk/manual/gawk.html",
           "section": "Getting started with awk",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "find(1) manual page",
           "url": "https://man7.org/linux/man-pages/man1/find.1.html",
           "section": "TESTS and -print0",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "xargs(1) manual page",
           "url": "https://man7.org/linux/man-pages/man1/xargs.1.html",
           "section": "DESCRIPTION and -0",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         }
       ]
     },
@@ -500,7 +500,7 @@
         {
           "title": "Build each permission digit",
           "paragraphs": [
-            "Read has value 4, write 2 and execute 1. Add the required values separately for owner, group and others. Thus 6 means read plus write, 5 means read plus execute, and 0 means none. The three digits in 640 therefore describe rw-, r-- and ---. Directory traversal still needs the directory execute bit; these digits do not replace that separate check."
+            "Read has value 4, write 2 and execute 1. Add the values you need separately for the owner, the group and others. So 6 means read plus write, 5 means read plus execute, and 0 means none. The three digits in 640 therefore describe rw-, r-- and ---. Moving through a directory still needs the directory's execute bit. These digits do not replace that separate check."
           ],
           "example": "600 = owner 4+2, group 0, others 0\n750 = owner 4+2+1, group 4+1, others 0",
           "exampleFormat": "prose"
@@ -538,7 +538,7 @@
           "url": "https://man7.org/linux/man-pages/man1/chmod.1.html",
           "section": "DESCRIPTION: numeric mode bit values",
           "reviewed": "2026-10-02",
-          "scope": "Primary documentation for the worked progression example; execution evidence is recorded separately."
+          "scope": "Primary documentation for the worked progression example. Evidence of running it is recorded separately."
         }
       ]
     },
@@ -551,7 +551,7 @@
         {
           "title": "Process identity and exit status",
           "paragraphs": [
-            "A process is an executing program with a PID, resources and execution state. Its parent launches it and eventually collects completion status. A conventional zero status indicates success; nonzero statuses communicate failure categories. Program-specific documentation defines their meanings."
+            "A process is a running program with a PID, resources and an execution state. Its parent launches it and later collects its completion status. By convention, status zero means success, and other statuses report kinds of failure. Each program's documentation defines what they mean."
           ]
         },
         {
@@ -564,7 +564,7 @@
         {
           "title": "PID reuse and effect evidence",
           "paragraphs": [
-            "PIDs are reusable. Do not act on an old PID without confirming identity. A status alone does not prove a business effect was rolled back; transaction design establishes that guarantee."
+            "PIDs get reused. Do not act on an old PID without confirming which process it is. A status alone does not prove that a business effect was rolled back. Transaction design provides that guarantee."
           ]
         }
       ],
@@ -585,7 +585,7 @@
           "A zero exit status because the error was handled intentionally"
         ],
         "correct": 0,
-        "explanation": "Automation uses the documented nonzero exit status to detect failure. The diagnostic explains the cause; printing a helpful message does not change a successful exit status into a failure."
+        "explanation": "Automation uses the documented nonzero exit status to detect failure. The diagnostic explains the cause. Printing a helpful message does not turn a successful exit status into a failure."
       },
       "references": [
         {
@@ -606,7 +606,7 @@
         {
           "title": "Inherited configuration and PATH",
           "paragraphs": [
-            "A child normally inherits an environment snapshot from its parent. PATH lists directories searched for command names. Environment variables are strings; applications must validate them. Working directory, interpreter version and explicit configuration together explain many laptop-versus-service differences."
+            "A child normally inherits a snapshot of its parent's environment. PATH lists the directories searched for command names. Environment variables are strings, and applications must validate them. The working directory, the interpreter version and explicit configuration together explain many differences between a laptop and a service."
           ]
         },
         {
@@ -640,7 +640,7 @@
           "The new value only when its PATH contains the parent shell"
         ],
         "correct": 0,
-        "explanation": "A child normally inherits a snapshot when it starts. Changing a variable in the parent shell does not retroactively change the running child environment; PATH is an executable-search setting, not a synchronization mechanism."
+        "explanation": "A child normally inherits a snapshot when it starts. Changing a variable in the parent shell does not go back and change the running child's environment. PATH is a setting for finding executables, not a way to keep processes in sync."
       },
       "references": [
         {
@@ -648,7 +648,7 @@
           "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
           "section": "ENVIRONMENT and COMMAND EXECUTION",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "subprocess env",
@@ -670,7 +670,7 @@
           "paragraphs": [
             "A script is a file of commands with a first line naming its interpreter, such as `#!/usr/bin/env bash`, and the execute permission from lesson 7. By default Bash keeps going after a failed command and treats an unset variable as empty, so a mistake in line 3 can make line 30 delete the wrong directory.",
             "`set -e` exits when a command fails, except where the failure is being tested, such as in an `if` condition or before `||`. `set -u` makes an unset variable an error. `set -o pipefail` gives a pipeline the status of its last failing command instead of only the last command. Together, `set -euo pipefail` is a common first line, but it is not a substitute for checking the cases you expect.",
-            "`[[ ... ]]` tests strings, numbers (`-eq`, `-lt`) and files (`-d` directory, `-f` regular file, `-e` exists). `for file in \"$dir\"/*.csv` loops over a glob; if nothing matches, Bash leaves the pattern itself, so check that the file exists. `$((...))` does integer arithmetic. Functions group commands and read their arguments as `$1`, `$2` and `\"$@\"`.",
+            "`[[ ... ]]` tests strings, numbers (`-eq`, `-lt`) and files (`-d` directory, `-f` regular file, `-e` exists). `for file in \"$dir\"/*.csv` loops over a glob. If nothing matches, Bash leaves the pattern itself, so check that the file exists. `$((...))` does integer arithmetic. Functions group commands and read their arguments as `$1`, `$2` and `\"$@\"`.",
             "Exit codes are the script's contract with its caller: 0 for success, 1 for a failure in the work, 2 for incorrect usage is a common convention. Error messages go to standard error with `>&2`, so a caller can capture the real output separately."
           ]
         },
@@ -686,8 +686,8 @@
           "title": "What strict mode does and does not catch",
           "paragraphs": [
             "Without `pipefail`, `false | true` succeeds because only the last command's status counts. `set -u` stops at the first unset variable with status 127 in this Bash, before the next line runs. A failing command used as an `if` condition does not trigger `set -e`, which is what makes `if grep -q` safe.",
-            "`set -e` has surprising exceptions: it is ignored inside functions called from an `if` or `||`, and a failing command substitution inside `local var=$(cmd)` is masked by `local` itself succeeding. Check important results explicitly, and run ShellCheck, a static analyser that catches unquoted expansions and these traps.",
-            "When logic grows to data structures, error recovery or more than a page, move it to Python or another language with real error handling, and keep the shell script as a thin launcher."
+            "`set -e` has surprising exceptions. It is ignored inside functions called from an `if` or `||`. A failing command substitution inside `local var=$(cmd)` is hidden, because `local` itself succeeds. Check important results explicitly, and run ShellCheck, a static analyser that catches unquoted expansions and these traps.",
+            "When the logic grows to data structures, error recovery or more than a page, move it to Python or another language with real error handling. Keep the shell script as a thin launcher."
           ],
           "example": "bash -c 'false | true; echo \"without pipefail: $?\"'\n# without pipefail: 0\nbash -c 'set -o pipefail; false | true; echo \"with pipefail: $?\"'\n# with pipefail: 1\nbash -c 'set -u; echo \"name=$NAME\"; echo unreachable'; echo \"status $?\"\n# bash: line 1: NAME: unbound variable\n# status 127\nbash -c 'set -e; if grep -q x /dev/null; then echo found; else echo \"no match, still running\"; fi'\n# no match, still running"
         }
@@ -719,28 +719,28 @@
           "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html",
           "section": "-e, -u and -o pipefail",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Bash manual: Bash Conditional Expressions",
           "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
           "section": "File and string tests",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Bash manual: Exit Status",
           "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html",
           "section": "Exit status values",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "ShellCheck",
           "url": "https://www.shellcheck.net/",
           "section": "Static analysis for shell scripts",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         }
       ]
     },
@@ -753,7 +753,7 @@
         {
           "title": "Child lifetime and timeout",
           "paragraphs": [
-            "A parent must manage child completion, bounded output and cleanup. Waiting indefinitely can stall a workflow. A timeout is a local deadline; terminating one process does not necessarily terminate grandchildren. Argument lists and controlled executable paths reduce shell-related surprises."
+            "A parent must handle the child's completion, limit its output and clean up. Waiting forever can stall a workflow. A timeout is a local deadline. Ending one process does not necessarily end its grandchildren. Argument lists and controlled executable paths reduce surprises from the shell."
           ]
         },
         {
@@ -778,7 +778,7 @@
       ],
       "exercise": {
         "prompt": "Replace the child source string \"print(42)\" with \"import sys; print('bad row', file=sys.stderr); sys.exit(2)\". Predict returncode, stdout and stderr, then run it with the same argument list and timeout. How does this differ from TimeoutExpired?",
-        "solution": "The result has returncode 2, empty stdout and stderr \"bad row\\n\". subprocess.run returns normally because check=True was not requested. TimeoutExpired is an exception when the child exceeds the wait; it is not status 2. Optional later extension: study descendant cleanup and output limits after resource-limits.",
+        "solution": "The result has returncode 2, an empty stdout and stderr \"bad row\\n\". subprocess.run returns normally because check=True was not requested. TimeoutExpired is an exception raised when the child runs past the wait. It is not status 2. An optional later extension is to study cleaning up descendants and limiting output after resource-limits.",
         "checks": [
           "Keep child status distinct from the parent exception.",
           "Use only the fixed trusted snippet and the existing current-interpreter argument list."
@@ -793,7 +793,7 @@
           "Unbounded in-memory capture so no diagnostic output is lost"
         ],
         "correct": 0,
-        "explanation": "Use an appropriate OS sandbox/supervisor, resource limits, process-group cleanup and bounded streaming output; a single run timeout alone is insufficient."
+        "explanation": "Use a suitable OS sandbox or supervisor, resource limits, cleanup of the process group and streamed output with a limit. A single timeout on the run is not enough on its own."
       },
       "references": [
         {
@@ -820,7 +820,7 @@
         {
           "title": "A 30-second shutdown budget",
           "paragraphs": [
-            "A worker with a 30-second shutdown budget should stop accepting tasks first, allow current work up to the remaining deadline, then record incomplete tasks for retry. Signal handlers should do minimal safe work; ordinary cleanup can happen in the main execution flow."
+            "A worker with a 30-second shutdown budget should first stop accepting tasks. It lets current work run up to the remaining deadline, then records unfinished tasks for retry. Signal handlers should do minimal, safe work. Ordinary cleanup can happen in the main flow of the program."
           ],
           "example": "# Linux observation of your own shell process only:\nps -p $$ -o pid,stat,comm\n# Design note: SIGTERM requests shutdown; SIGKILL prevents cleanup."
         },
@@ -869,7 +869,7 @@
         {
           "title": "Virtual and resident memory",
           "paragraphs": [
-            "Each process works with a virtual address space. Mappings may refer to physical pages, shared libraries or files; reserved address space is different from resident physical memory. Page faults can bring data into memory or report invalid access. Resident memory and virtual size answer different questions."
+            "Each process works with a virtual address space. Mappings may point to physical pages, shared libraries or files. Reserved address space is different from resident physical memory. Page faults can bring data into memory or report invalid access. Resident memory and virtual size answer different questions."
           ]
         },
         {
@@ -898,12 +898,12 @@
       "quiz": {
         "question": "A process shows VSZ 2 GiB and RSS 120 MiB. What can you conclude from these values alone?",
         "options": [
-          "Virtual address space differs from current resident use; a leak is not established",
+          "Virtual address space differs from the memory in use now. A leak has not been shown",
           "The process is consuming 2 GiB of physical RAM",
           "The 120 MiB RSS proves that no allocation leak can exist"
         ],
         "correct": 0,
-        "explanation": "VSZ measures virtual address space, while RSS measures memory currently resident in RAM. These two values alone do not show that the process is leaking memory; investigate how retained memory changes over time."
+        "explanation": "VSZ measures virtual address space, while RSS measures memory currently resident in RAM. These two values alone do not show that the process is leaking memory. Look at how the memory it keeps changes over time."
       },
       "references": [
         {
@@ -911,7 +911,7 @@
           "url": "https://man7.org/linux/man-pages/man1/ps.1.html",
           "section": "STANDARD FORMAT SPECIFIERS: rss and vsz",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Shared process resources",
@@ -937,7 +937,7 @@
         {
           "title": "A lost increment",
           "paragraphs": [
-            "Two workers both read `count=5` and both write 6. One increment is lost. A lock around the full read-modify-write operation can prevent this race within a process. Separate processes need coordination that they can both access; an in-process lock cannot coordinate them."
+            "Two workers both read `count=5` and both write 6. One increment is lost. A lock around the whole read-modify-write operation can prevent this race within a process. Separate processes need coordination that they can both reach. A lock inside one process cannot coordinate them."
           ],
           "example": "# Conceptual interleaving, not runnable code:\nworker A: read 5\nworker B: read 5\nworker A: write 6\nworker B: write 6\n# Intended total: 7; observed total: 6"
         },
@@ -992,7 +992,7 @@
         {
           "title": "Closing an unlinked file",
           "paragraphs": [
-            "Use a with block around a report file so normal completion and exceptions both close it. A Linux process may continue reading an open file after its pathname is unlinked; the name and the open object have distinct lifetimes."
+            "Use a with block around a report file, so it closes both when the code finishes normally and when it raises an exception. A Linux process may keep reading an open file after its pathname is unlinked. The name and the open object have separate lifetimes."
           ],
           "example": "from pathlib import Path\nwith Path(\"backup.csv\").open(encoding=\"utf-8\") as stream:\n    print(stream.readline().strip())\nprint(stream.closed)\n# Expected: \"id,name\" then True"
         },
@@ -1005,7 +1005,7 @@
         {
           "title": "Observe EMFILE without changing the shell limit",
           "paragraphs": [
-            "A process can run out of descriptors even when disk space and memory remain available. EMFILE names the per-process descriptor boundary; ENFILE is a different system-wide open-file-table boundary. Repeatedly reopening a harmless file such as /dev/null can demonstrate exhaustion without corrupting its content. Raising a limit merely moves the failure if handles still accumulate.",
+            "A process can run out of descriptors even while disk space and memory are still available. EMFILE names the limit on descriptors for each process. ENFILE is a different limit, on the open-file table for the whole system. Reopening a harmless file such as /dev/null again and again can show exhaustion without damaging its content. Raising a limit only moves the failure if handles keep piling up.",
             "The optional `linux_fd_drill.py` starts a child with a small `RLIMIT_NOFILE`, opens descriptors until Linux returns `EMFILE`, closes every opened descriptor in `finally`, and proves a new open succeeds. The parent and shell limits are untouched. `/proc/self/fd` counts can include the directory handle used to inspect them, so compare observations made in the same way instead of expecting an absolute number across machines."
           ],
           "example": "child only: soft RLIMIT_NOFILE=32\nrepeated open -> OSError(errno.EMFILE)\nclose owned descriptors -> count returns to baseline\nnew open -> succeeds",
@@ -1016,7 +1016,7 @@
         "prompt": "Run python3 linux_fd_drill.py in an existing Linux/WSL distribution. Explain why freeing disk space would not fix this injected failure and why successful reopening after cleanup matters.",
         "checks": [
           "The child catches EMFILE and restores its descriptor count to the baseline.",
-          "A fresh open succeeds after closing handles; no shell or parent limit was changed."
+          "A fresh open succeeds after the handles close. No shell or parent limit was changed."
         ],
         "solution": "The failure concerns process handles, not allocated disk blocks. Recovery after close demonstrates that releasing the exhausted resource restores service. The exact count depends on inherited handles, so the checks compare before/after and the errno rather than hardcoding how many opens must succeed.",
         "solutionFormat": "prose"
@@ -1029,7 +1029,7 @@
           "Increase the descriptor limit without checking resource lifetimes"
         ],
         "correct": 0,
-        "explanation": "Unclosed handles accumulate until the per-process/system resource limit is reached; inspect lifetime and count as well as the failing filename."
+        "explanation": "Unclosed handles pile up until the resource limit for the process or the system is reached. Inspect the lifetime and the count, as well as the filename that failed."
       },
       "references": [
         {
@@ -1057,7 +1057,7 @@
         {
           "title": "Atomic replacement and durability",
           "paragraphs": [
-            "Writing data may update userspace buffers, kernel caches and finally storage at different times. Atomic rename/replacement changes which complete object a name refers to; durability concerns survival after a crash or power loss. These are separate properties."
+            "Writing data may update buffers in user space, kernel caches and finally storage at different times. An atomic rename or replacement changes which complete object a name points to. Durability is about surviving a crash or power loss. These are separate properties."
           ]
         },
         {
@@ -1076,7 +1076,7 @@
       ],
       "exercise": {
         "prompt": "Classify partial-write prevention, concurrent-writer serialization and power-loss survival as three separate requirements.",
-        "solution": "Replacement can prevent partial visibility; locking/transactions coordinate writers; fsync and filesystem/storage policies address durability. No one operation establishes all three.",
+        "solution": "Replacement can stop partial results being visible. Locks or transactions coordinate writers. fsync and the filesystem and storage policies deal with durability. No single operation provides all three.",
         "checks": [
           "Match complete-file visibility to replacement and writer coordination to locks or transactions.",
           "Treat power-loss survival as a separate synchronization and storage guarantee."
@@ -1099,7 +1099,7 @@
           "url": "https://docs.python.org/3/library/os.html",
           "section": "os.fsync and os.replace",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Synchronized I/O",
@@ -1119,7 +1119,7 @@
         {
           "title": "Listeners and reachability",
           "paragraphs": [
-            "A network service binds an address and port. Loopback accepts local communication; a wildcard bind may expose the service on available interfaces. Connection failures can arise from resolution, routing, filtering, listener state or application protocol."
+            "A network service binds to an address and a port. Loopback accepts communication from the same computer. A wildcard bind may expose the service on every available interface. Connection failures can come from name resolution, routing, filtering, the listener's state or the application protocol."
           ]
         },
         {
@@ -1137,7 +1137,7 @@
         }
       ],
       "exercise": {
-        "prompt": "Order checks for a refused local connection: hostname, listener, HTTP response, business authorization.",
+        "prompt": "Put the checks for a refused local connection in order, covering the hostname, the listener, the HTTP response and business authorisation.",
         "solution": "Confirm the resolved destination and exact listener, then test the protocol response and business authorization separately. Refused connection occurs before HTTP authorization.",
         "checks": [
           "Check the resolved destination and listener before HTTP response and business authorization.",
@@ -1161,7 +1161,7 @@
           "url": "https://man7.org/linux/man-pages/man8/ss.8.html",
           "section": "OPTIONS: --listening, --tcp, --numeric",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Network namespaces",
@@ -1210,12 +1210,12 @@
       "quiz": {
         "question": "A supervisor reports a process running. What does this establish about readiness?",
         "options": [
-          "Lifecycle state is known; application readiness needs its own check",
+          "The lifecycle state is known. Application readiness needs its own check",
           "The application can already serve every required request",
           "Its configuration is valid because the executable started"
         ],
         "correct": 0,
-        "explanation": "A supervisor can establish that a process started or is running. Readiness requires separate evidence that the application can perform its required work; a running process can still have missing dependencies or invalid configuration."
+        "explanation": "A supervisor can show that a process started or is running. Readiness needs separate evidence that the application can do the work it must do. A running process can still have missing dependencies or invalid configuration."
       },
       "references": [
         {
@@ -1223,7 +1223,7 @@
           "url": "https://www.man7.org/linux/man-pages/man1/systemctl.1.html",
           "section": "Unit Commands and --user",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Process inspection",
@@ -1243,9 +1243,9 @@
         {
           "title": "SSH keys and host verification",
           "paragraphs": [
-            "SSH authenticates in both directions. The server proves its identity with a host key: the first connection shows its fingerprint, and the client stores it in `~/.ssh/known_hosts`. A changed host key on a later connection is a warning to investigate, not to bypass. Confirm a new fingerprint through another channel, such as the cloud console.",
+            "SSH authenticates in both directions. The server proves its identity with a host key. The first connection shows its fingerprint, and the client stores it in `~/.ssh/known_hosts`. A changed host key on a later connection is a warning to investigate, not to bypass. Confirm a new fingerprint through another channel, such as the cloud console.",
             "The user usually authenticates with a key pair. `ssh-keygen -t ed25519` creates a private key (keep it, protected by a passphrase) and a public key (copy it to the server's `~/.ssh/authorized_keys`, for example with `ssh-copy-id`). `ssh-agent` holds unlocked keys for a session. Password logins and root logins are commonly disabled on servers once keys work.",
-            "`~/.ssh/config` names hosts so commands stay short: a `Host` block can set `HostName`, `User`, `IdentityFile` and `ProxyJump` for reaching a private server through a bastion host. `ssh host 'command'` runs one command remotely and returns its exit status, which makes it usable in scripts."
+            "`~/.ssh/config` names hosts so commands stay short. A `Host` block can set `HostName`, `User`, `IdentityFile` and `ProxyJump`, for reaching a private server through a bastion host. `ssh host 'command'` runs one command remotely and returns its exit status, which makes it usable in scripts."
           ],
           "example": "ssh-keygen -t ed25519 -C \"ada@laptop\" -f ~/.ssh/id_ed25519\nssh-copy-id -i ~/.ssh/id_ed25519.pub ada@app1.example.test\n\n# ~/.ssh/config\nHost app1\n    HostName app1.example.test\n    User ada\n    IdentityFile ~/.ssh/id_ed25519\n    ProxyJump bastion.example.test\n\nssh app1 'systemctl is-active importer'   # prints active and exits 0 when the unit is running"
         },
@@ -1254,16 +1254,16 @@
           "paragraphs": [
             "`scp` copies files over SSH. `rsync -a` copies a tree and, on later runs, sends only what changed, which suits repeated deployments and backups. A trailing slash matters: `rsync -a data/ host:/srv/data/` copies the contents of `data`, while `rsync -a data host:/srv/` creates `/srv/data`. `--dry-run` shows what would change, and `--delete` removes destination files missing from the source, so try it with `--dry-run` first.",
             "`tar` bundles a tree into one file that keeps names, permissions and times. `-c` creates, `-x` extracts, `-t` lists, `-z` compresses with gzip, and `-C` changes directory first. Paths are stored as given, so archive from the parent directory to get relative paths. Listing before extracting an archive from elsewhere shows whether it would write outside the target.",
-            "The run below was made with GNU tar in a temporary directory: the archive lists relative paths, and extracting into `restore` recreates `data/a.csv` there."
+            "The run below used GNU tar in a temporary directory. The archive lists relative paths, and extracting into `restore` recreates `data/a.csv` there."
           ],
           "example": "cd /srv\ntar -czf backup.tgz data\ntar -tzf backup.tgz\n# data/\n# data/a.csv\nmkdir restore && tar -xzf backup.tgz -C restore && cat restore/data/a.csv\n# id\n# 1\n\nscp report.csv app1:/srv/reports/\nrsync -a --dry-run --delete site/ app1:/srv/www/   # review, then run without --dry-run"
         },
         {
           "title": "Scheduling with cron and systemd timers",
           "paragraphs": [
-            "A crontab line has five time fields (minute, hour, day of month, month, day of week) and a command: `30 2 * * 1` means 02:30 every Monday, in the system's time zone. Cron starts commands with a minimal environment and `PATH`, from the user's home directory, so use absolute paths and redirect output to a log; otherwise output is mailed locally or discarded.",
+            "A crontab line has five time fields (minute, hour, day of month, month, day of week) and a command. For example, `30 2 * * 1` means 02:30 every Monday, in the system's time zone. Cron starts commands from the user's home directory, with a minimal environment and `PATH`. So use absolute paths and redirect output to a log. Otherwise the output is mailed locally or thrown away.",
             "A systemd timer activates a service unit. `OnCalendar=Mon *-*-* 02:30:00` sets the schedule, and `Persistent=true` runs a missed job after the machine was off. The service's output goes to the journal (`journalctl -u backup.service`), its exit status is recorded, and `systemctl list-timers` shows the next and last run. Lesson 18 covered the service side.",
-            "Either way, a scheduled job should be safe to run twice, take a lock (for example `flock`) so a slow run does not overlap the next, and report failures to someone who will act on them."
+            "Either way, a scheduled job should be safe to run twice. It should take a lock (for example `flock`) so a slow run does not overlap the next one, and report failures to someone who will act on them."
           ],
           "example": "# crontab -e : every Monday at 02:30, with a lock and a log\n30 2 * * 1 /usr/bin/flock -n /run/lock/backup.lock /opt/backup/run.sh >> /var/log/backup.log 2>&1\n\n# /etc/systemd/system/backup.timer\n[Unit]\nDescription=Weekly backup\n\n[Timer]\nOnCalendar=Mon *-*-* 02:30:00\nPersistent=true\n\n[Install]\nWantedBy=timers.target\n\nsystemctl enable --now backup.timer\nsystemctl list-timers backup.timer"
         }
@@ -1295,42 +1295,42 @@
           "url": "https://man7.org/linux/man-pages/man1/ssh.1.html",
           "section": "AUTHENTICATION and VERIFYING HOST KEYS",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "ssh_config(5) manual page",
           "url": "https://man7.org/linux/man-pages/man5/ssh_config.5.html",
           "section": "Host, IdentityFile and ProxyJump",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "rsync(1) manual page",
           "url": "https://man7.org/linux/man-pages/man1/rsync.1.html",
           "section": "USAGE and --delete",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "crontab(5) manual page",
           "url": "https://man7.org/linux/man-pages/man5/crontab.5.html",
           "section": "DESCRIPTION",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "systemd.timer(5) manual page",
           "url": "https://man7.org/linux/man-pages/man5/systemd.timer.5.html",
           "section": "OnCalendar and Persistent",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "GNU tar manual",
           "url": "https://www.gnu.org/software/tar/manual/tar.html",
           "section": "Basic tar operations",
           "reviewed": "2026-11-08",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         }
       ]
     },
@@ -1343,7 +1343,7 @@
         {
           "title": "Events, clocks and hypotheses",
           "paragraphs": [
-            "A useful incident record includes observation time, affected scope, exact command, relevant output and a testable hypothesis. Logs should identify events and correlation IDs without disclosing secrets. Wall-clock timestamps can jump; elapsed measurements should use a monotonic clock."
+            "A useful incident record includes the time of the observation, the scope affected, the exact command, the relevant output and a hypothesis you can test. Logs should identify events and correlation IDs without revealing secrets. Wall-clock timestamps can jump, so measure elapsed time with a monotonic clock."
           ]
         },
         {
@@ -1385,7 +1385,7 @@
           "url": "https://docs.python.org/3/library/time.html",
           "section": "time.monotonic",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "subprocess diagnostics",
@@ -1447,7 +1447,7 @@
           "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
           "section": "Controllers: CPU and memory",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Bounded child process timeout",
@@ -1467,7 +1467,7 @@
         {
           "title": "Resource views and accounting",
           "paragraphs": [
-            "Namespaces give processes distinct views of selected OS resources such as process IDs, mounts and networking. cgroups account for and constrain resource use. These mechanisms solve different problems; together with other controls they support container runtimes."
+            "Namespaces give processes their own views of chosen OS resources, such as process IDs, mounts and networking. cgroups measure and limit resource use. These mechanisms solve different problems. Together with other controls, they support container runtimes."
           ]
         },
         {
@@ -1480,7 +1480,7 @@
         {
           "title": "Isolation and runtime policy",
           "paragraphs": [
-            "Isolation is not complete security by itself. Capabilities, user identities, seccomp, filesystem access and runtime policy still matter. This lesson uses read-only inspection; it does not create namespaces or change cgroup controls."
+            "Isolation is not complete security on its own. Capabilities, user identities, seccomp, filesystem access and runtime policy still matter. This lesson only inspects, read-only. It does not create namespaces or change cgroup controls."
           ]
         }
       ],
@@ -1509,7 +1509,7 @@
           "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
           "section": "What is cgroup?",
           "reviewed": "2026-09-30",
-          "scope": "Linux command/runtime behavior varies by distribution and WSL configuration; examples are optional Linux observations, while the portable suite targets Python 3.14+."
+          "scope": "How Linux commands and runtimes behave varies by distribution and WSL configuration. The examples are optional Linux observations, while the portable suite targets Python 3.14 or later."
         },
         {
           "title": "Namespace types",
@@ -1529,7 +1529,7 @@
         {
           "title": "Runtime permissions and packages",
           "paragraphs": [
-            "Least privilege grants only required operations to an application identity. Package management tracks installed software and updates; distributions have differing release policies and commands. Verify origin and compatibility before adding a dependency."
+            "Least privilege gives an application's identity only the operations it needs. Package management tracks installed software and updates. Distributions have different release policies and commands. Check where a dependency comes from, and whether it is compatible, before you add it."
           ]
         },
         {
@@ -1542,7 +1542,7 @@
         {
           "title": "Remote scripts and privilege",
           "paragraphs": [
-            "Piping a remote script into a privileged shell hides review and expands authority. Do not install packages or change users as part of this notebook; optional Linux exercises use an existing disposable VM/WSL environment."
+            "Piping a remote script into a privileged shell skips review and widens authority. Do not install packages or change users as part of this notebook. The optional Linux exercises use an existing disposable VM or WSL environment."
           ]
         }
       ],
@@ -1604,7 +1604,7 @@
           "title": "Use errno to choose the next observation",
           "paragraphs": [
             "An importer opens its first 29 files but cannot open the next one. The path exists and permissions are unchanged. If errno is EMFILE, inspect descriptor growth and handles left open after exceptions. Changing ownership will not release descriptors. If errno is ENOENT, inspect the absolute path and working directory. The message \"cannot open file\" alone does not identify the cause.",
-            "A minimal incident record keeps operation, errno, process identity and resource count with the timestamp. Avoid logging file contents to diagnose a resource boundary. Repeat one bounded operation after releasing the suspected handles, and verify the same process recovers. Restart can clear symptoms while hiding the leak; a regression test must also check cleanup on failed work."
+            "A minimal incident record keeps the operation, the errno, the process identity and the resource count, with the timestamp. Avoid logging file contents to diagnose a resource limit. Repeat one bounded operation after releasing the handles you suspect, and check that the same process recovers. A restart can clear the symptoms while hiding the leak. A regression test must also check cleanup after failed work."
           ],
           "example": "same symptom: cannot open input\nENOENT -> resolve path/cwd\nEACCES -> identity and parent traversal\nEMFILE -> owned descriptor counts/lifetimes\nvalid open + ValueError -> schema/content category",
           "exampleFormat": "prose"
@@ -1614,9 +1614,9 @@
         "prompt": "The child descriptor drill fails with EMFILE, then succeeds after cleanup. An importer instead opens the file and rejects an amount. Give one discriminating observation and targeted fix for each.",
         "checks": [
           "Use errno plus before/after descriptor counts for the open failure.",
-          "Use the validation field/category after a successful open for the rejected amount; permission changes are not the fix."
+          "After a successful open, use the validation field and category for the rejected amount. Changing permissions is not the fix."
         ],
-        "solution": "For EMFILE, inspect resource lifetimes and close handles on all paths; prove recovery with a bounded reopen and count comparison. For the amount error, inspect schema and validation rules using a synthetic rejected value. The successful open already crossed the filesystem-access boundary; changing permissions would not validate the amount.",
+        "solution": "For EMFILE, inspect resource lifetimes and close handles on every path. Prove recovery with a bounded reopen and a comparison of counts. For the amount error, inspect the schema and the validation rules, using a made-up rejected value. The successful open already passed the filesystem access check, so changing permissions would not validate the amount.",
         "solutionFormat": "prose"
       },
       "quiz": {
@@ -1677,7 +1677,7 @@
       "quiz": {
         "question": "A portable child-process suite passes. What is an accurate capstone conclusion?",
         "options": [
-          "The named portable behaviors passed; Linux-only and production claims need separate evidence",
+          "The named portable behaviours passed. Claims about Linux only, and about production, need separate evidence",
           "Linux service supervision is verified because both use processes",
           "Production capacity is verified because each small test completed"
         ],
@@ -1708,7 +1708,7 @@
       ],
       "project": {
         "title": "File and command evidence notebook",
-        "brief": "Build a small evidence notebook explaining paths, argument boundaries, streams, permission bits and exit statuses. Complete portable examples first; add Linux command observations only in an existing disposable environment.",
+        "brief": "Build a small evidence notebook that explains paths, argument boundaries, streams, permission bits and exit statuses. Complete the portable examples first. Add Linux command observations only in an existing disposable environment.",
         "requirements": [
           "Record working directory, interpreter path/version and source of configuration.",
           "Demonstrate one literal argument containing spaces and shell-like text.",
@@ -1716,7 +1716,7 @@
           "Decode 600 and 640 and explain directory traversal."
         ],
         "rubric": [
-          "Predict before executing; actual output and expectation are distinct.",
+          "Predict before you run it. The real output and your expectation are different things.",
           "No administrator changes or broad recursive cleanup.",
           "Explains PowerShell/Bash and file-path differences."
         ],
@@ -1730,7 +1730,7 @@
       "exitCriteria": [
         "Use the current absolute interpreter with a list of arguments and shell=False.",
         "Reject invalid timeout and teaching-input bounds before launching.",
-        "Return stdout, stderr and exact child status; preserve nonzero status.",
+        "Return stdout, stderr and the exact child status. Keep a nonzero status.",
         "Test direct-child timeout and explain descendant/output limitations."
       ],
       "project": {
@@ -1739,11 +1739,11 @@
         "requirements": [
           "Use the current absolute interpreter with a list of arguments and shell=False.",
           "Reject invalid timeout and teaching-input bounds before launching.",
-          "Return stdout, stderr and exact child status; preserve nonzero status.",
+          "Return stdout, stderr and the exact child status. Keep a nonzero status.",
           "Test direct-child timeout and explain descendant/output limitations."
         ],
         "rubric": [
-          "Successful child prints 42; failed child status/diagnostics remain distinct.",
+          "The successful child prints 42. The failed child's status and diagnostics stay separate.",
           "A string with spaces and shell-like characters arrives as one literal argument.",
           "Timeout test completes promptly and no unrelated process is terminated.",
           "Does not label trusted execution as an untrusted-code sandbox."

@@ -1,10 +1,10 @@
 # Optional real Linux observation sheet
 
-On Windows, run the portable Python kit in PowerShell. If WSL is already installed, open your distribution from Start or run `wsl` in PowerShell, then use its Linux Bash terminal for commands below. You can check existing distributions with `wsl --list --verbose`. These are not PowerShell snippets.
+On Windows, run the portable Python kit in PowerShell. If WSL is already installed, open your distribution from Start or run `wsl` in PowerShell. Then use its Linux Bash terminal for the commands below. You can check your existing distributions with `wsl --list --verbose`. These are not PowerShell snippets.
 
-Use an **existing disposable Linux/WSL user environment**. Do not install or
+Use an **existing disposable Linux or WSL user environment**. Do not install or
 enable services on the host for this lab. Bash commands do not run in PowerShell.
-Record distribution, versions, exact output and any unavailable commands.
+Record the distribution, the versions, the exact output and any commands that were not available.
 
 ```
 uname -s
@@ -20,13 +20,14 @@ ss -ltn
 systemctl --user --failed
 ```
 
-Expected: Linux identity, your own working directory/user/interpreter, current
-shell process values, and available namespace/cgroup/listener observations.
-Exact numbers differ. systemctl may report no user manager; that is a valid
-environment limit. ss may be absent. Do not use sudo to force observations.
-Redact host/user details before sharing an incident record.
+Expected: the Linux identity, your own working directory, user and interpreter,
+the values for the current shell process, and whatever namespace, cgroup and
+listener observations are available. Exact numbers differ. systemctl may report
+no user manager, which is a valid limit of the environment. ss may be missing.
+Do not use sudo to force observations. Remove host and user details before you
+share an incident record.
 
-For file/stream practice create `notebook-lab` in your user working directory:
+For practice with files and streams, create `notebook-lab` in your user working directory:
 
 ```
 mkdir -p notebook-lab/input
@@ -42,16 +43,21 @@ ERROR invalid row
 ' | grep ERROR
 ```
 
-Expected: a two-line CSV; owner read/write mode on backup.csv; one ERROR line.
-Inspect every target first. Keep all practice writes in this folder. Cleanup
-after reviewing your directory: remove only `input/sample.csv` and `backup.csv`,
-then remove the now-empty input directory and notebook-lab with `rmdir`.
-Do not use recursive deletion. Do not terminate processes you did not launch.
+Expected: a two-line CSV, a mode on backup.csv that lets only the owner read and
+write, and one ERROR line. Inspect every target first. Keep all practice writes in
+this folder. To clean up after you review your directory, remove only
+`input/sample.csv` and `backup.csv`. Then remove the now-empty input directory and
+notebook-lab with `rmdir`. Do not use recursive deletion. Do not end processes you
+did not launch.
 
-Portfolio questions: Does your working directory explain a relative-path error?
-Does each parent permit traversal? How does namespace view differ from resource
-budget? Which observations prove an application is healthy, beyond listening?
-This sheet was authored and reviewed; commands need execution on your Linux
-environment before you claim platform evidence.
+Portfolio questions:
 
-Optional setup reference: https://learn.microsoft.com/en-us/windows/wsl/install . Installation is not required for portable tests and was not performed in this task.
+- Does your working directory explain a relative-path error?
+- Does each parent directory allow you to move through it?
+- How does a namespace view differ from a resource budget?
+- Beyond listening on a port, which observations prove an application is healthy?
+
+This sheet was written and reviewed. You need to run the commands in your own
+Linux environment before you claim evidence about the platform.
+
+Optional setup reference: https://learn.microsoft.com/en-us/windows/wsl/install . The portable tests do not need it installed, and it was not installed in this task.

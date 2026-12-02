@@ -1,8 +1,8 @@
 {
  "permissions-and-identities": {
   "title": "Group access to a shared directory",
-  "intro": "bo, a member of group analysts, opens /srv/reports/q3.csv. The file grants group read; the directory decides whether bo can reach it.",
-  "scope": "Traditional mode bits only. The process's user and groups select the owner, group or other bits; a directory needs x to traverse and a file needs r to read or w to write. ACLs, capabilities, mount options and security modules can change the result and are not modelled. Names are fictional.",
+  "intro": "bo, a member of group analysts, opens /srv/reports/q3.csv. The file grants the group read access. The directory decides whether bo can reach it.",
+  "scope": "Traditional mode bits only. The process's user and groups pick the owner, group or other bits. A directory needs x to move through it, and a file needs r to read or w to write. ACLs, capabilities, mount options and security modules can change the result, and are not modelled. The names are made up.",
   "scenarios": [
    {
     "id": "group",
@@ -128,7 +128,7 @@
        {
         "id": "result",
         "label": "Outcome for bo",
-        "detail": "Read allowed; write denied",
+        "detail": "Read allowed, write denied",
         "tone": "warning",
         "x": 30,
         "y": 40
@@ -297,12 +297,12 @@
       "focus": [
        "q3-csv"
       ],
-      "explanation": "Changing the file to 666 does not help: the directory is still 700. Granting the group r-x on the directory, mode 750, fixes the path without opening it to everyone as chmod 777 would.",
+      "explanation": "Changing the file to 666 does not help, because the directory is still 700. Giving the group r-x on the directory, mode 750, fixes the path without opening it to everyone as chmod 777 would.",
       "nodes": [
        {
         "id": "result",
         "label": "Outcome for bo",
-        "detail": "Still denied: fix the directory",
+        "detail": "Still denied. Fix the directory",
         "tone": "warning",
         "x": 30,
         "y": 40
