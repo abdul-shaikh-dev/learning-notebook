@@ -21,7 +21,7 @@ const LIBRARY_GRAPHS = [
   {
     id: 'personal-foundations',
     name: 'Planning & habits',
-    description: 'Plan work that fits your available time, track tasks and try a small routine.',
+    description: '',
     height: 156,
     nodes: [
       ['time-attention-energy', 0, 0, 'green'],
@@ -73,7 +73,7 @@ const LIBRARY_GRAPHS = [
   {
     id: 'systems',
     name: 'Application development',
-    description: 'Bring data, backend and frontend perspectives into system design.',
+    description: '',
     nodes: [
       ['sql-server', 0, 0, 'blue'],
       ['dotnet', 35, 0, 'blue'],
@@ -275,9 +275,8 @@ function libraryProgress(p) {
   return { done, total, next, percent: total ? Math.round((done / total) * 100) : 0 };
 }
 function libraryNode(p) {
-  const [symbol, label] = LIBRARY_LABELS[p.id] || ['↗', p.title],
-    progress = libraryProgress(p);
-  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="map-node-top"><span class="subject-symbol" aria-hidden="true">${LIBRARY_ICONS[p.id] || escapeText(symbol)}</span><span class="node-open" aria-hidden="true">↗</span></span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons · Not started'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
+  const progress = libraryProgress(p);
+  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="node-band" aria-hidden="true">Volume ${libraryVolume(p)}</span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
 }
 // In-progress rows show where the learner is and link the next unread lesson.
 function libraryFamily(p) {
@@ -342,13 +341,13 @@ function libraryRoutes() {
   routes.push({
     id: 'independent',
     name: 'Finance & other subjects',
-    description: 'Independent paths you can begin at any time.',
+    description: '',
     paths: LEARNING_PATHS.filter(p => p.status === 'ready' && !known.has(p.id)),
   });
   routes.push({
     id: 'planned',
     name: 'Planned',
-    description: 'Courses that are not ready yet.',
+    description: '',
     paths: LEARNING_PATHS.filter(p => p.status !== 'ready'),
   });
   return routes.filter(r => r.paths.length);
@@ -364,7 +363,7 @@ function libraryList(query = '', compact = false) {
       const progress = r.paths.map(libraryProgress),
         started = progress.filter(x => x.done).length;
       const open = libraryOpenRoutes.has(r.id) ? libraryOpenRoutes.get(r.id) : !compact;
-      return `<details class="route-group" data-route="${r.id}"${open ? ' open' : ''}><summary><strong class="route-title">${escapeText(r.name)}</strong><span class="route-meta">${r.paths.length} ${r.paths.length === 1 ? 'course' : 'courses'}${started ? ' · ' + started + ' started' : ''}<span class="route-names"> · ${escapeText(r.paths.map(p => p.title).join(', '))}</span></span></summary><p class="route-description">${escapeText(r.description)}</p>${cards(r.paths)}</details>`;
+      return `<details class="route-group" data-route="${r.id}"${open ? ' open' : ''}><summary><strong class="route-title">${escapeText(r.name)}</strong><span class="route-meta">${r.paths.length} ${r.paths.length === 1 ? 'course' : 'courses'}${started ? ' · ' + started + ' started' : ''}<span class="route-names"> · ${escapeText(r.paths.map(p => p.title).join(', '))}</span></span></summary>${r.description ? `<p class="route-description">${escapeText(r.description)}</p>` : ''}${cards(r.paths)}</details>`;
     })
     .join('');
 }
@@ -420,7 +419,7 @@ function libraryGraph(graph, ready) {
         : '';
     })
     .join('');
-  return `<section class="branch-section" aria-labelledby="branch-${graph.id}"><div class="branch-heading"><h3 id="branch-${graph.id}">${graph.name}</h3><p>${graph.description}</p></div><div class="branch-canvas branch-${graph.id}" style="--canvas-height:${height}px"><svg class="branch-lines" viewBox="0 0 1000 ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><marker id="arrow-${graph.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${lines}</svg><ul class="branch-nodes">${nodes
+  return `<section class="branch-section" aria-labelledby="branch-${graph.id}"><div class="branch-heading"><h3 id="branch-${graph.id}">${graph.name}</h3>${graph.description ? `<p>${graph.description}</p>` : ''}</div><div class="branch-canvas branch-${graph.id}" style="--canvas-height:${height}px"><svg class="branch-lines" viewBox="0 0 1000 ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><marker id="arrow-${graph.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${lines}</svg><ul class="branch-nodes">${nodes
     .map(([id, x, y, tone]) => {
       const p = ready.find(p => p.id === id);
       return `<li class="branch-stop route-${tone}" style="--node-x:${x}%;--node-y:${y}px;--node-width:${graph.nodeWidth || 30}%">${libraryNode(p)}</li>`;
@@ -442,7 +441,7 @@ function libraryMap(query = '', route = 'all') {
   return (
     graphs.map(g => libraryGraph(g, ready)).join('') +
     (extra.length && (route === 'all' || route === 'independent')
-      ? `<section class="branch-section independent-paths"><div class="branch-heading"><h3>Finance & other subjects</h3><p>Independent paths you can begin at any time.</p></div><ul class="map-results">${extra.map(p => '<li class="route-amber">' + libraryNode(p) + '</li>').join('')}</ul></section>`
+      ? `<section class="branch-section independent-paths"><div class="branch-heading"><h3>Finance & other subjects</h3></div><ul class="map-results">${extra.map(p => '<li class="route-amber">' + libraryNode(p) + '</li>').join('')}</ul></section>`
       : '')
   );
 }
@@ -479,7 +478,7 @@ function libraryToday() {
       LEARNING_PATHS.find(p => p.id === id && p.status === 'ready'),
     ]).filter(([, p]) => p);
     return starts.length
-      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><p class="today-note">Every course is open. Pick one that matches what you want to do; your progress stays in this browser.</p><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>Learning Notebook</span><span>Volume ${libraryVolume(p)}</span></span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
+      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>Learning Notebook</span><span>Volume ${libraryVolume(p)}</span></span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
       : backup;
   }
   const quiet = review.includes('is-quiet');

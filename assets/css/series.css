@@ -277,9 +277,7 @@ body > footer {
   border: 0;
   border-radius: 0;
   background: var(--surface);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    var(--shadow);
+  box-shadow: inset 0 0 0 1px var(--line);
   text-align: center;
   transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -419,9 +417,7 @@ main[tabindex='-1']:focus {
   border: 0;
   border-radius: 0;
   background: var(--surface);
-  box-shadow:
-    inset 0 0 0 1px var(--line),
-    var(--shadow);
+  box-shadow: inset 0 0 0 1px var(--line);
 }
 .catalog .atlas-cover > .cover-head {
   grid-column: 1/-1;
@@ -596,8 +592,21 @@ main[tabindex='-1']:focus {
   background: var(--s);
 }
 .catalog .atlas-lesson-layout .reading > .lesson-meta {
-  padding-top: var(--space-3);
-  border-top: 8px solid var(--s);
+  align-items: center;
+  margin-bottom: var(--space-5);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3);
+  border-top: 0;
+  background: var(--s);
+  color: var(--on-s);
+}
+.catalog .reading > .lesson-meta p.muted {
+  margin: 0;
+  color: var(--on-s);
+}
+.catalog .reading > .lesson-meta .course-menu > summary {
+  border-color: var(--on-s);
+  background: transparent;
+  color: var(--on-s);
 }
 .catalog .reading > .lesson-meta p.muted {
   font-family: var(--font-heading);
@@ -606,7 +615,7 @@ main[tabindex='-1']:focus {
 .catalog .reading > .lesson-meta p.muted a {
   padding: 0;
   background: transparent;
-  color: var(--text);
+  color: var(--on-s);
   font-weight: 700;
 }
 .catalog .reading h1 {
@@ -809,12 +818,10 @@ main.handbook :is(nav a, .card, details, button, .takeaway, .example, .badge) {
 .catalog :is(.branch-stop, .map-results, .route-nodes) .map-node {
   border-radius: 0;
   border-color: var(--line);
-  border-top: 6px solid var(--s);
   box-shadow: none;
 }
 .catalog :is(.branch-stop, .map-results, .route-nodes) .map-node:hover {
   border-color: var(--text);
-  border-top-color: var(--s);
   background: var(--surface);
   transform: none;
   box-shadow: none;
@@ -849,9 +856,6 @@ main.handbook :is(nav a, .card, details, button, .takeaway, .example, .badge) {
 .catalog #learning-map {
   border-radius: 0;
   border-top: 3px solid var(--text);
-}
-.catalog :is(.branch-stop, .map-results, .route-nodes) .map-node[data-series][data-series][data-series] {
-  border-top-color: var(--s);
 }
 .catalog .map-node strong {
   font-family: var(--font-heading);
@@ -890,4 +894,76 @@ main.handbook :is(nav a, .card, details, button, .takeaway, .example, .badge) {
 }
 .catalog .reading .eng-total {
   border-color: var(--text);
+}
+/* notebook-theme.css clears these buttons with !important in dark mode; the pressed one keeps its ink fill. */
+html[data-theme='dark'] .catalog .library-view-switch button[aria-pressed='true'] {
+  background: var(--text) !important;
+  color: var(--page);
+}
+html[data-theme='dark'] .catalog .library-view-switch {
+  padding: 0;
+}
+
+/* Scene panels inside lessons: square corners and a full border in place of a one-sided bar. Tone keeps its colour on all four sides. */
+:is(.catalog, main.handbook)
+  :is(.eng-card, .eng-store, .prc-card, .replay-card, .replay-result, .scene-infra__card, .eng-path li, .prc-pairs li) {
+  border-radius: 0;
+  border-left-width: 1px;
+}
+:is(.catalog, main.handbook)
+  :is(.scene-infra__service, .scene-infra__routing, .scene-infra__store-row, .scene-infra__time-rail span) {
+  border-radius: 0;
+  border-left: 0;
+  border: 1px solid var(--line);
+}
+:is(.catalog, main.handbook) :is(.scene-eng, .scene-prc, .scene-data .replay-flow) .tone-active {
+  border: 2px solid var(--blue-line);
+}
+:is(.catalog, main.handbook) :is(.scene-eng, .scene-prc, .scene-data .replay-flow) .tone-success {
+  border: 2px solid var(--green-line);
+}
+:is(.catalog, main.handbook) :is(.scene-eng, .scene-prc, .scene-data .replay-flow) .tone-warning {
+  border: 2px solid var(--amber-line);
+}
+
+/* Map nodes are small covers: a band in the subject colour carries the volume number. */
+.catalog :is(.branch-stop, .map-results, .route-nodes) .map-node {
+  padding: 0 0 var(--space-3);
+  gap: var(--space-2);
+  overflow: hidden;
+}
+.catalog .map-node .node-band {
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  background: var(--s);
+  color: var(--on-s);
+  font-family: var(--font-heading);
+  font-size: var(--size-meta);
+  font-weight: 700;
+}
+.catalog .map-node :is(strong, .node-meta, .node-progress) {
+  margin-inline: var(--space-3);
+}
+.catalog .map-node strong {
+  font-size: var(--size-label);
+  line-height: 1.2;
+}
+/* Step and lesson numbers sit inside their heading as a small chip, never as a kicker above it. */
+:is(.catalog, main.handbook) :is(h1, h2, h3) > .stage-no {
+  display: inline-block;
+  margin-inline-end: var(--space-2);
+  padding: 0 var(--space-2);
+  background: var(--s, var(--text));
+  color: var(--on-s, var(--page));
+  font-family: var(--font-heading);
+  font-size: var(--size-meta);
+  font-weight: 700;
+  letter-spacing: 0;
+  vertical-align: middle;
+}
+main.handbook .pack-imprint {
+  margin-top: 0;
+  color: var(--muted);
+  font-family: var(--font-heading);
+  font-weight: 600;
 }

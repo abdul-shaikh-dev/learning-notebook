@@ -470,11 +470,11 @@ function exerciseView(l, print = false, p = null) {
 function traceFrame(trace, i) {
   const f = trace.frames[i];
   return (
-    '<p class="eyebrow">Step ' +
+    '<h3><span class="stage-no">Step ' +
     (i + 1) +
     ' of ' +
     trace.frames.length +
-    '</p><h3>' +
+    '</span> ' +
     escapeText(f.label) +
     '</h3><div class="trace-items">' +
     f.items.map(x => '<span>' + escapeText(x) + '</span>').join('') +
@@ -525,9 +525,9 @@ function coursePack(p) {
         (l, i) =>
           '<article id="pack-' +
           l.id +
-          '"><p class="eyebrow">Lesson ' +
+          '"><h1><span class="stage-no">Lesson ' +
           (i + 1) +
-          '</p><h1>' +
+          '</span> ' +
           escapeText(l.title) +
           '</h1><div class="takeaway">' +
           escapeText(l.takeaway) +
@@ -581,7 +581,7 @@ function completed(id) {
 }
 function catalog() {
   if (typeof learningLibraryView === 'function') return learningLibraryView();
-  return `<div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>Follow your curiosity.</h1><p class="intro">Choose a path, build the foundations, then practise. Each subject has its own lessons and progress.</p>${resumeView()}<p class="library-shortcuts"><a class="download-action" href="#search">Search all lessons & files →</a><a class="download-action" href="#backup">Progress & backups →</a></p>${recommendedRoutes()}<label for="path-search">Find a learning path</label><input class="search" id="path-search" type="search" placeholder="Search by topic or subject"><p class="muted" id="path-count" role="status" aria-live="polite">${LEARNING_PATHS.filter(p => p.status === 'ready').length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p><div class="path-grid" id="path-list">${cards('')}</div>${LEARNING_PATHS.some(p => p.status !== 'ready') ? '<p class="muted">Planned paths are ideas for future learning; their lessons are not available yet.</p>' : ''}`;
+  return `<div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>Follow your curiosity.</h1>${resumeView()}<p class="library-shortcuts"><a class="download-action" href="#search">Search all lessons & files →</a><a class="download-action" href="#backup">Progress & backups →</a></p>${recommendedRoutes()}<label for="path-search">Find a learning path</label><input class="search" id="path-search" type="search" placeholder="Search by topic or subject"><p class="muted" id="path-count" role="status" aria-live="polite">${LEARNING_PATHS.filter(p => p.status === 'ready').length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p><div class="path-grid" id="path-list">${cards('')}</div>${LEARNING_PATHS.some(p => p.status !== 'ready') ? '<p class="muted">Planned paths are ideas for future learning; their lessons are not available yet.</p>' : ''}`;
 }
 function normalizedPathQuery(query) {
   return String(query).trim().toLowerCase();

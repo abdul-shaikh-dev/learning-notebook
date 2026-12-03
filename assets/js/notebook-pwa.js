@@ -526,7 +526,9 @@
       unavailable(
         'Offline setup could not finish. ' +
           (error?.friendly ? error.message + ' ' : (console.warn(error), '')) +
-          'Reconnect and reload this page.',
+          (navigator.onLine
+            ? 'The offline files could not be installed. Reload this page to try again.'
+            : 'You are offline. Reconnect, then reload this page.'),
       ),
     );
 })();

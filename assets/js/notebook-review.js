@@ -473,8 +473,7 @@ const NotebookReview = (() => {
     const upcoming = items(now)
       .filter(item => !item.ready)
       .sort((a, b) => a.due - b.due);
-    const head =
-      '<a class="back-link" href="#">← All learning paths</a><h1>Review</h1><p class="intro">What you missed comes first, then what is due again. Answer from memory before opening the lesson.</p>';
+    const head = '<a class="back-link" href="#">← All learning paths</a><h1>Review</h1>';
     // The schedule needs only catalog titles, so it never loads course content.
     const schedule = upcoming.length
       ? '<section class="review-schedule" aria-labelledby="review-schedule-title"><h2 id="review-schedule-title">Coming up</h2><ul>' +
