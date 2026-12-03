@@ -664,3 +664,147 @@ main[tabindex='-1']:focus {
 .catalog .reading h3 {
   margin-top: var(--space-6);
 }
+
+/* Utility pages: search, progress, review, files, offline and the finance studio share the series frame.
+   Corners are square, labels are set in Cabin and ink, and the old green accent is kept only for status. */
+:is(main, aside)
+  :is(
+    details,
+    .search-filter-disclosure,
+    .progress-review,
+    .backup-safety,
+    .progress-action,
+    .download-action,
+    .file-role,
+    .file-context,
+    .map-node,
+    .library-view-switch,
+    .pwa-install,
+    .pwa-error,
+    button.quiet,
+    .card,
+    .result,
+    input,
+    select,
+    textarea,
+    a.primary,
+    .code-panel,
+    .welcome-diagram,
+    .diagram-node,
+    .finance-sidebar-icon
+  ),
+aside a.active,
+.finance-course main button,
+.library-view-switch button {
+  border-radius: 0;
+}
+:is(.catalog, .finance-course) .eyebrow,
+.finance-course :is(.course-label, .finance-sidebar-heading div > span, .catalog-return),
+.finance-extra-navigation > summary,
+.finance-course .study-tools > summary {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalog #notebook-search-start h2 {
+  font-family: var(--font-heading);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.catalog .back-link,
+.catalog > a:first-child {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  color: var(--text);
+}
+.catalog .file-role {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-family: var(--font-heading);
+}
+.catalog .progress-review,
+.pwa-install {
+  background: transparent;
+  border: 0;
+  border-top: 3px solid var(--text);
+}
+.map-node .node-open,
+.welcome-diagram :is(.diagram-caption, .diagram-arrow, .diagram-foot) {
+  color: var(--text);
+}
+.finance-course aside {
+  background: var(--page);
+  border-inline-end: 3px solid var(--text);
+}
+.finance-course .finance-sidebar-icon {
+  background: var(--series-finance);
+  color: var(--on-series-finance);
+}
+
+.pwa-install details {
+  border-color: var(--line);
+}
+:is(.catalog, .pwa-library, .finance-course main) :is(h1, h2) {
+  font-weight: 700;
+}
+
+.catalog .progress-review {
+  padding-inline: 0;
+}
+.finance-course aside :is(.file-link, button) {
+  border-radius: 0;
+}
+.finance-course .stage-nav button.active {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+.finance-course main :is(.badge, .takeaway, .example, .stage-nav button, .story-tabs, .tabs button) {
+  border-radius: 0;
+}
+.finance-course main .badge {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-family: var(--font-heading);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.finance-course main .takeaway {
+  border-color: var(--line);
+  border-inline-start: 3px solid var(--series-finance);
+}
+.finance-course aside .quiet {
+  border-color: var(--line);
+}
+
+/* The printable study pack: a slim running head in place of the masthead, and an ink cover line. */
+body:has(> main.handbook) > nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3) clamp(20px, 4vw, 48px);
+  border-bottom: 3px solid var(--text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+body:has(> main.handbook) > nav a {
+  color: var(--text);
+}
+body:has(> main.handbook) > nav .theme-toggle {
+  order: 2;
+  margin-inline-start: auto;
+}
+main.handbook .eyebrow {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+main.handbook :is(nav a, .card, details, button, .takeaway, .example, .badge) {
+  border-radius: 0;
+}

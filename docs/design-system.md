@@ -34,7 +34,7 @@ Headings use `--font-heading` (Cabin, self-hosted in `assets/fonts` under the SI
 
 ## Space and shape
 
-Spacing uses `--space-1` to `--space-9` (4px to 96px). Corners use `--radius-control` for controls and `--radius-card` for cards. Elevation uses `--shadow`, which is flat in dark mode.
+Spacing uses `--space-1` to `--space-9` (4px to 96px). Corners are square: `--radius-control` and `--radius-card` are both 0, and series.css squares the older components that still hard-code a radius. Circles such as step numbers and status dots stay round. Elevation uses `--shadow`, which is flat in dark mode.
 
 ## Page frame
 
