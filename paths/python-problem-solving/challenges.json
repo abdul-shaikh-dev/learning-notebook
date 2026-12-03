@@ -5276,7 +5276,7 @@
     "references": [
       {
         "title": "Python documentation: frozenset",
-        "url": "https://docs.python.org/3/library/stdtypes.html#frozenset",
+        "url": "https://docs.python.org/3/builtins/stdtypes.html#frozenset",
         "section": "Set types",
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."

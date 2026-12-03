@@ -3,7 +3,7 @@
 Reviewed 2026-09-30. Primary research and reviews inform the techniques. The dates, counts and made-up policies are original teaching examples. Publisher links may offer abstracts instead of free full text. You do not need any of them to complete the offline worksheets.
 
 - [Dunlosky et al. 2013](https://journals.sagepub.com/doi/10.1177/1529100612453266) compares ten learning techniques and the conditions they work in. A technique's value depends on the task and the learner, so these lessons do not promise one best method for everyone.
-- [Roediger & Karpicke 2006](https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/) studied learning prose and later recall. The practical recall loop here adds correction and new made-up cases. It does not replicate their experiments.
+- [Roediger & Karpicke 2006](https://doi.org/10.1111/j.1467-9280.2006.01693.x) studied learning prose and later recall. The practical recall loop here adds correction and new made-up cases. It does not replicate their experiments.
 - [Cepeda et al. 2006](https://escholarship.org/uc/item/3rr6q10c) brings together studies of spreading out practice of verbal recall. Our example weekdays are chosen because they are feasible, not from a validated formula for the best gap.
 - [Rohrer & Taylor 2007](https://link.springer.com/article/10.1007/s11251-007-9015-8) ran experiments on mathematics practice that inform mixing related cases. They are not evidence that switching often between unrelated tasks improves work.
 - [Hattie & Timperley 2007](https://doi.org/10.3102/003465430298487) reviews feedback. The practical comments in the kits are adaptations. Feedback can help or not, depending on the information it gives and how it is used.
