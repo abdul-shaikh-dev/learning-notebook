@@ -1,3 +1,27 @@
 {
-  "telemetry": false
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "assets/css/series.css"
+        ],
+        "createdAt": "2026-12-03T18:09:43.652Z",
+        "reason": "Claude: .curriculum-stage sets border-radius:0 in the same rule; the rounded radius comes from an older atlas-ui.css rule this one overrides"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "_site/assets/css/series.css"
+        ],
+        "createdAt": "2026-12-03T18:09:44.628Z",
+        "reason": "Claude: .curriculum-stage sets border-radius:0 in the same rule; the rounded radius comes from an older atlas-ui.css rule this one overrides"
+      }
+    ]
+  }
 }

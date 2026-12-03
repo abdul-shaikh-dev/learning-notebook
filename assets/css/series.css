@@ -595,3 +595,65 @@ main[tabindex='-1']:focus {
 .catalog .curriculum-stage :is(p, li) {
   max-width: 64ch;
 }
+
+/* Lesson reader: the series owns the frame (running head, rail, progress) and the column stays calm. */
+.reading-progress > span {
+  background: var(--s);
+}
+.catalog .atlas-lesson-layout .reading > .lesson-meta {
+  padding-top: var(--space-3);
+  border-top: 8px solid var(--s);
+}
+.catalog .reading > .lesson-meta p.muted {
+  font-family: var(--font-heading);
+  font-weight: 600;
+}
+.catalog .reading > .lesson-meta p.muted a {
+  padding: 0;
+  background: transparent;
+  color: var(--text);
+  font-weight: 700;
+}
+.catalog .reading h1 {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+}
+.catalog .reading :is(h2, h3) {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.catalog .atlas-lesson-rail summary {
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.catalog .atlas-lesson-rail button {
+  border-radius: 0;
+  font-family: var(--font-heading);
+}
+.catalog .atlas-lesson-rail button[aria-current='location'] {
+  background: transparent;
+  border-inline-start: 0;
+  box-shadow: inset 0 -2px 0 var(--s);
+}
+.catalog .reading :is(details, .code-panel, .quiz, .worked-example, .takeaway, .course-menu-panel),
+.catalog .reading .quiz .option,
+.catalog .course-menu > summary {
+  border-radius: 0;
+}
+.catalog .lesson-actions :is(a, button) {
+  border-radius: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+/* A reading measure of about 65 to 75 characters in the body face. */
+.catalog .reading p {
+  max-width: 60ch;
+}
+.catalog .reading h1 {
+  text-wrap: balance;
+}
+.catalog .reading h3 {
+  margin-top: var(--space-6);
+}
