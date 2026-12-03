@@ -3,6 +3,8 @@
    The notebook is set as one paperback series: white pages, black ink, one flat colour per subject and Cabin for the frame. */
 @font-face{font-family:Cabin;src:url(../fonts/cabin-latin.woff) format('woff');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
 @font-face{font-family:Cabin;src:url(../fonts/cabin-italic-latin.woff) format('woff');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap}
+@font-face{font-family:Literata;src:url(../fonts/literata-latin.woff) format('woff');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url(../fonts/literata-italic-latin.woff) format('woff');font-weight:400 700;font-style:italic;font-display:swap}
 :root{
  color-scheme:light;
  /* Surfaces and text */
@@ -55,6 +57,7 @@
  /* Type: one heading family, one text family, eight sizes */
  --font-heading:Cabin,'Gill Sans','Gill Sans MT',Calibri,sans-serif;
  --font-text:'Segoe UI',system-ui,-apple-system,sans-serif;
+ --font-reading:Literata,Georgia,'Times New Roman',serif;
  --font-code:ui-monospace,'Cascadia Code',Consolas,monospace;
  --size-meta:13px;
  --size-small:15px;

@@ -647,6 +647,13 @@ main[tabindex='-1']:focus {
   font-family: var(--font-heading);
   font-weight: 700;
 }
+/* Lesson prose is set in Literata, a book face, so long sessions read like a page. Code, quizzes and controls keep the interface faces. */
+.catalog
+  .reading
+  :is(p, li, dd, blockquote, figcaption):not(.lesson-meta *, .quiz *, .lesson-actions *, .course-menu *) {
+  font-family: var(--font-reading);
+  line-height: 1.65;
+}
 /* A reading measure of about 65 to 75 characters in the body face. */
 .catalog .reading p {
   max-width: 60ch;
