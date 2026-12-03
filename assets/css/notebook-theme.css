@@ -33,7 +33,7 @@ html[data-theme=dark] .theme-toggle .theme-sun{display:block}
 
 /* Shared reading templates, including content below the first viewport. */
 @media screen{
- html[data-theme=dark] main :is(p,li,dd,td)>a:not(.primary):not(.download-action){background:transparent!important}
+ html[data-theme=dark] main :is(p,li,dd,td)>a:not(.primary):not(.download-action):not(.spine):not(.start-grid a){background:transparent!important}
  html[data-theme=dark] progress{border-radius:4px}
  html[data-theme=dark] progress::-webkit-progress-bar{border-radius:4px}
  html[data-theme=dark] progress::-webkit-progress-value{border-radius:4px}

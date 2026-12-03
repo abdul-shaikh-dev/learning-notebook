@@ -18,7 +18,9 @@ validation/react/.check-*/
 __pycache__/
 
 # Local tool state; .claude/launch.json (the local preview server) is shared
-.impeccable/
+.impeccable/*
+!.impeccable/config.json
+!.impeccable/surfaces/
 .claude/*
 !.claude/launch.json
 

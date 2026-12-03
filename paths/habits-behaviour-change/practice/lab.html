@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-7+tpTlwXgC0wJkGH4a7kD+S/UMqrQSmanSyYn4n6eBI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal effectiveness · Practice studio</title><link rel="stylesheet" href="lab.css"><script defer src="lab-model.js"></script><script defer src="lab.js"></script><script>
+<html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' 'sha256-B+gjSUTb/pWyAQQzj2NgohUE3pZzkQZlSTmi/zO4EoE='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal effectiveness · Practice studio</title><link rel="stylesheet" href="lab.css"><script defer src="lab-model.js"></script><script defer src="lab.js"></script><script>
 /* Apply before paint; an explicit choice overrides the operating-system theme. */
 (() => {
  'use strict';
@@ -12,7 +12,7 @@
   const dark=(preference|| (media.matches?'dark':'light'))==='dark';
   root.dataset.theme=dark?'dark':'light';
   document.querySelectorAll('[data-theme-toggle]').forEach(button=>{button.setAttribute('aria-pressed',String(dark));button.setAttribute('title',dark?'Switch to light mode':'Switch to dark mode');});
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#121e1a':'#17392f');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#131313':'#151515');
  }
  apply();
  media.addEventListener?.('change',()=>{if(!preference)apply();});
