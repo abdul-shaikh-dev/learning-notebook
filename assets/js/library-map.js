@@ -277,7 +277,7 @@ function libraryProgress(p) {
 function libraryNode(p) {
   const [symbol, label] = LIBRARY_LABELS[p.id] || ['↗', p.title],
     progress = libraryProgress(p);
-  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="map-node-top"><span class="subject-symbol" aria-hidden="true">${LIBRARY_ICONS[p.id] || escapeText(symbol)}</span><span class="node-open" aria-hidden="true">↗</span></span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons · Not started'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
+  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="map-node-top"><span class="subject-symbol" aria-hidden="true">${LIBRARY_ICONS[p.id] || escapeText(symbol)}</span><span class="node-open" aria-hidden="true">↗</span></span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons · Not started'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
 }
 // In-progress rows show where the learner is and link the next unread lesson.
 function libraryFamily(p) {
@@ -440,7 +440,6 @@ function libraryMap(query = '', route = 'all') {
   const extra = ready.filter(p => !known.has(p.id));
   const graphs = LIBRARY_GRAPHS.filter(g => route === 'all' || g.id === route);
   return (
-    `<div class="roadmap-legend"><span aria-hidden="true">↗</span> Open any course. Solid arrows suggest an order; dashed arrows show useful background; dotted arrows offer another direction. No course is locked.</div>` +
     graphs.map(g => libraryGraph(g, ready)).join('') +
     (extra.length && (route === 'all' || route === 'independent')
       ? `<section class="branch-section independent-paths"><div class="branch-heading"><h3>Finance & other subjects</h3><p>Independent paths you can begin at any time.</p></div><ul class="map-results">${extra.map(p => '<li class="route-amber">' + libraryNode(p) + '</li>').join('')}</ul></section>`
@@ -539,13 +538,13 @@ function libraryShelf() {
     )
     .join(
       '',
-    )}</ol><ul class="shelf-key">${groups.map(g => `<li data-series="${g.series}">${escapeText(g.area)}</li>`).join('')}</ul><p class="shelf-note">Each spine is as thick as its course is long. A ribbon marks a course you have started.</p></section>`;
+    )}</ol><ul class="shelf-key">${groups.map(g => `<li data-series="${g.series}">${escapeText(g.area)}</li>`).join('')}</ul></section>`;
 }
 function learningLibraryView() {
   const ready = LEARNING_PATHS.filter(p => p.status === 'ready');
   const total = ready.reduce((n, p) => n + libraryProgress(p).total, 0);
   const started = libraryStarted().length;
-  return `<div class="library-hero"><h1>Your learning notebook</h1><p class="library-summary">${ready.length} learning paths <span aria-hidden="true">·</span> ${total} lessons${started ? ` <span aria-hidden="true">·</span> ${started} in progress` : ''}</p></div>${libraryShelf()}${libraryToday()}<section id="learning-explorer" class="library-explorer" aria-labelledby="explorer-title"><div class="explorer-heading"><h2 id="explorer-title">Browse courses</h2><p id="path-count" role="status" aria-live="polite">${ready.length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p></div><div class="explorer-toolbar"><div class="library-filter"><label for="path-search">Find a course</label><input class="search" id="path-search" type="search" placeholder="Python, SQL, testing…"></div><div class="map-route-picker" id="map-route-picker" hidden><label for="map-route">Route</label><select id="map-route"><option value="all">All routes</option>${LIBRARY_GRAPHS.map(g => `<option value="${g.id}">${escapeText(g.name)} · ${g.nodes.length} paths</option>`).join('')}<option value="independent">Finance &amp; other subjects</option></select></div><div class="library-view-switch" role="group" aria-label="Show courses as"><button type="button" data-library-view="list" aria-pressed="true">List</button><button type="button" data-library-view="map" aria-pressed="false">Map</button></div></div><p class="map-guidance" id="map-guidance" role="status" aria-live="polite">Grouped by route. Open any course; none is locked.</p><div class="library-list" id="path-list">${libraryList('', libraryCompact())}</div><div id="learning-map" hidden>${libraryMap()}</div></section>${atlasLibraryFeature()}<div class="library-footer-tools"><div><h2>Keep your place.</h2><p>Move your progress between devices with one backup file.</p></div><a class="download-action" href="#backup">Progress & backups <span aria-hidden="true">↗</span></a></div>`;
+  return `<div class="library-hero"><h1>Your learning notebook</h1><p class="library-summary">${ready.length} learning paths <span aria-hidden="true">·</span> ${total} lessons${started ? ` <span aria-hidden="true">·</span> ${started} in progress` : ''}</p></div>${libraryShelf()}${libraryToday()}<section id="learning-explorer" class="library-explorer" aria-labelledby="explorer-title"><div class="explorer-heading"><h2 id="explorer-title">Browse courses</h2><p id="path-count" role="status" aria-live="polite">${ready.length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p></div><div class="explorer-toolbar"><div class="library-filter"><label for="path-search">Find a course</label><input class="search" id="path-search" type="search" placeholder="Python, SQL, testing…"></div><div class="map-route-picker" id="map-route-picker" hidden><label for="map-route">Route</label><select id="map-route"><option value="all">All routes</option>${LIBRARY_GRAPHS.map(g => `<option value="${g.id}">${escapeText(g.name)} · ${g.nodes.length} paths</option>`).join('')}<option value="independent">Finance &amp; other subjects</option></select></div><div class="library-view-switch" role="group" aria-label="Show courses as"><button type="button" data-library-view="list" aria-pressed="true">List</button><button type="button" data-library-view="map" aria-pressed="false">Map</button></div></div><div class="library-list" id="path-list">${libraryList('', libraryCompact())}</div><div id="learning-map" hidden>${libraryMap()}</div></section>${atlasLibraryFeature()}<div class="library-footer-tools"><div><h2>Keep your place.</h2><p>Move your progress between devices with one backup file.</p></div><a class="download-action" href="#backup">Progress & backups <span aria-hidden="true">↗</span></a></div>`;
 }
 function bindLibraryMap(main) {
   const map = document.getElementById('learning-map');
@@ -592,15 +591,6 @@ function bindLibraryMap(main) {
       ' total';
     picker.hidden = !isMap;
     route.disabled = searching;
-    document.getElementById('map-guidance').textContent = searching
-      ? 'Matching courses across all routes.'
-      : !isMap
-        ? 'Grouped by route. Open any course; none is locked.'
-        : route.value === 'all'
-          ? 'Solid arrows suggest an order, dashed arrows show useful background and dotted arrows offer another direction. Choose a route to see fewer paths.'
-          : 'Showing ' +
-            (LIBRARY_GRAPHS.find(g => g.id === route.value)?.name || 'Finance & other subjects') +
-            '. Choose All routes to see the whole notebook.';
   };
   const select = view => {
     const isMap = view === 'map';

@@ -11,3 +11,32 @@
  html[data-theme=dark] .error{color:#f3b8ac}
  html[data-theme=dark] :focus-visible{outline-color:#f0c67e}
 }
+
+/* Series edition: the studio is part of the Personal effectiveness series. White paper, black ink, the series yellow and square corners.
+   The page stays self-contained for the downloadable course, so it names Cabin first and falls back to the closest system humanist faces. */
+:root{--ink:#151515;--muted:#575757;--paper:#fff;--line:#d6d6d2;--accent:#151515;--warm:#f2c230;--series:#f2c230;--on-series:#151515;--tint:#f4f4f1;font-family:Cabin,'Gill Sans','Gill Sans MT',Calibri,system-ui,sans-serif;background:#fff}
+header{border-bottom:3px solid var(--ink)}
+a{color:#1d5fa8}
+.hero{border-top:10px solid var(--series);margin-top:1rem;padding-top:1rem}
+.eyebrow{text-transform:none;letter-spacing:0;font-size:.95rem}
+h1,h2,h3{letter-spacing:-.02em}
+:is(button,input,textarea,select,.panel,.paper,.timeline,.lane,.task-card,.recipe,.recall-card,.conversation){border-radius:0}
+.panel{background:transparent;border:0;border-top:3px solid var(--ink);padding-inline:0}
+:is(.paper,.lane,.recipe,.recall-card,.conversation){background:var(--tint)}
+button:hover{background:var(--tint);border-color:var(--ink)}
+button.primary,.activities button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+button.primary:hover{background:#000}
+:is(input,textarea,select){border-color:#8a8a85}
+.timeline #task-bar{background:var(--ink);color:#fff}
+.timeline #reserve-bar{background:var(--series);color:var(--on-series)}
+:focus-visible{outline-color:#c2185b}
+@media screen{
+ html[data-theme=dark]{--ink:#ececea;--muted:#a9a9a5;--paper:#1b1b1b;--line:#353535;--accent:#ececea;--series:#f0c43a;--tint:#222;background:#131313}
+ html[data-theme=dark] a{color:#8fbff2}
+ html[data-theme=dark] :is(input,textarea,select,.skip){background:#131313;border-color:#7a7a76}
+ html[data-theme=dark] :is(.paper,.lane,.recipe,.recall-card,.conversation,.task-card){background:var(--tint)}
+ html[data-theme=dark] button:hover{background:var(--tint);color:var(--ink);border-color:var(--ink)}
+ html[data-theme=dark] :is(button.primary,.activities button[aria-pressed=true],.timeline #task-bar){background:var(--ink);color:#131313;border-color:var(--ink)}
+ html[data-theme=dark] .timeline #reserve-bar{background:var(--series);color:#151515}
+ html[data-theme=dark] :focus-visible{outline-color:#ff8fbd}
+}
