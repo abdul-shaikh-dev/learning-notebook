@@ -410,3 +410,188 @@ body > header .theme-toggle:hover {
 .catalog :is(p, li) {
   text-wrap: pretty;
 }
+
+/* The page itself takes focus after a route change. It is not a control, so it shows no ring. */
+main[tabindex='-1']:focus {
+  outline: none;
+}
+
+/* Course overview: the course is a cover, in three bands. */
+.catalog .atlas-cover {
+  gap: 0;
+  margin: var(--space-4) 0 var(--space-6);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow:
+    inset 0 0 0 1px var(--line),
+    var(--shadow);
+}
+.catalog .atlas-cover > .cover-head {
+  grid-column: 1/-1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+  background: var(--s);
+  color: var(--on-s);
+  font: 700 var(--size-small) / 1.2 var(--font-heading);
+  letter-spacing: 0.03em;
+}
+.catalog .atlas-cover > .cover-head span:nth-child(2) {
+  flex: 1;
+}
+.catalog .atlas-cover > .atlas-cover-copy {
+  padding: var(--space-7) var(--space-6) var(--space-6);
+}
+.catalog .atlas-cover > .concept-preview {
+  margin: var(--space-6);
+}
+.catalog .atlas-cover h1 {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+.catalog .atlas-cover .primary {
+  border-radius: 0;
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.catalog .atlas-cover > .atlas-itinerary {
+  margin: 0;
+  padding: var(--space-5) var(--space-6) var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: var(--s);
+  color: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-itinerary :is(strong, button, a) {
+  color: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-itinerary small {
+  color: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-itinerary strong {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
+.catalog .atlas-cover > .atlas-itinerary .atlas-course-icon {
+  display: none;
+}
+.catalog .atlas-cover > .atlas-itinerary progress {
+  accent-color: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-itinerary progress::-webkit-progress-bar {
+  background: color-mix(in srgb, var(--on-s) 30%, var(--s));
+}
+.catalog .atlas-cover > .atlas-itinerary progress::-webkit-progress-value {
+  background: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-itinerary button {
+  border-radius: 0;
+  padding-inline: var(--space-2);
+}
+.catalog .atlas-cover > .atlas-itinerary button:hover {
+  background: color-mix(in srgb, var(--on-s) 12%, var(--s));
+}
+.catalog .atlas-cover > .atlas-itinerary .atlas-station {
+  border-color: var(--on-s);
+  color: var(--on-s);
+  background: transparent;
+}
+.catalog .atlas-cover > .atlas-itinerary > a {
+  border-top-color: color-mix(in srgb, var(--on-s) 35%, var(--s));
+}
+.catalog .atlas-cover :focus-visible {
+  outline-color: var(--on-s);
+}
+.catalog .atlas-cover > .atlas-cover-copy :focus-visible {
+  outline-color: var(--focus);
+}
+@media (max-width: 700px) {
+  .catalog .atlas-cover > .cover-head,
+  .catalog .atlas-cover > .atlas-cover-copy,
+  .catalog .atlas-cover > .atlas-itinerary {
+    padding-inline: var(--space-4);
+  }
+  .catalog .atlas-cover > .atlas-cover-copy {
+    padding-block: var(--space-5);
+  }
+}
+.catalog .course-tools :is(a, details, summary) {
+  border-radius: 0;
+}
+.catalog .course-tools [aria-current='page'] {
+  background: var(--text);
+  color: var(--page);
+  border-color: var(--text);
+}
+
+/* The curriculum reads like a contents page: each stage opens on a numbered band, lessons sit on hairlines. */
+.catalog .staged-curriculum > h2 {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.catalog .curriculum-stage {
+  padding: 0 0 var(--space-5);
+  border: 0;
+  border-top: 3px solid var(--text);
+  border-radius: 0;
+  background: transparent;
+}
+.catalog .curriculum-stage > h2 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-5) 0 var(--space-3);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.catalog .curriculum-stage .stage-no {
+  padding: var(--space-1) var(--space-3);
+  background: var(--s);
+  color: var(--on-s);
+  font-size: var(--size-small);
+  letter-spacing: 0.03em;
+}
+.catalog .curriculum-stage > h3 {
+  font-weight: 700;
+}
+.catalog .curriculum-stage .lesson-list {
+  border-top: 1px solid var(--line);
+}
+.catalog .lesson-list li > a {
+  border-radius: 0;
+  background: transparent;
+  padding: var(--space-3) var(--space-1);
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: var(--size-body);
+}
+.catalog .lesson-list li > a:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+.catalog :is(.curriculum-stage, .overview-resources, .course-tools) details {
+  border-radius: 0;
+}
+.catalog .curriculum-stage :is(a.download-action, .stage-project a) {
+  border-radius: 0;
+}
+.catalog .curriculum-stage .lesson-list {
+  padding-inline-start: 0;
+}
+.catalog .curriculum-stage :is(h3, h4) {
+  font-weight: 700;
+}
+.catalog .curriculum-stage > h3 {
+  margin: var(--space-6) 0 var(--space-2);
+}
+.catalog .curriculum-stage :is(p, li) {
+  max-width: 64ch;
+}

@@ -174,7 +174,9 @@ function stagedCurriculum(p, print = false) {
       '</ol>'
     );
   return (
-    '<section class="staged-curriculum"><h2>Your learning progression</h2><p>Read the lessons in order or choose a topic.' +
+    '<section class="staged-curriculum" data-series="' +
+    (typeof librarySeries === 'function' ? librarySeries(p) : 'other') +
+    '"><h2>Your learning progression</h2><p>Read the lessons in order or choose a topic.' +
     (p.stages.some(s => s.project) ? ' Each stage ends with a project.' : '') +
     '</p>' +
     p.stages
@@ -182,9 +184,9 @@ function stagedCurriculum(p, print = false) {
         (s, i) =>
           '<section class="curriculum-stage" id="stage-' +
           escapeText(s.id) +
-          '"><p class="eyebrow">Stage ' +
+          '"><h2><span class="stage-no">Stage ' +
           (i + 1) +
-          '</p><h2>' +
+          '</span> ' +
           escapeText(s.title) +
           '</h2><p>' +
           escapeText(s.description) +
