@@ -279,7 +279,7 @@
         },
         {
           "title": "Anthropic: Reduce hallucinations",
-          "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations",
           "section": "Basic hallucination minimization strategies",
           "reviewed": "2026-11-08",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
@@ -910,7 +910,7 @@
       "references": [
         {
           "title": "Anthropic: Structured outputs",
-          "url": "https://docs.claude.com/en/docs/build-with-claude/structured-outputs",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
           "section": "JSON outputs and strict tool use",
           "reviewed": "2026-11-08",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
@@ -1432,14 +1432,14 @@
       "references": [
         {
           "title": "Anthropic: Prompt caching",
-          "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching",
+          "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
           "section": "How prompt caching works",
           "reviewed": "2026-11-08",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
         },
         {
           "title": "Anthropic: Reducing latency",
-          "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-latency",
+          "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-latency",
           "section": "How to reduce latency",
           "reviewed": "2026-11-08",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."
@@ -1590,7 +1590,7 @@
         },
         {
           "title": "Model Context Protocol: Security best practices",
-          "url": "https://modelcontextprotocol.io/specification/2025-06-18/basic/security_best_practices",
+          "url": "https://modelcontextprotocol.io/docs/2025-11-25/tutorials/security/security_best_practices",
           "section": "Attacks and mitigations",
           "reviewed": "2026-11-08",
           "scope": "Agent application design with an offline scripted model. The practice guide records live-integration limits."

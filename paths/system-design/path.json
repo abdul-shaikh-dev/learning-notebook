@@ -2253,7 +2253,7 @@
         },
         {
           "title": "Azure Architecture: Transactional outbox",
-          "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-outbox-cosmos",
+          "url": "https://learn.microsoft.com/en-us/azure/architecture/databases/guide/transactional-out-box-cosmos",
           "section": "Solution",
           "reviewed": "2026-11-08",
           "scope": "System-design concepts applied to original notebook scenarios. The practice guide records verification limits."
@@ -2613,7 +2613,7 @@
         },
         {
           "title": "AWS Well-Architected Framework",
-          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html",
+          "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/framework.html",
           "section": "The pillars of the framework",
           "reviewed": "2026-11-08",
           "scope": "System-design concepts applied to original notebook scenarios. The practice guide records verification limits."
