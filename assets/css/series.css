@@ -1201,14 +1201,14 @@ main.handbook .pack-imprint {
   border-top-width: 3px;
 }
 
-/* Prose links carry a square highlight. Links that stand alone in a list keep it, and on course pages their tap area grows to 44px without moving the text. */
+/* Prose links carry a square highlight. A plain link that opens a list item, outside lesson prose, gets a 44px tap area without moving the text. */
 .catalog .lesson-file-links a {
   padding-inline: var(--space-3);
 }
-.catalog:has(> .atlas-cover) li > a:only-child {
+.catalog li > a:first-child:not([class]):not(.reading *) {
   position: relative;
 }
-.catalog:has(> .atlas-cover) li > a:only-child::after {
+.catalog li > a:first-child:not([class]):not(.reading *)::after {
   content: '';
   position: absolute;
   inset: -11px 0;
