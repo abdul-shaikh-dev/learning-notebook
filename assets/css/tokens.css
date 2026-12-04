@@ -1,10 +1,10 @@
 /* Design tokens: the only place colours, type sizes and spacing are defined.
    Every other stylesheet uses these custom properties. Dark values follow the theme switch.
    The notebook is set as one paperback series: white pages, black ink, one flat colour per subject and Cabin for the frame. */
-@font-face{font-family:Cabin;src:url(../fonts/cabin-latin.woff) format('woff');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
-@font-face{font-family:Cabin;src:url(../fonts/cabin-italic-latin.woff) format('woff');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap}
-@font-face{font-family:Literata;src:url(../fonts/literata-latin.woff) format('woff');font-weight:400 700;font-style:normal;font-display:swap}
-@font-face{font-family:Literata;src:url(../fonts/literata-italic-latin.woff) format('woff');font-weight:400 700;font-style:italic;font-display:swap}
+@font-face{font-family:Cabin;src:url(../fonts/cabin-latin.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:normal;font-display:swap}
+@font-face{font-family:Cabin;src:url(../fonts/cabin-italic-latin.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-style:italic;font-display:swap}
+@font-face{font-family:Literata;src:url(../fonts/literata-latin.woff2) format('woff2');font-weight:400 700;font-style:normal;font-display:swap}
+@font-face{font-family:Literata;src:url(../fonts/literata-italic-latin.woff2) format('woff2');font-weight:400 700;font-style:italic;font-display:swap}
 :root{
  color-scheme:light;
  /* Surfaces and text */

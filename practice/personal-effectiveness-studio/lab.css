@@ -12,7 +12,7 @@
  html[data-theme=dark] :focus-visible{outline-color:#f0c67e}
 }
 
-@font-face{font-family:Cabin;src:url(../../assets/fonts/cabin-latin.woff) format('woff');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:Cabin;src:url(../../assets/fonts/cabin-latin.woff2) format('woff2');font-weight:400 700;font-stretch:75% 100%;font-display:swap}
 /* Series edition: the studio is part of the Personal effectiveness series. White paper, black ink, the series yellow and square corners.
    The page stays self-contained for the downloadable course, so it names Cabin first and falls back to the closest system humanist faces. */
 :root{--ink:#151515;--muted:#575757;--paper:#fff;--line:#d6d6d2;--accent:#151515;--warm:#f2c230;--series:#f2c230;--on-series:#151515;--tint:#f4f4f1;font-family:Cabin,'Gill Sans','Gill Sans MT',Calibri,system-ui,sans-serif;background:#fff}
