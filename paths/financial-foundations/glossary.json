@@ -28,6 +28,10 @@
       "definition": "A measurement category for debt assets held to collect cash flows that pass the cash flow test. Price moves do not change the carrying amount."
     },
     {
+      "term": "APVA",
+      "definition": "Aggregated prudent value adjustment. The amount for one valuation exposure after the aggregation formula in the EU prudent valuation rules. The APVAs in a category add up to its AVA."
+    },
+    {
       "term": "Asset",
       "definition": "Something that provides an economic resource or right. A positive-value claim can be an asset for its holder."
     },
@@ -116,6 +120,14 @@
       "definition": "A bond's interest payment. A 5% annual coupon on $1,000 face is $50 a year before any special conventions."
     },
     {
+      "term": "Credit spread",
+      "definition": "The extra yield a borrower pays over a reference rate, mainly for its credit risk."
+    },
+    {
+      "term": "CRR",
+      "definition": "Capital Requirements Regulation. The EU law that sets bank capital rules, including prudent valuation. CRR3 is its latest version."
+    },
+    {
       "term": "CSA",
       "definition": "Credit support annex. The collateral agreement under a derivatives master agreement. It sets margin terms such as the threshold and the minimum transfer amount."
     },
@@ -134,6 +146,10 @@
     {
       "term": "Day-one difference",
       "definition": "The difference between the transaction price and the model fair value at inception. Specific accounting criteria decide whether it is recognised or deferred."
+    },
+    {
+      "term": "Delta / gamma",
+      "definition": "Delta is how much a value changes for a small move in the underlying. Gamma is how fast delta itself changes."
     },
     {
       "term": "Desk",
@@ -210,6 +226,10 @@
     {
       "term": "Idempotency",
       "definition": "Rerunning the same logical operation does not create duplicate business effects, such as extra reserve postings."
+    },
+    {
+      "term": "IFRS",
+      "definition": "International Financial Reporting Standards. IFRS 9 covers financial instruments, and IFRS 13 covers how to measure fair value."
     },
     {
       "term": "Implied volatility",
@@ -392,6 +412,10 @@
       "definition": "A P&L explain that multiplies each sensitivity from the previous close by the move in its input. It is fast but approximate."
     },
     {
+      "term": "RTS",
+      "definition": "Regulatory technical standard. Detailed EU rules that sit under a law such as the CRR. EU 2016/101 is the RTS on prudent valuation."
+    },
+    {
       "term": "RWA",
       "definition": "Risk-weighted assets, the denominator in a CET1 capital ratio. It is not total notional or total accounting assets."
     },
@@ -428,6 +452,10 @@
       "definition": "A detailed ledger, such as a valuation reserve engine, that holds position-level amounts and sends summarised journals to the general ledger."
     },
     {
+      "term": "Tenor",
+      "definition": "One point on a curve, named by its time to maturity, such as 5 years."
+    },
+    {
       "term": "Threshold / minimum transfer amount",
       "definition": "CSA terms that leave some exposure uncovered: no margin is called below the threshold, and no transfer is smaller than the minimum."
     },
@@ -462,6 +490,10 @@
     {
       "term": "Valuation exposure",
       "definition": "Under the EU RTS, the amount of a valuation position sensitive to movement in a valuation input. Distinguish it from the valuation position itself (an instrument or portfolio)."
+    },
+    {
+      "term": "Value at risk / VaR",
+      "definition": "A market risk measure of how much value could be lost over a future period at a stated confidence level."
     },
     {
       "term": "Variation margin",
@@ -574,10 +606,22 @@
   "reference": [
     {
       "title": "Formula card",
-      "columns": ["Calculation", "Expression", "Assumption to remember"],
+      "columns": [
+        "Calculation",
+        "Expression",
+        "Assumption to remember"
+      ],
       "rows": [
-        ["Bond clean value", "Signed face × clean price / 100", "Per-100 quotation; no FX conversion."],
-        ["Bond dirty value", "Clean value + signed accrued interest", "Accrued interest must match position and date."],
+        [
+          "Bond clean value",
+          "Signed face × clean price / 100",
+          "Per-100 quotation; no FX conversion."
+        ],
+        [
+          "Bond dirty value",
+          "Clean value + signed accrued interest",
+          "Accrued interest must match position and date."
+        ],
         [
           "Direct IPV difference",
           "Independent value − FO value",
@@ -588,8 +632,16 @@
           "Bucketed PV01 × (independent − FO input, bp)",
           "Linear approximation. Reprice for large gaps. Report net and gross."
         ],
-        ["First-order input impact", "Signed sensitivity × input change", "Units aligned; nonlinear effects omitted."],
-        ["Present value", "Cash flow / (1 + annual rate)^years", "Single cash flow, annual compounding only."],
+        [
+          "First-order input impact",
+          "Signed sensitivity × input change",
+          "Units aligned; nonlinear effects omitted."
+        ],
+        [
+          "Present value",
+          "Cash flow / (1 + annual rate)^years",
+          "Single cash flow, annual compounding only."
+        ],
         [
           "Accounting bridge",
           "Raw value + signed accounting adjustments",
@@ -600,7 +652,11 @@
           "max(0, gross requirement − eligible same-source booked deduction)",
           "Before applicable aggregation; long-asset teaching bridge."
         ],
-        ["CET1 ratio", "CET1 / RWA × 100%", "Hold RWA fixed only when explicitly assumed."],
+        [
+          "CET1 ratio",
+          "CET1 / RWA × 100%",
+          "Hold RWA fixed only when explicitly assumed."
+        ],
         [
           "Reserve movement",
           "Closing deduction − opening deduction",

@@ -309,7 +309,11 @@
       ],
       "quiz": {
         "question": "You buy 8 shares, buy 3 more and sell 2. What remains?",
-        "options": ["3 shares because there were three trades", "9 shares", "13 shares"],
+        "options": [
+          "3 shares because there were three trades",
+          "9 shares",
+          "13 shares"
+        ],
         "correct": 1,
         "explanation": "8 + 3 − 2 = 9 shares. There are three events, but the resulting position is nine."
       },
@@ -417,7 +421,11 @@
       ],
       "quiz": {
         "question": "You sell the 10 shares for $1,050 after paying $1,000. Before fees, the profit is…",
-        "options": ["$1,050", "$50", "$1,000"],
+        "options": [
+          "$1,050",
+          "$50",
+          "$1,000"
+        ],
         "correct": 1,
         "explanation": "Profit is $1,050 − $1,000 = $50. The $1,050 is sale proceeds, not profit."
       },
@@ -1425,11 +1433,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Separate notional, price, market value and profit.",
-            "Start with a bond. The issuer borrows money, pays coupons and promises to repay the principal at maturity. The holder owns those future cash flows. A quoted price of 98.50 usually means 98.50 per 100 of face value. It does not mean the whole position is worth 98.50.",
-            "An equity position works differently. Shares × price per share gives the market value. A swap exchanges streams of cash flows, such as fixed interest for floating interest. Its notional is used to calculate the payments, and it is usually not the swap's market value. An option gives a right, not an obligation. Its value depends on the possible future outcomes as well as today's underlying price.",
-            "Mark-to-market uses relevant market prices. Mark-to-model calculates value from contractual cash flows and market inputs. A model is not automatically unreliable, and a vanilla swap can have a well-supported model value. A price on a screen is also not automatically suitable evidence for your exact position.",
-            "Always attach a valuation date, currency, position quantity, product identifier and convention to a number. \"Value = 9.85m\" without those attributes is an incomplete record."
+            "One position can carry several numbers, and each one answers a different question. This lesson separates four of them: the face amount or notional, the price, the market value and the profit.",
+            "Start with a bond. The face amount is the sum the issuer repays at maturity. Bond prices are quoted per 100 of face amount. A price of 98.50 means 98.50 for every 100 of face amount, so a $10m holding is worth $9,850,000. It does not mean the whole position is worth 98.50.",
+            "Shares are simpler. The number of shares times the price per share gives the market value. A swap's notional only sets the size of its payments, so it is not the swap's value. An option's value depends on what might happen before expiry, as well as on today's share price.",
+            "There are two ways to reach a value. Mark-to-market uses a price that the market quotes for the same instrument. Mark-to-model calculates the value from the contract's cash flows and market inputs such as interest rates. Neither is automatically better. A plain swap can have a well-supported model value, and a price on a screen may not fit your exact position.",
+            "A value is only useful with its context. Always record the valuation date, the currency, the quantity, the product and the price convention. \"Value = 9.85m\" without those attributes is an incomplete record."
           ]
         },
         {
@@ -1442,19 +1450,20 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A position is often an aggregation of several trades. A trade identifier and a security identifier are not interchangeable. One bond can appear in many trades and books. Equity quantity, bond face amount and derivative notional require different valuation functions. Contract features such as settlement date, coupon schedule, optionality and collateral agreement can change the cash flows or discounting."
+            "A position often adds up several trades. A trade identifier names one deal. A security identifier names the instrument, and one bond can appear in many trades and books.",
+            "Shares are counted by quantity, bonds by face amount and derivatives by notional, and each needs its own valuation formula. Contract details such as the settlement date, the coupon schedule, a right to end the contract early and the collateral agreement can change the cash flows or the discounting."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Expected fields: TradeId, InstrumentId, Product, Book, ValuationDate, Currency, SignedQuantity or SignedNotional, PriceConvention, AccruedInterest. Check identifier joins and units before investigating the pricing model."
+            "Expect these fields: TradeId, InstrumentId, Product, Book, ValuationDate, Currency, SignedQuantity or SignedNotional, PriceConvention and AccruedInterest. When two values disagree, check that the identifiers join correctly and that the units match before you look at the pricing model."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "A $100m swap notional is not a $100m asset. A change of 0.15 price points on a per-100 quote is 0.15% of face value, not 15%."
+            "A $100m swap notional is not a $100m asset. A move of 0.15 price points on a per-100 quote is 0.15% of face value, not 15%."
           ]
         },
         {
@@ -1466,7 +1475,11 @@
       ],
       "quiz": {
         "question": "A $20m bond face amount is priced at 99.65 per 100. Ignoring accrued interest, its value is…",
-        "options": ["$19,930,000", "$99.65", "$20,000,000"],
+        "options": [
+          "$19,930,000",
+          "$99.65",
+          "$20,000,000"
+        ],
         "correct": 0,
         "explanation": "$20,000,000 × 99.65 / 100 = $19,930,000. Face amount and market value serve different purposes."
       },
@@ -1509,50 +1522,52 @@
       "id": "what-fair-value-is-trying-to-measure",
       "title": "22. What fair value is trying to measure",
       "stage": "foundations",
-      "takeaway": "Fair value asks what market participants would exchange at the measurement date, rather than what you hope the position will earn.",
+      "takeaway": "Fair value is the price the position would fetch in a normal sale today. It is not what the bank paid, and it is not what the bank hopes to earn.",
       "minutes": 12,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Understand exit value and why a mid price needs context.",
-            "Imagine two separate questions: \"What did we pay?\" and \"What is it worth today?\" Historical transaction price answers the first. Fair value answers the second using an orderly market-participant exit perspective. It is not a forced fire-sale estimate or a promise of the exact price your next trade will achieve.",
-            "A principal market is the market with the greatest volume and activity for the instrument that the entity can access. This matters when screens show different prices on different venues. Valuation uses the relevant market and consistent measurement-time assumptions.",
-            "For a simple long position, the bid is what a dealer offers to pay, and the ask is what the dealer charges to sell. Mid sits between them. Accounting permits the point within the spread that best represents fair value. Bid for assets and ask for liabilities are permitted conventions, not a fixed formula. Transaction costs are not part of IFRS 13 fair value.",
-            "A valuation method must produce a result consistent with the fair-value objective and supported by the contract and evidence."
+            "There are two different questions about a position. \"What did we pay?\" is answered by the price paid. \"What is it worth today?\" is answered by fair value.",
+            "Fair value is the price at which the position would change hands today between willing buyers and sellers in a normal market. It is an exit price, the price you would get for selling an asset or pay to pass on a liability. It is not a forced sale price. It also does not promise the exact price of your next trade.",
+            "The same instrument can trade on several venues at different prices. The rules pick one market. The principal market is the one with the most volume and activity for that instrument that the bank can use.",
+            "Dealers quote two prices. The bid is what a dealer will pay you. The ask, also called the offer, is what the dealer charges you. The mid is halfway between them.",
+            "The accounting standard for fair value is IFRS 13, one of the International Financial Reporting Standards. It asks for the point between bid and ask that best represents fair value. Bid for assets and ask for liabilities is a common choice, but it is not a fixed rule. Trading fees are not part of fair value."
           ]
         },
         {
           "title": "Worked example: A spread is a range, not two contradictory prices",
           "paragraphs": [],
-          "example": "Dealer bid         99.80\nDealer ask        100.20\nMid               100.00\nLong face amount  $10m\nMid-to-bid cost    $20,000",
+          "example": "Dealer bid         99.80\nDealer ask        100.20\nMid               100.00\nLong face amount  $10m\nCost of selling at bid instead of mid\n  $10m × (100.00 − 99.80) / 100 = $20,000",
           "exampleFormat": "text",
-          "exampleNote": "The $20k illustrates the economics of exiting at bid. Whether and how a booked adjustment is required depends on the existing mark and applicable accounting policy."
+          "exampleNote": "The $20,000 shows what selling at bid would cost compared with mid. Whether an adjustment is booked depends on the current mark and the bank's accounting policy."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A quoted price for an identical instrument in an active market generally has priority. Holding a large block does not change that. IFRS 13 measures a Level 1 position as quoted price × quantity, even when normal daily volume could not absorb it, and it does not permit a blockage discount. Prudential concentration adjustments answer a different question. Keep the unit of account, the market-participant premise and the purpose of the adjustment separate."
+            "A quoted price for the same instrument in an active market comes first. That stays true for a very large holding. IFRS 13 values such a holding as quoted price times quantity, even when the market could not absorb it in one day. It does not allow a discount for size.",
+            "Prudent valuation, covered later in the course, has its own adjustment for large holdings, and it answers a different question. Keep the unit being valued, the market view and the purpose of each adjustment separate."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Keep PriceSide (bid/mid/ask), CleanDirty, QuoteTime, Market and SettlementDate alongside Price. Two valid prices can look inconsistent because their conventions or timestamps differ."
+            "Store the price side (bid, mid or ask), whether the price is clean or dirty, the quote time, the market and the settlement date next to every price. Two correct prices can look inconsistent when these differ."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "Do not subtract bid-offer twice when the front-office value is already on the relevant exit basis. Do not turn every liquidity concern into an accounting discount."
+            "If the front-office value is already at bid, do not take off the bid-offer cost a second time. Not every liquidity worry needs an accounting adjustment."
           ]
         },
         {
           "title": "Choose the market before measuring the price",
           "paragraphs": [
-            "Use the accessible principal market, even if another venue offers a better price. Without a principal market, pick the most advantageous accessible market using net proceeds after transaction and transport costs. Transaction costs then stay outside fair value. Transport costs that depend on location can affect it."
+            "Use the principal market that the bank can reach, even if another venue offers a better price.",
+            "If there is no principal market, use the most advantageous market. That is the market with the best proceeds after transaction and transport costs. Transaction costs are used only to choose the market. They are not taken off fair value. Transport costs that depend on location can be."
           ],
-          "example": "Synthetic financial asset; no transport costs. Venue A: price 102, transaction cost 4, net 98. Venue B: price 101, cost 1, net 100. If A is principal, fair value is 102. If neither is principal, choose B; fair value is 101, not net proceeds of 100.",
+          "example": "Made-up financial asset with no transport costs\nVenue A: price 102, transaction cost 4, net 98\nVenue B: price 101, transaction cost 1, net 100\n\nIf A is principal, fair value is 102.\nIf neither venue is principal, choose B. Fair value is 101, not the net proceeds of 100.",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -1617,17 +1632,19 @@
       "id": "which-positions-are-at-fair-value",
       "title": "23. Which positions are at fair value? Classification and hedge accounting",
       "stage": "foundations",
-      "takeaway": "IFRS 9 classification decides whether a position is at amortised cost, FVOCI or FVTPL, and so whether a price move reaches P&L, OCI or neither. Hedge accounting changes where a hedge's value changes are reported.",
+      "takeaway": "Accounting classification decides whether a price move reaches P&L, other comprehensive income or neither. Hedge accounting changes where a hedge's value changes are reported.",
       "minutes": 11,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson explains which positions are measured at fair value, and where their value changes are reported.",
-            "IFRS 13 says how to measure fair value. IFRS 9 classification says which financial assets are measured at fair value at all. The answer depends on two tests. The business model test asks how the bank manages the assets: to collect contractual cash flows, to collect and sell, or to trade. The cash flow test asks whether the contractual cash flows are solely payments of principal and interest, often shortened to SPPI.",
-            "Debt assets that pass the cash flow test and are held to collect are measured at amortised cost. Those held to collect and sell are measured at fair value through other comprehensive income, or FVOCI. Their value changes go to OCI and are moved to P&L when the asset is sold. Everything else is measured at fair value through profit or loss, or FVTPL. That includes trading positions, assets that fail the cash flow test and derivatives. A trading book is therefore generally at FVTPL, which is where daily valuation control matters most.",
-            "Two exceptions matter in practice. A bank can designate an asset or a liability at FVTPL to remove an accounting mismatch. A bank can also elect to present changes in a non-trading equity investment in OCI, and those amounts are never moved to P&L. Most financial liabilities are at amortised cost, except trading liabilities and derivatives.",
-            "Hedge accounting changes where a hedge's value changes are reported. In a fair value hedge, the hedged item is remeasured for the hedged risk, and both changes go to P&L, so they offset. In a cash flow hedge, the effective part of the derivative's change goes to OCI and is moved to P&L when the hedged cash flow affects P&L. Hedge accounting needs designation, documentation and effectiveness testing, and it adds reconciliation work for valuation and finance teams."
+            "Not every position is measured at fair value. The accounting standard for financial instruments, IFRS 9, decides which ones are, and where their value changes are reported.",
+            "For a debt asset such as a bond or a loan, two tests decide. The business model test asks how the bank manages the asset. It may hold it to collect the payments, hold it to collect and sell, or trade it. The cash flow test asks whether the payments are only principal and interest. This is often shortened to SPPI, solely payments of principal and interest.",
+            "An asset held to collect that passes the cash flow test is at amortised cost. It stays at its cost, adjusted over time, and price moves do not change it.",
+            "An asset held to collect and sell is at fair value through other comprehensive income, FVOCI. Its value changes go to other comprehensive income, OCI, a separate part of equity. They move into P&L when the asset is sold.",
+            "Everything else is at fair value through profit or loss, FVTPL. That includes trading positions, assets that fail the cash flow test and all derivatives. Their value changes go straight to P&L. A trading book is at FVTPL, which is why daily valuation control matters most there.",
+            "There are two exceptions. A bank can choose FVTPL for an asset or a liability to avoid an accounting mismatch. It can also choose to report changes on a long-term equity investment in OCI, and those amounts never move to P&L. Most financial liabilities are at amortised cost, except trading liabilities and derivatives.",
+            "Hedge accounting changes where a hedge's value changes are reported. In a fair value hedge, the hedged item is also revalued for the hedged risk. Both changes go to P&L, so they offset. In a cash flow hedge, the effective part of the derivative's change goes to OCI. It moves to P&L when the hedged cash flow affects P&L. Hedge accounting needs formal designation, documentation and effectiveness tests."
           ]
         },
         {
@@ -1635,19 +1652,20 @@
           "paragraphs": [],
           "example": "$10m face bought at 100. The price falls to 98: −$200,000.\n\nBusiness model    Category        Carrying P&L        OCI\nHold to collect   Amortised cost  $10.0m   0          0\nCollect and sell  FVOCI           $9.8m    0          −$200,000\nTrading           FVTPL           $9.8m    −$200,000  0",
           "exampleFormat": "text",
-          "exampleNote": "The bond passes the cash flow test. Interest, expected credit losses and FX are left out. The amortised-cost position still needs a fair value for disclosure."
+          "exampleNote": "The bond passes the cash flow test. Interest, expected credit losses and currency effects are left out. The amortised-cost position still needs a fair value, because it is disclosed in the notes to the accounts."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "US GAAP measures fair value under ASC 820, which follows broadly the same exit-price and hierarchy ideas as IFRS 13. Classification under US GAAP follows different rules, such as trading, available-for-sale and held-to-maturity categories for debt securities. Do not assume that an IFRS category maps one to one to a US GAAP category.",
-            "Classification is decided at initial recognition. It changes only when the business model changes, which is rare. Valuation control should know each position's category, because the same price error has a P&L effect at FVTPL, an OCI effect at FVOCI and no carrying-amount effect at amortised cost."
+            "US GAAP, the US accounting rules, measures fair value under ASC 820, a topic in the Accounting Standards Codification. It follows broadly the same exit-price and hierarchy ideas as IFRS 13. US classification rules differ. Debt securities there are trading, available-for-sale or held-to-maturity. Do not assume an IFRS category maps one to one to a US category.",
+            "Classification is set when the bank first books the asset. It changes only if the business model changes, which is rare. Valuation control needs each position's category, because the same price error hits P&L at FVTPL, OCI at FVOCI and nothing in the carrying amount at amortised cost."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Store AccountingCategory, BusinessModel, SPPIResult, DesignationReason, HedgeRelationshipId and HedgeType for each position, with the date each was set. Route value changes by category: P&L for FVTPL, OCI for FVOCI, and none for amortised cost. A position with a missing category stops the run instead of defaulting to FVTPL."
+            "For each position, store the accounting category, the business model, the cash flow test result, any designation reason, the hedge relationship ID and the hedge type, with the date each was set.",
+            "Send value changes by category: P&L for FVTPL, OCI for FVOCI and none for amortised cost. A position with no category should stop the run. It should not default to FVTPL."
           ]
         },
         {
@@ -1665,7 +1683,11 @@
       ],
       "quiz": {
         "question": "A bank holds a bond in a portfolio managed to collect cash flows and to sell, and the bond passes the cash flow test. Its price falls by $200,000. Where does the change appear?",
-        "options": ["In P&L", "In OCI", "Nowhere, because the bond is at amortised cost"],
+        "options": [
+          "In P&L",
+          "In OCI",
+          "Nowhere, because the bond is at amortised cost"
+        ],
         "correct": 1,
         "explanation": "Held to collect and sell, with cash flows that pass the test, means FVOCI. The fair value change goes to OCI and is moved to P&L when the bond is sold."
       },
@@ -1713,12 +1735,12 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Curves, discount factors, spreads, volatility and sensitivity.",
-            "Start with one payment before you work with a curve. A supplied discount factor of 0.95 turns a future receipt of 100 units into 95 units of present value. A second receipt of 50 with a factor of 0.90 adds 45, for 140 in total. The factors are supplied inputs here. Picking or building a market curve is a separate task.",
-            "A discount factor converts a future cash flow to today's value. In a simple annual-compounding example, PV = cash flow / (1 + rate)^years. A curve is a set of rates or discount factors across maturities. Real pricing also needs calendars, day-count conventions, interpolation and settlement rules.",
-            "For a fixed-versus-floating swap, think \"PV of what I receive minus PV of what I pay.\" Forecast curves estimate the future floating payments. Discount curves bring the payments back to today. Collateral and currency affect which curves are right. A curve mismatch can therefore produce an IPV difference even when both systems use the same contract.",
-            "A credit spread is the extra yield, over a reference rate, that reflects credit and other market effects. Volatility describes the variability used in option pricing. An implied volatility is solved from traded option prices. A volatility surface varies by strike and maturity. Correlation describes how two variables move together, and it can matter a great deal for products on several assets.",
-            "Sensitivity connects input differences to currency amounts. DV01 is a rate sensitivity per basis point under a stated sign convention. Vega measures sensitivity to volatility under a stated unit. Exact repricing is the safer reference when nonlinear effects are material."
+            "A model turns a contract and a set of market inputs into a value. This lesson names the main inputs.",
+            "Start with discount factors. A factor of 0.95 turns a payment of 100 due later into 95 today. A second payment of 50 with a factor of 0.90 adds 45, so the total is 140. Here the factors are given. Building them from market prices is a separate task.",
+            "A curve is a set of rates or discount factors for different dates in the future. With one yearly rate, present value is the cash flow divided by 1 plus the rate, raised to the number of years. Real pricing also needs calendars, day counts, settlement rules and a way to fill in the dates between curve points, called interpolation.",
+            "A swap's value is the present value of what you receive minus the present value of what you pay. A forecast curve estimates the future floating payments. A discount curve brings each payment back to today. The collateral agreement and the currency decide which curves are right. Two systems can therefore value the same swap differently because they use different curves.",
+            "A credit spread is the extra yield a borrower pays over a reference rate for its credit risk and other market effects. Volatility measures how much a price moves, and options need it. Implied volatility is worked back from option prices. A volatility surface gives it for each strike and expiry. Correlation measures how two inputs move together, and it matters for products on several assets.",
+            "A sensitivity turns a gap in an input into money. DV01 is the value change for a one basis point rate move, with a stated sign. Vega is the change for a one-point volatility move. When a move is large or the product is an option, repricing with the new input is safer than a sensitivity estimate."
           ]
         },
         {
@@ -1726,24 +1748,26 @@
           "paragraphs": [],
           "example": "Signed sensitivity  +$12,000 per bp\nIndependent − FO    −2 bp\nLinear value change −$24,000",
           "exampleFormat": "text",
-          "exampleNote": "This is a first-order estimate, with sensitivity explicitly defined as dV for a +1bp move. Some systems display DV01 using the opposite sign. Always inspect the definition."
+          "exampleNote": "This is a straight-line estimate. The sensitivity here is the value change for a 1bp rise. Some systems show DV01 with the opposite sign, so always check the definition."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "An input difference is not directly a price difference. For a nonlinear instrument, ΔV is approximately delta × Δx plus one-half gamma × Δx², with cross terms when several inputs move. Sensitivity-based approximations are useful for prioritising exceptions, but replacing the complete input set and repricing avoids assuming all changes are small and independent. For a changed-case calculation, open valuation-transfer.md in the swap-repricing practice files. Predict a 10 bp forward bump before running the test, then fix that rate and explain why the forecast bump stops changing the cash flow."
+            "An input difference is not a price difference. For an option, the value change is roughly delta times the move, plus half of gamma times the move squared. Delta is the first sensitivity, and gamma is how fast delta itself changes. More terms appear when several inputs move together.",
+            "Sensitivity estimates help to rank exceptions. Repricing with the full set of new inputs avoids assuming that every change is small and separate.",
+            "For a worked case, open valuation-transfer.md in the swap repricing practice files. Predict the effect of a 10bp forward rate bump before you run the test. Then fix that rate and explain why the bump no longer changes the cash flow."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "CurveId, Tenor, QuoteUnit, CurveDate, CalibrationVersion, DiscountingAgreement and ModelVersion are part of lineage. A percent/decimal error (5 vs 0.05) can dwarf genuine market movements."
+            "Curve ID, tenor, quote unit, curve date, calibration version, discounting agreement and model version are all part of a value's lineage, the record of where it came from. A percent and decimal mix-up, 5 against 0.05, can be far bigger than any real market move."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "1 basis point = 0.01 percentage point = 0.0001 in decimal rate. One volatility point usually means 1 percentage point, but verify the system's vega unit."
+            "1 basis point is 0.01 percentage point, or 0.0001 as a decimal. One volatility point usually means 1 percentage point, but check the vega unit your system uses."
           ]
         },
         {
@@ -1791,42 +1815,42 @@
       "id": "ipv-an-independent-challenge",
       "title": "25. IPV: an independent challenge",
       "stage": "valuation-control",
-      "takeaway": "IPV tests whether prices or model inputs are independently supportable. It is a process, not merely a subtraction.",
+      "takeaway": "IPV checks whether the desk's prices or inputs can be supported by independent evidence. It is a process with an owner for each step, not a single subtraction.",
       "minutes": 9,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Follow the full process from population to sign-off.",
-            "Independent price verification adds a control separate from the desk that owns the position. Basel guidance distinguishes it from daily marking and calls for independent verification at least monthly, with greater frequency where appropriate. Your bank can impose a more frequent cycle.",
-            "Start by reconciling the population. Which positions are in scope, and are any missing? Get independent evidence, validate the source, align units and conventions, compare or reprice, and investigate differences. Then record a conclusion. A control is incomplete if it produces an exception that nobody owns.",
-            "Direct-price IPV compares a usable independent price with the front-office mark. Input IPV compares curves, volatilities or other inputs, often by repricing the same position. Keep market-data differences apart from model differences. Otherwise a model fault can hide inside a price exception.",
-            "A zero difference is evidence only if the comparator is credible. Copying the front-office mark into the independent field produces a perfect match and no independent assurance. Track independence, coverage and evidence quality alongside differences."
+            "Independent price verification, IPV, is a check on the values the trading desk gives its positions. A team outside the desk, usually product control or valuation control, finds its own evidence and compares. International bank guidance from the Basel Committee asks for this at least monthly. A bank can run it more often.",
+            "The check follows a fixed order. First, confirm which positions are in scope and that none are missing. Then collect independent evidence and check that each source is reliable. Put both sides into the same units and conventions. Compare them, or reprice the position with the independent inputs. Investigate each difference, and record a conclusion. A check that raises an exception nobody owns is incomplete.",
+            "There are two kinds of IPV. Price IPV compares an independent price with the front-office mark. Input IPV compares the inputs, such as curves or volatilities, and often reprices the position with them. Keep market data differences apart from model differences, so that a model fault does not hide inside a price difference.",
+            "A zero difference only means something if the comparison source is truly independent. If a job copies the front-office mark into the independent field, the two match perfectly and nothing has been checked. Track how independent the evidence is and how much of the book it covers, as well as the differences."
           ]
         },
         {
           "title": "Worked example: A typical monthly control chain",
           "paragraphs": [],
-          "example": "Population → source validation → normalisation\n→ independent price or revaluation\n→ difference → exception investigation\n→ approved action → reconciliation → sign-off",
+          "example": "1. Confirm the positions in scope\n2. Check each evidence source\n3. Align units and conventions\n4. Get the independent price, or reprice\n5. Calculate the difference\n6. Investigate each exception\n7. Approve an action\n8. Reconcile the totals\n9. Sign off",
           "exampleFormat": "text",
-          "exampleNote": "This is a practical learning workflow, not a prescribed organisation chart. Product control, valuation control, finance and model risk responsibilities vary by bank."
+          "exampleNote": "This is a learning workflow, not a fixed organisation chart. Which team owns each step varies by bank."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Possible outcomes include \"verified\", \"requires investigation\", \"unverified due to insufficient evidence\", \"mark corrected\" and \"adjustment approved\". Missing evidence must not become a zero difference. Coverage measures should separate verified, proxy-verified, unverified and excluded positions. Document why each exclusion is legitimate."
+            "Each position ends with a status, such as verified, needs investigation, unverified because evidence is missing, mark corrected or adjustment approved. Missing evidence must never turn into a zero difference.",
+            "Coverage figures should separate positions that are verified, verified with a proxy, unverified and excluded. Record why each exclusion is legitimate."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Keep RunId, PositionSnapshotId, SourceSnapshotId, IndependentPrice, RepricedValue, Difference, EvidenceStatus, ExceptionOwner, Resolution and ApprovalId. Store original observations as well as the selected result."
+            "Keep RunId, PositionSnapshotId, SourceSnapshotId, IndependentPrice, RepricedValue, Difference, EvidenceStatus, ExceptionOwner, Resolution and ApprovalId. Store the original observations as well as the chosen result."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "IPV success does not prove the absence of valuation uncertainty. A well-supported mid can still have close-out costs."
+            "Passing IPV does not mean the value is certain. A well-supported mid price can still cost money to exit, through the bid-offer spread."
           ]
         },
         {
@@ -1838,7 +1862,11 @@
       ],
       "quiz": {
         "question": "A feed is missing, so the job defaults the independent price to the FO price. The result is zero. Is it verified?",
-        "options": ["Yes, the values match", "Only if notional is small", "No, missing evidence must remain visible"],
+        "options": [
+          "Yes, the values match",
+          "Only if notional is small",
+          "No, missing evidence must remain visible"
+        ],
         "correct": 2,
         "explanation": "The fallback hides a coverage failure. Preserve a missing/unverified status and route it for review."
       },
@@ -1876,36 +1904,37 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Learn what makes a price usable and a difference actionable.",
-            "Source quality has several parts. They include relevance to the instrument, timestamp, executability, size, independence, number of contributors and whether the market is active. A consensus price can be useful. Ten contributors repeating the same stale information are still not ten independent observations.",
-            "A practical source preference might start with relevant transactions or executable quotes. It then uses evaluated prices, consensus, proxies or expert judgement. This is not a fixed ranking. A current, well-matched evaluated price may be more relevant than a tiny stale transaction.",
-            "An exception can come from a currency impact, a price or input threshold, or a data-quality failure. Record each trigger separately. A toy rule in this course flags a money difference over a configurable tolerance. An unreliable source separately produces \"unverified\". These are learning rules, not industry-wide limits.",
-            "Investigate the cause before the accounting action. Possible causes are an incorrect position, a timestamp mismatch, a clean and dirty mismatch, a stale source, different curves, a real price disagreement or a model problem. Keep both the signed impact and the absolute size, so favourable and adverse differences cannot cancel out through netting."
+            "A price from outside the desk is only useful if it is good evidence. Check how close the instrument is to yours, when the price was taken, whether anyone could trade at it and for what size. Check too whether the source is independent, how many contributors it has and whether the market is active.",
+            "A consensus price is an average of prices submitted by several banks. It can be useful. Ten contributors repeating the same old information are still not ten independent observations.",
+            "A bank usually prefers some sources to others. Recent trades and quotes you could trade on come first. Evaluated prices from data vendors, consensus prices, proxies from similar instruments and expert judgement follow. This order is not fixed. A current, well-matched evaluated price can be better evidence than one small, old trade.",
+            "An exception is a result that needs a person to look at it. It can come from a money difference above a tolerance, an input gap above a threshold, or a data problem. Record each cause separately. In this course a simple rule flags a money difference above a set tolerance, and an unreliable source is marked unverified. These are teaching rules, not industry limits.",
+            "Find the cause before booking anything. Common causes are a wrong position, prices taken at different times, a clean price compared with a dirty one, an old source, different curves, a real disagreement or a model problem. Keep both the signed amount and its size, so that gains and losses cannot cancel each other out."
           ]
         },
         {
           "title": "Worked example: Same price difference, very different impact",
           "paragraphs": [],
-          "example": "FO 99.80; independent 99.65\nDifference = −0.15 price points\n$2m long face   → −$3,000\n$20m long face  → −$30,000\n$20m short face → +$30,000",
+          "example": "FO 99.80, independent 99.65\nDifference: −0.15 price points\n\n$2m long face:   −0.15 / 100 × $2m  = −$3,000\n$20m long face:  −0.15 / 100 × $20m = −$30,000\n$20m short face: +$30,000",
           "exampleFormat": "text",
-          "exampleNote": "Signed notional sets the P&L direction. Absolute impact can be useful for triage, but it is not the signed adjustment to book."
+          "exampleNote": "The sign of the position sets the direction of the P&L effect. The size alone helps decide what to look at first, but it is not the amount to book."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "An exception record should answer these questions: what failed, how much is affected, which evidence was used, who investigated, what was decided and when the decision expires. Ageing matters, because recurring exceptions can show a gap in coverage. Overrides need a reason, an approver and an expiry or review date. Version the source hierarchy so that a rerun can be explained."
+            "An exception record should answer six questions: what failed, how much is affected, what evidence was used, who investigated, what was decided and when the decision expires.",
+            "Age matters, because an exception that keeps coming back shows a gap in coverage. An override needs a reason, an approver and an expiry or review date. Keep versions of the source preference order, so that a rerun can be explained."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "An INNER JOIN against the price feed silently drops unmatched positions. Preserve the position population with a left join, explicit missing flags and row-count/value reconciliation. Deduplicate quotes using source identifiers and timestamps before selecting a price."
+            "A join matches each position to its price. An inner join keeps only the positions that found a price, so positions with no price silently disappear. Preserve the position population with a left join, explicit missing flags and row-count/value reconciliation. Remove duplicate quotes using source identifiers and timestamps before you choose a price."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "Do not average every quote blindly. A stale quote, a different currency or a different seniority is not an equally plausible observation."
+            "Do not average every quote without checking it. A stale quote, a quote in another currency or a quote for a bond that ranks differently in a default is not equally good evidence."
           ]
         }
       ],
@@ -1960,11 +1989,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson moves IPV from one bond price to a whole curve.",
-            "Many positions have no single quoted price to compare. A swap book is valued from interest-rate curves, and an option book is valued from volatility surfaces. For these positions, IPV compares the inputs. Each curve point the front office used is compared with independent evidence for the same tenor, date and quoting convention. The result is a gap in input units, such as basis points, not in money.",
-            "To decide whether a gap matters, convert it to money with the sensitivity at that point. A bucketed PV01 is the value change when one tenor rises by 1 bp and the other tenors stay fixed. The impact of a gap is approximately PV01 × (independent − FO) in bp. This is a linear approximation. For large gaps or strongly nonlinear products, reprice with the independent inputs instead.",
-            "Netting is a policy decision. The sum of signed impacts across the tenors of one curve is the value change the book would see if the whole independent curve were adopted. The sum of absolute impacts is the gross amount of disagreement. A hedged book can show a net close to zero while individual tenors disagree by large amounts. Report both totals, and decide investigation for each input, not from the net.",
-            "A tolerance is the gap size that triggers an investigation. It is usually set per input and tenor from evidence of how precisely the market measures that input, such as the quoted bid-offer width, the spread between consensus contributors or the typical daily move. Less liquid tenors usually get wider tolerances. A separate money floor stops very small positions from creating exceptions."
+            "So far IPV has compared single prices. Many positions have no single price to compare. A swap book is valued from interest rate curves, and an option book from volatility surfaces. For these positions, IPV compares the inputs instead.",
+            "Each curve point the front office used is compared with independent evidence for the same tenor, date and quoting convention. A tenor is one point on the curve, such as 5 years. The result is a gap in input units, such as basis points, not in money.",
+            "To see whether a gap matters, turn it into money with the sensitivity at that point. A bucketed PV01 is the value change when one tenor rises by 1bp and the other tenors stay fixed. The money impact is roughly PV01 × gap. For large gaps or for options, reprice with the independent inputs instead.",
+            "Adding up the impacts can mislead. The signed total, the net, is the value change if the bank adopted the whole independent curve. The total of the sizes, the gross, is how much the two curves disagree. A hedged book can have a net near zero while single tenors disagree by large amounts. Report both, and decide what to investigate tenor by tenor.",
+            "A tolerance is the gap size that starts an investigation. It is usually set per input and tenor, from evidence of how precisely the market measures that input. Examples are the quoted bid-offer width, the spread between consensus contributors or the usual daily move. Less traded tenors get wider tolerances. A separate money floor stops very small positions from raising exceptions."
           ]
         },
         {
@@ -1977,8 +2006,8 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Netting across the tenors of one curve is the easiest case, because the net is the actual change in value under the independent curve. Netting across different curves, such as a discounting curve and a projection curve, assumes the gaps are related, and they may not be. The same applies across currencies, books and legal entities. A basis between two curves is an input with its own evidence. Write the netting policy down and apply it the same way every month.",
-            "Record the basis of each tolerance, for example half the quoted bid-offer width or a multiple of the standard deviation of contributor submissions. Record when it was calibrated and when it was last reviewed. Monitor how often each tolerance triggers. A tolerance that never triggers is probably wider than the market's own uncertainty. A tolerance that triggers for every position every month stops being read. A gap that stays in the same direction for several months points to a systematic difference, such as a different curve construction or convention, rather than noise."
+            "Netting across the tenors of one curve is the simple case, because the net is the actual value change under the independent curve. Netting across different curves, such as a discount curve and a forecast curve, assumes that their gaps are linked, and they may not be. The same is true across currencies, books and legal entities. The difference between two curves, called a basis, is an input with its own evidence. Write the netting policy down and apply it the same way every month.",
+            "Record how each tolerance was set, for example half the quoted bid-offer width, and when it was last reviewed. Watch how often each tolerance triggers. One that never triggers is probably wider than the market's own uncertainty. One that triggers for every position every month stops being read. A gap that stays in the same direction for months points to a systematic difference, such as a different curve build or convention, rather than noise."
           ]
         },
         {
@@ -2047,11 +2076,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson applies input IPV to option volatility, then shows how the evidence changes by asset class.",
-            "An option value depends on implied volatility, and the volatility used depends on expiry and strike. The set of volatilities across expiries and strikes is a volatility surface. Strikes are often quoted by delta, for example a 25-delta put or at-the-money. IPV compares each point the front office uses with independent evidence for the same expiry, strike convention and date.",
-            "Convert each gap to money with the vega for that point. Vega is the value change for a 1-point rise in implied volatility. Check the unit first. Some systems store vega per percentage point of volatility and others per 0.01 in decimal, which is a factor of 100.",
-            "The at-the-money point is usually the best observed. The wings, meaning strikes far from the money, have fewer quotes. A surface can match at-the-money and still disagree in the wings, which means its skew or smile is different. Beyond the last observed strike or expiry the surface is extrapolated, and those points come from model assumptions rather than market evidence.",
-            "Evidence differs by asset class. A bond can often be checked against trade reports or evaluated prices. A swap curve is checked against quoted rates and futures. Many option surfaces are checked against consensus services, where banks submit marks and receive the average of the submissions. The table later in this lesson lists typical sources and pitfalls. It describes common practice, not a rule."
+            "This lesson applies input IPV to option volatility. It then shows how the evidence changes from one asset class to another.",
+            "An option's value depends on implied volatility, and the volatility used depends on the expiry and the strike. The full set across expiries and strikes is the volatility surface. At-the-money means a strike near today's price. Strikes away from it are often named by delta, a measure of how much the option moves with the underlying. A 25-delta put has a strike some way below today's price.",
+            "IPV compares each point the front office uses with independent evidence for the same expiry, strike convention and date. Turn each gap into money with the vega for that point. Vega is the value change for a 1-point rise in implied volatility. Check its unit first. Some systems store vega per percentage point, others per 0.01 as a decimal, which is a factor of 100.",
+            "The at-the-money point is usually the best observed. The wings, strikes far from today's price, have fewer quotes. A surface can match at-the-money and still disagree in the wings. Then its skew, the way volatility changes with strike, is different. Beyond the last observed strike or expiry the surface is extrapolated, and those points come from model assumptions, not market evidence.",
+            "Evidence differs by asset class. A bond can often be checked against trade reports or evaluated prices. A swap curve is checked against quoted rates and futures. Many option surfaces are checked against consensus services, where banks submit their marks and receive the average of all submissions. The table later in this lesson lists typical sources and mistakes."
           ]
         },
         {
@@ -2064,8 +2093,8 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A consensus service returns the average of the contributor submissions and how far apart they are. A wide spread between contributors is evidence that the point is poorly observed. That evidence feeds the tolerance and the fair value hierarchy assessment. Check the submission time and the instrument definition against your own, because a consensus taken at a different time or for a different expiry convention is a different input.",
-            "For an extrapolated point, record that the value comes from the model and not from a quote. IPV can still test the extrapolation method, for example against a later consensus point or a comparable underlying, but the result is weaker evidence. This affects the observability of the input, and it can change the hierarchy level."
+            "A consensus service returns the average of the submissions and how far apart they are. A wide spread between contributors shows that the point is poorly observed, and that feeds into the tolerance and the fair value hierarchy level. Check the submission time and the instrument definition against your own. A consensus taken at another time or for another expiry convention is a different input.",
+            "For an extrapolated point, record that the value comes from the model and not from a quote. IPV can still test the extrapolation method, for example against a later consensus point or a similar underlying, but the result is weaker evidence. This affects how observable the input is, and it can change the hierarchy level."
           ]
         },
         {
@@ -2085,7 +2114,7 @@
           "paragraphs": [
             "Each asset class has its usual evidence and its usual mistakes. Use the table to choose a source and to know what to check first."
           ],
-          "example": "Rates\n  Evidence  quoted swap rates, futures, broker screens\n  Pitfall   a curve built on a different index or convention\n\nCredit bonds\n  Evidence  trade reports, evaluated prices, dealer quotes\n  Pitfall   stale trades, or a different issue or seniority\n\nCredit default swaps\n  Evidence  consensus spreads, dealer quotes\n  Pitfall   a recovery assumption that differs from the FO\n\nFX\n  Evidence  spot and forward points from screens,\n            volatility from consensus\n  Pitfall   forward points scaled with the wrong pip factor\n\nEquity\n  Evidence  exchange prices, listed options,\n            consensus for dividends and volatility\n  Pitfall   dividend assumptions left unchecked\n\nCommodities\n  Evidence  exchange futures settlements,\n            consensus for long-dated points\n  Pitfall   a front-month future used for a later delivery\n            month, or seasonality ignored",
+          "example": "Rates\n  Evidence  quoted swap rates, futures, broker screens\n  Pitfall   a curve built on a different index or convention\n\nCredit bonds\n  Evidence  trade reports, evaluated prices, dealer quotes\n  Pitfall   stale trades, or a different issue or ranking in default\n\nCredit default swaps\n  Evidence  consensus spreads, dealer quotes\n  Pitfall   a recovery assumption that differs from the FO\n\nFX\n  Evidence  spot rates and forward points from screens,\n            volatility from consensus\n  Pitfall   forward points scaled by the wrong factor\n\nEquity\n  Evidence  exchange prices, listed options,\n            consensus for dividends and volatility\n  Pitfall   dividend assumptions left unchecked\n\nCommodities\n  Evidence  exchange futures settlements,\n            consensus for long-dated points\n  Pitfall   a front-month future used for a later delivery\n            month, or seasonal patterns ignored",
           "exampleFormat": "text",
           "exampleNote": "Typical practice, not a source ranking. A bank sets its own source hierarchy per product."
         },
@@ -2231,17 +2260,17 @@
       "id": "reserves-and-the-accounting-value-bridge",
       "title": "30. Reserves and the accounting value bridge",
       "stage": "valuation-control",
-      "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
+      "takeaway": "Every valuation adjustment needs a reason, a basis, a sign and a scope. The word \"reserve\" alone does not say what an adjustment does.",
       "minutes": 10,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Keep mark corrections, reserves and movements separate.",
-            "Banks use \"reserve\" in different ways. Here, an accounting valuation adjustment changes the value recognised in the accounts to reflect the applicable measurement basis. A mark correction fixes an identified wrong mark. A reserve may address uncertainty or an aspect not already captured. Both require a clear basis and must avoid overlap.",
-            "For a long asset in our examples, a downward adjustment is shown as a positive deduction, so accounting fair value = raw value − deductions. Ledger systems may store the adjustment as a signed negative number instead. For liabilities, cash flows and own-credit effects, a fixed \"always subtract\" rule is unsafe.",
-            "Reserve balance and reserve movement are different fields. If a deduction rises from $20k to $35k, the extra negative valuation effect is $15k, not $35k again. Releasing a deduction can create a positive movement. Explain why the underlying need changed.",
-            "Accounting presentation can involve P&L or other comprehensive income depending on the instrument and classification. A regulatory AVA belongs to the capital calculation rather than automatically becoming an additional accounting journal."
+            "A valuation adjustment moves the value in the accounts away from the raw model or market value. Banks use several names for these adjustments, and \"reserve\" is the most common. The word alone does not say what an adjustment does.",
+            "Keep two kinds apart. A mark correction fixes a price that was wrong. A reserve covers uncertainty, or a cost that the raw value leaves out, such as the cost of selling at bid. Each needs a written reason, and two adjustments must not cover the same thing.",
+            "In this course, an adjustment that lowers a long asset's value is shown as a positive deduction. Accounting fair value is then raw value minus deductions. Many ledgers store the same thing as a negative number instead. For liabilities a rule of always subtracting is wrong, so check the sign convention each time.",
+            "The balance of a reserve and its movement are different numbers. If a deduction rises from $20k to $35k, the value falls by $15k this period, not by $35k again. When a deduction shrinks, the release raises the value. Explain why the need changed.",
+            "Whether a change is reported in P&L or in other comprehensive income depends on the instrument's accounting category. A regulatory AVA, the additional valuation adjustment from lesson 15 (From a balance sheet to a capital ratio), belongs to the capital calculation. It is not an extra accounting entry."
           ]
         },
         {
@@ -2249,12 +2278,13 @@
           "paragraphs": [],
           "example": "Raw clean value          $10,200,000\nApproved price correction  −$100,000\nBid-offer adjustment        −$60,000\nModel adjustment            −$40,000\nAccounting fair value    $10,000,000",
           "exampleFormat": "text",
-          "exampleNote": "The amounts are synthetic and assumed non-overlapping. An actual book must establish whether the raw mark already includes any of these effects."
+          "exampleNote": "The amounts are made up and do not overlap. In a real book, first check whether the raw mark already includes any of these effects."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A reserve engine needs stock, movement and attribution. Under stated sign conventions, opening balance + new positions + market change + methodology change + FX translation + releases + other approved effects should reconcile to the closing balance. Attribution is often approximate when inputs interact. Show the residual instead of forcing it to zero."
+            "A reserve system needs three things: the balance, the movement and an explanation of the movement. The opening balance, plus new positions, market changes, method changes, currency translation, releases and other approved effects, should equal the closing balance.",
+            "When inputs interact, the split between causes is only approximate. Show the leftover amount instead of forcing it to zero."
           ]
         },
         {
@@ -2266,13 +2296,17 @@
         {
           "title": "Common trap",
           "paragraphs": [
-            "A portfolio reserve allocation is not necessarily a stand-alone reserve calculation for each trade. Summing allocated and original portfolio amounts double counts."
+            "A reserve calculated for a whole portfolio and then shared out across trades is not the same as a reserve calculated for each trade alone. Adding the shared-out amounts to the portfolio amount counts the reserve twice."
           ]
         }
       ],
       "quiz": {
         "question": "A long-asset reserve deduction increases from $20k to $35k. With all else unchanged, the valuation movement is…",
-        "options": ["−$35k", "+$15k", "−$15k"],
+        "options": [
+          "−$35k",
+          "+$15k",
+          "−$15k"
+        ],
         "correct": 2,
         "explanation": "The balance changed by $15k. The increased deduction reduces value by that amount."
       },
@@ -2321,11 +2355,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson follows a valuation adjustment from the reserve engine into the ledger.",
-            "The general ledger holds balances by account, legal entity, currency and period. It does not hold every position. A valuation sub-ledger or reserve engine keeps the position-level detail and the calculation, and it sends summarised journals to the general ledger. Each period, the sub-ledger balance is reconciled to the general ledger balance, and any difference is investigated.",
-            "A journal is a set of debit and credit lines that balance. For a deduction on a long asset, an increase in the reserve is a debit to a valuation adjustment line in trading P&L and a credit to a reserve account on the balance sheet. The reserve account is a contra-asset, so it reduces the asset's carrying value. A decrease in the reserve is the opposite entry, and it is often called a release. Account names and structures differ by bank.",
-            "Two posting styles are common. In the auto-reversing style, the full required balance is booked at month-end and reversed automatically on the first day of the next period. The new balance is then booked at the next month-end. In the incremental style, only the movement from the previous balance is booked. Both styles give the same closing balance and the same P&L for each period. They give different journal histories, and they fail in different ways.",
-            "An adjustment has a lifecycle. It is proposed, approved and posted, and later it is reversed, released or expired. A posted journal is never edited or deleted. If it is wrong, a reversing journal that references the original cancels it, and a new journal books the correct amount. The history then shows what was booked, when it was booked and why it changed."
+            "This lesson follows a valuation adjustment from the reserve system into the bank's accounts.",
+            "The general ledger is the bank's main set of accounts. It holds balances by account, legal entity, currency and period, not by position. A valuation sub-ledger, or reserve engine, keeps the position detail and the calculation. It sends summary entries, called journals, to the general ledger. Each period the sub-ledger balance is reconciled to the general ledger, and any difference is investigated.",
+            "A journal is a set of debit and credit lines that balance. Debit and credit are the two sides of every accounting entry. When the reserve on a long asset rises, the journal debits a valuation adjustment line in trading P&L and credits a reserve account on the balance sheet. The reserve account reduces the asset's carrying value, so it is called a contra-asset. When the reserve falls, the entry runs the other way, and it is called a release. Account names differ by bank.",
+            "Two posting styles are common. In the auto-reversing style, the full required balance is booked at month-end and reversed automatically on the first day of the next period. The new balance is then booked at the next month-end. In the incremental style, only the change from the previous balance is booked. Both styles give the same closing balance and the same P&L for each period. Their journal histories differ, and they fail in different ways.",
+            "An adjustment has a lifecycle. It is proposed, approved and posted, and later it is reversed, released or expired. A posted journal is never edited or deleted. If it is wrong, a reversing journal that names the original cancels it, and a new journal books the correct amount. The history then shows what was booked, when and why it changed."
           ]
         },
         {
@@ -2338,9 +2372,9 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Each style has its own failure. If the February 1 reversal does not run, the auto-reversing ledger holds 40,000 + 55,000 = 95,000 at the end of February. If the incremental engine books the full 55,000 instead of the 15,000 movement, the result is the same 95,000. The reconciliation of the sub-ledger to the general ledger catches both, because the sub-ledger still says 55,000.",
-            "A manual adjustment posted next to an auto-reversing reserve must say whether it also reverses. If it does not reverse, it stays in the balance month after month, and the same uncertainty is counted twice.",
-            "A correction that arrives after a period is closed is usually booked in the current open period. Its effective date stays in the period it belongs to, and its posting period is the current one. Whether an error is material enough to restate the comparative figures of a prior period is an accounting decision under IAS 8, taken by the accounting policy owner. The system does not make that decision. It records the effective date, the posting period, the reason and the approval, so either outcome can be traced."
+            "Each style has its own failure. If the February 1 reversal does not run, the auto-reversing ledger holds 40,000 + 55,000 = 95,000 at the end of February. If the incremental engine books the full 55,000 instead of the 15,000 change, the result is the same 95,000. The reconciliation of the sub-ledger to the general ledger catches both, because the sub-ledger still says 55,000.",
+            "A manual adjustment posted next to an auto-reversing reserve must say whether it also reverses. If it does not, it stays in the balance month after month, and the same uncertainty is counted twice.",
+            "A correction that arrives after a period is closed is usually booked in the current open period. Its effective date stays in the period it belongs to, and its posting period is the current one. Whether an error is large enough to restate an earlier period is an accounting decision under IAS 8, the international standard on accounting errors and estimates. The accounting policy owner makes that decision, not the system. The system records the effective date, the posting period, the reason and the approval, so either outcome can be traced."
           ]
         },
         {
@@ -2357,12 +2391,18 @@
         },
         {
           "title": "Related foundations",
-          "paragraphs": ["Need the background first? Read lesson 30 (Reserves and the accounting value bridge)."]
+          "paragraphs": [
+            "Need the background first? Read lesson 30 (Reserves and the accounting value bridge)."
+          ]
         }
       ],
       "quiz": {
         "question": "A reserve is posted in the auto-reversing style. The February 1 reversal of January's 40,000 does not run, and February's 55,000 is booked as normal. What does the ledger show at the end of February?",
-        "options": ["55,000", "95,000", "15,000"],
+        "options": [
+          "55,000",
+          "95,000",
+          "15,000"
+        ],
         "correct": 1,
         "explanation": "January's 40,000 is still in the balance because it was not reversed, and February's 55,000 is added to it. The sub-ledger still says 55,000, so the reconciliation shows a 40,000 break."
       },
@@ -2403,11 +2443,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Distinguish the reasons behind adjustments.",
-            "Bid-offer captures the difference between a reference mark and an appropriate exit basis. Liquidity concerns include the availability and depth of trading. Concentration adds the issue of position size relative to market capacity. These can interact, so separate labels alone do not prove that adjustments are independent.",
-            "Model uncertainty arises when plausible modelling choices produce different values. A programming defect is different. Correct a known implementation error and assess its effects. Holding a reserve for a known defect without fixing it is not a lasting control.",
-            "CVA reflects counterparty credit effects in derivative valuation. DVA reflects own-credit effects. Funding valuation adjustments cover the funding costs that the methodology includes. Their calculation can depend on netting, collateral, future exposure and funding assumptions. They are not fixed percentages of notional.",
-            "A valuation adjustment is not the same as a capital requirement for the risk of its future movement. In particular, a CVA amount and a regulatory CVA risk capital charge answer different questions. Also distinguish loan-loss allowances from the fair-value reserves studied here."
+            "Each valuation adjustment answers a different question. Name the question before you calculate an amount.",
+            "Bid-offer covers the gap between the mark, often mid, and the price you would actually get on exit. Liquidity is about how easily, and in what size, the instrument trades. Concentration adds the size of your position compared with what the market can absorb. These overlap, so separate labels do not prove that the adjustments are independent.",
+            "Model uncertainty arises when several reasonable modelling choices give different values. A programming bug is different. Fix a known bug and measure its effect. Holding a reserve against a known bug without fixing it is not a lasting control.",
+            "The credit valuation adjustment, CVA, covers the risk that a counterparty defaults. The debit valuation adjustment, DVA, covers the bank's own default risk. The funding valuation adjustment, FVA, covers funding costs. Each depends on netting, collateral, future exposure and funding assumptions. None of them is a fixed percentage of notional. Lesson 33 (Counterparty and funding adjustments: CVA, DVA and FVA) works through them.",
+            "A valuation adjustment is not the same as a capital charge for the risk that the adjustment moves. In particular, a CVA amount and a regulatory CVA risk capital charge answer different questions. Loan-loss provisions, which cover expected losses on loans held at amortised cost, are also separate from the fair-value adjustments in this lesson."
           ]
         },
         {
@@ -2415,24 +2455,25 @@
           "paragraphs": [],
           "example": "Bid-offer: What exit side is appropriate?\nModel: Which plausible valuation is defensible?\nConcentration: How long and how costly to unwind?\nCredit: What does non-performance do to value?",
           "exampleFormat": "text",
-          "exampleNote": "Use the questions as a map. You still need the applicable policy, unit of account and evidence before recording an amount."
+          "exampleNote": "Use the questions as a map. You still need the policy, the unit being valued and the evidence before you record an amount."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "To isolate model uncertainty, a model comparison should hold the other conditions constant. Repricing with a different model and a different market snapshot mixes two effects. For options, interpolation and extrapolation can matter even when the headline volatility input looks identical. For portfolios, netting can change close-out or credit calculations. Never infer netting eligibility from a shared customer name."
+            "To isolate model uncertainty, a model comparison should keep everything else the same. Repricing with a different model and a different market snapshot mixes two effects. For options, the way a surface is filled in between and beyond its points can matter, even when the headline volatility looks the same.",
+            "For portfolios, netting can change close-out and credit calculations. Never assume two trades can be netted because they share a customer name."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "NettingSetId, CollateralAgreementId and LegalEntity may be essential calculation keys. A broken mapping can affect CVA/FVA or close-out results even if all trade prices look correct."
+            "The netting set ID, the collateral agreement ID and the legal entity can be essential calculation keys. A broken mapping can change CVA, FVA or close-out results even when every trade price is correct."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "Do not apply an accounting concentration (blockage) discount to a Level 1 price: IFRS 13 does not permit one, whatever the position size. Prudential concentration assessment is a separate exercise."
+            "Do not apply an accounting discount for a large holding to a Level 1 price. IFRS 13 does not permit one, whatever the position size. Prudent valuation assesses concentration separately."
           ]
         },
         {
@@ -2524,7 +2565,8 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "IPV for CVA tests its inputs. The main input is the counterparty's credit spread, which gives the default probabilities. Many counterparties have no traded spread, so a proxy curve from a rating and a sector is used. That proxy is a judgement, and it affects both the hierarchy level and prudent valuation. The unearned credit spread AVA covers uncertainty in CVA, and it must not count the CVA already booked a second time.",
+            "IPV for CVA tests its inputs. The main input is the counterparty's credit spread, which gives the default probabilities. Many counterparties have no traded spread, so a proxy curve built from a rating and a sector is used. That proxy is a judgement, and it affects both the hierarchy level and prudent valuation.",
+            "Prudent valuation has an adjustment for uncertainty in CVA, called the unearned credit spread AVA. It must not count the CVA already booked a second time.",
             "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 32 (Bid-offer, liquidity and model uncertainty) notes."
           ]
         },
@@ -2595,17 +2637,17 @@
       "id": "level-1-level-2-level-3",
       "title": "34. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
-      "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
+      "takeaway": "The fair value hierarchy level shows how observable the inputs behind a value are, and how much they matter. It does not depend on the product name or on how complex the model is.",
       "minutes": 9,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Classify the evidence supporting the valuation.",
-            "Level 1 uses unadjusted quoted prices for identical instruments in active markets. Level 2 uses observable inputs other than qualifying Level 1 prices. Level 3 involves an unobservable input significant to the overall measurement. When inputs span levels, the lowest significant input level determines the overall classification.",
-            "An exchange-traded share with a qualifying unadjusted quote is a natural Level 1 example. A vanilla swap valued from observable curves is a common Level 2 example. A structured derivative whose value materially depends on unobservable long-term correlation can be Level 3.",
-            "These are conditional examples, not product lookup rules. An exchange listing does not by itself demonstrate an active market. A vendor-provided price is not automatically Level 2. A sophisticated model can still use observable inputs, and a simple instrument can depend on a significant unobservable input.",
-            "Classification helps explain how the number was obtained. It is not a direct credit rating, liquidity score, probability of loss or rule for how much AVA to calculate."
+            "The fair value hierarchy, FVH, sorts each fair value into one of three levels by the quality of the evidence behind it. Banks report it in their accounts under IFRS 13.",
+            "Level 1 is a quoted price, used as it is, for the same instrument in an active market. Level 2 uses other inputs that can be observed in the market, such as quoted rates. Level 3 means at least one input cannot be observed in the market and matters to the value. When inputs fall in different levels, the lowest level of any input that matters decides the overall level.",
+            "A share with a live exchange quote is a typical Level 1 example. A plain swap valued from quoted curves is usually Level 2. A structured product whose value depends heavily on a long-term correlation that nobody quotes can be Level 3.",
+            "These are examples, not rules by product. An exchange listing does not prove that the market is active. A price from a data vendor is not automatically Level 2. A complex model can use only observable inputs, and a simple instrument can depend on one unobservable input that matters.",
+            "The level explains how the number was reached. It is not a credit rating, a liquidity score, a chance of loss or a rule for the size of an AVA."
           ]
         },
         {
@@ -2618,23 +2660,30 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Review the measurement as a whole. A significant adjustment to an observable input can change the hierarchy outcome when it introduces unobservable assumptions. Record the assessment as of the reporting date, including the evidence supporting market activity and input availability. Transfers between levels need reasons and the relevant reporting policy."
+            "Judge the measurement as a whole. A large adjustment to an observable input can change the level if it brings in assumptions that nobody can observe.",
+            "Record the assessment at the reporting date, with the evidence of market activity and input availability. A move between levels, called a transfer, needs a reason and follows the reporting policy."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Keep InputObservability separate from OverallFVLevel. Store SignificanceAssessment, EvidenceDate and ClassificationReason. A single vendor flag rarely supplies the whole classification rationale."
+            "Keep the observability of each input separate from the overall level. Store the significance assessment, the evidence date and the reason for the level. A single flag from a data vendor rarely gives the whole reason."
           ]
         },
         {
           "title": "Common trap",
-          "paragraphs": ["FVH is not calculated by averaging levels: Level 1 + Level 3 does not give Level 2."]
+          "paragraphs": [
+            "FVH is not calculated by averaging levels. Level 1 plus Level 3 does not give Level 2."
+          ]
         }
       ],
       "quiz": {
         "question": "A complex swap model uses only relevant observable significant inputs, without a qualifying Level 1 quote. Its likely level is…",
-        "options": ["Level 1 because the inputs exist", "Level 2", "Level 3 because the code is complex"],
+        "options": [
+          "Level 1 because the inputs exist",
+          "Level 2",
+          "Level 3 because the code is complex"
+        ],
         "correct": 1,
         "explanation": "The evidence and input significance determine the hierarchy, not the length of the model code."
       },
@@ -2675,11 +2724,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Move from a flag to a defensible assessment.",
-            "An input may be well supported at a five-year tenor and weakly supported at twenty years. Extrapolating a curve beyond available market evidence introduces assumptions even when the earlier curve points are observable. A price source name cannot resolve this alone.",
-            "One way to understand significance is to change the uncertain input across a defensible range and examine the effect on the complete value. That does not create a universal numerical threshold. Banks establish assessment methods and governance, and qualitative factors can matter.",
-            "For technology work, separate missing data from an approved unobservable estimate. Missing is a data or control state. An estimated input can be a deliberate, documented methodological choice. Treating null as zero removes that distinction.",
-            "Classification can change when markets become inactive, a significant input loses observable support, or new evidence becomes available. A transfer is not necessarily a trade event. It can be an evidence event."
+            "Two separate questions decide the level. Is the input observable, meaning backed by market evidence? Is it significant, meaning it moves the total value enough to matter? \"Unobservable\" describes the evidence, and \"significant\" describes the effect.",
+            "Observability can change along a curve. An input may be well supported at five years and weakly supported at twenty. Extending a curve beyond the market evidence, called extrapolation, brings in assumptions even when the earlier points are observable. The name of the price source cannot settle this on its own.",
+            "To test significance, move the uncertain input across a reasonable range and see how much the total value changes. There is no universal threshold. Each bank sets its own method and approval process, and judgement can matter.",
+            "In data and code, keep missing data apart from an approved estimate. Missing is a data or control state. An estimated input can be a deliberate, documented methodological choice. Treating null as zero removes that distinction.",
+            "The level can change when a market goes quiet, when an input that matters loses its market support, or when new evidence appears. A transfer between levels is not a trade. It is a change in the evidence."
           ]
         },
         {
@@ -2687,24 +2736,25 @@
           "paragraphs": [],
           "example": "Base structured-note value  $2.00m\nValue at low correlation    $1.72m\nValue at high correlation   $2.21m\nEvidence for correlation    internal estimate",
           "exampleFormat": "text",
-          "exampleNote": "The range suggests that correlation deserves a serious significance assessment. It does not prove a universal percentage cut-off for Level 3."
+          "exampleNote": "The range suggests that correlation needs a careful significance assessment. It does not prove a universal percentage cut-off for Level 3."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Document the alternative inputs, why the range is plausible, how the valuation was rerun, the measure used to assess significance and who approved the conclusion. Net values near zero can make percentage tests misleading. A $10k change against a $1k net value looks huge, even though the gross cash-flow legs may be much larger. Do not invent automatic thresholds."
+            "Record the other input values tried, why the range is reasonable, how the valuation was rerun, how significance was measured and who approved the conclusion.",
+            "Percentage tests mislead when the net value is near zero. A $10k change against a $1k net value looks huge, even though each leg of cash flows may be much larger. Do not invent automatic thresholds."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Store observability by input, tenor and valuation date. Version overrides and reference the evidence. A portfolio-level \"Level 2\" flag copied from the previous month can conceal a newly significant unobservable input."
+            "Store observability by input, tenor and valuation date. Keep versions of overrides, and point to the evidence. A portfolio flag of \"Level 2\" copied from last month can hide an input that has become significant and unobservable."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "\"Quoted by a broker\" and \"observable for this valuation\" are not synonyms. Relevance and support matter."
+            "\"Quoted by a broker\" does not mean \"observable for this valuation\". The quote has to be relevant to your instrument and backed by real trading interest."
           ]
         },
         {
@@ -2761,44 +2811,45 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Explain the level, the evidence and what could change it.",
-            "Consider a bond valued using comparable bonds and an observable issuer spread. If the significant inputs are observable and there is no qualifying identical active-market quote, Level 2 can be appropriate. If an important spread must instead be estimated without market support, the outcome may change.",
-            "Consider an illiquid listed share. The word \"listed\" is not enough to establish Level 1. Investigate market activity and how the value is actually measured. A Level 3 position is also not automatically mispriced. Its valuation relies on significant judgement that must be explained.",
-            "Reporting usually requires reconciling the hierarchy population to accounting fair values, with consistent currency conversion and scope. A total of trade notionals is not a fair-value disclosure total. Netting and presentation must follow the relevant reporting rules.",
-            "Explain the proposed level, its supporting evidence and a fact that would change the classification."
+            "This lesson practises writing a classification that someone else can check. A good record states the level, the evidence and one fact that would change the level.",
+            "Take a bond valued from similar bonds and an observable spread for its issuer. If the inputs that matter are observable, and there is no active quote for the same bond, Level 2 can be right. If a key spread has to be estimated without market support, the answer may change.",
+            "Take a share that is listed but rarely trades. The word \"listed\" does not prove Level 1. Check how active the market is and how the value is actually measured. A Level 3 position is also not automatically mispriced. Its value relies on judgement that must be explained.",
+            "For the accounts, the positions in each level must add up to the accounting fair values, with the same currency conversion and scope. A total of trade notionals is not a fair value total. Netting and presentation follow the reporting rules."
           ]
         },
         {
           "title": "Worked example: Explain a classification in one sentence",
           "paragraphs": [],
-          "example": "\"Level 3 because the unobservable long-term\nvolatility assumption materially affects the\noverall measurement; review approved under\nevidence pack EV-102.\"",
+          "example": "\"Level 3 because the unobservable long-term\nvolatility assumption has a large effect on the\noverall measurement. Review approved under\nevidence pack EV-102.\"",
           "exampleFormat": "text",
           "exampleNote": "This is much more useful than \"Level 3 because exotic\". It connects an input, a valuation effect and a controlled decision."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Do not confuse an FVH transfer with a reserve movement. Both may be caused by deteriorating evidence, but one changes a classification and the other changes a measured amount. A classification change can happen with no immediate value change. Keep the two event types distinct in reporting and movement explanations."
+            "Do not confuse a transfer between levels with a reserve movement. Worse evidence can cause both, but a transfer changes a classification and a reserve movement changes an amount.",
+            "A level can change with no change in value. Keep the two kinds of event apart in reports and in movement explanations."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Reconcile sum of accounting FV by currency/entity and level against the defined accounting population. Investigate unmapped levels, duplicate classifications, out-of-period overrides and stale evidence. Preserve the timing policy for transfers."
+            "Add up accounting fair value by currency, legal entity and level, and reconcile it to the full accounting population. Investigate positions with no level, positions classified twice, overrides from the wrong period and old evidence. Keep the timing policy for transfers."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "If the system assigns Level 3 only when reserve > 0, it is encoding the wrong relationship. Observability and adjustment amount are separate dimensions."
+            "If a system sets Level 3 only when a reserve is above zero, it encodes the wrong rule. How observable the inputs are and how big an adjustment is are separate questions."
           ]
         },
         {
           "title": "From Level 3 classification to a reporting record",
           "paragraphs": [
-            "Recurring Level 3 reporting reconciles opening and closing balances. Disclose movements separately, transfer reasons/timing policy, P&L lines and unrealised P&L for holdings remaining at period-end. Also explain techniques, significant unobservable inputs and valuation processes. Sensitivity disclosures depend on the measurement and significance conditions in paragraph 93(h)."
+            "For Level 3 positions measured at fair value every period, the accounts show a reconciliation from the opening to the closing balance. Purchases, sales, settlements, gains and losses, and transfers in and out are separate lines. The accounts also state the unrealised gains and losses on positions still held at the period end.",
+            "The notes explain the valuation techniques, the significant unobservable inputs and the valuation process. A sensitivity disclosure is needed when changing an unobservable input would change the value significantly, under paragraph 93(h) of IFRS 13."
           ],
-          "example": "Synthetic asset class, €m:\nOpening 100 + purchases 20 − sales 12 − settlements 5 + issues 0 + P&L gains 4 + OCI 0 + transfers in 8 − transfers out 3 = closing 112.\nDisclosure record: discounted cash flow; unobservable credit spread 450bp; reasonably possible range 400–500bp; revalued totals 115–109. Explain assumptions, input relationships, transfer reasons and the applicable significance assessment.",
+          "example": "Made-up asset class, €m\nOpening              100\n+ purchases           20\n− sales               12\n− settlements          5\n+ gains in P&L         4\n+ transfers in         8\n− transfers out        3\n= closing            112\n\nDisclosure record\nTechnique: discounted cash flow\nUnobservable input: credit spread 450bp\nReasonable range: 400bp to 500bp\nValue across that range: 115 to 109",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -2852,17 +2903,17 @@
       "id": "pruval-avas-and-capital",
       "title": "37. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
-      "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
+      "takeaway": "Prudent valuation covers valuation uncertainty for regulatory capital. An AVA covers only the uncertainty that the accounting value does not already include.",
       "minutes": 10,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Separate the accounting number from the prudential overlay.",
-            "Accounting and prudential measurement serve different purposes. In the EU framework, prudent valuation applies to relevant fair-valued positions in both trading and non-trading books. AVAs reduce Common Equity Tier 1 capital under the CRR. They do not simply overwrite the accounting fair value.",
-            "CET1 is a core regulatory capital measure with prescribed inclusions and deductions. It is not cash sitting in a separate account. If CET1 decreases while risk-weighted assets stay fixed, the CET1 ratio decreases. A valuation change and a capital-ratio change are therefore related but different outputs.",
-            "Begin conceptually with raw value, identify accounting adjustments already captured and assess the remaining prudential uncertainty. Offset only an adjustment demonstrably addressing the same uncertainty at the appropriate calculation level. Never use an unrelated reserve as a general credit against every AVA.",
-            "The general concepts are useful across jurisdictions. The thresholds, implementation details, reporting forms and effective dates must come from the regime and entity that actually apply to your bank."
+            "Accounting fair value and prudent valuation answer different questions. Fair value is the best estimate of today's exit price. Prudent valuation, often shortened to PruVal, asks how much lower the value could reasonably be, given the uncertainty, and protects capital against that.",
+            "In the EU, the Capital Requirements Regulation, CRR, applies prudent valuation to all positions held at fair value, in both trading and non-trading books. Each additional valuation adjustment, AVA, is deducted from Common Equity Tier 1 capital, CET1. An AVA does not change the accounting fair value.",
+            "CET1 is the bank's highest-quality capital, after the required deductions. It is not cash in a separate account. If CET1 falls while risk-weighted assets stay the same, the CET1 ratio falls.",
+            "Start from the raw value. Find the accounting adjustments that are already booked. Then assess the uncertainty that remains. Subtract an accounting adjustment only if it covers the same uncertainty at the same level of calculation. An unrelated reserve cannot be used to reduce every AVA.",
+            "The ideas apply in many countries. Thresholds, details, reporting forms and dates come from the rules that apply to your bank."
           ]
         },
         {
@@ -2870,34 +2921,41 @@
           "paragraphs": [],
           "example": "Unadjusted asset value     €10.2m\nSame-source accounting adj  €0.2m\nAccounting fair value      €10.0m\nTotal prudent deduction     €0.5m\nIncremental deduction       €0.3m",
           "exampleFormat": "text",
-          "exampleNote": "The €0.3m is a schematic residual before any applicable aggregation. Starting from the already-adjusted €10.0m and deducting €0.5m again would double count €0.2m."
+          "exampleNote": "The €0.3m is a simple remainder before any aggregation. Starting from the adjusted €10.0m and deducting €0.5m again would count the €0.2m twice."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "The teaching bridge uses a long asset and positive deduction magnitudes. Production AVA methodologies can operate on valuation exposures or portfolios with hedges and permitted aggregation. Do not apply the bridge independently to every trade and assume summing those outputs reproduces the regulatory total."
+            "The teaching bridge uses a long asset and deductions shown as positive amounts. Real AVA methods can work on groups of positions with their hedges, and they allow some aggregation.",
+            "Do not apply the bridge to each trade on its own and assume that the sum equals the regulatory total."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "AccountingFV, RecognisedSameSourceAdjustment, GrossPrudentRequirement, AVABeforeAggregation and AggregatedAVA are distinct concepts. The mapping needs policy version, jurisdiction, reporting date and calculation scope."
+            "AccountingFV, RecognisedSameSourceAdjustment, GrossPrudentRequirement, AVABeforeAggregation and AggregatedAVA are different numbers, so keep them in separate fields. The mapping needs the policy version, jurisdiction, reporting date and calculation scope."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "AVA is not a synonym for IPV difference, accounting reserve, CVA or market-risk capital charge."
+            "An AVA is not the same as an IPV difference, an accounting reserve, CVA or a market risk capital charge."
           ]
         },
         {
           "title": "Related foundations",
-          "paragraphs": ["Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."]
+          "paragraphs": [
+            "Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."
+          ]
         }
       ],
       "quiz": {
         "question": "A €500k prudent deduction is required from a raw mark. A €200k same-source accounting deduction is already included. The schematic incremental amount is…",
-        "options": ["€700k", "€500k", "€300k"],
+        "options": [
+          "€700k",
+          "€500k",
+          "€300k"
+        ],
         "correct": 2,
         "explanation": "€500k − €200k = €300k, floored at zero. This is before the applicable aggregation methodology."
       },
@@ -2943,17 +3001,17 @@
       "id": "market-price-uncertainty",
       "title": "38. Market price uncertainty",
       "stage": "prudent-valuation",
-      "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
+      "takeaway": "Market price uncertainty is about how sure the bank can be of today's price. It is not a forecast of tomorrow's market loss.",
       "minutes": 18,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Separate uncertainty about the mark from market risk tomorrow.",
-            "Several credible sources can disagree even at the same time. That spread of evidence suggests uncertainty about the current mark. Before interpreting it, align instrument, side, size, currency, time and convention, and assess dependence between sources.",
-            "The EU core framework sets the prudent point where the bank is 90% certain it could exit at that price or better. For a long asset, the adverse direction is lower. For a liability or a short, it reverses. It is not a rule to take the 90th percentile of prices in every case.",
-            "The uncertainty lab uses an explicitly assumed normal distribution and a one-sided 1.28155 standard-deviation multiplier. It is a mathematical teaching device for direction and spread. A handful of dealer quotes does not establish a valid statistical distribution or regulatory calibration.",
-            "Data-poor situations need governed expert judgement rather than false precision. Document why the range is plausible, which positions it represents, how sensitivities translate it into value and what evidence could improve the estimate."
+            "Market price uncertainty, MPU, is uncertainty about today's price. It is not a forecast of tomorrow's market loss.",
+            "Several good sources can disagree at the same moment. That spread of evidence shows uncertainty about the current mark. Before reading it, make sure each source refers to the same instrument, side, size, currency, time and convention, and check whether the sources copy each other.",
+            "The EU rules set the prudent value at the point where the bank is 90% certain it could exit at that price or better. For a long asset, the bad direction is a lower price. For a short position or a liability, it is a higher price. So the prudent point is not always the 90th percentile of prices.",
+            "The uncertainty lab assumes a normal distribution and uses 1.28155 standard deviations on one side, as in lesson 16 (Read a percentile before using it). It is a teaching device for direction and spread. A handful of dealer quotes is not a proper statistical distribution, and the lab is not a regulatory calibration.",
+            "When there is little data, use expert judgement under a governed process rather than false precision. Record why the range is reasonable, which positions it covers, how sensitivities turn it into money and what evidence could improve it."
           ]
         },
         {
@@ -2961,12 +3019,13 @@
           "paragraphs": [],
           "example": "Assumed central price       100.00\nAssumed standard deviation    0.20\nToy lower 10th percentile    99.7437\nToy upper 90th percentile   100.2563",
           "exampleFormat": "text",
-          "exampleNote": "Under this made-up normal model, 90% of the price distribution lies above the lower point. That shows the adverse direction for a long asset. It does not prove a real-world 90% exit guarantee."
+          "exampleNote": "Under this made-up normal model, 90% of possible prices lie above the lower point. That shows the bad direction for a long asset. It does not prove a real 90% chance of exiting at that price."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Market risk usually studies changes over a future horizon. Valuation uncertainty asks what price or input is supportable now. The two can interact in stressed markets, but a VaR or expected-shortfall number does not replace an MPU AVA. Netting valuation exposures needs methodological support. Opposing notionals alone do not prove that the same uncertain input is hedged."
+            "Market risk looks at how values could change over a future period. Valuation uncertainty asks what price or input can be supported now. The two can interact in stressed markets, but a value-at-risk, VaR, or expected shortfall figure does not replace an MPU AVA.",
+            "Netting uncertainty between positions needs a supported method. Opposite notionals alone do not prove that the same uncertain input is hedged."
           ]
         },
         {
@@ -2978,20 +3037,22 @@
         {
           "title": "Common trap",
           "paragraphs": [
-            "The 90% target is not a universal 10% haircut, and an observed minimum from five quotes is not automatically the required quantile."
+            "The 90% target is not a 10% cut for every position. The lowest of five quotes is not automatically the required point."
           ]
         },
         {
           "title": "Related foundations",
-          "paragraphs": ["Need the background first? Read lesson 16 (Read a percentile before using it)."]
+          "paragraphs": [
+            "Need the background first? Read lesson 16 (Read a percentile before using it)."
+          ]
         },
         {
           "title": "When the ordinary core calculation cannot be performed",
           "paragraphs": [
-            "A missing feed first creates an evidence problem to investigate. It does not by itself prove that Articles 9–17 cannot be applied. A permitted, documented expert-based method may still be available. Record the failed method, the affected instruments and the escalation decision.",
-            "If Articles 9–17 cannot be applied to certain positions, Article 7(2)(b) prescribes a fallback. Include 100% of the net unrealised profit on the related instruments, plus 10% of derivative notional, plus 25% of |fair value − unrealised profit| for non-derivatives. Unrealised profit is the positive fair value change since inception, using first-in-first-out. The last two terms apply to their own instrument types. This fallback is separate from the simplified 0.1% approach."
+            "A missing data feed is first a problem to investigate. It does not prove that the normal methods in Articles 9 to 17 of the EU rules cannot be applied. An approved, documented expert method may still be available. Record the method that failed, the instruments affected and the escalation decision.",
+            "If Articles 9 to 17 really cannot be applied to some positions, Article 7(2)(b) sets a fallback, the sum of three parts. The first is 100% of the net unrealised profit on those instruments. The second is 10% of the notional of derivatives. The third is 25% of the absolute difference between fair value and unrealised profit, for other instruments. Unrealised profit is the rise in fair value since the trade started, matched first in, first out. This fallback is separate from the simplified 0.1% approach."
           ],
-          "example": "Synthetic non-derivative, full CET1 impact: inception value €100k; current FV €108k; positive unrealised profit €8k. Fallback = €8k + 25% × |€108k − €8k| = €33k.\nSeparate derivative: €2m notional, €10k qualifying unrealised profit → €10k + 10%×€2m = €210k. Neither example is a routine haircut for an otherwise calculable position.",
+          "example": "Made-up non-derivative, full effect on CET1\nValue at the start €100k, fair value now €108k\nUnrealised profit €8k\nFallback = €8k + 25% × |€108k − €8k| = €8k + €25k = €33k\n\nMade-up derivative\nNotional €2m, unrealised profit €10k\nFallback = €10k + 10% × €2m = €210k\n\nNeither is a routine cut for a position that can be valued normally.",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -3013,7 +3074,11 @@
       ],
       "quiz": {
         "question": "For a long asset, which direction is generally prudent when price uncertainty is being assessed?",
-        "options": ["Higher price", "Lower price", "Always the mean"],
+        "options": [
+          "Higher price",
+          "Lower price",
+          "Always the mean"
+        ],
         "correct": 1,
         "explanation": "A lower asset value is adverse. For a short or liability the direction reverses. The distribution and methodology still need evidence."
       },
@@ -3041,17 +3106,16 @@
       "id": "close-out-cost-and-concentration",
       "title": "39. Close-out cost and concentration",
       "stage": "prudent-valuation",
-      "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
+      "takeaway": "The mid-price value and the cost of exiting the position answer different questions.",
       "minutes": 10,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Connect spread, size and time to exit.",
-            "Close-out cost captures costs associated with the bid-offer spread in the relevant valuation exposure. In the EU core framework, the prudent spread assessment uses the certainty objective and normally applies half the assessed full spread, with recognition of applicable existing adjustments. Do not subtract the full bid-to-ask spread from a long position already at mid.",
-            "Concentration concerns positions that may require an extended period to exit. Market capacity, position size, uncertainty during the exit period and an exit strategy can matter. It is not enough to divide notional by daily volume and call the result an AVA.",
-            "Hedged risks can have different close-out behaviour from standalone positions. You need a defined valuation exposure and justified netting or offset assumptions. The actual cost of unwinding a portfolio is not always the sum of costs of closing each trade independently.",
-            "The relationship with accounting adjustments must be explicit. An accounting bid-offer reserve can already cover part of the same uncertainty. A separate model reserve cannot automatically offset close-out cost."
+            "Close-out cost is the cost of exiting a position through the bid-offer spread. If the mark is mid, selling costs the distance from mid to bid. In the EU rules, the prudent spread uses the 90% certainty target and usually takes half of the assessed full spread, after any adjustments already booked. Do not take the full bid-to-ask spread off a long position that is already at mid.",
+            "Concentration is about positions so large that exiting takes a long time. What matters is the market's capacity, the position's size, the uncertainty during the exit and the exit plan. Dividing notional by daily volume does not by itself give an AVA.",
+            "Hedged positions can close out differently from single positions. You need a defined group of positions and a supported netting assumption. The cost of unwinding a portfolio is not always the sum of the costs of closing each trade alone.",
+            "Link each AVA clearly to the accounting adjustments. An accounting bid-offer reserve may already cover part of the same cost. A model reserve covers something else, so it cannot reduce the close-out cost."
           ]
         },
         {
@@ -3059,24 +3123,25 @@
           "paragraphs": [],
           "example": "Bid / ask                99.80 / 100.20\nFull spread              0.40 points\nMid-to-bid               0.20 points\nLong face                $10m\nIllustrative exit cost   $20k",
           "exampleFormat": "text",
-          "exampleNote": "A gross prudent close-out requirement of $30k and an eligible same-source booked deduction of $20k leave a schematic $10k increment before applicable aggregation."
+          "exampleNote": "Suppose the prudent close-out requirement is $30k and the booked bid-offer deduction for the same cost is $20k. The remaining increment is $10k, before any aggregation."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A quoted spread may apply to a small clip rather than your full position. An exit strategy can involve staged trading or hedging, with costs dependent on market conditions. Treat a participation-rate calculation as an operational scenario, not a prescribed regulatory formula. Accounting restrictions on blockage factors must remain separate from prudential concentration rules."
+            "A quoted spread may hold only for a small trade size, not for your whole position. An exit may happen in stages or through hedging, with costs that depend on the market.",
+            "A calculation based on a share of daily volume is a working scenario, not a formula from the rules. The accounting ban on discounts for size stays separate from the prudent concentration rules."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "ExposureGroup, SpreadConvention (full/half), QuoteSize, PositionSize, MarketVolume, ExitHorizon and AlreadyBookedAmount are common sources of errors. A full-spread/half-spread mix-up doubles a result."
+            "Common sources of error are the exposure group, the spread convention (full or half), the quote size, the position size, the market volume, the exit horizon and the amount already booked. Mixing up full and half spread doubles the result."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "If a mark is already bid-based, a further mid-to-bid deduction can duplicate an existing effect."
+            "If a mark is already at bid, taking off the mid-to-bid distance again counts the same cost twice."
           ]
         },
         {
@@ -3088,7 +3153,11 @@
       ],
       "quiz": {
         "question": "Bid is 99, ask is 101, and the mark is mid at 100. What is the simple mid-to-bid distance?",
-        "options": ["2 price points", "1 price point", "0.5 price points"],
+        "options": [
+          "2 price points",
+          "1 price point",
+          "0.5 price points"
+        ],
         "correct": 1,
         "explanation": "The full spread is 2. The half-spread from mid to bid is 1."
       },
@@ -3129,11 +3198,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson covers all nine AVA categories, one example for each, and how they overlap.",
-            "Model risk AVA covers the uncertainty that comes from the range of models or calibrations that market participants could use, when there is no firm exit price. Uncertainty from calibrating to market-derived inputs is excluded, because MPU already captures it. Where possible, the bank values the position under alternative models and picks the point where it is 90% confident it could exit at that price or better. Otherwise it uses an expert-based approach.",
-            "Unearned credit spreads AVA covers uncertainty in the CVA. Investing and funding costs AVA covers uncertainty in the funding costs used in the exit price, such as an FVA. Neither is a separate bucket. Each one splits into a market price part, a close-out part and a model risk part, and each part is reported inside that category.",
-            "Concentrated positions AVA covers the cost of exiting a position too large for the market to absorb quickly. Future administrative costs AVA covers the cost of running positions to maturity when the valuation does not assume an exit. Early termination AVA covers losses when clients end trades early outside their contract terms. Operational risk AVA covers losses from failures in the valuation process, including positions at risk from legal disputes.",
-            "Applicability and the prescribed method matter. Do not assume that every category is material for every product. A zero result still needs an assessment behind it. The sources panel gives the legal articles."
+            "The EU rules list nine AVA categories. This lesson covers each one with an example and shows where they overlap.",
+            "The model risk AVA covers uncertainty from the range of models or calibrations that other market participants could reasonably use, where there is no firm exit price. Uncertainty from inputs taken from market prices is excluded, because the market price uncertainty AVA already covers it. Where possible, the bank values the position under other models and picks the point where it is 90% confident it could exit at that price or better. Otherwise it uses expert judgement.",
+            "Two categories are not separate buckets. The unearned credit spreads AVA covers uncertainty in the CVA. The investing and funding costs AVA covers uncertainty in the funding costs used in the exit price, such as FVA. Each one is split into a market price part, a close-out part and a model risk part, and each part is reported in that category.",
+            "Four categories stand alone. Concentrated positions covers exiting a position too large for the market to absorb quickly. Future administrative costs covers the cost of running positions to maturity when the valuation assumes no exit. Early termination covers losses when clients end trades early outside their contract terms. Operational risk covers losses from failures in the valuation process, including legal disputes.",
+            "Not every category matters for every product. A zero result still needs an assessment behind it. The sources panel gives the legal articles."
           ]
         },
         {
@@ -3146,27 +3215,28 @@
         {
           "title": "Go deeper",
           "paragraphs": [
-            "For an example model-risk discussion, hold the trade data and the market snapshot fixed. Model A values a long asset at 12.4m and Model B at 11.8m. The 0.6m difference raises a question. It is not automatically the correct reserve or AVA. Assess whether the model is valid, the plausible alternatives, the prudent point chosen, what is already booked and the aggregation that is allowed. Article 17 of the referenced EU RTS still mentions a zero condition under the Advanced Measurement Approach (AMA). Otherwise it prescribes 10% of the aggregated MPU and close-out cost AVAs. CRR3 has since removed AMA for operational-risk capital. Do not treat that old zero condition as a general option today. Check the current supervisory interpretation. EBA question 2025_7506 was rejected without a substantive answer, so it does not resolve the mismatch."
+            "Take a model risk example. Hold the trade data and the market snapshot fixed. Model A values a long asset at 12.4m and Model B at 11.8m. The 0.6m difference raises a question. It is not automatically the correct reserve or AVA. Assess whether each model is valid, which alternatives are reasonable, which prudent point is chosen, what is already booked and what aggregation is allowed.",
+            "Article 17 of the EU technical standard, the RTS, sets the operational risk AVA at 10% of the aggregated MPU and close-out AVAs. It still mentions a zero amount for banks that use the Advanced Measurement Approach, AMA, for operational risk capital. The latest version of the CRR, called CRR3, has since removed AMA. Do not treat the old zero condition as an option today, and check the current supervisory view. A question to the European Banking Authority, EBA, numbered 2025_7506, was rejected without an answer, so it does not settle the point."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Use an uncertainty taxonomy and overlap mapping. Record a gross uncertainty assessment separately from the final reporting bucket. A data model with nine unrelated columns can obscure required allocation and reconciliation."
+            "Map each uncertainty to the categories it feeds. Record the gross assessment separately from the final reporting category. A data model with nine unconnected columns can hide the allocation and reconciliation that the rules need."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "CVA is not the same as the unearned credit spreads AVA. CVA is a part of the valuation. The AVA covers prudential uncertainty around that part."
+            "CVA is not the same as the unearned credit spreads AVA. CVA is part of the valuation. The AVA covers the prudent uncertainty around that part."
           ]
         },
         {
           "title": "The smaller categories, one example each",
           "paragraphs": [
-            "Each smaller category targets one uncertainty. None may repeat an amount that another category or a fair value adjustment already covers. The examples use toy numbers.",
-            "Unearned credit spreads. A counterparty has no liquid CDS, so the CVA uses a proxy spread of 140bp. Plausible proxies run from 120bp to 160bp. The CVA changes by −2,000 for each 1bp rise in the spread. With a prudent point of 150bp, the uncertainty is 20,000, and it is reported inside MPU. If the doubt is about how the proxy is built rather than its level, that part goes to model risk instead. It never goes in both.",
-            "Investing and funding costs. The FVA uses a funding spread of 50bp, and the plausible range is 40bp to 70bp. The FVA changes by −3,000 for each 1bp. A prudent point of 60bp gives 30,000, reported inside MPU.",
+            "Each smaller category targets one uncertainty. None may repeat an amount that another category or a fair value adjustment already covers. The examples use made-up numbers.",
+            "Unearned credit spreads. A counterparty has no liquid credit default swap, CDS, so the CVA uses a proxy spread of 140bp. Reasonable proxies run from 120bp to 160bp. The CVA changes by −2,000 for each 1bp rise in the spread. With a prudent point of 150bp, the uncertainty is 20,000, and it is reported inside MPU. If the doubt is about how the proxy is built rather than its level, that part goes to model risk instead. It never goes in both.",
+            "Investing and funding costs. The FVA uses a funding spread of 50bp, and the reasonable range is 40bp to 70bp. The FVA changes by −3,000 for each 1bp. A prudent point of 60bp gives 30,000, reported inside MPU.",
             "Future administrative costs. A book of exotic trades is valued at mid, and no exit is assumed. Running it costs 200,000 a year in staff and systems, and the trades have about three years left. Discounted at a risk-free rate of 3%, the AVA is 565,722. A position whose MPU and close-out AVAs already assume a full exit may have a zero AVA here, because an exit ends the running costs.",
             "Early termination. Clients hold 500m notional of trades. In the past, 4% of them ended early each year outside the contract terms, and the bank lost 0.25% of notional on each one. The estimate is 500m × 4% × 0.25% = 50,000. It does not overlap with close-out costs, which cover exiting the bank's own position.",
             "Operational risk. The aggregated MPU and close-out AVAs are 6.0m. Unless the AMA zero condition applies, the AVA is 10% of that sum, or 0.6m. The Go deeper section explains why that condition is now in doubt."
@@ -3240,12 +3310,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "Understand the regulatory machinery without mistaking it for a toy calculator.",
-            "Under the referenced EU RTS, an eligible simplified approach uses 0.1% of the defined aggregate absolute fair-valued asset and liability amount, with a €15bn threshold and specific eligibility/scope rules. It is not 0.1% of derivative notional. Individual and consolidated eligibility both matter.",
-            "The core approach calculates valuation uncertainty by category, with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods. Do not apply a general \"halve the total AVA\" instruction to all nine categories.",
-            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 24 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
-            "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These expressions belong to the aggregation methods. They are not general trade-level bridge formulas.",
-            "The UK has separate rules. Its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions in force from January 2027. Keep the publication date, effective date and reporting date apart."
+            "The EU rules give two ways to calculate AVAs: a simplified approach for banks with fewer fair-valued positions, and the core approach for the rest. They also say how the category results are combined, which is called aggregation.",
+            "The simplified approach is 0.1% of the total absolute value of assets and liabilities held at fair value, after some defined exclusions. Only banks below €15bn of such values can use it, and both the single bank and its group must qualify. It is not 0.1% of derivative notional.",
+            "The core approach calculates the uncertainty category by category, using only the offsets and diversification that the rules allow. The first three categories, MPU, close-out costs and model risk, have formulas in the annex of the rules. Only those three get the 50% aggregation factor. Do not halve all nine categories.",
+            "Read the symbols before you put numbers in. In the annex, PV means prudent value, not the present value from lesson 24 (Market data and the model underneath). FV is the fair value the method starts from, EV is the expected value and alpha is the aggregation factor, 50%. The sections below give both annex methods with one example.",
+            "The UK has its own rules. Its simplified threshold is £13bn in the referenced instrument. As of this edition, the January 2026 restatement by the Prudential Regulation Authority, PRA, has the relevant provisions in force from January 2027. Keep the publication date, the effective date and the reporting date apart."
           ]
         },
         {
@@ -3253,37 +3322,40 @@
           "paragraphs": [],
           "example": "CET1 before AVA       €1,000m\nFinal AVA deduction       €3m\nCET1 after AVA          €997m\nRisk-weighted assets  €10,000m\nRatio before / after  10.00% / 9.97%",
           "exampleFormat": "text",
-          "exampleNote": "This holds every other capital item and RWA fixed. The 0.03 percentage-point change equals 3 basis points of capital ratio, not a 3% drop in the ratio."
+          "exampleNote": "This keeps every other capital item and RWA fixed. The change of 0.03 percentage points is 3 basis points of capital ratio, not a 3% fall in the ratio."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "The referenced EU RTS requires AVAs to be calculated quarterly. A bank may run internal estimates more often. Exactly matching offsets, partial CET1 effects and consolidation rules make the eligible base more nuanced than a gross ledger total. Consultation proposals do not amend production rules until adopted and effective. The app stops before regulatory aggregation. Consult the source for the full conditions."
+            "The EU rules require AVAs every quarter. A bank may estimate them more often for internal use. Exact offsets, partial CET1 effects and group consolidation make the eligible base more complex than a gross ledger total.",
+            "A consultation proposal changes nothing until it is adopted and in force. The course labs stop before regulatory aggregation, so read the source for the full conditions."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Regime, RuleVersion, EffectiveFrom, ReportingDate, ConsolidationScope, CET1ImpactProportion, AggregationMethod and Category need controlled definitions. Aggregate currencies only after an approved translation process. Do not add EUR and USD amounts as if they were the same unit."
+            "Regime, rule version, effective date, reporting date, consolidation scope, share of CET1 impact, aggregation method and category all need controlled definitions. Combine currencies only after an approved translation. Do not add EUR and USD amounts as if they were the same unit."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "Do not use a current EU threshold for a UK entity or implement a consultation as if it were enacted law."
+            "Do not apply an EU threshold to a UK entity, and do not build a consultation proposal as if it were law."
           ]
         },
         {
           "title": "Related foundations",
-          "paragraphs": ["Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."]
+          "paragraphs": [
+            "Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."
+          ]
         },
         {
           "title": "Annex aggregation: decode every symbol",
           "paragraphs": [
-            "These formulas cover the MPU, close-out and model risk categories. FV is the exposure-level fair value after accounting adjustments for the same source of uncertainty. PV here means prudent value, not present value. EV is the expected value across possible exposure values. Alpha is the aggregation factor, and the referenced Annex sets it to 50% after 2020. APVA is the exposure amount after aggregation. Add the APVAs within a category to get its AVA.",
-            "Method 1: APVA = (1 − alpha) × (FV − PV). Method 2: APVA = max(0, FV − alpha × EV − (1 − alpha) × PV). Keep consistent exposure, currency and uncertainty source. Never subtract the same booked adjustment again."
+            "These formulas apply to the MPU, close-out and model risk categories. FV is the exposure's fair value after accounting adjustments for the same source of uncertainty. PV here means prudent value. EV is the expected value across the possible values of the exposure. Alpha is the aggregation factor, set at 50% after 2020. APVA, the aggregated prudent value adjustment, is the exposure's amount after aggregation. Add the APVAs in a category to get its AVA.",
+            "Method 1: APVA = (1 − alpha) × (FV − PV). Method 2: APVA = max(0, FV − alpha × EV − (1 − alpha) × PV). Use the same exposure, currency and source of uncertainty throughout. Never subtract the same booked adjustment twice."
           ],
-          "example": "Synthetic long-asset exposure, €k, same uncertainty source:\nRaw value 1,000; eligible booked deduction 2 → FV 998. Supplied PV 990; EV 996; alpha 0.50.\nMethod 1: 0.50 × (998 − 990) = 4.\nMethod 2: max(0, 998 − 0.50×996 − 0.50×990) = 5.\nThese are alternative calculations, not amounts to add together.",
+          "example": "Made-up long-asset exposure, €k, one source of uncertainty\nRaw value 1,000, booked deduction for the same uncertainty 2, so FV = 998\nGiven: PV 990, EV 996, alpha 0.50\n\nMethod 1: 0.50 × (998 − 990) = 4\nMethod 2: max(0, 998 − 0.50 × 996 − 0.50 × 990) = 5\n\nThese are two alternative methods. Do not add the results together.",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -3305,10 +3377,10 @@
         {
           "title": "Keep the aggregation sequence visible",
           "paragraphs": [
-            "First define the valuation exposure and calculate its prudent value under the relevant category method. Map only accounting adjustments that address that same uncertainty at the required calculation level. An unrelated reserve cannot reduce this result. Respect the CET1-impact proportion and non-negative AVA requirements.",
-            "Next, calculate the eligible exposure amounts, apply each category's prescribed aggregation and combine the category results. Credit spread and investing and funding uncertainty feed the MPU, close-out and model risk categories as required. Do not add them twice. Categories outside the Annex get no automatic 50% discount. In these teaching examples, a supplied prudent value or expected value is an assumption. The formula does not estimate it."
+            "First define the valuation exposure and work out its prudent value with the method for its category. Map only the accounting adjustments that address the same uncertainty at the required level. An unrelated reserve cannot reduce the result. Respect the share of CET1 impact, and never let an AVA go below zero.",
+            "Next, calculate the eligible amount for each exposure, aggregate within each category as the rules say and combine the category results. Credit spread and funding uncertainty feed into the MPU, close-out and model risk categories. Do not add them a second time. Categories outside the annex get no 50% discount. In these teaching examples the prudent value and expected value are given. The formula does not estimate them."
           ],
-          "example": "Teaching flow: evidence → exposure/prudent value → eligible same-source booked adjustment → exposure AVA → prescribed category aggregation → category totals → total AVA → CET1 deduction.\nIf two Method-1 exposures produce APVAs of €4k and €3k, their category AVA is €7k. That is still not the bank's all-category total.",
+          "example": "Teaching flow\n1. Evidence\n2. Exposure and its prudent value\n3. Booked adjustment for the same uncertainty\n4. AVA for the exposure\n5. Aggregation within the category\n6. Category totals\n7. Total AVA\n8. CET1 deduction\n\nTwo Method 1 exposures with APVAs of €4k and €3k give a category AVA of €7k. That is still not the total across all categories.",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -3323,10 +3395,10 @@
         {
           "title": "Simplified approach: eligibility, matching and breach timeline",
           "paragraphs": [
-            "The referenced EU threshold is strictly below €15bn, so exactly €15bn fails the condition. Exclude exactly matching offsetting fair-valued assets and liabilities. Include other values only in proportion to how their valuation changes affect CET1. This is not permission to net all longs against all shorts.",
-            "Test both the individual institution and the consolidated group. A consolidated breach requires the core approach across the whole consolidation. After two quarters in a row failing the condition, an institution on the simplified approach must notify its competent authority at once. It must agree a plan to move to the core approach within the next two quarters."
+            "The EU threshold is strictly below €15bn, so exactly €15bn does not qualify. Leave out fair-valued assets and liabilities that exactly offset each other. Include other values only in proportion to how their value changes affect CET1. This does not allow netting all long positions against all short positions.",
+            "Test both the single bank and its consolidated group. If the group breaches the threshold, the whole group must use the core approach. A bank on the simplified approach that fails the condition for two quarters in a row must tell its supervisor at once. It must then agree a plan to move to the core approach within the next two quarters."
           ],
-          "example": "Synthetic scope check: €16bn gross absolute values includes an exactly matching €1bn asset/€1bn liability pair. Excluding both leaves €14bn; assume full CET1 impact otherwise and group eligibility. Simplified AVA = 0.001 × €14bn = €14m.\nSeparate timeline: Q1 €15bn and Q2 €15.2bn → notify immediately after Q2 and agree transition within Q3–Q4. Do not wait until Q4 to raise the issue.",
+          "example": "Made-up scope check\nGross absolute fair values €16bn, including an exactly offsetting pair, a €1bn asset and a €1bn liability\nLeave out both: €14bn\nAssume full CET1 impact and that the group qualifies\nSimplified AVA = 0.1% × €14bn = €14m\n\nMade-up timeline\nQ1 €15bn and Q2 €15.2bn both fail\nTell the supervisor straight after Q2, and agree the move to the core approach during Q3 and Q4\nDo not wait until Q4 to raise it",
           "exampleFormat": "text",
           "evidence": [
             {
@@ -3412,18 +3484,17 @@
       "id": "day-one-pnl-and-valuation-movements",
       "title": "42. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
-      "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
+      "takeaway": "A model can show a gain on the first day of a trade without that gain being allowed into the accounts yet.",
       "minutes": 10,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Understand why a model gain may not be recognised immediately.",
-            "Suppose the bank pays 100 for an asset that its model values at 103. From the bank's side, the apparent gain of 3 raises a question. Does observable market evidence support the difference, or do assumptions that cannot be checked independently create it?",
-            "IFRS 9 distinguishes differences evidenced by qualifying quoted prices or a valuation using only observable market data from other differences. In the latter case, the difference is deferred under the prescribed conditions, with later recognition linked to relevant changes including time. This is more specific than \"every Level 3 trade has a day-one reserve\".",
-            "For the opposite perspective, a bank issuing a liability with fair value 103 for cash proceeds 100 has an apparent 3-unit loss, not a gain. Issuing a liability with fair value 100 for proceeds 103 gives an apparent gain of 3. Identify the bank's asset or liability and cash direction before applying the recognition or deferral test.",
-            "After day one, explain valuation changes through market movements, new trades, maturities, cash flows, FX, model changes and adjustment movements. A value decrease is not necessarily a loss on its own if a coupon or settlement cash flow was paid during the period.",
-            "For systems work, a deferred difference needs a lifecycle with the original amount, the remaining balance, recognition events and supporting evidence. Do not invent a fixed amortisation schedule because it is easy to build."
+            "Suppose the bank pays 100 for an asset that its model values at 103. On paper the bank has gained 3 on the first day. That gain raises a question. Is the 103 supported by market evidence, or does it rest on assumptions nobody outside the bank can check?",
+            "IFRS 9 answers this. If the 103 comes from a quoted price for the same instrument, or from a valuation that uses only observable market data, the gain is recognised. Otherwise the difference is deferred, and it is recognised later as the relevant factors, including the passage of time, change. This is more specific than a rule that every Level 3 trade gets a day-one reserve.",
+            "Check the direction first. A bank that issues a liability worth 103 and receives 100 in cash has an apparent loss of 3, not a gain. Issuing a liability worth 100 for 103 in cash gives an apparent gain of 3. Identify the bank's asset or liability and the cash direction before applying the test.",
+            "After the first day, explain value changes by their causes: market moves, new trades, maturities, cash flows, currency effects, model changes and adjustment movements. A fall in value is not a loss on its own if a coupon or other cash flow was paid in the period.",
+            "In a system, a deferred difference needs its own record: the original amount, the remaining balance, each release and its evidence. Do not invent a fixed release schedule just because it is easy to build."
           ]
         },
         {
@@ -3431,27 +3502,32 @@
           "paragraphs": [],
           "example": "Opening dirty value  $1,010,000\nClosing dirty value  $1,005,000\nCoupon received          $8,000\nSimplified total return  $3,000",
           "exampleFormat": "text",
-          "exampleNote": "$1,005,000 − $1,010,000 + $8,000 = $3,000, before other trades, expenses or FX. Ignoring the coupon would suggest a misleading $5,000 loss."
+          "exampleNote": "$1,005,000 − $1,010,000 + $8,000 = $3,000, before other trades, expenses or currency effects. Ignoring the coupon would suggest a misleading $5,000 loss."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A reserve release, a day-one deferral release and an IPV correction can all affect reported movements, but they have different causes. Keep them separate in attribution. A method change can produce a one-off movement. Compare the same population under the old and new methods to separate it from market and trade changes."
+            "A reserve release, a day-one deferral release and an IPV correction can all move reported numbers, but they have different causes. Keep them on separate lines.",
+            "A method change can produce a one-off movement. Value the same positions under the old and new methods to separate it from market and trade changes."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "OpeningValue, ClosingValue, CashFlows, TradeActivity, FXEffect, ModelChange, ReserveMovement and UnexplainedResidual support a movement bridge. For deferrals, include OriginalDifference, RemainingDeferredAmount, ReleaseReason and Approval."
+            "A movement bridge needs OpeningValue, ClosingValue, CashFlows, TradeActivity, FXEffect, ModelChange, ReserveMovement and UnexplainedResidual. For deferrals, add OriginalDifference, RemainingDeferredAmount, ReleaseReason and Approval."
           ]
         },
         {
           "title": "Common trap",
-          "paragraphs": ["Do not use Level 3 as an automatic proxy for the IFRS 9 day-one recognition test."]
+          "paragraphs": [
+            "Level 3 is not the same test as the IFRS 9 day-one test. Do not use one in place of the other."
+          ]
         },
         {
           "title": "Related foundations",
-          "paragraphs": ["Need the background first? Read lesson 17 (Reconcile a day of positions and cash)."]
+          "paragraphs": [
+            "Need the background first? Read lesson 17 (Reconcile a day of positions and cash)."
+          ]
         }
       ],
       "quiz": {
@@ -3509,11 +3585,11 @@
         {
           "title": "The concept",
           "paragraphs": [
-            "This lesson explains why the P&L moved, line by line.",
-            "Product control explains each day's P&L. The actual P&L comes from revaluing the book at today's and yesterday's prices. The explain splits it into causes: market moves, the passage of time, new and changed trades, and adjustments. Whatever the explain does not cover is the unexplained P&L, also called the residual.",
-            "A risk-based explain multiplies each sensitivity by the market move in its input. A PV01 of −25,000 per bp and a 5 bp rise give −125,000. For larger moves or options, a second-order term is added, such as one half times gamma times the move squared. This method is fast and uses the risk the desk already reports, but it is an approximation.",
-            "A revaluation explain reprices the book step by step. It starts from yesterday's value and changes one thing at a time, first the date, then each market input, then the trades. Each step's change in value is that cause's P&L. This is more exact. The order matters when inputs interact, because the cross effect lands in whichever step comes later.",
-            "The unexplained is checked against a tolerance, often the larger of a money floor and a percentage of the actual P&L. A large unexplained usually means something is missing or wrong. Common causes are a risk the explain does not cover, a sensitivity in the wrong unit, a stale market input and a new trade booked without risk."
+            "This lesson explains why each day's P&L moved, line by line.",
+            "Product control explains the P&L every day. The actual P&L comes from revaluing the book at today's prices and comparing it with yesterday's value. The explain splits that change into causes: market moves, the passage of time, new and changed trades, and adjustments. Whatever the explain does not cover is the unexplained P&L, also called the residual.",
+            "A risk-based explain multiplies each sensitivity by the market move in its input. A PV01 of −25,000 per bp and a 5bp rise give −125,000. For larger moves or options, a second-order term is added. Gamma measures how fast the first sensitivity changes, and the extra term is one half times gamma times the move squared. This method is fast and uses the risk figures the desk already reports, but it is an approximation.",
+            "A revaluation explain reprices the book step by step. It starts from yesterday's value and changes one thing at a time: first the date, then each market input, then the trades. Each step's change in value is that cause's P&L. This is more exact. The order matters when inputs interact, because their combined effect lands in whichever step comes later.",
+            "The unexplained is checked against a tolerance, often the larger of a money floor and a percentage of the actual P&L. A large unexplained usually means something is missing or wrong. Common causes are a risk the explain does not cover, a sensitivity in the wrong unit, a stale market input and a new trade booked without its risk."
           ]
         },
         {
@@ -3597,9 +3673,9 @@
           "title": "The concept",
           "paragraphs": [
             "This lesson follows what happens when a booked trade changes.",
-            "A trade is booked once, but it can change afterwards. An amendment changes its terms, such as the amount, the price or a date, or its static data, such as the book. A cancellation removes a trade that should never have existed, for example a duplicate booking. A novation moves one side of the trade to a new counterparty. A partial termination or an early unwind ends part or all of the trade before maturity.",
-            "Systems keep each change as a new trade version. The trade keeps its TradeId, and each version records what changed, when it was booked and the date it takes effect. Downstream systems often process an amendment as a reversal of the old version and a booking of the new one, so position, P&L and risk move by the difference.",
-            "A late or backdated booking has an effective date in the past. It changes an earlier day's position, which that day's reports did not include. If the earlier day is already signed off, the change is reported in the current day's numbers with an explanation, unless the policy requires the earlier report to be reissued. The earlier day's P&L is not rewritten without a record.",
+            "A trade is booked once, but it can change afterwards. An amendment changes its terms, such as the amount, the price or a date, or its reference data, such as the book. A cancellation removes a trade that should never have existed, for example a duplicate booking. A novation moves one side of the trade to a new counterparty. A partial termination or an early unwind ends part or all of the trade before maturity.",
+            "Systems keep each change as a new trade version. The trade keeps its trade ID, and each version records what changed, when it was booked and the date it takes effect. Downstream systems often process an amendment as a reversal of the old version and a booking of the new one, so position, P&L and risk move by the difference.",
+            "A late or backdated booking has an effective date in the past. It changes an earlier day's position, which that day's reports did not include. If the earlier day is already signed off, the change is reported in the current day's numbers with an explanation, unless the policy requires the earlier report to be reissued. The earlier day's P&L is never rewritten without a record.",
             "Each change also affects controls. An amended trade may need fresh IPV evidence, and a cancelled trade leaves the IPV population. A novated trade changes the counterparty for netting, collateral and credit adjustments. A cancelled trade stays in the history with its reason, so the history explains why it is no longer in the position."
           ]
         },
@@ -3674,42 +3750,44 @@
       "id": "data-lineage-controls-and-debugging",
       "title": "45. Data lineage, controls and debugging",
       "stage": "working-knowledge",
-      "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
+      "takeaway": "A valuation result is reliable only if you can rebuild it from a stored set of positions, a stored set of evidence, a known method and recorded approvals.",
       "minutes": 15,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Trace a number from market feed to report.",
-            "Imagine a user says: \"MPU doubled overnight.\" Start by asking whether the population, inputs, method, offsets, currency conversion or reporting mapping changed. Re-running the latest data does not reproduce yesterday's result if the source snapshots have been overwritten.",
-            "Build a chain from trade capture to positions, normalised market data, model valuation, independent comparison, exceptions, accounting adjustments, hierarchy assessment, prudential assessment and reporting. Some steps branch rather than occur strictly in series: FVH classifies the measurement, and model governance supports the whole chain.",
-            "Useful controls include completeness reconciliations, duplicate detection, valid units, stale-data checks, sign checks, source independence, mapping coverage and bridge reconciliation. A successful job means the program ran. It does not mean that the population or the valuation is correct.",
-            "Make reruns idempotent. The same inputs and version should produce the same logical results without duplicate postings. Late data should trigger a controlled revised run, with an explanation of what changed, rather than silently altering a signed-off report."
+            "Data lineage is the record of where a number came from and every step that changed it. This lesson uses it to trace a number from the market feed to the report.",
+            "Imagine a user says, \"MPU doubled overnight.\" Start by asking what changed: the positions in scope, the inputs, the method, the offsets, the currency conversion or the report mapping. Rerunning with the latest data does not reproduce yesterday's result if the stored source data has been overwritten.",
+            "Picture the chain. Trades become positions. Market data is cleaned and fed to the models. The models produce values, and the independent comparison raises exceptions. Then come accounting adjustments, the hierarchy assessment, the prudent assessment and the reports. Some steps branch off instead of following in a line. The hierarchy classifies the measurement, and model governance supports the whole chain.",
+            "Useful controls check completeness, duplicates, units, stale data, signs, source independence, mapping coverage and bridge totals. A job that finished only shows that the program ran. It does not show that the positions or the values are right.",
+            "Make reruns idempotent, which means the same inputs and version always give the same results without posting anything twice. Late data should trigger a controlled revised run, with an explanation of what changed, rather than silently altering a signed-off report."
           ]
         },
         {
           "title": "Worked example: Debug from the outside in",
           "paragraphs": [],
-          "example": "1 Compare run metadata and row counts\n2 Reconcile notionals and values by book/currency\n3 Compare changed source observations\n4 Inspect method and override versions\n5 Reprice a representative exception\n6 Reconcile results to the report",
+          "example": "1. Compare the run details and row counts\n2. Reconcile notionals and values by book and currency\n3. Compare the source observations that changed\n4. Inspect the method and override versions\n5. Reprice one typical exception\n6. Reconcile the results to the report",
           "exampleFormat": "text",
-          "exampleNote": "This order can distinguish a population problem from a valuation problem before you spend hours inside the pricing function."
+          "exampleNote": "This order separates a problem with the positions from a problem with the valuation before you spend hours inside the pricing code."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "Use stable business keys plus run identifiers. Many-to-many joins can multiply a position when an instrument has several quotes or classifications. Reduce each source to the intended as-of record before joining, or keep the one-to-many evidence relation on purpose. Money calculations need controlled decimal precision and documented rounding. The browser labs use floating point for teaching and are not ledger engines. A zero aggregate difference can hide different errors. Duplicating one 100-unit position and dropping another 100-unit position keeps both the total value and the row count. Reconcile identifiers and multiplicity as well as amounts. Change one identifier in a copied made-up fixture, and find the mismatch before recalculating totals."
+            "Use stable business keys together with run identifiers. A join where both sides can have several matching rows can multiply a position, for example when an instrument has several quotes or classifications. Reduce each source to the one intended record before joining, or keep the one-to-many link on purpose.",
+            "Money calculations need controlled decimal precision and documented rounding. The browser labs use floating point for teaching and are not ledger engines.",
+            "A zero total difference can hide two errors. Duplicating one 100-unit position and dropping another keeps both the total value and the row count the same. Reconcile identifiers and multiplicity as well as amounts. For practice, change one identifier in a copy of a made-up data file, and find the mismatch before you recalculate the totals."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "Recommended lineage keys: RunId, PositionSnapshotId, SourceSnapshotId, InstrumentId, ValuationDate, MethodVersion, OverrideId, ApprovalId and ReportingBatchId. Include each source timestamp and its time zone. A local date alone is insufficient."
+            "Useful lineage keys are RunId, PositionSnapshotId, SourceSnapshotId, InstrumentId, ValuationDate, MethodVersion, OverrideId, ApprovalId and ReportingBatchId. Store each source timestamp with its time zone, because a local date alone is not enough."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "An unmatched row that disappears can improve your apparent exception rate. Reconcile the population size as well as the exception count."
+            "A row that fails to match and quietly disappears can make the exception rate look better. Reconcile the number of positions as well as the number of exceptions."
           ]
         },
         {
@@ -3721,9 +3799,9 @@
         {
           "title": "Make a rule traceable and maintainable",
           "paragraphs": [
-            "A source record should identify the issuer, jurisdiction, document title, exact article or paragraph, edition/effective date, checked date, access result and change trigger. A calculation record should reference that rule version. The day a PDF was downloaded is not its effective date.",
-            "For this edition, the detailed IFRS 13 PDF requires sign-in. The stable IFRS standard page is still a useful entry point. The AASB December 2022 compilation gives accessible IFRS-aligned paragraphs, without the Australian-specific provisions. EU source checks used official indexed text where direct access was blocked. This records the limits of the evidence. A blocked link is not treated as a change in law.",
-            "A future amendment, reporting-date change or regulator clarification should trigger a review of affected lessons, formulas and fixtures together. Keep historical reviews immutable and add a new review record. Label proposals separately from enacted requirements."
+            "A source record should name the issuer, the jurisdiction, the document title, the exact article or paragraph, the edition or effective date, the date it was checked, whether it could be opened and what would trigger a review. A calculation record should point to that rule version. The day a PDF was downloaded is not its effective date.",
+            "For this edition, the full IFRS 13 PDF needs a sign-in. The IFRS standard page is still a useful starting point. The Australian AASB December 2022 compilation gives readable paragraphs that match IFRS, without the Australian-only provisions. EU sources were checked in official indexed text where direct access was blocked. These notes record the limits of the evidence. A blocked link is not treated as a change in the law.",
+            "A future amendment, a change of reporting date or a regulator clarification should trigger a review of the affected lessons, formulas and test data together. Keep past reviews unchanged and add a new review record. Label proposals separately from rules that are in force."
           ],
           "example": "Example source record:\nissuer: European Commission\nrule: 2016/101, Annex as amended by 2020/866\nclaim: alpha=50% after 31 December 2020\nchecked: 2026-09-26\nevidence: official indexed Annex text\nchange trigger: amended Annex or changed reporting regime\nstatus: dated learning reference; revalidate for a production reporting date",
           "exampleFormat": "text",
@@ -3747,7 +3825,11 @@
       ],
       "quiz": {
         "question": "The same source files are rerun and duplicate reserve journals appear. Which property is missing?",
-        "options": ["Idempotency", "Volatility", "A lower tolerance"],
+        "options": [
+          "Idempotency",
+          "Volatility",
+          "A lower tolerance"
+        ],
         "correct": 0,
         "explanation": "An idempotent process avoids creating duplicate logical outputs or postings for the same authorised calculation."
       },
@@ -3783,42 +3865,44 @@
       "id": "put-it-all-together-at-month-end",
       "title": "46. Put it all together at month-end",
       "stage": "working-knowledge",
-      "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
+      "takeaway": "You understand the month-end workflow when you can explain the value, the evidence, the adjustments, the hierarchy level and the capital effect, each on its own.",
       "minutes": 15,
       "sections": [
         {
           "title": "The concept",
           "paragraphs": [
-            "Explain a full position without mixing the outputs.",
-            "Take the long bond in the month-end case. Its FO clean price is 99.80, the selected independent clean mid is 99.65 and face amount is $20m. The signed IPV difference is −$30k. In the case, an investigation concludes that the FO mark should be corrected. That conclusion is a supplied scenario fact, not something the subtraction alone proves.",
-            "After correction, the clean value is $19.93m. An approved $10k bid-offer deduction gives accounting clean fair value of $19.92m. Add $40k fixed accrued interest for the case's accounting dirty value of $19.96m. The case classifies the measurement as Level 2 because the assumed significant inputs are observable and there is no qualifying Level 1 quote.",
-            "A supplied gross prudent close-out requirement of $16k, with a $10k booked deduction for the same source, leaves a $6k extra close-out assessment before aggregation. A separate supplied $8k MPU requirement has no booked offset for the same source in this scenario. The total before aggregation is $14k. It is a diagnostic figure, not a final regulatory AVA.",
-            "Now explain what would change each result. A different position size changes the currency impact. A stale quote changes the evidence status. A significant unobservable input can change the hierarchy level. An eligible booked adjustment can change the extra prudential amount. Try a changed case before you reopen the worked example. Halve the face amount to $10m, keep the two per-100 prices fixed, and halve the accrued interest to $20k. Recalculate the signed price difference. Do not halve the separate $10k deduction or the supplied prudential amounts, because their revised scope and assumptions would need to be stated. This separates a linear price calculation from unrelated supplied adjustments."
+            "This lesson brings the course together on one position, a long bond at month-end. Each step gives a different output, and the aim is to keep them apart.",
+            "Start with IPV. The front-office clean price is 99.80, the independent clean mid is 99.65 and the face amount is $20m. The signed difference is $20m × (99.65 − 99.80) / 100 = −$30k. In this case the investigation concludes that the front-office mark should be corrected. That conclusion is a given fact of the case. The subtraction alone does not prove it.",
+            "Next, the accounting value. After the correction the clean value is $19.93m. An approved $10k bid-offer deduction gives an accounting clean fair value of $19.92m. Adding $40k of accrued interest gives the dirty value of $19.96m. The case puts the measurement in Level 2, because the inputs that matter are observable and there is no Level 1 quote.",
+            "Then the prudent amounts. The given close-out requirement is $16k, and a $10k booked deduction covers the same cost, so $6k remains before aggregation. A separate given MPU requirement of $8k has no booked offset. The total before aggregation is $14k. It is a check figure, not a final regulatory AVA.",
+            "Now ask what would change each result. A different position size changes the money impact. A stale quote changes the evidence status. An unobservable input that matters can change the level. A booked adjustment for the same uncertainty can change the extra prudent amount.",
+            "Try one changed case before you look at the worked example again. Halve the face amount to $10m, keep both prices, and halve the accrued interest to $20k. Recalculate the signed difference. Leave the $10k deduction and the prudent amounts alone, because changing them would need new stated assumptions."
           ]
         },
         {
           "title": "Worked example: Five outputs, five questions",
           "paragraphs": [],
-          "example": "IPV difference   −$30k → Does the mark agree?\nAccounting FV   $19.96m → What is booked, dirty?\nHierarchy       Level 2 → What evidence supports it?\nPre-agg MPU       $8k → What uncertainty remains?\nPre-agg COC       $6k → What exit uncertainty remains?",
+          "example": "Output           Amount     Question it answers\nIPV difference   −$30k      Does the mark agree?\nAccounting FV    $19.96m    What is booked, dirty?\nHierarchy        Level 2    What evidence supports it?\nMPU before agg.  $8k        What price uncertainty remains?\nClose-out before agg. $6k   What exit cost remains?",
           "exampleFormat": "text",
-          "exampleNote": "Use the full case to reveal each step, inspect the sample data and practise explaining the result without seeing the answer first."
+          "exampleNote": "FV is fair value and agg. is aggregation. Use the full case to reveal each step, look at the sample data and practise explaining the result before you see the answer."
         },
         {
           "title": "Go deeper",
           "paragraphs": [
-            "A strong work explanation names the baseline, signs, units and calculation level. It says which amounts are scenario assumptions and which are calculated. It also explains unresolved evidence. \"The result is $14k\" is incomplete without \"diagnostic pre-aggregation, not final AVA, USD, this valuation exposure, these same-source offsets\"."
+            "A strong explanation names the starting value, the signs, the units and the level of calculation. It says which amounts are given in the case and which are calculated, and it explains any evidence still missing.",
+            "\"The result is $14k\" is incomplete on its own. Add that it is a check figure before aggregation, not a final AVA, in USD, for this position, after these offsets for the same uncertainty."
           ]
         },
         {
           "title": "Data & systems",
           "paragraphs": [
-            "The supplied CSV includes a clean or dirty convention, price evidence, signed quantity and scenario assumptions. Some rows include a stale source, a missing source and a short position on purpose. Treat missing inputs as missing, and do not turn them into zero."
+            "The sample CSV file includes the clean or dirty convention, the price evidence, the signed quantity and the case assumptions. Some rows have a stale source, a missing source or a short position on purpose. Treat missing inputs as missing, and do not turn them into zero."
           ]
         },
         {
           "title": "Common trap",
           "paragraphs": [
-            "The $30k price correction fixes the central mark in this case. It is not automatically an eligible offset against the separate residual MPU assessment."
+            "The $30k price correction fixes the central mark in this case. It does not automatically reduce the separate MPU amount."
           ]
         }
       ],
@@ -3900,31 +3984,41 @@
       "id": "foundations",
       "title": "Foundations",
       "description": "Understand how a contract and market inputs become a value.",
-      "exitCriteria": ["Understand how a contract and market inputs become a value."]
+      "exitCriteria": [
+        "Understand how a contract and market inputs become a value."
+      ]
     },
     {
       "id": "valuation-control",
       "title": "Valuation control",
       "description": "Challenge the mark, investigate exceptions and explain adjustments.",
-      "exitCriteria": ["Challenge the mark, investigate exceptions and explain adjustments."]
+      "exitCriteria": [
+        "Challenge the mark, investigate exceptions and explain adjustments."
+      ]
     },
     {
       "id": "fair-value-hierarchy",
       "title": "Fair value hierarchy",
       "description": "Assess observability and explain the Level 1 / 2 / 3 decision.",
-      "exitCriteria": ["Assess observability and explain the Level 1 / 2 / 3 decision."]
+      "exitCriteria": [
+        "Assess observability and explain the Level 1 / 2 / 3 decision."
+      ]
     },
     {
       "id": "prudent-valuation",
       "title": "Prudent valuation",
       "description": "Distinguish remaining uncertainty, AVAs and the capital effect.",
-      "exitCriteria": ["Distinguish remaining uncertainty, AVAs and the capital effect."]
+      "exitCriteria": [
+        "Distinguish remaining uncertainty, AVAs and the capital effect."
+      ]
     },
     {
       "id": "working-knowledge",
       "title": "Working knowledge",
       "description": "Trace the data and explain a complete month-end result.",
-      "exitCriteria": ["Trace the data and explain a complete month-end result."]
+      "exitCriteria": [
+        "Trace the data and explain a complete month-end result."
+      ]
     }
   ],
   "publicFiles": [
