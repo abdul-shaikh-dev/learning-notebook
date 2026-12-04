@@ -194,7 +194,7 @@ def thirty_360(start, end):
 
 
 def explainer_figures():
-    """Recomputes the day-count, accrual, units and repricing figures quoted in foundation explainers 7, 9 and 14."""
+    """Recomputes the day-count, accrual, units and repricing figures quoted in the foundation explainers."""
     from datetime import date
     course = json.loads((ROOT / 'paths' / COURSE / 'path.json').read_text(encoding='utf-8'))
     text = {l['id']: json.dumps(l, ensure_ascii=False) for l in course['lessons']}
@@ -207,13 +207,13 @@ def explainer_figures():
     dirty = calc(f'Calc.bond(1000000, 99.5, {accrued[("30/360", 360)]}).dirty')
     cents = lambda v: f'${v:,.2f}'
     wanted = {
-        'a-bond-is-a-timeline-of-payments': [f'{actual} days / 365', f'{thirty} days / 360', *map(cents, accrued.values()),
+        'accrued-interest-and-day-counts': [f'{actual} days / 365', f'{thirty} days / 360', *map(cents, accrued.values()),
                                              cents(dirty), cents(on_trade), cents(accrued[('30/360', 360)] - on_trade)],
-        'translate-an-input-move-into-money': [money(12000 * 100 * -2, True), money(12000 * -2, True)],
+        'check-the-units-before-you-multiply': [money(12000 * 100 * -2, True), money(12000 * -2, True)],
     }
     pv = lambda days, basis: D(1000000) / (1 + D('0.04') * days / basis)
     two = lambda v: f'{v.quantize(D("0.01")):,}'.replace('-', '−')
-    wanted['reprice-the-same-cash-flows-with-different-inputs'] = [
+    wanted['conventions-can-move-a-value-on-their-own'] = [
         two(pv(182, 360)), two(pv(182, 365)), two(pv(184, 365)),
         two(pv(182, 360) - pv(182, 365)), two(pv(184, 365) - pv(182, 365))]
     for lesson, figures in wanted.items():

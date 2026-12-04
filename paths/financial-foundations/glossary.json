@@ -68,6 +68,10 @@
       "definition": "Selecting model parameters so a model fits chosen observations or objectives."
     },
     {
+      "term": "Call option",
+      "definition": "A contract that gives its holder the right to buy an underlying asset at the strike price by the expiry date. The holder pays a premium for the right."
+    },
+    {
       "term": "Cancellation",
       "definition": "The removal of a trade that should never have existed, such as a duplicate. The trade stays in the history with its reason."
     },
@@ -86,6 +90,10 @@
     {
       "term": "Close-out cost (COC)",
       "definition": "Cost or uncertainty associated with exiting a valuation exposure, often linked to bid-offer."
+    },
+    {
+      "term": "Collateral",
+      "definition": "Cash or securities handed over to cover an amount owed. The trades it covers still exist."
     },
     {
       "term": "Concentration",
@@ -120,6 +128,10 @@
       "definition": "Credit and debit valuation adjustments. CVA reflects counterparty credit and DVA reflects own credit in valuation. Neither is the same as CVA risk capital."
     },
     {
+      "term": "Day count",
+      "definition": "The rule a contract uses to turn dates into a fraction of a year, such as ACT/365, ACT/360 or 30/360. ACT means the actual number of days."
+    },
+    {
       "term": "Day-one difference",
       "definition": "The difference between the transaction price and the model fair value at inception. Specific accounting criteria decide whether it is recognised or deferred."
     },
@@ -144,6 +156,10 @@
       "definition": "How long an exception has been open. Old exceptions show stuck evidence or investigations, and the policy sets when they are escalated."
     },
     {
+      "term": "Exchange rate / FX",
+      "definition": "The price of one currency in another. EURUSD 1.10 means one euro buys 1.10 US dollars. FX is short for foreign exchange."
+    },
+    {
       "term": "Exit price",
       "definition": "A market-participant perspective on selling an asset or transferring a liability at the measurement date."
     },
@@ -162,6 +178,10 @@
     {
       "term": "Fair Value Hierarchy (FVH)",
       "definition": "Level 1/2/3 classification of the measurement based on qualifying quotes and significant input observability."
+    },
+    {
+      "term": "FIFO",
+      "definition": "First in, first out. A cost method that treats the oldest units held as the first ones sold."
     },
     {
       "term": "Front office / FO",
@@ -192,12 +212,20 @@
       "definition": "Rerunning the same logical operation does not create duplicate business effects, such as extra reserve postings."
     },
     {
+      "term": "Implied volatility",
+      "definition": "The volatility that makes a pricing model match an option's market price."
+    },
+    {
       "term": "Initial margin",
       "definition": "Collateral posted at the start and held against future value changes until a defaulting counterparty's trades can be replaced."
     },
     {
       "term": "Instrument",
       "definition": "The financial item or contract involved, such as a share, bond or interest-rate swap."
+    },
+    {
+      "term": "Interest-rate swap",
+      "definition": "A contract in which two parties pay each other interest on the same notional. In a fixed-for-floating swap, one side pays a fixed rate and the other a floating rate."
     },
     {
       "term": "IPV",
@@ -304,6 +332,10 @@
       "definition": "Splitting the day's actual P&L into causes, such as market moves, carry, new trades and adjustments. Also called P&L attribution."
     },
     {
+      "term": "Percentile",
+      "definition": "A point in a sorted set of outcomes. The 10th percentile has 10% of outcomes below it."
+    },
+    {
       "term": "Portfolio",
       "definition": "A collection of positions considered together. Its boundary depends on the purpose, such as a person, a book, a desk, a fund or a risk analysis."
     },
@@ -314,6 +346,10 @@
     {
       "term": "Posting period",
       "definition": "The accounting period a journal is booked in. It can differ from the effective date when a correction arrives after the period has closed."
+    },
+    {
+      "term": "Present value",
+      "definition": "What a future payment is worth today, after discounting for the time until it is paid."
     },
     {
       "term": "Prior-period correction",
@@ -382,6 +418,10 @@
     {
       "term": "Stale price",
       "definition": "An observation too old to support the current measurement under the relevant policy and market conditions."
+    },
+    {
+      "term": "Standard deviation",
+      "definition": "A measure of how far outcomes usually sit from their average."
     },
     {
       "term": "Sub-ledger",
@@ -534,22 +574,10 @@
   "reference": [
     {
       "title": "Formula card",
-      "columns": [
-        "Calculation",
-        "Expression",
-        "Assumption to remember"
-      ],
+      "columns": ["Calculation", "Expression", "Assumption to remember"],
       "rows": [
-        [
-          "Bond clean value",
-          "Signed face × clean price / 100",
-          "Per-100 quotation; no FX conversion."
-        ],
-        [
-          "Bond dirty value",
-          "Clean value + signed accrued interest",
-          "Accrued interest must match position and date."
-        ],
+        ["Bond clean value", "Signed face × clean price / 100", "Per-100 quotation; no FX conversion."],
+        ["Bond dirty value", "Clean value + signed accrued interest", "Accrued interest must match position and date."],
         [
           "Direct IPV difference",
           "Independent value − FO value",
@@ -560,16 +588,8 @@
           "Bucketed PV01 × (independent − FO input, bp)",
           "Linear approximation. Reprice for large gaps. Report net and gross."
         ],
-        [
-          "First-order input impact",
-          "Signed sensitivity × input change",
-          "Units aligned; nonlinear effects omitted."
-        ],
-        [
-          "Present value",
-          "Cash flow / (1 + annual rate)^years",
-          "Single cash flow, annual compounding only."
-        ],
+        ["First-order input impact", "Signed sensitivity × input change", "Units aligned; nonlinear effects omitted."],
+        ["Present value", "Cash flow / (1 + annual rate)^years", "Single cash flow, annual compounding only."],
         [
           "Accounting bridge",
           "Raw value + signed accounting adjustments",
@@ -580,11 +600,7 @@
           "max(0, gross requirement − eligible same-source booked deduction)",
           "Before applicable aggregation; long-asset teaching bridge."
         ],
-        [
-          "CET1 ratio",
-          "CET1 / RWA × 100%",
-          "Hold RWA fixed only when explicitly assumed."
-        ],
+        ["CET1 ratio", "CET1 / RWA × 100%", "Hold RWA fixed only when explicitly assumed."],
         [
           "Reserve movement",
           "Closing deduction − opening deduction",

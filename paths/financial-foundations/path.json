@@ -309,11 +309,7 @@
       ],
       "quiz": {
         "question": "You buy 8 shares, buy 3 more and sell 2. What remains?",
-        "options": [
-          "3 shares because there were three trades",
-          "9 shares",
-          "13 shares"
-        ],
+        "options": ["3 shares because there were three trades", "9 shares", "13 shares"],
         "correct": 1,
         "explanation": "8 + 3 − 2 = 9 shares. There are three events, but the resulting position is nine."
       },
@@ -421,11 +417,7 @@
       ],
       "quiz": {
         "question": "You sell the 10 shares for $1,050 after paying $1,000. Before fees, the profit is…",
-        "options": [
-          "$1,050",
-          "$50",
-          "$1,000"
-        ],
+        "options": ["$1,050", "$50", "$1,000"],
         "correct": 1,
         "explanation": "Profit is $1,050 − $1,000 = $50. The $1,050 is sale proceeds, not profit."
       },
@@ -555,29 +547,87 @@
       "id": "a-bond-is-a-timeline-of-payments",
       "title": "7. A bond is a timeline of payments",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15 (From a trade to a value) and lesson 18 (Market data and the model underneath).",
+      "takeaway": "A bond's value today is its future payments, each one reduced for how long you wait for it.",
+      "minutes": 6,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "A cash flow is money paid or received at a set time. A plain two-year bond with face value $1,000 and a 5% annual coupon promises $50 after year one and $1,050 after year two. The last payment is the final coupon plus the repayment of the face value. These are contractual promises. If the issuer defaults, they may not be paid.",
-            "Present value asks what those future payments are worth today. In this simple example, discount each payment at the same annual rate, then add the results. A market price can also reflect credit, liquidity and other effects. The flat-rate example isolates timing.",
-            "With the payments fixed, a higher discount rate makes each present value smaller. That is why an ordinary fixed-rate bond price tends to fall when yields rise. It is not a direction rule for every security.",
-            "Between coupon dates, the holder earns interest that has not been paid yet. This is accrued interest. Bond prices are usually quoted clean, which means without accrued interest. The buyer pays the dirty price, which is the clean price plus accrued interest. The seller keeps the interest earned up to the settlement date.",
-            "The day-count convention in the bond's terms decides how the days are counted. ACT/365 divides the actual number of days by 365. ACT/360 divides the actual days by 360, and it is common for money market rates. 30/360 treats every month as 30 days. The same dates give a different amount under each convention. Two systems with different conventions disagree even when every price is right.",
-            "The trade date is when the deal is agreed. The settlement date is when the bond and the cash change hands, often two business days later. Weekends and holidays do not count as business days. Most risk and P&L systems change the position on the trade date. Cash moves on the settlement date, and accrued interest is counted up to the settlement date. A system that counts accrued interest to the trade date shows a small, steady break."
+            "A bond is a loan that can be bought and sold. The issuer borrows money and promises a list of payments. Each payment is a cash flow, an amount paid on a set date.",
+            "Take a two-year bond with a face value of $1,000 and a 5% annual coupon. The coupon is the yearly interest, so 5% of $1,000 is $50. After year one the holder receives $50. After year two the holder receives the last $50 coupon plus the $1,000 face value, so $1,050.",
+            "Money later is worth less than money now, because money now could earn interest in the meantime. Present value is what a future payment is worth today. To find it, divide the payment by 1 plus the rate once for each year of waiting. Then add up the present values of all the payments.",
+            "A higher rate divides each payment by a bigger number, so the total gets smaller. That is why the price of an ordinary fixed-rate bond tends to fall when interest rates rise."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Time:       Today          Year 1         Year 2\nCash flow:  Buy the bond    Receive $50    Receive $1,050\nAt 5%: 50 / 1.05 + 1,050 / 1.05² = $1,000.00\nAt 6%: 50 / 1.06 + 1,050 / 1.06² = $981.67\nAt 0%: 50 + 1,050 = $1,100.00\n\nAccrued interest on $1m face, 5% annual coupon ($50,000)\nLast coupon Thu 15 Jan 2026\nTrade Thu 12 Mar 2026, settlement Mon 16 Mar 2026\nACT/365  60 days / 365 × $50,000 = $8,219.18\nACT/360  60 days / 360 × $50,000 = $8,333.33\n30/360   61 days / 360 × $50,000 = $8,472.22\n\nClean price 99.50: clean value $995,000.00\nUnder 30/360 the buyer pays $995,000.00 + $8,472.22\n  = $1,003,472.22\nAccrued to the trade date instead (57 days): $7,916.67\nBreak: $555.56, four calendar days of interest",
+          "example": "Year 1: receive $50\nYear 2: receive $1,050, the $50 coupon plus the $1,000 face value\n\nAt a 5% rate\n  Year 1: 50 / 1.05          =    $47.62\n  Year 2: 1,050 / 1.05 / 1.05 =   $952.38\n  Total                      = $1,000.00\n\nAt a 6% rate\n  Year 1: 50 / 1.06          =    $47.17\n  Year 2: 1,050 / 1.06 / 1.06 =   $934.50\n  Total                      =   $981.67",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Systems store a bond as its list of dated payments, not as one number. When a bond's value moves, first ask whether the payments changed or the rate used to discount them changed.",
+            "These payments are promises. If the issuer defaults, they may not arrive, and a market price also reflects that risk. This example leaves credit risk out to show the effect of time alone."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: Why is the final cash flow $1,050 rather than $1,000?",
-        "solution": "It contains both the final $50 coupon and the $1,000 principal repayment. Counting only principal omits a payment.",
+        "solution": "It contains both the final $50 coupon and the $1,000 face value repayment. Counting only the face value leaves out a payment.",
+        "solutionFormat": "prose"
+      },
+      "references": [
+        {
+          "title": "IFRS 13 · Fair Value Measurement",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-09-26",
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
+        },
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        }
+      ]
+    },
+    {
+      "id": "accrued-interest-and-day-counts",
+      "title": "8. Accrued interest and day counts",
+      "stage": "foundation-explainers",
+      "takeaway": "Between coupon dates the seller has earned interest, and the day-count rule decides how much.",
+      "minutes": 7,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "Coupons are paid on fixed dates, but bonds change hands on any day. A holder who sells halfway between coupons has earned half a coupon without being paid it yet. That earned but unpaid interest is accrued interest.",
+            "Bond prices are usually quoted without it. That quote is the clean price. The buyer pays the clean price plus accrued interest, which is the dirty price. The seller keeps the interest earned up to the day the trade settles, and the buyer receives the whole next coupon.",
+            "Each bond names a day-count rule for counting the days. ACT means actual. ACT/365 takes the actual number of days and divides by 365. ACT/360 divides the actual days by 360. 30/360 treats every month as 30 days. The same dates give a different amount under each rule.",
+            "The trade date is the day the deal is agreed. The settlement date is the day the bond and the cash change hands, often two business days later. Weekends and holidays are not business days. Accrued interest runs to the settlement date."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "Bond: $1m face value, 5% annual coupon, so $50,000 a year\nLast coupon: Thu 15 Jan 2026\nTrade date: Thu 12 Mar 2026\nSettlement date: Mon 16 Mar 2026\n\nAccrued interest to the settlement date\n  ACT/365: 60 days / 365 × $50,000 = $8,219.18\n  ACT/360: 60 days / 360 × $50,000 = $8,333.33\n  30/360:  61 days / 360 × $50,000 = $8,472.22\n\nClean price 99.50 per 100 of face value: $995,000.00\nBuyer pays under 30/360: $995,000.00 + $8,472.22 = $1,003,472.22",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Two systems can hold the same bond at the same price and still disagree on the cash. One may use a different day count. Another may count to the trade date instead of the settlement date.",
+            "In this example, counting to the trade date gives 57 days and $7,916.67 under 30/360. That is $555.56 less, four days of interest. A small break that repeats on every trade usually comes from a convention, not from a price."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Try explaining: A buyer pays $1,003,472.22 for a bond quoted at 99.50. Why is that more than $995,000?",
+        "solution": "The buyer also pays the $8,472.22 of interest the seller earned since the last coupon. The quoted clean price leaves that interest out.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -599,30 +649,115 @@
     },
     {
       "id": "swaps-and-options-payment-is-not-value",
-      "title": "8. Swaps and options: payment is not value",
+      "title": "9. A swap trades one interest payment for another",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 15 (From a trade to a value), lesson 18 (Market data and the model underneath) and lesson 26 (Bid-offer, liquidity and model uncertainty).",
+      "takeaway": "A swap's next payment is one cash flow. Its value is all the remaining payments, discounted to today.",
+      "minutes": 7,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "A fixed-for-floating interest-rate swap exchanges interest amounts. Assume a bank pays 4% fixed and receives a floating rate on $1m for a half-year period with accrual fraction 0.5. If the floating rate for that payment is 5%, it receives $25,000 and pays $20,000. If payment netting applies, the net receipt is $5,000. The $1m notional is only the reference amount in this example.",
-            "That one payment is not the entire swap value. Before settlement, value depends on all remaining expected net payments, their dates and discounting. A future floating payment may be unknown today, so a forecast curve is needed. A discount curve supplies discount factors. Different maturities can have different rates.",
-            "A call option gives its holder the right to buy an underlying asset at a strike price. With strike $100, its expiry payoff per share is max(share price − 100, 0). At expiry prices $90, $100 and $120, payoffs are $0, $0 and $20. If the premium paid was $7, simple profit at expiry before financing/fees is −$7, −$7 and +$13.",
-            "Before expiry, an option price is not simply its payoff at today's share price. The remaining time and the possible outcomes matter. Volatility describes how widely outcomes spread. Implied volatility is the model input that matches an observed option price. A surface gives inputs at different strikes and maturities. These examples explain meaning. They are not a full option-pricing model.",
-            "After lesson 18 (Market data and the model underneath) and the fixed-cash-flow curve example, open swap-repricing.md for the optional two-payment extension. Calculate one floating and fixed payment first, then value both payments. Compare forecast and discount changes only after that baseline reconciles. The later daily-P&L exercise is a separate task and is not needed to start this same-time comparison."
+            "In an interest-rate swap, two parties pay each other interest on the same amount of money. That amount is the notional. Nobody hands over the notional itself. It only sets the size of the payments.",
+            "In a fixed-for-floating swap, one side pays a fixed rate agreed at the start. The other side pays a floating rate that is reset each period from a market rate. When both payments fall on the same day, they are usually netted, so only the difference changes hands.",
+            "One payment is not the value of the swap. The value is all the payments still to come, each discounted to today, as with the bond in lesson 7 (A bond is a timeline of payments).",
+            "Future floating rates are not known yet. A forecast curve gives the current estimate of each one. A discount curve then turns each future payment into a value today. A curve here is a list of rates for different dates in the future."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Swap period: $1m × (5% − 4%) × 0.5 = +$5,000 to the bank\nCall expiry payoff at share price $120: max(120 − 100, 0) = $20\nCall simple profit after $7 premium: $20 − $7 = $13",
+          "example": "Notional: $1m. Period: half a year, so the year fraction is 0.5\nBank pays fixed 4%:       $1m × 4% × 0.5 = $20,000\nBank receives floating 5%: $1m × 5% × 0.5 = $25,000\nNet payment to the bank:   $25,000 − $20,000 = $5,000",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "A trade record shows a $1m notional, but the swap is worth neither $1m nor $5,000. When a swap's value moves, check whether the forecast curve moved, the discount curve moved, or a payment was made."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: Can the swap's $1m notional or its next $5,000 payment be used as its total fair value?",
-        "solution": "No. The notional sets the size of the payments, and the next payment is only one cash flow. Value considers the remaining contract and current inputs.",
+        "solution": "No. The notional sets the size of the payments, and the next payment is only one cash flow. Value counts every remaining payment at current rates.",
+        "solutionFormat": "prose"
+      },
+      "activities": [
+        {
+          "title": "Open the worked extension and its files",
+          "href": "index.html#resources/financial-foundations/swap-repricing"
+        }
+      ],
+      "references": [
+        {
+          "title": "IFRS 13 · Fair Value Measurement",
+          "url": "https://www.ifrs.org/issued-standards/list-of-standards/ifrs-13-fair-value-measurement/",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-09-26",
+          "scope": "Accounting foundation: exit price and market-participant assumptions. The standard applies where another accounting standard requires or permits fair value."
+        },
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        },
+        {
+          "title": "IFRS 13 · Detailed standard (2022 edition)",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-09-26",
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
+        },
+        {
+          "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-12-02",
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
+        },
+        {
+          "title": "AASB 13 · accessible IFRS-aligned text",
+          "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
+        }
+      ]
+    },
+    {
+      "id": "an-option-is-a-right-to-choose",
+      "title": "10. An option is a right to choose",
+      "stage": "foundation-explainers",
+      "takeaway": "An option pays only when using it helps the holder, so before expiry its price depends on how far the underlying price might move.",
+      "minutes": 7,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "A call option gives its holder the right to buy something at a fixed price on or before a set date. The holder can choose not to. The fixed price is the strike. The thing bought is the underlying, such as a share. The date is the expiry. The holder pays the seller a premium for the right.",
+            "At expiry the holder uses the right only if it helps. With a strike of $100 and a share price of $120, buying at $100 is worth $20. With a share price of $90, the holder walks away and gets nothing. The payoff is never below zero. Profit is the payoff minus the premium paid.",
+            "Before expiry the outcome is still open. The share could end far above or far below the strike, so the option price depends on how widely the share price might move. Volatility measures that spread. More volatility makes a call worth more, because large rises pay off while large falls can cost only the premium.",
+            "Volatility cannot be seen directly. Implied volatility is the volatility that makes a pricing model match an option's market price. Different strikes and expiry dates give different implied volatilities. A grid of them is a volatility surface."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "Call option: strike $100, premium paid $7\n\nShare price at expiry   Payoff                Profit\n$90                     $0, not used          −$7\n$100                    $0                    −$7\n$120                    $120 − $100 = $20     $20 − $7 = $13",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Some options pay on two shares at once. For those, correlation also affects the price. Correlation measures how closely the two share prices move together.",
+            "An option's market price is evidence about volatility. Control teams check implied volatilities against outside sources, as well as prices. These examples explain what the inputs mean. They are not a full pricing model."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Try explaining: Why can a call option be worth something today when the share price is below the strike?",
+        "solution": "Before expiry the share price can still rise above the strike. The option price reflects that chance, and volatility measures how large the moves might be.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -661,42 +796,98 @@
           "reviewed": "2026-10-02",
           "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
-      ],
-      "activities": [
-        {
-          "title": "Open the worked extension and its files",
-          "href": "index.html#resources/financial-foundations/swap-repricing"
-        }
       ]
     },
     {
       "id": "translate-an-input-move-into-money",
-      "title": "9. Translate an input move into money",
+      "title": "11. Translate an input move into money",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 18 (Market data and the model underneath) and lesson 29 (Observability and significance in practice).",
+      "takeaway": "A sensitivity times the size of a move gives a quick estimate of how much a value changes when one input changes.",
+      "minutes": 6,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "A sensitivity answers a local \"what if\" question. Here +$12,000 per basis point means that a 1bp rise in the rate input raises value by about $12,000. A move of −2bp therefore suggests −$24,000.",
-            "Sign conventions differ between systems. Some report PV01 as the value change for a 1bp rise in rates. Others report DV01 as the value change for a 1bp fall. A long bond then shows a negative PV01 and a positive DV01 for the same risk. Before you compare two reports, find out which direction each one bumps.",
-            "Bump size and units differ too. A system may bump by 1bp, or bump by 10bp and divide by 10, or report the change per 1%. A figure per 1% is 100 times the same figure per 1bp. If a P&L explain multiplies a per-1% figure by a move in basis points, the result is 100 times too large. A result that size usually means a units error, not a market event.",
-            "Rates are quoted in different units as well. A rate of 4.25% can be stored as 4.25, as 0.0425 or as 425bp. A feed that sends 4.25 to a model that expects 0.0425 prices with a rate of 425%. Check the unit of each input as well as each output.",
-            "Vega measures the response to a volatility change. If vega is $5,000 per volatility point, a move from 20% to 21% suggests +$5,000 for a position with positive vega. The change is one volatility point, not a 100% change.",
-            "Correlation describes how two variables move together. It can matter for a payoff linked to two shares. It is not the volatility of either share, and it does not guarantee future co-movement. To test whether an uncertain correlation matters, change it and reprice.",
-            "These are local approximations. Large moves, option curvature and interactions between inputs can break a simple sensitivity-times-move estimate. Hold the other inputs fixed when you isolate one effect, then compare the estimate with a full repricing."
+            "A basis point, written bp, is one hundredth of a percentage point. A rate move from 5.00% to 4.98% is a move of −2bp.",
+            "A sensitivity says how much a value changes when one input moves by one unit. A rate sensitivity of +$12,000 per bp means a 1bp rise in rates adds about $12,000 to the value. To estimate the effect of a move, multiply the sensitivity by the size of the move.",
+            "Systems give this rate sensitivity different names and signs. PV01, the present value of one basis point, is usually the value change for a 1bp rise in rates. DV01, the dollar value of one basis point, is often reported for a 1bp fall. The same bond can then show −$950 as PV01 and +$950 as DV01. Before you compare two reports, find out which way each one moves the rate.",
+            "The estimate works for small moves. Large moves, options and several inputs moving together can pull it away from the true change. To check it, reprice the position with the new input and compare."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Rate move: 5.00% → 4.98% = −2bp\nSensitivity: +$12,000 per bp → change −$24,000\n\nThe same risk reported per 1%: +$1,200,000\nUsed by mistake as if per bp: 1,200,000 × −2 = −$2,400,000\nThat is 100 times the right answer.\n\nVolatility move: 20% → 21% = +1 vol point\nVega: +$5,000 per vol point → change +$5,000",
+          "example": "Rate moves from 5.00% to 4.98%: a move of −2bp\nSensitivity: +$12,000 per bp\nEstimated change: +$12,000 × −2 = −$24,000\n\nOne bond, two reports\n  PV01, value change for rates up 1bp:   −$950\n  DV01, value change for rates down 1bp: +$950",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "A risk-based P&L explain uses this arithmetic. It multiplies each sensitivity by each input's move for the day and compares the sum with the actual change in value. The part left over is the unexplained P&L."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Try explaining: One report shows a DV01 of +$950 and another shows a PV01 of −$950 for the same bond. Do they disagree?",
+        "solution": "No. They measure the same risk with opposite bump directions. Check the direction before you compare or add them.",
+        "solutionFormat": "prose"
+      },
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        },
+        {
+          "title": "IFRS 13 · Detailed standard (2022 edition)",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
+          "reviewed": "2026-09-26",
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
+        },
+        {
+          "title": "AASB 13 · accessible IFRS-aligned text",
+          "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
+        }
+      ]
+    },
+    {
+      "id": "check-the-units-before-you-multiply",
+      "title": "12. Check the units before you multiply",
+      "stage": "foundation-explainers",
+      "takeaway": "A sensitivity and a move must use the same unit, or the answer is off by a factor of 100 or more.",
+      "minutes": 6,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "A sensitivity only makes sense with its unit. Some systems report the value change per 1bp. Others report it per 1%, which is 100bp. A figure per 1% is 100 times the same figure per 1bp.",
+            "If you multiply a per-1% figure by a move in basis points, the result is 100 times too big. A daily P&L figure 100 times larger than usual is far more likely to be a unit mistake than a real market event.",
+            "Rates are stored in different units too. A rate of 4.25% can be stored as 4.25, as 0.0425 or as 425bp. A model that expects 0.0425 but receives 4.25 prices with a rate of 425%. Check the unit of each input as well as each output.",
+            "Volatility has its own unit, the volatility point. A move from 20% to 21% volatility is one volatility point. Vega is the value change for a one-point move. With a vega of $5,000, that move adds about $5,000."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "Right: the sensitivity is per bp\n  +$12,000 per bp × −2bp = −$24,000\n\nWrong: the same risk per 1%, used as if it were per bp\n  +$1,200,000 × −2 = −$2,400,000\n  This is 100 times too big\n\nVolatility from 20% to 21%: +1 volatility point\n  Vega $5,000 per point × 1 = +$5,000",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Before you use any sensitivity, write down three things: the unit of the input, the size of the bump and the sign. When a P&L explain jumps by a round factor such as 100, check those three first."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: Does a volatility move from 20% to 21% equal 1bp?",
-        "solution": "No. It is one percentage point, or 100 basis points in percentage arithmetic. Use the stated vega unit rather than reusing a rate sensitivity unit.",
+        "solution": "No. It is one volatility point, which is 100bp in percentage terms. Use the unit stated for vega, not a rate unit.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -725,30 +916,103 @@
     },
     {
       "id": "netting-and-collateral-change-exposure",
-      "title": "10. Netting and collateral change exposure",
+      "title": "13. Netting: offset what each side owes",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 26 (Bid-offer, liquidity and model uncertainty) and lesson 33 (Close-out cost and concentration).",
+      "takeaway": "Netting offsets what two parties owe each other, but only where a legal agreement allows it.",
+      "minutes": 6,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "Suppose the same counterparty owes the bank $100 on one contract and the bank owes it $80 on another. The arithmetic net is $20. Whether the bank may rely on that net after default depends on enforceable agreements and the applicable method. Matching a customer name in two rows does not establish legal netting.",
-            "Collateral is security supporting an obligation. If an eligible $15 collateral amount covers a $20 exposure, the residual in this simplified example is $5. Real exposure calculations also consider timing, eligibility, haircuts, disputes, future changes and agreement terms. Collateral does not erase the original trades.",
-            "Under a collateral agreement, often called a CSA, the two parties exchange variation margin as the value of their trades changes. If the trades are worth $20 to the bank today and $26 tomorrow, the counterparty posts another $6. Variation margin follows the current value, so it shrinks the exposure that exists today.",
-            "Initial margin is posted at the start and held against future moves. It covers how much the value could change before a defaulting counterparty's trades are replaced. A threshold is an exposure below which no margin is called, and a minimum transfer amount stops very small calls. Both leave some exposure uncovered on purpose.",
-            "Keep payment netting, close-out netting, accounting balance-sheet offset and valuation aggregation distinct. Permission for one does not automatically permit the others. These concepts explain why agreement and legal-entity identifiers matter to CVA, funding and risk systems."
+            "Suppose a counterparty owes the bank $100 on one contract, and the bank owes the same counterparty $80 on another. Netting offsets the two amounts into a single $20 owed to the bank.",
+            "This matters if the counterparty fails. Without netting, the bank still has to pay its $80 and may lose the whole $100 it is owed. With netting, the bank could lose only $20.",
+            "The bank can rely on the $20 only if a legal agreement allows netting and would hold up if the counterparty defaults. The same customer name in two rows is not enough. Both contracts must sit under the same agreement with the same legal entity.",
+            "There are several kinds of netting, and each needs its own permission. Payment netting pays only the difference on a day when both sides owe cash. Close-out netting offsets everything still owed when one side defaults. Accounting offset shows one net figure on the balance sheet. Permission for one does not grant the others."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Contract A: bank is owed $100\nContract B: bank owes $80\nArithmetic net: $20, conditional on the relevant netting treatment\nEligible collateral: $15\nSimplified current uncovered amount: $5\n\nDaily variation margin, threshold $0, minimum transfer $2\nDay 1  value to the bank $20   collateral held $20\nDay 2  value $26   call $6     collateral held $26\nDay 3  value $27   move $1 is below the minimum, no call\n       uncovered amount $1",
+          "example": "Contract A: the counterparty owes the bank $100\nContract B: the bank owes the counterparty $80\n\nIf the counterparty fails\n  Without netting: the bank pays $80 and may lose $100\n  With an enforceable netting agreement: the bank may lose $20",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Systems group the trades that can be netted into a netting set, using agreement and legal-entity identifiers. When those identifiers are wrong, the exposure is wrong.",
+            "Figures built on that exposure are then wrong too. One of them is the credit valuation adjustment, CVA, which prices the risk that a counterparty fails."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: Two trades share a customer ID. Is that enough to net them in a production calculation?",
-        "solution": "No. Establish the legal entities, agreement, enforceability and conditions of the particular calculation. Otherwise the apparent $20 may not be the eligible net exposure.",
+        "solution": "No. Establish the legal entities, the agreement, whether it is enforceable and the conditions of the calculation. Otherwise the apparent $20 may not be the eligible net exposure.",
+        "solutionFormat": "prose"
+      },
+      "references": [
+        {
+          "title": "IFRS 13 · Detailed standard (2022 edition)",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-09-26",
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
+        },
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        },
+        {
+          "title": "EU 2016/101 · Prudent valuation RTS, consolidated 26 June 2020",
+          "url": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX%3A02016R0101-20200626",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-12-02",
+          "scope": "Articles 1–3 cover scope, frequency and data. Articles 4–6 cover the simplified approach, 7–17 the core approach and the Annex aggregation. This is the main EU reference for the mechanics in this edition."
+        },
+        {
+          "title": "AASB 13 · accessible IFRS-aligned text",
+          "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
+          "section": "IFRS 13: 42–44, 48–56 and 69. Credit, portfolios, and premiums and discounts.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
+        }
+      ]
+    },
+    {
+      "id": "collateral-and-margin-cover-exposure",
+      "title": "14. Collateral and margin cover exposure",
+      "stage": "foundation-explainers",
+      "takeaway": "Collateral covers part of an exposure, and margin calls keep that cover in line with the trades' value.",
+      "minutes": 7,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "Collateral is cash or securities that one party hands over to cover what it owes. If the bank's net exposure is $20 and the counterparty has posted $15 of collateral, $5 is left uncovered. The trades themselves still exist. The collateral is there in case one side fails.",
+            "The rules for collateral sit in an agreement. A common one is the credit support annex, CSA, an add-on to the main trading agreement. Under it, the two sides exchange variation margin as the trades' value changes. If the trades are worth $20 to the bank today and $26 tomorrow, the counterparty posts another $6.",
+            "Initial margin is extra collateral posted at the start. It covers how far the value could move in the days it would take to replace a failed counterparty's trades.",
+            "Two settings leave small gaps on purpose. A threshold is an exposure below which no margin is called. A minimum transfer amount stops calls too small to be worth moving."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "Daily variation margin. Threshold $0, minimum transfer $2\n\nDay 1: value to the bank $20, collateral held $20\nDay 2: value $26, call $6, collateral held $26\nDay 3: value $27, the $1 move is below the $2 minimum, so no call\n       uncovered amount $1",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Real exposure figures also depend on timing, on which assets count as collateral, on haircuts that reduce their value and on disputed calls.",
+            "CVA prices the risk that remains after collateral. The terms of the CSA therefore feed straight into it."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Try explaining: The trades are worth $27 to the bank and it holds $26 of collateral. Why has no margin been called?",
+        "solution": "The $1 gap is below the $2 minimum transfer amount, so the agreement does not require a call. The gap is left uncovered on purpose.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -784,24 +1048,32 @@
     },
     {
       "id": "from-a-balance-sheet-to-a-capital-ratio",
-      "title": "11. From a balance sheet to a capital ratio",
+      "title": "15. From a balance sheet to a capital ratio",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 31 (PruVal, AVAs and capital) and lesson 35 (Approaches, aggregation and CET1).",
+      "takeaway": "A capital ratio divides the bank's best-quality capital by its risk-weighted assets, and valuation deductions lower it.",
+      "minutes": 7,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "A balance sheet separates assets, liabilities and equity. If a simplified bank has assets of $1,000 and liabilities of $900, accounting equity is $100. Equity is the residual, not a special cash account.",
-            "Regulatory capital starts from eligible components and applies prescribed adjustments. Accounting equity is not automatically CET1. Assume, purely for illustration, the bank's capital reconciliation produces CET1 of $80 after all other eligibility rules and adjustments.",
-            "Risk-weighted assets (RWA) are a regulatory risk measure used as a denominator. They are not simply the assets shown on the balance sheet. With RWA of $800 and CET1 of $80, the ratio is 10%. A final AVA deduction of $2 gives CET1 of $78 and a ratio of 9.75%, holding everything else fixed.",
-            "The deduction reduces the regulatory measure. It is not a $2 cash payment and does not by itself change the accounting fair-value journal. Nor does this single ratio establish the bank's total regulatory compliance."
+            "A balance sheet lists what a bank owns, its assets, and what it owes, its liabilities. Equity is what is left, assets minus liabilities. A bank with $1,000 of assets and $900 of liabilities has $100 of equity. Equity is not a pile of cash. It is the difference between the two sides.",
+            "Regulators measure a bank's strength with capital. The highest-quality kind is Common Equity Tier 1, CET1. It starts from equity and applies required deductions. In this example, assume those rules leave $80 of CET1.",
+            "Capital is compared with risk-weighted assets, RWA. RWA weights each asset by how risky the rules say it is, so it is not the balance-sheet total. CET1 divided by RWA gives the CET1 ratio.",
+            "Prudent valuation adds one more deduction, the additional valuation adjustment, AVA. It covers uncertainty in valuations. An AVA reduces CET1. It is not a cash payment, and it does not change the accounting value."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Accounting equity: $1,000 − $900 = $100\nAssumed eligible CET1 after other adjustments: $80\nBefore AVA: $80 / $800 = 10.00%\nAfter final $2 AVA: $78 / $800 = 9.75%\nChange: −0.25 percentage points = −25bp",
+          "example": "Equity: $1,000 assets − $900 liabilities = $100\nCET1 after other deductions, assumed: $80\nRWA: $800\n\nCET1 ratio before the AVA: $80 / $800 = 10.00%\nAVA deduction: $2\nCET1 ratio after the AVA: $78 / $800 = 9.75%\nChange: −0.25 percentage points, or −25bp",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Valuation control feeds this chain through the AVA. More valuation uncertainty means a larger deduction and a lower ratio.",
+            "One ratio on its own does not show whether a bank meets every capital rule."
+          ]
         }
       ],
       "exercise": {
@@ -856,29 +1128,36 @@
     },
     {
       "id": "read-a-percentile-before-using-it",
-      "title": "12. Read a percentile before using it",
+      "title": "16. Read a percentile before using it",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 32 (Market price uncertainty).",
+      "takeaway": "A percentile is a point in a stated spread of possible outcomes. It is not a price anyone has offered.",
+      "minutes": 6,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "Imagine 100 equally weighted plausible prices sorted from low to high. A low-tail point has most outcomes above it. A high-tail point has most outcomes below it. A percentile describes a location within a stated distribution. It is not a guaranteed future selling price.",
-            "In the continuous normal distribution assumed by the lab, mean minus 1.28155 standard deviations is the 10th percentile. There is 10% model probability below it and 90% above. For a long asset, a lower price is adverse. For a short position, the adverse direction is higher, so the corresponding point is the 90th percentile.",
-            "Mean 100 and standard deviation 0.20 give approximately 99.7437 and 100.2563. Doubling standard deviation doubles the distance from the mean. A standard deviation is a measure of spread, not a bid-offer quote or a fixed regulatory haircut.",
-            "Real valuation evidence is not automatically a normal distribution. Dependent dealer quotes, few observations and stale prices can make a simple statistical calculation misleading. The lab shows direction and probability only. Calibration, expert judgement and the regulatory method are separate steps."
+            "Imagine 100 possible prices for the same position, sorted from lowest to highest. The 10th percentile is the price with 10 outcomes below it and 90 above. The 90th percentile has 90 below and 10 above.",
+            "Two numbers describe a simple spread of outcomes. The mean is the centre. The standard deviation measures how far outcomes usually sit from the centre. The lab assumes a normal distribution, the bell-shaped curve. In that curve the 10th percentile is the mean minus 1.28 standard deviations.",
+            "Which end matters depends on the position. If the bank owns the asset, it has a long position, and a lower price hurts. It looks at the 10th percentile. If the bank has sold the asset, it has a short position, and a higher price hurts. It looks at the 90th percentile."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Long direction:  10% below | 99.7437 | 90% above\nCentre:          100.0000\nShort direction: 90% below |100.2563 | 10% above\nAssumed standard deviation: 0.20 price points",
+          "example": "Mean price: 100.00. Standard deviation: 0.20\n\n10th percentile: 100 − 1.28155 × 0.20 = 99.7437, used for a long position\n90th percentile: 100 + 1.28155 × 0.20 = 100.2563, used for a short position\n\nDouble the standard deviation to 0.40 and both points move twice as far from 100",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Real price evidence rarely follows a neat bell curve. A few dealer quotes, quotes copied from each other or old prices can make the calculation look more precise than it is.",
+            "The percentile shows a direction and a size. Choosing the inputs still needs judgement and the regulatory method."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: Does a 90% certainty objective mean deducting 10% of every position?",
-        "solution": "No. The percentage describes probability under a specified assessment, not the size of a price haircut.",
+        "solution": "No. The percentage describes a probability in a stated assessment, not the size of a price cut.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -893,29 +1172,101 @@
     },
     {
       "id": "reconcile-a-whole-day-including-cash-and-fx",
-      "title": "13. Reconcile a whole day, including cash and FX",
+      "title": "17. Reconcile a day of positions and cash",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 36 (Day-one P&L and valuation movements) and lesson 39 (Data lineage, controls and debugging).",
+      "takeaway": "The return for a period is the change in value plus the cash received, not the change in value alone.",
+      "minutes": 7,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "Opening quantity 100 plus 20 bought minus 30 sold leaves 90 shares. In the downloadable EUR case, raw carrying value falls from 10,000 to 9,360, but net cash received is 1,160. Raw period economic return is therefore 520, not a loss of 640.",
-            "A deduction rising from 20 to 35 reduces the local result by 15 to 505 EUR. Translate each carrying value and cash flow at its supplied rate. The opening EURUSD rate is 1.10, and the closing and event rates are 1.12. The reporting-currency result is 765.20 USD.",
-            "One stated attribution convention translates the local return at the closing FX rate. It shows FX on the opening carrying amount and FX on cash flows as separate lines. The bridge is 565.60 + 199.60 + 0 = 765.20 USD. A different attribution order can allocate the interactions differently, but the total must still reconcile.",
-            "The workbook also compares FIFO with weighted-average cost and a two-for-one split. Cost allocation changes the realised/unrealised split, while the stated total economic result is unchanged. A split changes units and per-share price without creating a gain by itself."
+            "Start with quantity. Opening shares plus shares bought minus shares sold must equal closing shares. If they do not, a trade is missing or counted twice.",
+            "Then value. Value the holding at its market price at the start and at the end. In this case it falls from EUR 10,000 to EUR 9,360. That looks like a loss of 640.",
+            "Cash moved too. Selling shares and receiving a dividend brought cash in, and buying shares sent cash out. The return for the period is the change in value plus the net cash. Here that is a gain of 520.",
+            "Last, adjustments. The valuation deduction rose from 20 to 35, which cuts the result by 15 to 505."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "Opening adjusted value EUR 9,980 ×1.10 = USD 10,978\nClosing adjusted value EUR 9,325 ×1.12 = USD 10,444\nSigned cash EUR 1,160 ×1.12 = USD 1,299.20\nReturn: 10,444 −10,978 +1,299.20 = USD 765.20",
+          "example": "All amounts in EUR\nQuantity: 100 opening + 20 bought − 30 sold = 90 closing\n\nCash\n  Buy 20 at 102:  −2,040\n  Sell 30 at 105: +3,150\n  Dividend:          +50\n  Net cash:       +1,160\n\nValue at the start: 100 × 100 = 10,000\nValue at the end:    90 × 104 =  9,360\nReturn before adjustments: 9,360 − 10,000 + 1,160 = 520\nDeduction rises from 20 to 35: 520 − 15 = 505",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "A change in value on its own can show a loss on a day that made money. Check the quantity first, then add the cash.",
+            "The method for matching sales to earlier purchases changes how the result splits into realised and unrealised profit. FIFO, first in first out, treats the oldest shares as sold first. Weighted-average cost uses the average purchase price. Under either method the total stays 520."
+          ]
+        }
+      ],
+      "exercise": {
+        "prompt": "Try explaining: The closing value is 640 lower than the opening value. Did the position lose money?",
+        "solution": "No. The position also brought in 1,160 of net cash. The value change plus the cash gives a gain of 520 before adjustments.",
+        "solutionFormat": "prose"
+      },
+      "activities": [
+        {
+          "title": "Open the worked extension and its files",
+          "href": "index.html#resources/financial-foundations/daily-pnl-and-curves"
+        }
+      ],
+      "references": [
+        {
+          "title": "IFRS 9 · Initial recognition and day-one differences",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2021/issued/part-a/ifrs-9-financial-instruments.pdf",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
+          "reviewed": "2026-09-26",
+          "scope": "B5.1.2A addresses recognition or deferral of a day-one difference. This is a dated standard edition, not a statement of every later amendment."
+        },
+        {
+          "title": "AASB 9 · accessible IFRS-aligned day-one requirements",
+          "url": "https://standards.aasb.gov.au/aasb-9-dec-2022",
+          "section": "IFRS 9 B5.1.2A. The initial difference and later recognition.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 edition: paragraphs 5.1.1–5.1.1A and B5.1.2A corroborate the dated day-one recognition lesson. Read IFRS-aligned provisions, excluding Australian-specific additions. This companion does not certify the edition applicable to a later reporting date."
+        },
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        }
+      ]
+    },
+    {
+      "id": "translate-a-day-into-another-currency",
+      "title": "18. Translate a day into another currency",
+      "stage": "foundation-explainers",
+      "takeaway": "Translate each amount at the rate for its own date, then split the result into the local return and the currency effect.",
+      "minutes": 7,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "The case in lesson 17 (Reconcile a day of positions and cash) is in euros, EUR, but the bank reports in US dollars, USD. An exchange rate converts one into the other. EURUSD 1.10 means one euro buys 1.10 dollars. FX, short for foreign exchange, is the general name for currency conversion.",
+            "Use the values after the deduction, EUR 9,980 at the start and EUR 9,325 at the end. Translate each amount at the rate for its own date. The opening value uses the opening rate of 1.10. The closing value and the cash use 1.12. The USD return is 765.20.",
+            "Part of that comes from the shares and part from the euro getting stronger. The local return of 505 at the closing rate gives 565.60. The opening value gained 199.60 because the euro rose from 1.10 to 1.12 while it was held. The two parts add up to 765.20.",
+            "Other ways of splitting the result can give the parts different sizes. The total must still be 765.20."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "Opening value: EUR 9,980 × 1.10 = USD 10,978.00\nClosing value: EUR 9,325 × 1.12 = USD 10,444.00\nNet cash:      EUR 1,160 × 1.12 =  USD 1,299.20\nUSD return: 10,444.00 − 10,978.00 + 1,299.20 = USD 765.20\n\nSplit\n  Local return at the closing rate: 505 × 1.12 = 565.60\n  FX on the opening value: 9,980 × (1.12 − 1.10) = 199.60\n  Total: 565.60 + 199.60 = 765.20",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "If one cash flow is translated at a different rate, a third line appears for that difference. When a USD figure does not reconcile, check which rate was used for each amount before you look at prices."
+          ]
         }
       ],
       "exercise": {
         "prompt": "Try explaining: If the dividend alone translates at 1.11 instead of 1.12, where does the change appear?",
-        "solution": "The EUR 50 dividend brings USD 0.50 less cash. Add a −0.50 cash-FX line, and the USD return becomes 764.70. The local EUR return stays 505.",
+        "solution": "The EUR 50 dividend brings USD 0.50 less cash. Add a −0.50 cash FX line, and the USD return becomes 764.70. The local EUR return stays 505.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -940,41 +1291,104 @@
           "reviewed": "2026-10-02",
           "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
         }
+      ]
+    },
+    {
+      "id": "reprice-the-same-cash-flows-with-different-inputs",
+      "title": "19. Reprice the same cash flows with different inputs",
+      "stage": "foundation-explainers",
+      "takeaway": "When two systems disagree on a value, split the difference by payment to find where it comes from.",
+      "minutes": 7,
+      "sections": [
+        {
+          "title": "The idea",
+          "paragraphs": [
+            "A discount factor is the number you multiply a future payment by to get its value today. A factor of 0.95 means the payment is worth 95% of its amount today. Factors come from a curve, and different sources can give different curves.",
+            "Take two payments, EUR 50 in year one and EUR 1,050 in year two. The front office, FO, is the traders' own system. It uses factors of 0.95 and 0.90. An independent source gives 0.94 and 0.88. Multiply each payment by its factor and add.",
+            "The values differ by −21.50. Splitting by payment shows −0.50 from year one and −21.00 from year two. Most of the difference sits in the later payment, so that is where to look for evidence.",
+            "This split is exact, because value is payment times factor, added up. A split by interest rate is not exact. A rate change moves the discount factor along a curve, so an estimate from a sensitivity leaves a small remainder."
+          ]
+        },
+        {
+          "title": "A concrete example",
+          "paragraphs": [],
+          "example": "FO:          50 × 0.95 + 1,050 × 0.90 = 992.50\nIndependent: 50 × 0.94 + 1,050 × 0.88 = 971.00\nDifference:  971.00 − 992.50 = −21.50\n  Year 1: 50 × (0.94 − 0.95)    =  −0.50\n  Year 2: 1,050 × (0.88 − 0.90) = −21.00\n\nThe same payments at a flat rate moving from 5% to 6%\n  Exact change: 981.67 − 1,000.00 = −18.33\n  Estimate from the sensitivity:    −18.59\n  Remainder from the curve:          +0.26",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Matching arithmetic does not prove the right curve was used. Before you approve a correction, confirm that both sides used the same valuation date, currency and discounting basis, and that the independent source is suitable."
+          ]
+        }
       ],
+      "exercise": {
+        "prompt": "Try explaining: Why does the split by discount factor reconcile exactly while the rate estimate leaves a remainder?",
+        "solution": "Value is each payment times its discount factor, added up, so a split by factor is exact. A discount factor changes along a curve as the rate moves, so a straight-line sensitivity estimate misses the curve.",
+        "solutionFormat": "prose"
+      },
       "activities": [
         {
           "title": "Open the worked extension and its files",
           "href": "index.html#resources/financial-foundations/daily-pnl-and-curves"
         }
+      ],
+      "references": [
+        {
+          "title": "Basel Framework · CAP50 prudent valuation guidance",
+          "url": "https://www.bis.org/committees/bcbs/basel-framework/standard/cap/50/inforce/2019-12-15/published/2019-12-15",
+          "section": "Conceptual foundations. Use the sources for context.",
+          "reviewed": "2026-10-02",
+          "scope": "CAP50.3 covers systems and controls, CAP50.6 models, CAP50.7–8 independent price verification and CAP50.9–14 valuation adjustments. It is an international framework, put into effect through local rules."
+        },
+        {
+          "title": "IFRS 13 · Detailed standard (2022 edition)",
+          "url": "https://www.ifrs.org/content/dam/ifrs/publications/pdf-standards/english/2022/issued/part-a/ifrs-13-fair-value-measurement.pdf?bypass=on",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
+          "reviewed": "2026-09-26",
+          "scope": "Read paragraphs 24–26 (transaction costs), 69–71 (bid/ask), 72–90 (hierarchy) and 93 (disclosures). This dated edition is a learning reference, so check the edition that applies to your reporting date. Access check on 26 September 2026: the PDF redirected to sign-in. Use the official standard landing page and the accessible IFRS-aligned companion."
+        },
+        {
+          "title": "AASB 13 · accessible IFRS-aligned text",
+          "url": "https://standards.aasb.gov.au/aasb-13-dec-2022",
+          "section": "IFRS 13: 73 and 81–90. Significance and observability.",
+          "reviewed": "2026-10-02",
+          "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
+        }
       ]
     },
     {
-      "id": "reprice-the-same-cash-flows-with-different-inputs",
-      "title": "14. Reprice the same cash flows with different inputs",
+      "id": "conventions-can-move-a-value-on-their-own",
+      "title": "20. Conventions can move a value on their own",
       "stage": "foundation-explainers",
-      "takeaway": "Background for lesson 18 (Market data and the model underneath), lesson 19 (IPV: an independent challenge) and lesson 29 (Observability and significance in practice).",
+      "takeaway": "Day counts and holiday calendars can move a value when the rate, the amount and the date are all the same.",
+      "minutes": 7,
       "sections": [
         {
-          "title": "Explanation",
+          "title": "The idea",
           "paragraphs": [
-            "A fixed two-payment instrument pays EUR 50 in year one and EUR 1,050 in year two. The FO discount factors are 0.95 and 0.90. The independent factors are 0.94 and 0.88. Multiply each payment by its factor and add the results.",
-            "The FO value is 992.50 and the independent value is 971.00. The −21.50 difference splits into −0.50 for year one and −21.00 for year two. This bridge is exact because value is linear in the discount factors. It is not a full swap pricer, because the cash flows are fixed.",
-            "In a separate flat annual-rate example, a move from 5% to 6% changes value by exactly −18.333927. A first-order estimate from the derivative gives −18.594104. The 0.260178 residual is curvature. Rates and discount factors are different inputs, and a bridge in one does not reconcile exactly in the other.",
-            "Conventions alone can move value when the curve is the same. Take EUR 1,000,000 due in 182 days, discounted at a simple rate of 4%. Under ACT/360 the value is 980,178.61. Under ACT/365 it is 980,444.83. The difference of −266.22 comes only from the day count. The rate, the amount and the payment date are the same in both lines.",
-            "Holiday calendars have the same effect. If the payment date falls on a holiday and rolls forward two days to day 184, the ACT/365 value falls to 980,234.18. That is −210.64 against day 182. A roll rule, such as following or modified following, decides which way the date moves. Two systems that roll dates on different calendars disagree by that amount with identical rates.",
-            "Before you compare two systems, check the conventions in the checklist below. Each item can produce a difference that looks like a pricing error. Find the item that explains a break before you change a price or a curve. Matching arithmetic is not evidence that the chosen curve is suitable."
+            "Two systems can use the same rate, the same amount and the same payment date and still disagree. The difference can come from conventions alone. Conventions are the rules each system uses to count time.",
+            "Day count is one convention. Take EUR 1,000,000 due in 182 days, discounted at a simple 4% rate. ACT/360 counts a year as 360 days, so 182 days is a slightly larger part of a year than under ACT/365. The discount is larger, and the value is lower.",
+            "Holiday calendars are another. If a payment date falls on a holiday, a roll rule moves it to a business day. Following moves it to the next business day. Modified following does the same unless that crosses into the next month, and then it moves back instead. A later payment date means more discounting and a lower value.",
+            "Each of these can look like a pricing error. Find the convention that explains a break before you change a price or a curve."
           ]
         },
         {
-          "title": "Worked example",
+          "title": "A concrete example",
           "paragraphs": [],
-          "example": "FO: 50×0.95 +1,050×0.90 = 992.50\nIndependent: 50×0.94 +1,050×0.88 = 971.00\nDifference: −21.50 = 50×(−0.01) + 1,050×(−0.02)\n\nEUR 1,000,000 in 182 days at a 4% simple rate\nACT/360: 1,000,000 / (1 + 0.04 × 182/360) = 980,178.61\nACT/365: 1,000,000 / (1 + 0.04 × 182/365) = 980,444.83\nRolled to day 184, ACT/365:                = 980,234.18\n\nConventions checklist for two systems\n- Valuation date, time of day and currency\n- Curve and collateral or discounting basis\n- Day count, holiday calendar and date roll rule\n- Settlement lag: trade date or settlement date\n- Rate units: percent, decimal or basis points\n- Risk sign convention and bump size\n- Independence of each source",
+          "example": "EUR 1,000,000 due in 182 days, simple rate 4%\nACT/360: 1,000,000 / (1 + 0.04 × 182/360) = 980,178.61\nACT/365: 1,000,000 / (1 + 0.04 × 182/365) = 980,444.83\nDifference from the day count alone: −266.22\n\nThe payment rolls past a holiday to day 184\nACT/365: 1,000,000 / (1 + 0.04 × 184/365) = 980,234.18\nDifference from the roll alone: −210.64",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Connect it to work",
+          "paragraphs": [
+            "Before you compare two systems, check the valuation date and time, the currency, the curve and discounting basis, the day count, the holiday calendar and roll rule, the settlement lag, the rate units, and the sign and bump size of each sensitivity."
+          ]
         }
       ],
       "exercise": {
-        "prompt": "Try explaining: Why does exact discount-factor attribution reconcile while the rate sensitivity has a residual?",
-        "solution": "PV is linear in fixed cash flows times supplied discount factors. Discount factors are nonlinear functions of rates, so a first-order rate approximation omits curvature. Both need aligned units and evidence.",
+        "prompt": "Try explaining: Two systems value the same payment at the same 4% rate and disagree by 266.22. Is one of them mispriced?",
+        "solution": "Not necessarily. Check the day count first. ACT/360 against ACT/365 explains that whole difference for this payment.",
         "solutionFormat": "prose"
       },
       "references": [
@@ -999,17 +1413,11 @@
           "reviewed": "2026-10-02",
           "scope": "December 2022 amendments in the compilation dated 31 December 2023, in force from 1 January 2024. Use the IFRS-aligned paragraphs only, not the Australian-specific additions. It is an accessible companion to the IFRS standard, not a substitute for the edition that applies to your reporting date."
         }
-      ],
-      "activities": [
-        {
-          "title": "Open the worked extension and its files",
-          "href": "index.html#resources/financial-foundations/daily-pnl-and-curves"
-        }
       ]
     },
     {
       "id": "from-a-trade-to-a-value",
-      "title": "15. From a trade to a value",
+      "title": "21. From a trade to a value",
       "stage": "foundations",
       "takeaway": "A trade describes a contract. A valuation estimates what that contract is worth at a particular time.",
       "minutes": 8,
@@ -1052,17 +1460,13 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 7 (A bond is a timeline of payments) and lesson 8 (Swaps and options: payment is not value)."
+            "Need the background first? Read lesson 7 (A bond is a timeline of payments) and lesson 9 (A swap trades one interest payment for another)."
           ]
         }
       ],
       "quiz": {
         "question": "A $20m bond face amount is priced at 99.65 per 100. Ignoring accrued interest, its value is…",
-        "options": [
-          "$19,930,000",
-          "$99.65",
-          "$20,000,000"
-        ],
+        "options": ["$19,930,000", "$99.65", "$20,000,000"],
         "correct": 0,
         "explanation": "$20,000,000 × 99.65 / 100 = $19,930,000. Face amount and market value serve different purposes."
       },
@@ -1103,7 +1507,7 @@
     },
     {
       "id": "what-fair-value-is-trying-to-measure",
-      "title": "16. What fair value is trying to measure",
+      "title": "22. What fair value is trying to measure",
       "stage": "foundations",
       "takeaway": "Fair value asks what market participants would exchange at the measurement date, rather than what you hope the position will earn.",
       "minutes": 12,
@@ -1211,7 +1615,7 @@
     },
     {
       "id": "which-positions-are-at-fair-value",
-      "title": "17. Which positions are at fair value? Classification and hedge accounting",
+      "title": "23. Which positions are at fair value? Classification and hedge accounting",
       "stage": "foundations",
       "takeaway": "IFRS 9 classification decides whether a position is at amortised cost, FVOCI or FVTPL, and so whether a price move reaches P&L, OCI or neither. Hedge accounting changes where a hedge's value changes are reported.",
       "minutes": 11,
@@ -1255,17 +1659,13 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 4 (Price, value, cash and profit are not the same) and lesson 16 (What fair value is trying to measure)."
+            "Need the background first? Read lesson 4 (Price, value, cash and profit are not the same) and lesson 22 (What fair value is trying to measure)."
           ]
         }
       ],
       "quiz": {
         "question": "A bank holds a bond in a portfolio managed to collect cash flows and to sell, and the bond passes the cash flow test. Its price falls by $200,000. Where does the change appear?",
-        "options": [
-          "In P&L",
-          "In OCI",
-          "Nowhere, because the bond is at amortised cost"
-        ],
+        "options": ["In P&L", "In OCI", "Nowhere, because the bond is at amortised cost"],
         "correct": 1,
         "explanation": "Held to collect and sell, with cash flows that pass the test, means FVOCI. The fair value change goes to OCI and is moved to P&L when the bond is sold."
       },
@@ -1305,7 +1705,7 @@
     },
     {
       "id": "market-data-and-the-model-underneath",
-      "title": "18. Market data and the model underneath",
+      "title": "24. Market data and the model underneath",
       "stage": "foundations",
       "takeaway": "A model turns a contract and a set of inputs into a value. Changing the input can change the value without changing the contract.",
       "minutes": 15,
@@ -1349,7 +1749,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 7 (A bond is a timeline of payments) and lesson 8 (Swaps and options: payment is not value) and lesson 9 (Translate an input move into money) and lesson 14 (Reprice the same cash flows with different inputs)."
+            "Need the background first? Read lesson 7 (A bond is a timeline of payments) and lesson 8 (Accrued interest and day counts) and lesson 9 (A swap trades one interest payment for another) and lesson 11 (Translate an input move into money) and lesson 19 (Reprice the same cash flows with different inputs)."
           ]
         }
       ],
@@ -1389,7 +1789,7 @@
     },
     {
       "id": "ipv-an-independent-challenge",
-      "title": "19. IPV: an independent challenge",
+      "title": "25. IPV: an independent challenge",
       "stage": "valuation-control",
       "takeaway": "IPV tests whether prices or model inputs are independently supportable. It is a process, not merely a subtraction.",
       "minutes": 9,
@@ -1432,17 +1832,13 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 14 (Reprice the same cash flows with different inputs)."
+            "Need the background first? Read lesson 19 (Reprice the same cash flows with different inputs) and lesson 20 (Conventions can move a value on their own)."
           ]
         }
       ],
       "quiz": {
         "question": "A feed is missing, so the job defaults the independent price to the FO price. The result is zero. Is it verified?",
-        "options": [
-          "Yes, the values match",
-          "Only if notional is small",
-          "No, missing evidence must remain visible"
-        ],
+        "options": ["Yes, the values match", "Only if notional is small", "No, missing evidence must remain visible"],
         "correct": 2,
         "explanation": "The fallback hides a coverage failure. Preserve a missing/unverified status and route it for review."
       },
@@ -1472,7 +1868,7 @@
     },
     {
       "id": "sources-tolerances-and-exceptions",
-      "title": "20. Sources, tolerances and exceptions",
+      "title": "26. Sources, tolerances and exceptions",
       "stage": "valuation-control",
       "takeaway": "A tolerance sets the order of investigation. It does not certify that a valuation is correct.",
       "minutes": 11,
@@ -1556,7 +1952,7 @@
     },
     {
       "id": "ipv-on-inputs-sensitivities-netting-and-tolerances",
-      "title": "21. IPV on inputs: sensitivities, netting and tolerances",
+      "title": "27. IPV on inputs: sensitivities, netting and tolerances",
       "stage": "valuation-control",
       "takeaway": "Compare each input and convert each gap to money with its own sensitivity. Decide investigation per input, because a small net can come from large offsetting gaps.",
       "minutes": 12,
@@ -1600,7 +1996,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 18 (Market data and the model underneath)."
+            "Need the background first? Read lesson 11 (Translate an input move into money) and lesson 12 (Check the units before you multiply) and lesson 24 (Market data and the model underneath)."
           ]
         }
       ],
@@ -1643,7 +2039,7 @@
     },
     {
       "id": "volatility-ipv-and-evidence-by-asset-class",
-      "title": "22. Volatility IPV and evidence by asset class",
+      "title": "28. Volatility IPV and evidence by asset class",
       "stage": "valuation-control",
       "takeaway": "Test a volatility surface point by point with vega, and check the wings as well as at-the-money. Choose evidence that fits the asset class, and record extrapolated points as model output.",
       "minutes": 12,
@@ -1696,7 +2092,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 8 (Swaps and options: payment is not value) and lesson 21 (IPV on inputs: sensitivities, netting and tolerances)."
+            "Need the background first? Read lesson 10 (An option is a right to choose) and lesson 27 (IPV on inputs: sensitivities, netting and tolerances)."
           ]
         }
       ],
@@ -1746,7 +2142,7 @@
     },
     {
       "id": "from-exceptions-to-sign-off-the-monthly-ipv-pack",
-      "title": "23. From exceptions to sign-off: the monthly IPV pack",
+      "title": "29. From exceptions to sign-off: the monthly IPV pack",
       "stage": "valuation-control",
       "takeaway": "Report coverage by count and by value, group open exceptions by age, and record a decision for each one. A signed-off pack with old, undecided exceptions is a control failure.",
       "minutes": 11,
@@ -1790,7 +2186,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 19 (IPV: an independent challenge) and lesson 20 (Sources, tolerances and exceptions)."
+            "Need the background first? Read lesson 25 (IPV: an independent challenge) and lesson 26 (Sources, tolerances and exceptions)."
           ]
         }
       ],
@@ -1833,7 +2229,7 @@
     },
     {
       "id": "reserves-and-the-accounting-value-bridge",
-      "title": "24. Reserves and the accounting value bridge",
+      "title": "30. Reserves and the accounting value bridge",
       "stage": "valuation-control",
       "takeaway": "A valuation adjustment has a reason, a basis, a sign and a scope. \"Reserve\" alone does not tell you what it does.",
       "minutes": 10,
@@ -1876,11 +2272,7 @@
       ],
       "quiz": {
         "question": "A long-asset reserve deduction increases from $20k to $35k. With all else unchanged, the valuation movement is…",
-        "options": [
-          "−$35k",
-          "+$15k",
-          "−$15k"
-        ],
+        "options": ["−$35k", "+$15k", "−$15k"],
         "correct": 2,
         "explanation": "The balance changed by $15k. The increased deduction reduces value by that amount."
       },
@@ -1921,7 +2313,7 @@
     },
     {
       "id": "adjustments-in-the-ledger-journals-reversals-and-corrections",
-      "title": "25. Adjustments in the ledger: journals, reversals and corrections",
+      "title": "31. Adjustments in the ledger: journals, reversals and corrections",
       "stage": "valuation-control",
       "takeaway": "A posted journal is reversed and rebooked, never edited. Auto-reversing and incremental posting reach the same balance, and the sub-ledger reconciliation catches a missed or duplicated step.",
       "minutes": 12,
@@ -1965,18 +2357,12 @@
         },
         {
           "title": "Related foundations",
-          "paragraphs": [
-            "Need the background first? Read lesson 24 (Reserves and the accounting value bridge)."
-          ]
+          "paragraphs": ["Need the background first? Read lesson 30 (Reserves and the accounting value bridge)."]
         }
       ],
       "quiz": {
         "question": "A reserve is posted in the auto-reversing style. The February 1 reversal of January's 40,000 does not run, and February's 55,000 is booked as normal. What does the ledger show at the end of February?",
-        "options": [
-          "55,000",
-          "95,000",
-          "15,000"
-        ],
+        "options": ["55,000", "95,000", "15,000"],
         "correct": 1,
         "explanation": "January's 40,000 is still in the balance because it was not reversed, and February's 55,000 is added to it. The sub-ledger still says 55,000, so the reconciliation shows a 40,000 break."
       },
@@ -2009,7 +2395,7 @@
     },
     {
       "id": "bid-offer-liquidity-and-model-uncertainty",
-      "title": "26. Bid-offer, liquidity and model uncertainty",
+      "title": "32. Bid-offer, liquidity and model uncertainty",
       "stage": "valuation-control",
       "takeaway": "Name the uncertainty before calculating an adjustment. Similar-looking deductions can measure different things.",
       "minutes": 10,
@@ -2052,7 +2438,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 8 (Swaps and options: payment is not value) and lesson 10 (Netting and collateral change exposure)."
+            "Need the background first? Read lesson 10 (An option is a right to choose) and lesson 13 (Netting: offset what each side owes)."
           ]
         }
       ],
@@ -2113,7 +2499,7 @@
     },
     {
       "id": "counterparty-and-funding-adjustments-cva-dva-and-fva",
-      "title": "27. Counterparty and funding adjustments: CVA, DVA and FVA",
+      "title": "33. Counterparty and funding adjustments: CVA, DVA and FVA",
       "stage": "valuation-control",
       "takeaway": "CVA prices the counterparty's default risk from expected exposure, default probability and loss given default, per netting set. Collateral lowers it. DVA is the mirror image and is removed from CET1.",
       "minutes": 13,
@@ -2139,7 +2525,7 @@
           "title": "Go deeper",
           "paragraphs": [
             "IPV for CVA tests its inputs. The main input is the counterparty's credit spread, which gives the default probabilities. Many counterparties have no traded spread, so a proxy curve from a rating and a sector is used. That proxy is a judgement, and it affects both the hierarchy level and prudent valuation. The unearned credit spread AVA covers uncertainty in CVA, and it must not count the CVA already booked a second time.",
-            "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 26 (Bid-offer, liquidity and model uncertainty) notes."
+            "CVA also has a capital charge for the risk that CVA itself moves. The charge and the CVA amount answer different questions, as lesson 32 (Bid-offer, liquidity and model uncertainty) notes."
           ]
         },
         {
@@ -2157,7 +2543,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 10 (Netting and collateral change exposure) and lesson 26 (Bid-offer, liquidity and model uncertainty)."
+            "Need the background first? Read lesson 13 (Netting: offset what each side owes) and lesson 14 (Collateral and margin cover exposure) and lesson 32 (Bid-offer, liquidity and model uncertainty)."
           ]
         }
       ],
@@ -2207,7 +2593,7 @@
     },
     {
       "id": "level-1-level-2-level-3",
-      "title": "28. Level 1, Level 2, Level 3",
+      "title": "34. Level 1, Level 2, Level 3",
       "stage": "fair-value-hierarchy",
       "takeaway": "Fair Value Hierarchy classifies the measurement by the significance and observability of its inputs, not by product name or code complexity.",
       "minutes": 9,
@@ -2243,18 +2629,12 @@
         },
         {
           "title": "Common trap",
-          "paragraphs": [
-            "FVH is not calculated by averaging levels: Level 1 + Level 3 does not give Level 2."
-          ]
+          "paragraphs": ["FVH is not calculated by averaging levels: Level 1 + Level 3 does not give Level 2."]
         }
       ],
       "quiz": {
         "question": "A complex swap model uses only relevant observable significant inputs, without a qualifying Level 1 quote. Its likely level is…",
-        "options": [
-          "Level 1 because the inputs exist",
-          "Level 2",
-          "Level 3 because the code is complex"
-        ],
+        "options": ["Level 1 because the inputs exist", "Level 2", "Level 3 because the code is complex"],
         "correct": 1,
         "explanation": "The evidence and input significance determine the hierarchy, not the length of the model code."
       },
@@ -2287,7 +2667,7 @@
     },
     {
       "id": "observability-and-significance-in-practice",
-      "title": "29. Observability and significance in practice",
+      "title": "35. Observability and significance in practice",
       "stage": "fair-value-hierarchy",
       "takeaway": "\"Unobservable\" describes the evidence. \"Significant\" describes the effect on the whole measurement. You need both.",
       "minutes": 10,
@@ -2330,7 +2710,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 14 (Reprice the same cash flows with different inputs)."
+            "Need the background first? Read lesson 11 (Translate an input move into money) and lesson 19 (Reprice the same cash flows with different inputs)."
           ]
         }
       ],
@@ -2373,7 +2753,7 @@
     },
     {
       "id": "fvh-classification-and-reporting-exercises",
-      "title": "30. FVH classification and reporting exercises",
+      "title": "36. FVH classification and reporting exercises",
       "stage": "fair-value-hierarchy",
       "takeaway": "A useful classification record explains the decision and its evidence, rather than storing only \"2\" or \"3\".",
       "minutes": 16,
@@ -2470,7 +2850,7 @@
     },
     {
       "id": "pruval-avas-and-capital",
-      "title": "31. PruVal, AVAs and capital",
+      "title": "37. PruVal, AVAs and capital",
       "stage": "prudent-valuation",
       "takeaway": "Prudent valuation addresses uncertainty for regulatory capital. An AVA is additional to the relevant uncertainty already recognised in accounting value.",
       "minutes": 10,
@@ -2512,18 +2892,12 @@
         },
         {
           "title": "Related foundations",
-          "paragraphs": [
-            "Need the background first? Read lesson 11 (From a balance sheet to a capital ratio)."
-          ]
+          "paragraphs": ["Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."]
         }
       ],
       "quiz": {
         "question": "A €500k prudent deduction is required from a raw mark. A €200k same-source accounting deduction is already included. The schematic incremental amount is…",
-        "options": [
-          "€700k",
-          "€500k",
-          "€300k"
-        ],
+        "options": ["€700k", "€500k", "€300k"],
         "correct": 2,
         "explanation": "€500k − €200k = €300k, floored at zero. This is before the applicable aggregation methodology."
       },
@@ -2567,7 +2941,7 @@
     },
     {
       "id": "market-price-uncertainty",
-      "title": "32. Market price uncertainty",
+      "title": "38. Market price uncertainty",
       "stage": "prudent-valuation",
       "takeaway": "MPU concerns uncertainty around today's valuation inputs or price, rather than a forecast of tomorrow's market loss.",
       "minutes": 18,
@@ -2609,9 +2983,7 @@
         },
         {
           "title": "Related foundations",
-          "paragraphs": [
-            "Need the background first? Read lesson 12 (Read a percentile before using it)."
-          ]
+          "paragraphs": ["Need the background first? Read lesson 16 (Read a percentile before using it)."]
         },
         {
           "title": "When the ordinary core calculation cannot be performed",
@@ -2641,11 +3013,7 @@
       ],
       "quiz": {
         "question": "For a long asset, which direction is generally prudent when price uncertainty is being assessed?",
-        "options": [
-          "Higher price",
-          "Lower price",
-          "Always the mean"
-        ],
+        "options": ["Higher price", "Lower price", "Always the mean"],
         "correct": 1,
         "explanation": "A lower asset value is adverse. For a short or liability the direction reverses. The distribution and methodology still need evidence."
       },
@@ -2671,7 +3039,7 @@
     },
     {
       "id": "close-out-cost-and-concentration",
-      "title": "33. Close-out cost and concentration",
+      "title": "39. Close-out cost and concentration",
       "stage": "prudent-valuation",
       "takeaway": "A mid-price estimate and the cost of exiting a position answer different questions.",
       "minutes": 10,
@@ -2714,17 +3082,13 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 10 (Netting and collateral change exposure)."
+            "Need the background first? Read lesson 13 (Netting: offset what each side owes) and lesson 14 (Collateral and margin cover exposure)."
           ]
         }
       ],
       "quiz": {
         "question": "Bid is 99, ask is 101, and the mark is mid at 100. What is the simple mid-to-bid distance?",
-        "options": [
-          "2 price points",
-          "1 price point",
-          "0.5 price points"
-        ],
+        "options": ["2 price points", "1 price point", "0.5 price points"],
         "correct": 1,
         "explanation": "The full spread is 2. The half-spread from mid to bid is 1."
       },
@@ -2757,7 +3121,7 @@
     },
     {
       "id": "model-risk-and-the-other-ava-categories",
-      "title": "34. Model risk and the other AVA categories",
+      "title": "40. Model risk and the other AVA categories",
       "stage": "prudent-valuation",
       "takeaway": "Nine category names form a coverage map. They do not mean nine independent percentages should be added to every trade.",
       "minutes": 16,
@@ -2868,7 +3232,7 @@
     },
     {
       "id": "approaches-aggregation-and-cet1",
-      "title": "35. Approaches, aggregation and CET1",
+      "title": "41. Approaches, aggregation and CET1",
       "stage": "prudent-valuation",
       "takeaway": "Scope and aggregation are part of the methodology. A correct trade formula can still produce the wrong regulatory total.",
       "minutes": 25,
@@ -2879,7 +3243,7 @@
             "Understand the regulatory machinery without mistaking it for a toy calculator.",
             "Under the referenced EU RTS, an eligible simplified approach uses 0.1% of the defined aggregate absolute fair-valued asset and liability amount, with a €15bn threshold and specific eligibility/scope rules. It is not 0.1% of derivative notional. Individual and consolidated eligibility both matter.",
             "The core approach calculates valuation uncertainty by category, with prescribed aggregation. Only permitted offsets and diversification belong in that calculation. The first three categories have Annex methods. Do not apply a general \"halve the total AVA\" instruction to all nine categories.",
-            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 18 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
+            "Read the symbols before substituting numbers. In this Annex discussion, PV means prudent value, not the present value used in lesson 24 (Market data and the model underneath). FV is the method-defined fair-value baseline, EV is expected value, and alpha is an aggregation factor. The worked Annex extension below defines the calculation scope and gives both methods using one supplied exposure.",
             "For Annex Method 1, APVA = (1 − alpha) × (FV − PV), using the method's definitions and required prior treatment. Alpha is 50% in the referenced post-2020 baseline. Method 2 also uses an expected value: max[0, FV − alpha × EV − (1 − alpha) × PV]. These expressions belong to the aggregation methods. They are not general trade-level bridge formulas.",
             "The UK has separate rules. Its simplified threshold is £13bn in the referenced instrument. As of this edition, the PRA's January 2026 restatement has relevant provisions in force from January 2027. Keep the publication date, effective date and reporting date apart."
           ]
@@ -2911,9 +3275,7 @@
         },
         {
           "title": "Related foundations",
-          "paragraphs": [
-            "Need the background first? Read lesson 11 (From a balance sheet to a capital ratio)."
-          ]
+          "paragraphs": ["Need the background first? Read lesson 15 (From a balance sheet to a capital ratio)."]
         },
         {
           "title": "Annex aggregation: decode every symbol",
@@ -3048,7 +3410,7 @@
     },
     {
       "id": "day-one-pnl-and-valuation-movements",
-      "title": "36. Day-one P&L and valuation movements",
+      "title": "42. Day-one P&L and valuation movements",
       "stage": "working-knowledge",
       "takeaway": "A model can imply a gain on day one without proving that the gain is immediately recognisable in the accounts.",
       "minutes": 10,
@@ -3085,15 +3447,11 @@
         },
         {
           "title": "Common trap",
-          "paragraphs": [
-            "Do not use Level 3 as an automatic proxy for the IFRS 9 day-one recognition test."
-          ]
+          "paragraphs": ["Do not use Level 3 as an automatic proxy for the IFRS 9 day-one recognition test."]
         },
         {
           "title": "Related foundations",
-          "paragraphs": [
-            "Need the background first? Read lesson 13 (Reconcile a whole day, including cash and FX)."
-          ]
+          "paragraphs": ["Need the background first? Read lesson 17 (Reconcile a day of positions and cash)."]
         }
       ],
       "quiz": {
@@ -3143,7 +3501,7 @@
     },
     {
       "id": "explain-the-days-pnl-risk-based-and-revaluation",
-      "title": "37. Explain the day's P&L: risk-based and revaluation",
+      "title": "43. Explain the day's P&L: risk-based and revaluation",
       "stage": "working-knowledge",
       "takeaway": "Split the actual P&L into causes, each on its own line, using sensitivities from yesterday. Test the unexplained against a tolerance and investigate its pattern as well as its size.",
       "minutes": 12,
@@ -3187,7 +3545,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 9 (Translate an input move into money) and lesson 36 (Day-one P&L and valuation movements)."
+            "Need the background first? Read lesson 11 (Translate an input move into money) and lesson 12 (Check the units before you multiply) and lesson 42 (Day-one P&L and valuation movements)."
           ]
         }
       ],
@@ -3230,7 +3588,7 @@
     },
     {
       "id": "when-a-trade-changes-amendments-cancellations-and-late-bookings",
-      "title": "38. When a trade changes: amendments, cancellations and late bookings",
+      "title": "44. When a trade changes: amendments, cancellations and late bookings",
       "stage": "working-knowledge",
       "takeaway": "Keep every trade change as a new version with an effective date and a booking time. Report a late change as its own line in the current period, and never delete a cancelled trade.",
       "minutes": 11,
@@ -3314,7 +3672,7 @@
     },
     {
       "id": "data-lineage-controls-and-debugging",
-      "title": "39. Data lineage, controls and debugging",
+      "title": "45. Data lineage, controls and debugging",
       "stage": "working-knowledge",
       "takeaway": "A reliable valuation result must be reproducible from a defined position snapshot, evidence snapshot, methodology and approved decisions.",
       "minutes": 15,
@@ -3357,7 +3715,7 @@
         {
           "title": "Related foundations",
           "paragraphs": [
-            "Need the background first? Read lesson 13 (Reconcile a whole day, including cash and FX)."
+            "Need the background first? Read lesson 17 (Reconcile a day of positions and cash) and lesson 18 (Translate a day into another currency)."
           ]
         },
         {
@@ -3389,11 +3747,7 @@
       ],
       "quiz": {
         "question": "The same source files are rerun and duplicate reserve journals appear. Which property is missing?",
-        "options": [
-          "Idempotency",
-          "Volatility",
-          "A lower tolerance"
-        ],
+        "options": ["Idempotency", "Volatility", "A lower tolerance"],
         "correct": 0,
         "explanation": "An idempotent process avoids creating duplicate logical outputs or postings for the same authorised calculation."
       },
@@ -3427,7 +3781,7 @@
     },
     {
       "id": "put-it-all-together-at-month-end",
-      "title": "40. Put it all together at month-end",
+      "title": "46. Put it all together at month-end",
       "stage": "working-knowledge",
       "takeaway": "You understand the workflow when you can explain the value, the evidence, the adjustments, the hierarchy and the capital effect separately.",
       "minutes": 15,
@@ -3535,7 +3889,7 @@
     {
       "id": "foundation-explainers",
       "title": "Foundation explainers",
-      "description": "Short bridges between everyday examples and the technical lessons. Read these whenever a term feels abstract.",
+      "description": "Short lessons that turn the everyday examples into the ideas the technical lessons use. One idea per lesson, each with a worked example.",
       "exitCriteria": [
         "Draw a bond as a timeline of payments.",
         "Translate an input move into money.",
@@ -3546,41 +3900,31 @@
       "id": "foundations",
       "title": "Foundations",
       "description": "Understand how a contract and market inputs become a value.",
-      "exitCriteria": [
-        "Understand how a contract and market inputs become a value."
-      ]
+      "exitCriteria": ["Understand how a contract and market inputs become a value."]
     },
     {
       "id": "valuation-control",
       "title": "Valuation control",
       "description": "Challenge the mark, investigate exceptions and explain adjustments.",
-      "exitCriteria": [
-        "Challenge the mark, investigate exceptions and explain adjustments."
-      ]
+      "exitCriteria": ["Challenge the mark, investigate exceptions and explain adjustments."]
     },
     {
       "id": "fair-value-hierarchy",
       "title": "Fair value hierarchy",
       "description": "Assess observability and explain the Level 1 / 2 / 3 decision.",
-      "exitCriteria": [
-        "Assess observability and explain the Level 1 / 2 / 3 decision."
-      ]
+      "exitCriteria": ["Assess observability and explain the Level 1 / 2 / 3 decision."]
     },
     {
       "id": "prudent-valuation",
       "title": "Prudent valuation",
       "description": "Distinguish remaining uncertainty, AVAs and the capital effect.",
-      "exitCriteria": [
-        "Distinguish remaining uncertainty, AVAs and the capital effect."
-      ]
+      "exitCriteria": ["Distinguish remaining uncertainty, AVAs and the capital effect."]
     },
     {
       "id": "working-knowledge",
       "title": "Working knowledge",
       "description": "Trace the data and explain a complete month-end result.",
-      "exitCriteria": [
-        "Trace the data and explain a complete month-end result."
-      ]
+      "exitCriteria": ["Trace the data and explain a complete month-end result."]
     }
   ],
   "publicFiles": [
