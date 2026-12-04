@@ -6,7 +6,8 @@
   const status = n => `<p class="pattern-status tone-${e(n.tone)}">${e(n.detail)}</p>`;
   const header = (title, detail) =>
     `<div class="pattern-caption"><strong>${e(title)}</strong><span>${e(detail)}</span></div>`;
-  const action = label => `<button type="button" class="quiet pattern-action" data-scene-next>${e(label)} →</button>`;
+  const action = label =>
+    `<button type="button" class="quiet pattern-action" data-scene-next>${e(label)} <span class="ui-arrow" aria-hidden="true"></span></button>`;
   const slip = (name, minutes) =>
     `<li data-motion-node="pattern-record-${name}" class="pattern-record"><strong>${name}</strong><span>${minutes} min</span></li>`;
   S.register('strategy', (s, m) => {

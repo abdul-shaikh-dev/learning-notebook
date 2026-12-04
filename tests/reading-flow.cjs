@@ -47,7 +47,7 @@ for(const p of paths)for(const l of p.lessons)if(l.diagram){
  for(const href of ['#path/python','offline.html?course=python',...p.lessons.map(item=>'#topic/python/'+item.id)])assert(menu.includes('href="'+href+'"'),'Menu links '+href);
  assert(menu.includes('aria-current="page">'+escapeText(l.title)),'Menu marks the current lesson');
  for(const [i] of l.sections.entries())assert(menu.includes('data-jump="lesson-section-'+i+'"'),'Menu lists each section for narrow screens');
- assert(html.startsWith('<div class="reading-progress" aria-hidden="true"><span></span></div>'),'Decorative reading bar');
+ assert(/^<div class="reading-progress" data-series="[a-z]+" aria-hidden="true"><span><\/span><\/div>/.test(html),'Decorative reading bar');
  assert(article.includes('Read &amp; continue')||article.includes('Read & continue'));
  assert(article.includes('<small class="next-title">Next: '+escapeText(p.lessons[3].title)+'</small>'),'The main next step names the next lesson');
  ctx.location.hash='#topic/python/'+p.lessons.at(-1).id;ctx.renderCatalog();assert(!node('main').innerHTML.includes('next-title'),'The last lesson has no next title');}

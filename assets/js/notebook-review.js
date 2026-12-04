@@ -431,7 +431,7 @@ const NotebookReview = (() => {
       'From ' +
       paths +
       (paths === 1 ? ' course' : ' courses') +
-      '</small></div><a href="#review">Start review <span aria-hidden="true">→</span></a></section>'
+      '</small></div><a href="#review">Start review <span class="ui-arrow" aria-hidden="true"></span></a></section>'
     );
   }
   // Items whose content has loaded: a question's quiz or an exercise's prompt.
@@ -474,7 +474,7 @@ const NotebookReview = (() => {
       .filter(item => !item.ready)
       .sort((a, b) => a.due - b.due);
     const head =
-      '<a class="back-link" href="#">← All learning paths</a><h1>Review</h1><p class="intro">What you missed comes first, then what is due again. Answer from memory before opening the lesson.</p>';
+      '<a class="back-link" href="#"><span class="ui-arrow is-back" aria-hidden="true"></span>All learning paths</a><h1>Review</h1>';
     // The schedule needs only catalog titles, so it never loads course content.
     const schedule = upcoming.length
       ? '<section class="review-schedule" aria-labelledby="review-schedule-title"><h2 id="review-schedule-title">Coming up</h2><ul>' +

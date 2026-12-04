@@ -87,7 +87,7 @@ assert(ver[0][2].includes('version 1 → 409 Conflict')&&ver[0][2].includes('25 
 assert(!ver[1][2].includes('409')&&ver[1][2].includes('40 min · done false · version 3'),'without the version check the stale save overwrites');
 const plan=drawn('cloud-infrastructure','plan-review');
 assert(plan[0][1].includes('store update tags differ')&&plan[0][2].includes('Applied; the store keeps its identity applied'),'a tag change updates and applies');
-assert(plan[1][1].includes('store replace name')&&plan[1][1].includes('not run yet')&&plan[1][2].includes('ValueError: destructive model operation requires explicit allow_destroy')&&plan[1][3].endsWith('applied Sequence complete → '),'a rename replaces and needs allow_destroy');
+assert(plan[1][1].includes('store replace name')&&plan[1][1].includes('not run yet')&&plan[1][2].includes('ValueError: destructive model operation requires explicit allow_destroy')&&plan[1][3].trimEnd().endsWith('applied Sequence complete'),'a rename replaces and needs allow_destroy');
 assert(plan.every(s=>s.slice(1).every(t=>t.includes('1 of 2 resources change'))),'both changes count as one');
 const schema=drawn('delivery-operations','schema-evolution');
 assert(schema[0][3].includes('Old reader: SELECT title not running')&&schema[0][3].includes('first, late old write, new write')&&!schema[0].some(t=>/· \d+ lost/.test(t)),'contracting after evidence keeps every row');
