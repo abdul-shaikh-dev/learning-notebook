@@ -71,7 +71,9 @@ function taskKit(p, t, compact = false) {
     );
   }
   return (
-    '<section class="task-kit" aria-label="Files and instructions for ' +
+    '<section class="task-kit" data-series="' +
+    filesSeries(p) +
+    '" aria-label="Files and instructions for ' +
     escapeText(t.title) +
     '"><div class="task-kit-heading"><h2>' +
     escapeText(t.title) +

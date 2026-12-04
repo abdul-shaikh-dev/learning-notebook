@@ -1156,6 +1156,13 @@ main.handbook .pack-imprint {
 .catalog .task-tabs a {
   border-radius: 0;
 }
+.catalog .task-kit {
+  border-radius: 0;
+  border-top: 3px solid var(--s, var(--text));
+}
+.catalog .lesson-task-kit > .task-kit {
+  border-top: 0;
+}
 .catalog .task-tabs a[aria-current='page'] {
   background: var(--s);
   color: var(--on-s);
