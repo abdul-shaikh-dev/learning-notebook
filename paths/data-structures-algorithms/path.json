@@ -1124,7 +1124,7 @@
       "references": [
         {
           "title": "Primary reference: Bitwise operations on integer types",
-          "url": "https://docs.python.org/3/library/stdtypes.html#bitwise-operations-on-integer-types",
+          "url": "https://docs.python.org/3/builtins/stdtypes.html#bitwise-operations-on-integer-types",
           "section": "Bitwise operations on integer types",
           "reviewed": "2026-11-08",
           "scope": "The algorithm concepts are stable, and the code is translated into Python 3.14 or later for teaching. The local exercises are original examples, not quotations from sources. The task kit lists the runnable checks."

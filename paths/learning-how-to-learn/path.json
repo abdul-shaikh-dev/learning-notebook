@@ -33,7 +33,7 @@
     },
     {
       "title": "Roediger & Karpicke (2006), Test-Enhanced Learning",
-      "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/"
+      "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
     },
     {
       "title": "Cepeda et al. (2006), Distributed practice in verbal recall tasks",
@@ -822,7 +822,7 @@
         },
         {
           "title": "Pashler et al. (2008), Learning Styles: Concepts and Evidence",
-          "url": "https://www.psychologicalscience.org/journals/pspi/j.1539-6053.2009.01038.x/",
+          "url": "https://doi.org/10.1111/j.1539-6053.2009.01038.x",
           "section": "Evidence required for matching instruction to assessed learning styles",
           "reviewed": "2026-10-02",
           "scope": "Review distinguishes format preferences from evidence for the learning-styles matching hypothesis. It does not dismiss accessibility needs."

@@ -1161,7 +1161,7 @@
         },
         {
           "title": "Gateway API: HTTPRoute",
-          "url": "https://gateway-api.sigs.k8s.io/api-types/httproute/",
+          "url": "https://gateway-api.sigs.k8s.io/reference/api-types/httproute/",
           "section": "Spec, with parentRefs, hostnames and rules",
           "reviewed": "2026-11-08",
           "scope": "Stable Kubernetes API concepts. Optional cluster execution and its recorded results are described in the practice guide."

@@ -1854,7 +1854,7 @@
         },
         {
           "title": "Amazon Builders' Library",
-          "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+          "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
           "section": "Timeouts, retries and backoff with jitter",
           "reviewed": "2026-11-08",
           "scope": "The pattern description comes from the cited article. The examples, for Python 3.14 or later, are original adaptations for this course."

@@ -1,6 +1,7 @@
 {
   "reviewedMaxAgeMonths": 12,
   "hosts": {
+    "dl.acm.org": "Answers automated requests with HTTP 403. Check by hand.",
     "escholarship.org": "Answers automated requests with HTTP 403. Check by hand.",
     "idp.springer.com": "Springer sends automated requests through a session redirect. Check the article by hand.",
     "journals.sagepub.com": "Answers automated requests with HTTP 403. Check by hand.",

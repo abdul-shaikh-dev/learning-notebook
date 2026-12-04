@@ -29,7 +29,7 @@
   "sources": [
     {
       "title": "Roediger & Karpicke (2006), Test-Enhanced Learning",
-      "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/"
+      "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x"
     },
     {
       "title": "Hattie & Timperley (2007), The Power of Feedback",
@@ -582,7 +582,7 @@
       "references": [
         {
           "title": "Roediger & Karpicke (2006), Test-Enhanced Learning",
-          "url": "https://www.psychologicalscience.org/journals/psychological-science/j.1467-9280.2006.01693.x/",
+          "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x",
           "section": "Prose-learning experiments: immediate versus delayed recall after testing and restudy",
           "reviewed": "2026-09-30",
           "scope": "Experiments with studied prose and delayed recall. The practical exercises here are adaptations, not replications."
