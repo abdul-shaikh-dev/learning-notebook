@@ -989,3 +989,23 @@ main.handbook .pack-imprint {
 .ui-arrow.is-down {
   transform: rotate(90deg);
 }
+
+/* The trace overview is a row of numbered steps. Numbers sit inside each item so they cannot collide. */
+.catalog .reading .trace-overview {
+  counter-reset: trace-step;
+  list-style: none;
+  padding-left: 0;
+}
+.catalog .reading .trace-overview li {
+  counter-increment: trace-step;
+  border-bottom: 3px solid transparent;
+  font-family: var(--font-heading);
+}
+.catalog .reading .trace-overview li::before {
+  content: counter(trace-step) '. ';
+  font-weight: 700;
+}
+.catalog .reading .trace-overview [aria-current='step'] {
+  background: transparent;
+  border-bottom-color: var(--s, var(--text));
+}
