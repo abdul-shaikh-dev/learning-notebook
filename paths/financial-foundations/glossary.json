@@ -28,6 +28,10 @@
       "definition": "A measurement category for debt assets held to collect cash flows that pass the cash flow test. Price moves do not change the carrying amount."
     },
     {
+      "term": "APVA",
+      "definition": "Aggregated prudent value adjustment. The amount for one valuation exposure after the aggregation formula in the EU prudent valuation rules. The APVAs in a category add up to its AVA."
+    },
+    {
       "term": "Asset",
       "definition": "Something that provides an economic resource or right. A positive-value claim can be an asset for its holder."
     },
@@ -68,6 +72,10 @@
       "definition": "Selecting model parameters so a model fits chosen observations or objectives."
     },
     {
+      "term": "Call option",
+      "definition": "A contract that gives its holder the right to buy an underlying asset at the strike price by the expiry date. The holder pays a premium for the right."
+    },
+    {
       "term": "Cancellation",
       "definition": "The removal of a trade that should never have existed, such as a duplicate. The trade stays in the history with its reason."
     },
@@ -86,6 +94,10 @@
     {
       "term": "Close-out cost (COC)",
       "definition": "Cost or uncertainty associated with exiting a valuation exposure, often linked to bid-offer."
+    },
+    {
+      "term": "Collateral",
+      "definition": "Cash or securities handed over to cover an amount owed. The trades it covers still exist."
     },
     {
       "term": "Concentration",
@@ -108,6 +120,14 @@
       "definition": "A bond's interest payment. A 5% annual coupon on $1,000 face is $50 a year before any special conventions."
     },
     {
+      "term": "Credit spread",
+      "definition": "The extra yield a borrower pays over a reference rate, mainly for its credit risk."
+    },
+    {
+      "term": "CRR",
+      "definition": "Capital Requirements Regulation. The EU law that sets bank capital rules, including prudent valuation. CRR3 is its latest version."
+    },
+    {
       "term": "CSA",
       "definition": "Credit support annex. The collateral agreement under a derivatives master agreement. It sets margin terms such as the threshold and the minimum transfer amount."
     },
@@ -120,8 +140,16 @@
       "definition": "Credit and debit valuation adjustments. CVA reflects counterparty credit and DVA reflects own credit in valuation. Neither is the same as CVA risk capital."
     },
     {
+      "term": "Day count",
+      "definition": "The rule a contract uses to turn dates into a fraction of a year, such as ACT/365, ACT/360 or 30/360. ACT means the actual number of days."
+    },
+    {
       "term": "Day-one difference",
       "definition": "The difference between the transaction price and the model fair value at inception. Specific accounting criteria decide whether it is recognised or deferred."
+    },
+    {
+      "term": "Delta / gamma",
+      "definition": "Delta is how much a value changes for a small move in the underlying. Gamma is how fast delta itself changes."
     },
     {
       "term": "Desk",
@@ -144,6 +172,10 @@
       "definition": "How long an exception has been open. Old exceptions show stuck evidence or investigations, and the policy sets when they are escalated."
     },
     {
+      "term": "Exchange rate / FX",
+      "definition": "The price of one currency in another. EURUSD 1.10 means one euro buys 1.10 US dollars. FX is short for foreign exchange."
+    },
+    {
       "term": "Exit price",
       "definition": "A market-participant perspective on selling an asset or transferring a liability at the measurement date."
     },
@@ -162,6 +194,10 @@
     {
       "term": "Fair Value Hierarchy (FVH)",
       "definition": "Level 1/2/3 classification of the measurement based on qualifying quotes and significant input observability."
+    },
+    {
+      "term": "FIFO",
+      "definition": "First in, first out. A cost method that treats the oldest units held as the first ones sold."
     },
     {
       "term": "Front office / FO",
@@ -192,12 +228,24 @@
       "definition": "Rerunning the same logical operation does not create duplicate business effects, such as extra reserve postings."
     },
     {
+      "term": "IFRS",
+      "definition": "International Financial Reporting Standards. IFRS 9 covers financial instruments, and IFRS 13 covers how to measure fair value."
+    },
+    {
+      "term": "Implied volatility",
+      "definition": "The volatility that makes a pricing model match an option's market price."
+    },
+    {
       "term": "Initial margin",
       "definition": "Collateral posted at the start and held against future value changes until a defaulting counterparty's trades can be replaced."
     },
     {
       "term": "Instrument",
       "definition": "The financial item or contract involved, such as a share, bond or interest-rate swap."
+    },
+    {
+      "term": "Interest-rate swap",
+      "definition": "A contract in which two parties pay each other interest on the same notional. In a fixed-for-floating swap, one side pays a fixed rate and the other a floating rate."
     },
     {
       "term": "IPV",
@@ -304,6 +352,10 @@
       "definition": "Splitting the day's actual P&L into causes, such as market moves, carry, new trades and adjustments. Also called P&L attribution."
     },
     {
+      "term": "Percentile",
+      "definition": "A point in a sorted set of outcomes. The 10th percentile has 10% of outcomes below it."
+    },
+    {
       "term": "Portfolio",
       "definition": "A collection of positions considered together. Its boundary depends on the purpose, such as a person, a book, a desk, a fund or a risk analysis."
     },
@@ -314,6 +366,10 @@
     {
       "term": "Posting period",
       "definition": "The accounting period a journal is booked in. It can differ from the effective date when a correction arrives after the period has closed."
+    },
+    {
+      "term": "Present value",
+      "definition": "What a future payment is worth today, after discounting for the time until it is paid."
     },
     {
       "term": "Prior-period correction",
@@ -356,6 +412,10 @@
       "definition": "A P&L explain that multiplies each sensitivity from the previous close by the move in its input. It is fast but approximate."
     },
     {
+      "term": "RTS",
+      "definition": "Regulatory technical standard. Detailed EU rules that sit under a law such as the CRR. EU 2016/101 is the RTS on prudent valuation."
+    },
+    {
       "term": "RWA",
       "definition": "Risk-weighted assets, the denominator in a CET1 capital ratio. It is not total notional or total accounting assets."
     },
@@ -384,8 +444,16 @@
       "definition": "An observation too old to support the current measurement under the relevant policy and market conditions."
     },
     {
+      "term": "Standard deviation",
+      "definition": "A measure of how far outcomes usually sit from their average."
+    },
+    {
       "term": "Sub-ledger",
       "definition": "A detailed ledger, such as a valuation reserve engine, that holds position-level amounts and sends summarised journals to the general ledger."
+    },
+    {
+      "term": "Tenor",
+      "definition": "One point on a curve, named by its time to maturity, such as 5 years."
     },
     {
       "term": "Threshold / minimum transfer amount",
@@ -422,6 +490,10 @@
     {
       "term": "Valuation exposure",
       "definition": "Under the EU RTS, the amount of a valuation position sensitive to movement in a valuation input. Distinguish it from the valuation position itself (an instrument or portfolio)."
+    },
+    {
+      "term": "Value at risk / VaR",
+      "definition": "A market risk measure of how much value could be lost over a future period at a stated confidence level."
     },
     {
       "term": "Variation margin",

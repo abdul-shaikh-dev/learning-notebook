@@ -14,19 +14,19 @@ const c=JSON.parse(JSON.stringify(require('./finance-data.cjs').financeData()));
 assert.ok(!fs.existsSync('paths/financial-foundations/content'),'The studio content lives in practice.json');
 for(const f of ['curriculum','starter','foundations','advanced','source-register','diagrams'])assert.ok(!fs.existsSync('paths/financial-foundations/content/'+f+'.js'),'No second copy of the lessons: '+f);
 
-// Lessons: six introductions, eight explainers and the main lessons, in reading order, under the old ids' new names.
+// Lessons: six introductions, fourteen explainers and the main lessons, in reading order, under the old ids' new names.
 const byId=new Map(p.lessons.map(l=>[l.id,l]));
 assert.equal(p.status,'ready');assert.ok(!p.href,'The shared course page is the reader');
 const STAGES=['foundations','valuation-control','fair-value-hierarchy','prudent-valuation','working-knowledge'],ids=stage=>p.lessons.filter(l=>stage.includes(l.stage)).map(l=>l.id);
 const START=ids(['start']),FOUNDATIONS=ids(['foundation-explainers']);
-assert.deepEqual([START.length,FOUNDATIONS.length],[6,8]);assert.ok(MAIN.length>=19);assert.deepEqual(p.lessons.map(l=>l.id),[...START,...FOUNDATIONS,...MAIN]);
+assert.deepEqual([START.length,FOUNDATIONS.length],[6,14]);assert.ok(MAIN.length>=19);assert.deepEqual(p.lessons.map(l=>l.id),[...START,...FOUNDATIONS,...MAIN]);
 assert.deepEqual(p.stages.map(s=>s.id),['start','foundation-explainers',...STAGES]);
 const titles=l=>l.sections.map(s=>s.title);
 START.forEach(id=>{const l=byId.get(id);assert.equal(l.stage,'start');assert.ok(l.takeaway&&l.minutes&&l.quiz,id);assert.deepEqual(titles(l),['The idea','A concrete example','Connect it to work'],id);assert.ok(l.sections[1].example,id);assert.ok(l.references.length,id);});
-FOUNDATIONS.forEach(id=>{const l=byId.get(id);assert.equal(l.stage,'foundation-explainers');assert.deepEqual(titles(l),['Explanation','Worked example'],id);assert.ok(l.sections[1].example,id);
+FOUNDATIONS.forEach(id=>{const l=byId.get(id);assert.equal(l.stage,'foundation-explainers');assert.ok(l.takeaway&&l.minutes,id);assert.deepEqual(titles(l),['The idea','A concrete example','Connect it to work'],id);assert.ok(l.sections[1].example,id);
  assert.ok(l.exercise.prompt.startsWith('Try explaining: ')&&l.exercise.solution,id);assert.ok(!l.quiz,id);assert.ok(l.references.length,id);});
 const mains=MAIN.map(id=>byId.get(id));
-mains.forEach((l,i)=>{assert.ok(STAGES.includes(l.stage),l.id);assert.ok(l.takeaway&&l.minutes&&l.quiz,l.id);assert.ok(l.title.startsWith((15+i)+'. '),l.id);
+mains.forEach((l,i)=>{assert.ok(STAGES.includes(l.stage),l.id);assert.ok(l.takeaway&&l.minutes&&l.quiz,l.id);assert.ok(l.title.startsWith((START.length+FOUNDATIONS.length+1+i)+'. '),l.id);
  assert.deepEqual(titles(l).slice(0,5),['The concept','Worked example: '+l.sections[1].title.slice(16),'Go deeper','Data & systems','Common trap'],l.id);assert.ok(l.sections[1].example&&l.sections[1].exampleNote,l.id);
  // References: each source with its paragraph pointer and register check date.
  for(const r of l.references){const s=p.sources.find(s=>s.url===r.url);assert.ok(s,l.id+': '+r.url);assert.equal(r.reviewed,s.checked);assert.ok(r.section,l.id);}
@@ -60,7 +60,7 @@ const replaced=[];const ctx={LEARNING_PATHS:paths,document:{getElementById:node}
 vm.createContext(ctx);vm.runInContext(fs.readFileSync('assets/js/learning-tools.js','utf8')+'\n'+fs.readFileSync('assets/js/catalog.js','utf8'),ctx);
 const show=hash=>{ctx.location.hash=hash;vm.runInContext('renderCatalog()',ctx);return node('main').innerHTML;};
 let html=show('#topic/financial-foundations/'+MAIN[0]);
-for(const want of ['Lesson 15 of '+p.lessons.length+' · 8 min','The concept','Worked example: One position, four different numbers','Go deeper','Data &amp; systems','Common trap','Related foundations','See this idea in motion: A trade becomes a position','Explore the related lab: Bond value','Follow one trade: Build the position','Apply this module','Words for this lesson','Check your understanding','Sources & version notes for this lesson'])assert.ok(html.includes(want),want);
+for(const want of ['Lesson '+(START.length+FOUNDATIONS.length+1)+' of '+p.lessons.length+' · 8 min','The concept','Worked example: One position, four different numbers','Go deeper','Data &amp; systems','Common trap','Related foundations','See this idea in motion: A trade becomes a position','Explore the related lab: Bond value','Follow one trade: Build the position','Apply this module','Words for this lesson','Check your understanding','Sources & version notes for this lesson'])assert.ok(html.includes(want),want);
 assert.ok(html.includes('<a href="course.html#labs/bond">'),'Studio links open the studio');
 html=show('#topic/financial-foundations/'+MAIN[1]);assert.ok(html.includes('Evidence for this section')&&html.includes('Choose the market before measuring the price'),'Advanced section with evidence');
 html=show('#topic/financial-foundations/ipv-an-independent-challenge');assert.ok(html.includes('View this flow as a diagram')&&html.includes('id="lesson-diagram"'),'Diagram with its flow text alternative');
