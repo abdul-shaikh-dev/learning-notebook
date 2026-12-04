@@ -287,7 +287,7 @@
         remove.addEventListener('click', () => mutate('REMOVE_COURSE', course, row));
         actions.append(remove);
       }
-      const open = element('a', 'Open path →');
+      const open = element('a', 'Open path');
       open.href = new URL('index.html#path/' + encodeURIComponent(course.id), root).href;
       actions.append(open);
       row.append(info, actions);
@@ -526,7 +526,7 @@
       unavailable(
         'Offline setup could not finish. ' +
           (error?.friendly ? error.message + ' ' : (console.warn(error), '')) +
-          'Reconnect and reload this page.',
+          (navigator.onLine ? 'Reload this page to try again.' : 'You are offline. Reconnect, then reload this page.'),
       ),
     );
 })();
