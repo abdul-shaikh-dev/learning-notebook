@@ -2,10 +2,11 @@ const fs = require('node:fs'),
   path = require('node:path'),
   crypto = require('node:crypto');
 const { readPaths } = require('./manifest.cjs');
-function configFor(root, files) {
+// Files are hashed from `from`: the published folder when building, so pages already carry their ?v= tokens.
+function configFor(root, files, from = root) {
   const inventory = {};
   for (const file of [...new Set(files)].sort()) {
-    const data = fs.readFileSync(path.join(root, file));
+    const data = fs.readFileSync(path.join(from, file));
     inventory[file] = { hash: crypto.createHash('sha256').update(data).digest('hex'), bytes: data.length };
   }
   // The shell is precached on the first visit, so it holds only what every page needs (#151). The diagram renderer and
@@ -85,7 +86,7 @@ function configFor(root, files) {
   return { version, files: inventory, shell, extras, courses, runtime };
 }
 function buildPwa(root, out, files) {
-  const config = configFor(root, files);
+  const config = configFor(root, files, out);
   const source = fs
     .readFileSync(path.join(root, 'scripts/sw-template.js'), 'utf8')
     .replace('__PWA_CONFIG__', JSON.stringify(config));
