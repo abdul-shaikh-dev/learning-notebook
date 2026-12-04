@@ -102,11 +102,20 @@ function lastLessonLink(p) {
     return '';
   }
 }
+// The files page wears its course's band, so it reads as part of the same volume.
+function filesSeries(p) {
+  return typeof librarySeries === 'function' ? librarySeries(p) : 'other';
+}
+function filesHead(p) {
+  const volume = typeof libraryVolume === 'function' ? libraryVolume(p) : 0,
+    icon = typeof LIBRARY_ICONS === 'object' ? LIBRARY_ICONS[p.id] || '' : '';
+  return `<p class="files-band" data-series="${filesSeries(p)}"><span class="files-icon" aria-hidden="true">${icon}</span><span>${escapeText(p.category)}</span>${volume ? `<span>Volume ${volume}</span>` : ''}</p>`;
+}
 function resourcesView(p, id) {
   const kit = p.resources;
   if (!kit) return '<h1>Practice resources</h1><p>This course has no downloadable practice kit.</p>';
   const task = kit.tasks.find(t => t.id === id);
-  return `<a class="back-link" href="${escapeText(p.href || '#path/' + p.id)}"><span class="ui-arrow is-back" aria-hidden="true"></span>${escapeText(p.title)}</a>${lastLessonLink(p)}<h1>${escapeText(p.title)} · Files & practice</h1><nav class="task-tabs" aria-label="Practice tasks">${kit.tasks.map(t => `<a href="#resources/${p.id}/${t.id}" ${task?.id === t.id ? 'aria-current="page"' : ''}>${escapeText(t.title)}</a>`).join('')}</nav>${task ? taskKit(p, task) : `${bundleLink(p)}<h2>All course files</h2>${resourceFiles(p)}<p>The bundle keeps these files together in <code>${escapeText(kit.folder)}</code>. Open START-HERE.txt for all task instructions.</p>`}`;
+  return `<a class="back-link" href="${escapeText(p.href || '#path/' + p.id)}"><span class="ui-arrow is-back" aria-hidden="true"></span>${escapeText(p.title)}</a>${lastLessonLink(p)}${filesHead(p)}<h1>${escapeText(p.title)} · Files & practice</h1><nav class="task-tabs" data-series="${filesSeries(p)}" aria-label="Practice tasks">${kit.tasks.map(t => `<a href="#resources/${p.id}/${t.id}" ${task?.id === t.id ? 'aria-current="page"' : ''}>${escapeText(t.title)}</a>`).join('')}</nav>${task ? taskKit(p, task) : `${bundleLink(p)}<h2>All course files</h2>${resourceFiles(p)}<p>The bundle keeps these files together in <code>${escapeText(kit.folder)}</code>. Open START-HERE.txt for all task instructions.</p>`}`;
 }
 function courseTools(p, l, overview = false) {
   if (overview)
