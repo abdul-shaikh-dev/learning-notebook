@@ -170,9 +170,6 @@
     const status = document.createElement('span');
     status.className = 'mermaid-zoom-status';
     status.setAttribute('role', 'status');
-    const hint = document.createElement('p');
-    hint.className = 'mermaid-hint';
-    hint.textContent = 'Scroll to explore. Zoom changes diagram size. Escape closes this viewer.';
     const originalWidth = drawing.style.width,
       natural = Number(drawing.getAttribute('viewBox').split(/\s+/)[2]);
     let zoom = 1;
@@ -198,7 +195,7 @@
       into.disabled = zoom >= 3;
     }
     controls.append(status);
-    dialog.append(heading, controls, hint, viewport);
+    dialog.append(heading, controls, viewport);
     panel.append(dialog);
     viewport.append(drawing);
     const onRoute = () => dialog.close();
@@ -294,10 +291,6 @@
           ),
         );
         fit.after(expand);
-        const hint = panel.querySelector('.mermaid-hint');
-        if (hint)
-          hint.textContent =
-            'Read at actual size; scroll across wide diagrams. Expand for zoom controls. Fit to screen may reduce label size.';
         const svg = panel.querySelector('[data-mermaid-svg]');
         svg.disabled = false;
         svg.addEventListener('click', () => download(exportSvg, 'image/svg+xml', 'learning-diagram.svg'));

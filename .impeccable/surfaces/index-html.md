@@ -19,7 +19,7 @@ STORY: The visitor sees the whole library as one shelf, understands the subjects
 
 FIRST VIEWPORT: Masthead with the series mark and tools. Title and counts, then the shelf: all 34 spines in one row, grouped by subject colour, titles set vertically, started volumes with a ribbon. The start-here volumes sit below as full covers. Search stays above the grouped list.
 
-FORM: Paperback subject series, candidate 1 of my second list (taken as IMPECCABLE'S PICK over the dealt candidate), seed: ccfa940b756ec2f0. Signature interaction: a spine lifts off the shelf on hover and focus. Motion is one 160ms lift, off under reduced motion.
+FORM: Paperback subject series, candidate 1 of my second list (taken as IMPECCABLE'S PICK over the dealt candidate), seed:ccfa940b756ec2f0. Signature interaction: a spine lifts off the shelf on hover and focus. Motion is one 160ms lift, off under reduced motion.
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
 

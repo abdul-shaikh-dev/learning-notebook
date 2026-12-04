@@ -30,11 +30,11 @@ Each area of the library has a flat cover colour, `--series-<area>`, and the ink
 
 ## Type
 
-Headings use `--font-heading` (Cabin, self-hosted in `assets/fonts` under the SIL Open Font License). Body and interface text use `--font-text`, and code uses `--font-code`. Sizes come from eight steps: `--size-meta` (13px), `small` (15), `body` (17), `label` (18), `sub` (22), `section` (28), `title` (36) and `display` (48). The four largest steps shrink below 700px.
+Headings use `--font-heading` (Cabin, self-hosted in `assets/fonts` under the SIL Open Font License). Lesson prose uses `--font-reading` (Literata, a book face, also self-hosted under the SIL Open Font License) at a line height of 1.65 and a 60ch measure. Interface text, quizzes and controls use `--font-text`, and code uses `--font-code`. Sizes come from eight steps: `--size-meta` (13px), `small` (15), `body` (17), `label` (18), `sub` (22), `section` (28), `title` (36) and `display` (48). The four largest steps shrink below 700px.
 
 ## Space and shape
 
-Spacing uses `--space-1` to `--space-9` (4px to 96px). Corners use `--radius-control` for controls and `--radius-card` for cards. Elevation uses `--shadow`, which is flat in dark mode.
+Spacing uses `--space-1` to `--space-9` (4px to 96px). Corners are square: `--radius-control` and `--radius-card` are both 0, and series.css squares the older components that still hard-code a radius. Circles such as step numbers and status dots stay round. Elevation uses `--shadow`, which is flat in dark mode.
 
 ## Page frame
 

@@ -137,7 +137,7 @@ const NotebookLoader = (() => {
         if (route === 'search') pending.delete(NOTEBOOK_SEARCH_FILE);
         else for (const course of reviewing.length ? reviewing : [p]) pending.delete(course.dataFile);
         main.innerHTML =
-          '<h1>Content could not load</h1><p>Check your connection, then try again. Your saved progress is unchanged. For offline access, save this course first from <a href="offline.html">Offline &amp; install</a>.</p><button id="retry-content" type="button">Try again</button><p><a href="#">All learning paths</a></p>';
+          '<h1>Content could not load</h1><p>Check your connection, then try again. Your saved progress is unchanged. For offline access, save this course first from <a href="offline.html">Offline &amp; install</a>.</p><button id="retry-content" class="primary" type="button">Try again</button><p><a class="back-link" href="#"><span class="ui-arrow is-back" aria-hidden="true"></span>All learning paths</a></p>';
         document.getElementById('retry-content').addEventListener('click', render);
       });
     return true;

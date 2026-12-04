@@ -1,3 +1,36 @@
 {
-  "telemetry": false
+  "telemetry": false,
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "assets/css/series.css"
+        ],
+        "createdAt": "2026-12-03T18:09:43.652Z",
+        "reason": "Claude: .curriculum-stage sets border-radius:0 in the same rule; the rounded radius comes from an older atlas-ui.css rule this one overrides"
+      },
+      {
+        "rule": "border-accent-on-rounded",
+        "value": "*",
+        "files": [
+          "_site/assets/css/series.css"
+        ],
+        "createdAt": "2026-12-03T18:09:44.628Z",
+        "reason": "Claude: .curriculum-stage sets border-radius:0 in the same rule; the rounded radius comes from an older atlas-ui.css rule this one overrides"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "paths/ui-accessibility/practice/demo.html"
+        ],
+        "createdAt": "2026-12-03T18:11:42.114Z",
+        "reason": "Claude: course practice fixture that learners audit in the UI Design & Accessibility lab; its markup is lesson material, not site design"
+      }
+    ]
+  }
 }
