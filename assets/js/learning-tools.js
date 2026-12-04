@@ -13,7 +13,7 @@ function bundleLink(p) {
     studio &&
     kit.files.some(f => f.href === studio.href) &&
     /^paths\/[a-z0-9-]+\/practice\/[a-z0-9-]+\.html$/.test(studio.href)
-      ? `<a class="download-action" href="${escapeText(studio.href)}">${escapeText(studio.title)} <span aria-hidden="true">↗</span></a>`
+      ? `<a class="download-action" href="${escapeText(studio.href)}">${escapeText(studio.title)} <span class="ui-arrow" aria-hidden="true"></span></a>`
       : '';
   return (
     open +
@@ -29,7 +29,7 @@ function resourceFiles(p, ids) {
     files
       .map(
         f =>
-          `<li><div><strong>${escapeText(fileName(f))}</strong><span class="file-role">${escapeText(f.role)}</span><p>${escapeText(f.description)}</p></div><a class="download-action" download href="${escapeText(f.href)}" aria-label="Download ${escapeText(fileName(f))}">Download <span aria-hidden="true">↓</span></a></li>`,
+          `<li><div><strong>${escapeText(fileName(f))}</strong><span class="file-role">${escapeText(f.role)}</span><p>${escapeText(f.description)}</p></div><a class="download-action" download href="${escapeText(f.href)}" aria-label="Download ${escapeText(fileName(f))}">Download <span class="ui-arrow is-down" aria-hidden="true"></span></a></li>`,
       )
       .join('') +
     '</ul>'
@@ -54,13 +54,20 @@ function taskKit(p, t, compact = false) {
       (files.length ? '<p class="muted">Guides & worksheets</p>' : '') +
       '<ul class="lesson-file-links">' +
       files
-        .map(f => '<li><a download href="' + escapeText(f.href) + '">' + escapeText(fileName(f)) + ' ↓</a></li>')
+        .map(
+          f =>
+            '<li><a download href="' +
+            escapeText(f.href) +
+            '">' +
+            escapeText(fileName(f)) +
+            ' <span class="ui-arrow is-down" aria-hidden="true"></span></a></li>',
+        )
         .join('') +
       '</ul><a class="download-action" href="#resources/' +
       p.id +
       '/' +
       t.id +
-      '">All task files, instructions & expected results →</a></section>'
+      '">All task files, instructions & expected results <span class="ui-arrow" aria-hidden="true"></span></a></section>'
     );
   }
   return (
@@ -99,7 +106,7 @@ function resourcesView(p, id) {
   const kit = p.resources;
   if (!kit) return '<h1>Practice resources</h1><p>This course has no downloadable practice kit.</p>';
   const task = kit.tasks.find(t => t.id === id);
-  return `<a class="back-link" href="${escapeText(p.href || '#path/' + p.id)}">← ${escapeText(p.title)}</a>${lastLessonLink(p)}<h1>${escapeText(p.title)} · Files & practice</h1><nav class="task-tabs" aria-label="Practice tasks">${kit.tasks.map(t => `<a href="#resources/${p.id}/${t.id}" ${task?.id === t.id ? 'aria-current="page"' : ''}>${escapeText(t.title)}</a>`).join('')}</nav>${task ? taskKit(p, task) : `${bundleLink(p)}<h2>All course files</h2>${resourceFiles(p)}<p>The bundle keeps these files together in <code>${escapeText(kit.folder)}</code>. Open START-HERE.txt for all task instructions.</p>`}`;
+  return `<a class="back-link" href="${escapeText(p.href || '#path/' + p.id)}"><span class="ui-arrow is-back" aria-hidden="true"></span>${escapeText(p.title)}</a>${lastLessonLink(p)}<h1>${escapeText(p.title)} · Files & practice</h1><nav class="task-tabs" aria-label="Practice tasks">${kit.tasks.map(t => `<a href="#resources/${p.id}/${t.id}" ${task?.id === t.id ? 'aria-current="page"' : ''}>${escapeText(t.title)}</a>`).join('')}</nav>${task ? taskKit(p, task) : `${bundleLink(p)}<h2>All course files</h2>${resourceFiles(p)}<p>The bundle keeps these files together in <code>${escapeText(kit.folder)}</code>. Open START-HERE.txt for all task instructions.</p>`}`;
 }
 function courseTools(p, l, overview = false) {
   if (overview)
@@ -129,7 +136,7 @@ function resumeView() {
     const p = LEARNING_PATHS.find(p => p.id === saved?.path);
     const l = Array.isArray(p?.lessons) && p.lessons.find(l => l.id === saved.lesson);
     return l
-      ? `<section class="resume-card" aria-label="Continue learning"><div><p>Last opened · ${escapeText(p.title)}</p><h2>${escapeText(l.title)}</h2><small>${new Set(completed(p.id).filter(id => p.lessons.some(item => item.id === id))).size} of ${p.lessons.length} lessons read · Saved on this browser.</small></div><a href="${lessonRoute(p, l)}" aria-label="Continue ${escapeText(l.title)}">Continue learning <span aria-hidden="true">→</span></a></section>`
+      ? `<section class="resume-card" aria-label="Continue learning"><div><p>Last opened · ${escapeText(p.title)}</p><h2>${escapeText(l.title)}</h2><small>${new Set(completed(p.id).filter(id => p.lessons.some(item => item.id === id))).size} of ${p.lessons.length} lessons read · Saved on this browser.</small></div><a href="${lessonRoute(p, l)}" aria-label="Continue ${escapeText(l.title)}">Continue learning <span class="ui-arrow" aria-hidden="true"></span></a></section>`
       : '';
   } catch {
     return '';
@@ -442,7 +449,7 @@ function visualFrame(step, key, previous, lessonKey = '', meta = {}) {
             `<div class="visual-level${group.length === 2 ? ' is-pair' : ''}">${group
               .map(n => {
                 const incoming = edges.filter(e => e.to === n.id && byId[e.from]);
-                return `<div data-motion-node="mobile-${esc(n.motionKey || n.id)}" class="visual-mobile-node tone-${n.tone || 'neutral'}${changed(n) ? ' is-changed' : ''}">${incoming.length ? `<div class="visual-mobile-links">${incoming.map(e => `${esc(byId[e.from].label)} <span aria-hidden="true">→</span> ${esc(e.label)}`).join(' · ')}</div>` : ''}<strong>${esc(n.label)}</strong><span>${esc(n.detail || '')}</span></div>`;
+                return `<div data-motion-node="mobile-${esc(n.motionKey || n.id)}" class="visual-mobile-node tone-${n.tone || 'neutral'}${changed(n) ? ' is-changed' : ''}">${incoming.length ? `<div class="visual-mobile-links">${incoming.map(e => `${esc(byId[e.from].label)} <span class="ui-arrow" aria-hidden="true"></span> ${esc(e.label)}`).join(' · ')}</div>` : ''}<strong>${esc(n.label)}</strong><span>${esc(n.detail || '')}</span></div>`;
               })
               .join('')}</div>`,
         )
@@ -456,7 +463,7 @@ function visualFrame(step, key, previous, lessonKey = '', meta = {}) {
       ? NotebookScenes.render(lessonKey, previous, { ...meta, index: Math.max(0, (meta.index ?? 1) - 1) })
       : (previous.nodes || []).map(n => `data-motion-node="node-${esc(n.motionKey || n.id)}"`).join('');
   const diagram = focusMarkup(scene || genericDiagram, step, priorHtml);
-  return `<h3>${esc(step.title)}</h3>${diagram}<p id="${key}-description" class="visual-explanation">${esc(step.explanation)}</p>${edges.length ? `<details class="visual-connections"><summary>Follow the ${edges.length} connections</summary><ol>${edges.map(e => `<li>${esc(byId[e.from].label)} <span aria-hidden="true">→</span> ${esc(byId[e.to].label)}: ${esc(e.label)}</li>`).join('')}</ol></details>` : ''}${(
+  return `<h3>${esc(step.title)}</h3>${diagram}<p id="${key}-description" class="visual-explanation">${esc(step.explanation)}</p>${edges.length ? `<details class="visual-connections"><summary>Follow the ${edges.length} connections</summary><ol>${edges.map(e => `<li>${esc(byId[e.from].label)} <span class="ui-arrow" aria-hidden="true"></span> ${esc(byId[e.to].label)}: ${esc(e.label)}</li>`).join('')}</ol></details>` : ''}${(
     step.tables || []
   )
     .map((t, tableIndex) => {
@@ -482,7 +489,7 @@ function visualExplorerView(l, print = false) {
   const v = l.visual;
   if (!v) return '';
   const esc = escapeText;
-  return `<section ${print ? '' : 'id="lesson-visual"'} class="visual-explorer" aria-label="${esc(v.title)}"><h2>${esc(v.title)}</h2><p class="visual-intro">${esc(v.intro)}</p>${print ? v.scenarios.map((s, j) => `<h3>Scenario: ${esc(s.label)}</h3>${s.steps.map((step, i) => visualFrame(step, `print-${l.id}-${j}-${i}`, i ? s.steps[i - 1] : null, l.id, { scenario: s, scenarioIndex: j, index: i, print: true })).join('')}`).join('') : `<div class="visual-scenario"><label for="visual-scenario">Scenario</label><select id="visual-scenario">${v.scenarios.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join('')}</select></div><div class="visual-controls"><div class="visual-actions"><button id="visual-prev" class="quiet" type="button">← Previous</button><button id="visual-next" class="primary" type="button">Next step →</button><button id="visual-reset" class="quiet" type="button">Restart</button></div><p id="visual-status" role="status" aria-live="polite"></p></div><div id="visual-frame">${visualFrame(v.scenarios[0].steps[0], 'live-visual', null, l.id, { scenario: v.scenarios[0], scenarioIndex: 0, index: 0 })}</div><div class="visual-playback-panel"><div class="visual-playback"><button id="visual-play" class="primary" type="button" aria-pressed="false">Play sequence</button><label for="visual-pace">Time per step</label><select id="visual-pace"><option value="1000">1 second</option><option value="2000" selected>2 seconds</option><option value="4000">4 seconds</option><option value="7000">7 seconds</option></select></div><p class="visual-motion-note" id="visual-motion-note"></p></div><section id="visual-walkthrough" class="walkthrough-reading">${visualWalkthrough(v.scenarios[0])}</section>`}<p class="visual-scope"><strong>What this example covers:</strong> ${esc(v.scope)}</p>${v.sources?.length ? `<details><summary>Sources for this exploration</summary><ul>${v.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</section>`;
+  return `<section ${print ? '' : 'id="lesson-visual"'} class="visual-explorer" aria-label="${esc(v.title)}"><h2>${esc(v.title)}</h2><p class="visual-intro">${esc(v.intro)}</p>${print ? v.scenarios.map((s, j) => `<h3>Scenario: ${esc(s.label)}</h3>${s.steps.map((step, i) => visualFrame(step, `print-${l.id}-${j}-${i}`, i ? s.steps[i - 1] : null, l.id, { scenario: s, scenarioIndex: j, index: i, print: true })).join('')}`).join('') : `<div class="visual-scenario"><label for="visual-scenario">Scenario</label><select id="visual-scenario">${v.scenarios.map((s, i) => `<option value="${i}">${esc(s.label)}</option>`).join('')}</select></div><div class="visual-controls"><div class="visual-actions"><button id="visual-prev" class="quiet" type="button"><span class="ui-arrow is-back" aria-hidden="true"></span>Previous</button><button id="visual-next" class="primary" type="button">Next step <span class="ui-arrow" aria-hidden="true"></span></button><button id="visual-reset" class="quiet" type="button">Restart</button></div><p id="visual-status" role="status" aria-live="polite"></p></div><div id="visual-frame">${visualFrame(v.scenarios[0].steps[0], 'live-visual', null, l.id, { scenario: v.scenarios[0], scenarioIndex: 0, index: 0 })}</div><div class="visual-playback-panel"><div class="visual-playback"><button id="visual-play" class="primary" type="button" aria-pressed="false">Play sequence</button><label for="visual-pace">Time per step</label><select id="visual-pace"><option value="1000">1 second</option><option value="2000" selected>2 seconds</option><option value="4000">4 seconds</option><option value="7000">7 seconds</option></select></div><p class="visual-motion-note" id="visual-motion-note"></p></div><section id="visual-walkthrough" class="walkthrough-reading">${visualWalkthrough(v.scenarios[0])}</section>`}<p class="visual-scope"><strong>What this example covers:</strong> ${esc(v.scope)}</p>${v.sources?.length ? `<details><summary>Sources for this exploration</summary><ul>${v.sources.map(s => `<li><a href="${esc(s.url)}">${esc(s.title)}</a></li>`).join('')}</ul></details>` : ''}</section>`;
 }
 let stopVisualPlayback = () => {};
 // The status line announces a step's title and the first sentence of its explanation, so a screen reader hears what changed.
@@ -705,7 +712,7 @@ function atlasCourseCover(p, done) {
   const icon = typeof LIBRARY_ICONS === 'object' ? LIBRARY_ICONS[p.id] || '' : '';
   const series = typeof librarySeries === 'function' ? librarySeries(p) : 'other',
     volume = typeof libraryVolume === 'function' ? libraryVolume(p) : 0;
-  return `<section class="atlas-cover" data-series="${series}" aria-label="Course introduction"><p class="cover-head"><span>Learning Notebook</span><span>${escapeText(p.category)}</span>${volume ? `<span>Volume ${volume}</span>` : ''}</p><div class="atlas-cover-copy"><h1>${escapeText(p.title)}</h1><p class="intro">${escapeText(p.description)}</p><a class="primary" href="${lessonRoute(p, next)}">${read ? 'Continue learning' : 'Start learning'} <span aria-hidden="true">→</span></a><p class="atlas-next">${read === lessons.length ? 'Revisit the beginning' : read ? 'Next unread lesson' : 'Begin with'}: ${escapeText(next.title.replace(/^\d+\.\s*/, ''))}</p></div>${typeof atlasConceptPreview === 'function' ? atlasConceptPreview(p) : ''}<div class="atlas-itinerary"><div class="atlas-itinerary-title"><span class="atlas-course-icon" aria-hidden="true">${icon}</span><div><strong>Your route through this course</strong><small>${read} of ${lessons.length} lessons read</small></div></div><progress value="${read}" max="${lessons.length}" aria-label="Lessons read">${read} / ${lessons.length}</progress><ol>${(p.stages || []).map((s, i) => `<li><button data-jump="stage-${s.id}"><span class="atlas-station" aria-hidden="true">${i + 1}</span><span><strong>${escapeText(s.title.split(' · ')[0])}</strong><small>${lessons.filter(l => l.stage === s.id).length} lessons · ${escapeText(s.title.split(' · ').slice(1).join(' · ') || 'Explore and practise')}</small></span><span aria-hidden="true">↗</span></button></li>`).join('')}</ol><a href="#resources/${p.id}">Practice files & instructions <span aria-hidden="true">↗</span></a></div></section>`;
+  return `<section class="atlas-cover" data-series="${series}" aria-label="Course introduction"><p class="cover-head"><span>Learning Notebook</span><span>${escapeText(p.category)}</span>${volume ? `<span>Volume ${volume}</span>` : ''}</p><div class="atlas-cover-copy"><h1>${escapeText(p.title)}</h1><p class="intro">${escapeText(p.description)}</p><a class="primary" href="${lessonRoute(p, next)}">${read ? 'Continue learning' : 'Start learning'} <span class="ui-arrow" aria-hidden="true"></span></a><p class="atlas-next">${read === lessons.length ? 'Revisit the beginning' : read ? 'Next unread lesson' : 'Begin with'}: ${escapeText(next.title.replace(/^\d+\.\s*/, ''))}</p></div>${typeof atlasConceptPreview === 'function' ? atlasConceptPreview(p) : ''}<div class="atlas-itinerary"><div class="atlas-itinerary-title"><span class="atlas-course-icon" aria-hidden="true">${icon}</span><div><strong>Your route through this course</strong><small>${read} of ${lessons.length} lessons read</small></div></div><progress value="${read}" max="${lessons.length}" aria-label="Lessons read">${read} / ${lessons.length}</progress><ol>${(p.stages || []).map((s, i) => `<li><button data-jump="stage-${s.id}"><span class="atlas-station" aria-hidden="true">${i + 1}</span><span><strong>${escapeText(s.title.split(' · ')[0])}</strong><small>${lessons.filter(l => l.stage === s.id).length} lessons · ${escapeText(s.title.split(' · ').slice(1).join(' · ') || 'Explore and practise')}</small></span><span class="ui-arrow" aria-hidden="true"></span></button></li>`).join('')}</ol><a href="#resources/${p.id}">Practice files & instructions <span class="ui-arrow" aria-hidden="true"></span></a></div></section>`;
 }
 function lessonJumps(l) {
   return `${l.sections.map((s, i) => `<li><button data-jump="lesson-section-${i}">${escapeText(s.title)}</button></li>`).join('')}${l.visual ? '<li><button data-jump="lesson-visual">Interactive exploration</button></li>' : ''}${l.diagram ? '<li><button data-jump="lesson-diagram">Concept diagram</button></li>' : ''}${l.exercise ? '<li><button data-jump="lesson-practice">' + (l.exercise.challenge ? 'Your solution' : 'Practice this idea') + '</button></li>' : ''}${l.practice?.length ? '<li><button data-jump="lesson-ladder">Practice ladder</button></li>' : ''}${l.activities?.length ? '<li><button data-jump="lesson-activities">Practice activities</button></li>' : ''}${l.quiz ? '<li><button data-jump="lesson-checkpoint">Check your understanding</button></li>' : ''}`;
@@ -719,7 +726,7 @@ function atlasLessonRail(p, l) {
   return `<nav class="atlas-lesson-rail" aria-label="On this lesson"><details id="atlas-rail-sections" open><summary>Jump to a section</summary><ol>${lessonJumps(l)}</ol></details></nav>`;
 }
 function atlasLibraryFeature() {
-  return `<aside class="atlas-open-page" aria-label="Try a visual lesson"><div class="atlas-page-tab">Open a page</div><h2>Try a<br> visual lesson.</h2><a href="#topic/sql-server/joins-and-grain"><span>Why did my join double the total?</span><span aria-hidden="true">↗</span></a><a href="#topic/react/state"><span>When does React see new state?</span><span aria-hidden="true">↗</span></a><a href="#topic/kubernetes/deployments"><span>What happens when a Pod disappears?</span><span aria-hidden="true">↗</span></a></aside>`;
+  return `<aside class="atlas-open-page" aria-label="Try a visual lesson"><div class="atlas-page-tab">Open a page</div><h2>Try a<br> visual lesson.</h2><a href="#topic/sql-server/joins-and-grain"><span>Why did my join double the total?</span><span class="ui-arrow" aria-hidden="true"></span></a><a href="#topic/react/state"><span>When does React see new state?</span><span class="ui-arrow" aria-hidden="true"></span></a><a href="#topic/kubernetes/deployments"><span>What happens when a Pod disappears?</span><span class="ui-arrow" aria-hidden="true"></span></a></aside>`;
 }
 
 // Explicit author metadata distinguishes conceptual flow text from executable examples.
@@ -752,7 +759,7 @@ function lessonExample(l, s, index, p) {
       ? '<p class="example-local">' + escapeText(s.exampleRunLocally) + '</p>'
       : '');
   return l.diagram?.textExampleSections?.includes(index)
-    ? '<div class="flow-text-alternative"><button class="quiet" data-jump="lesson-diagram">View this flow as a diagram ↓</button><details><summary>Read the original flow as text</summary>' +
+    ? '<div class="flow-text-alternative"><button class="quiet" data-jump="lesson-diagram">View this flow as a diagram <span class="ui-arrow is-down" aria-hidden="true"></span></button><details><summary>Read the original flow as text</summary>' +
         example +
         '</details></div>'
     : example;
@@ -836,7 +843,7 @@ function glossaryView(p) {
   return (
     '<a class="back-link" href="#path/' +
     p.id +
-    '">← ' +
+    '"><span class="ui-arrow is-back" aria-hidden="true"></span>' +
     escapeText(p.title) +
     '</a><h1>' +
     escapeText(g.title || 'Glossary & quick reference') +
@@ -981,7 +988,7 @@ function activityLinks(p, items, print = false) {
           escapeText(activityHref(a.href)) +
           '">' +
           escapeText(a.title) +
-          (print ? '' : ' <span aria-hidden="true">→</span>') +
+          (print ? '' : ' <span class="ui-arrow" aria-hidden="true"></span>') +
           '</a>' +
           (a.description ? '<p>' + escapeText(a.description) + '</p>' : '') +
           '</li>',
