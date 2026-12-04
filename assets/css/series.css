@@ -502,8 +502,31 @@ main[tabindex='-1']:focus {
   font: 700 var(--size-small) / 1.2 var(--font-heading);
   letter-spacing: 0.03em;
 }
-.catalog .atlas-cover > .cover-head span:nth-child(2) {
+.catalog .atlas-cover > .cover-head span:first-child {
   flex: 1;
+}
+/* A course with no concept preview shows its icon at cover size in the right column. */
+.catalog .atlas-cover:has(> .cover-art) {
+  grid-template-columns: minmax(0, 1.25fr) minmax(220px, 0.75fr);
+}
+.catalog .atlas-cover > .cover-art {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  color: color-mix(in srgb, var(--s) 72%, var(--text));
+}
+.catalog .atlas-cover > .cover-art svg {
+  width: min(168px, 70%);
+  height: auto;
+  stroke-width: 1.25;
+}
+@media (max-width: 700px) {
+  .catalog .atlas-cover:has(> .cover-art) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .catalog .atlas-cover > .cover-art {
+    display: none;
+  }
 }
 .catalog .atlas-cover > .atlas-cover-copy {
   padding: var(--space-7) var(--space-6) var(--space-6);
@@ -691,6 +714,9 @@ main[tabindex='-1']:focus {
 .catalog .reading > .lesson-meta p.muted {
   font-family: var(--font-heading);
   font-weight: 600;
+}
+.catalog .reading > .lesson-meta .lesson-count {
+  white-space: nowrap;
 }
 .catalog .reading > .lesson-meta p.muted a {
   padding: 0;
