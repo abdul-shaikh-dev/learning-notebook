@@ -478,7 +478,7 @@ function libraryToday() {
       LEARNING_PATHS.find(p => p.id === id && p.status === 'ready'),
     ]).filter(([, p]) => p);
     return starts.length
-      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>Learning Notebook</span><span>Volume ${libraryVolume(p)}</span></span><span class="cover-icon" aria-hidden="true">${LIBRARY_ICONS[p.id] || ''}</span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
+      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>${escapeText(p.category)}</span><span>Volume ${libraryVolume(p)}</span></span><span class="cover-icon" aria-hidden="true">${LIBRARY_ICONS[p.id] || ''}</span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
       : backup;
   }
   const quiet = review.includes('is-quiet');
@@ -516,6 +516,23 @@ function libraryVolumes() {
 function libraryVolume(p) {
   return libraryVolumes().find(v => v.p.id === p.id)?.no || 0;
 }
+// The opening offers one next step: the last lesson opened, or the first suggested course.
+function libraryHeroAction() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem('learning-notebook:last-lesson:v1'));
+  } catch {}
+  const p = LEARNING_PATHS.find(p => p.id === saved?.path && p.status === 'ready'),
+    l = Array.isArray(p?.lessons) && p.lessons.find(l => l.id === saved.lesson);
+  if (l)
+    return `<a class="hero-action" data-series="${librarySeries(p)}" href="${lessonRoute(p, l)}"><span>Continue ${escapeText(p.title)}</span><span class="ui-arrow" aria-hidden="true"></span></a>`;
+  const first = LIBRARY_STARTS.map(([, id]) => LEARNING_PATHS.find(p => p.id === id && p.status === 'ready')).find(
+    Boolean,
+  );
+  return first
+    ? `<a class="hero-action" data-series="${librarySeries(first)}" href="${escapeText(first.href || '#path/' + first.id)}"><span>Start with ${escapeText(first.title)}</span><span class="ui-arrow" aria-hidden="true"></span></a>`
+    : '';
+}
 // The shelf: every ready course as a spine, as thick as its lesson count, grouped by subject.
 function libraryShelf() {
   const volumes = libraryVolumes(),
@@ -543,7 +560,7 @@ function learningLibraryView() {
   const ready = LEARNING_PATHS.filter(p => p.status === 'ready');
   const total = ready.reduce((n, p) => n + libraryProgress(p).total, 0);
   const started = libraryStarted().length;
-  return `<div class="library-hero"><h1>Your learning notebook</h1><p class="library-summary">${ready.length} learning paths <span aria-hidden="true">·</span> ${total} lessons${started ? ` <span aria-hidden="true">·</span> ${started} in progress` : ''}</p></div>${libraryShelf()}${libraryToday()}<section id="learning-explorer" class="library-explorer" aria-labelledby="explorer-title"><div class="explorer-heading"><h2 id="explorer-title">Browse courses</h2><p id="path-count" role="status" aria-live="polite">${ready.length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p></div><div class="explorer-toolbar"><div class="library-filter"><label for="path-search">Find a course</label><input class="search" id="path-search" type="search" placeholder="Python, SQL, testing…"></div><div class="map-route-picker" id="map-route-picker" hidden><label for="map-route">Route</label><select id="map-route"><option value="all">All routes</option>${LIBRARY_GRAPHS.map(g => `<option value="${g.id}">${escapeText(g.name)} · ${g.nodes.length} paths</option>`).join('')}<option value="independent">Finance &amp; other subjects</option></select></div><div class="library-view-switch" role="group" aria-label="Show courses as"><button type="button" data-library-view="list" aria-pressed="true">List</button><button type="button" data-library-view="map" aria-pressed="false">Map</button></div></div><div class="library-list" id="path-list">${libraryList('', libraryCompact())}</div><div id="learning-map" hidden>${libraryMap()}</div></section>${atlasLibraryFeature()}<div class="library-footer-tools"><div><h2>Keep your place.</h2><p>Move your progress between devices with one backup file.</p></div><a class="download-action" href="#backup">Progress & backups <span class="ui-arrow" aria-hidden="true"></span></a></div>`;
+  return `<div class="library-hero"><div><h1>Your learning notebook</h1><p class="library-lede">Read one lesson at a time and practise as you go. Your progress stays on this device.</p><p class="library-summary">${ready.length} learning paths <span aria-hidden="true">·</span> ${total} lessons${started ? ` <span aria-hidden="true">·</span> ${started} in progress` : ''}</p></div>${libraryHeroAction()}</div>${libraryShelf()}${libraryToday()}<section id="learning-explorer" class="library-explorer" aria-labelledby="explorer-title"><div class="explorer-heading"><h2 id="explorer-title">Browse courses</h2><p id="path-count" role="status" aria-live="polite">${ready.length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p></div><div class="explorer-toolbar"><div class="library-filter"><label for="path-search">Find a course</label><input class="search" id="path-search" type="search" placeholder="Python, SQL, testing…"></div><div class="map-route-picker" id="map-route-picker" hidden><label for="map-route">Route</label><select id="map-route"><option value="all">All routes</option>${LIBRARY_GRAPHS.map(g => `<option value="${g.id}">${escapeText(g.name)} · ${g.nodes.length} paths</option>`).join('')}<option value="independent">Finance &amp; other subjects</option></select></div><div class="library-view-switch" role="group" aria-label="Show courses as"><button type="button" data-library-view="list" aria-pressed="true">List</button><button type="button" data-library-view="map" aria-pressed="false">Map</button></div></div><div class="library-list" id="path-list">${libraryList('', libraryCompact())}</div><div id="learning-map" hidden>${libraryMap()}</div></section>${atlasLibraryFeature()}<div class="library-footer-tools"><div><h2>Keep your place.</h2><p>Move your progress between devices with one backup file.</p></div><a class="download-action" href="#backup">Progress & backups <span class="ui-arrow" aria-hidden="true"></span></a></div>`;
 }
 function bindLibraryMap(main) {
   const map = document.getElementById('learning-map');
