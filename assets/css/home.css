@@ -75,7 +75,7 @@
 .course-line{font-size:var(--size-small);line-height:1.45;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .course-status{grid-column:2;display:flex;align-items:center;gap:var(--space-3);font-size:var(--size-meta);color:var(--muted)}
 .course-card.is-started .course-status{color:var(--text)}
-.course-status .node-progress{flex:1;max-width:120px;height:4px;border-radius:2px;background:var(--sunken);overflow:hidden}
+.course-status .node-progress{flex:1;max-width:120px;height:4px;border-radius:0;background:var(--sunken);overflow:hidden}
 .course-status .node-progress>span{display:block;height:100%;background:var(--route-color,var(--green-text))}
 .course-card.is-planned>div{background:transparent;border-style:dashed}
 :is(.course-card)[data-subject]{--route-color:var(--green-text);--route-tint:var(--green-bg)}
