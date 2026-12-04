@@ -8,7 +8,7 @@
   "scope": "./",
   "display": "standalone",
   "background_color": "#f3f6f2",
-  "theme_color": "#17392f",
+  "theme_color": "#151515",
   "icons": [
     {
       "src": "assets/icons/notebook-192.png",

@@ -623,10 +623,10 @@ const NotebookBackup = (() => {
     const dashboard =
       typeof NotebookProgress === 'undefined' ? '' : '<div id="nb-dashboard">' + NotebookProgress.view() + '</div>';
     return (
-      '<section class="notebook-backup backup-panel"><p class="eyebrow">Your learning, in this browser</p><h1>Progress & backups</h1>' +
+      '<section class="notebook-backup backup-panel"><h1>Progress & backups</h1>' +
       dashboard +
       '<h2>Back up progress</h2>' +
-      '<p class="intro">Keep all learning paths together in one JSON backup. Downloads and imports happen in this browser; nothing is uploaded.</p>' +
+      '<p class="intro">One JSON file holds every learning path. Nothing is uploaded.</p>' +
       '<p>Progress belongs to this browser and site address. Move it between your phone and computer by downloading a backup, transferring the file yourself, then previewing and importing it here.</p>' +
       '<div class="backup-safety"><p id="nb-last-backup"' +
       (safety().nudge ? ' class="backup-due"' : '') +

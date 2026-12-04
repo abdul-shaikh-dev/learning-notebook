@@ -26,7 +26,7 @@
     return (
       '<button type="button" class="scene-apps-next" data-scene-next>' +
       esc(label || 'Continue') +
-      '<span aria-hidden="true"> →</span></button>'
+      ' <span class="ui-arrow" aria-hidden="true"></span></button>'
     );
   }
   function shell(kind, caption, body, action) {
