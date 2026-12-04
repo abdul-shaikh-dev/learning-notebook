@@ -96,7 +96,43 @@ body > footer {
 
 /* Home: title, then the whole library as one shelf. */
 .catalog .library-hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
   padding: 0 0 var(--space-4);
+}
+.catalog .library-hero .library-lede {
+  max-width: 46ch;
+  margin-top: var(--space-3);
+  font-size: var(--size-label);
+  line-height: 1.45;
+}
+.catalog .library-hero .hero-action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: var(--space-3) var(--space-5);
+  background: var(--s);
+  color: var(--on-s);
+  font: 700 var(--size-body) / 1.2 var(--font-heading);
+  text-decoration: none;
+  box-shadow: 5px 5px 0 var(--text);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.catalog .library-hero .hero-action:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 var(--text);
+}
+.catalog .library-hero .hero-action:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog .library-hero .hero-action {
+    transition: none;
+  }
 }
 .catalog .library-hero h1 {
   font-size: var(--size-display);
@@ -123,29 +159,30 @@ body > footer {
 }
 .shelf {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
-  gap: var(--space-3);
+  gap: var(--space-6) var(--space-3);
   list-style: none;
   margin: 0;
   padding: var(--space-5) 0 0;
 }
 .shelf-group {
-  flex: var(--lessons) 1 0;
-  min-width: min-content;
+  flex: var(--lessons) 1 auto;
 }
 .spines {
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  height: 320px;
+  height: 290px;
   list-style: none;
   margin: 0 calc(-1 * var(--space-2)) 0;
   padding: 0 var(--space-2);
   border-bottom: 10px solid var(--shelf-wood);
 }
+/* A spine is wide enough for two lines of title, and thicker books have more lessons. */
 .spines > li {
-  flex: var(--lessons) 1 0;
-  min-width: 30px;
+  flex: var(--lessons) 1 auto;
+  width: calc(28px + var(--lessons) * 0.8px);
   height: 100%;
   margin: 0;
   padding: 0;
@@ -205,8 +242,10 @@ body > footer {
 .spine-icon:empty {
   display: none;
 }
+/* The title never grows wider than its spine, so a long one is clipped instead of spilling onto the next book. */
 .spine-title {
   flex: 1;
+  max-width: 100%;
   min-height: 0;
   margin: var(--space-2) 0;
   overflow: hidden;
@@ -271,10 +310,11 @@ body > footer {
     padding-inline: var(--space-4);
   }
   .shelf {
-    width: 960px;
+    flex-wrap: nowrap;
+    width: max-content;
   }
-  .spines {
-    height: 250px;
+  .catalog .library-hero {
+    align-items: flex-start;
   }
 }
 
