@@ -126,7 +126,13 @@ for (const html of files.filter(f => f.endsWith('.html'))) {
     }),
   );
 }
-require('./pwa-build.cjs').buildPwa(root, out, files);
+const offline = require('./pwa-build.cjs').buildPwa(root, out, files);
+// A worker whose inventory does not match the published bytes can never install, so no device would update.
+for (const [file, { hash, bytes }] of Object.entries(offline.files)) {
+  const data = fs.readFileSync(path.join(out, file));
+  if (data.length !== bytes || crypto.createHash('sha256').update(data).digest('hex') !== hash)
+    throw Error('Offline inventory does not match the published ' + file);
+}
 for (const html of files.filter(f => f.endsWith('.html'))) {
   for (const m of fs.readFileSync(path.join(out, html), 'utf8').matchAll(/(?:href|src)="([^"#]+)"/g)) {
     const ref = m[1].split(/[?#]/)[0];
