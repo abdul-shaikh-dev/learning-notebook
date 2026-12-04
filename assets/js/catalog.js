@@ -159,7 +159,7 @@ function stageProject(p, s, print = false) {
         p.id +
         '/' +
         s.id +
-        '">Project files & instructions →</a></p>'
+        '">Project files & instructions <span class="ui-arrow" aria-hidden="true"></span></a></p>'
       : '') +
     (print ? detail : '<details><summary>Project requirements & self-check</summary>' + detail + '</details>') +
     '</section>'
@@ -299,16 +299,20 @@ function pathExtras(p, print = false) {
       ? bundleLink(p) +
         '<a class="download-action" href="#resources/' +
         p.id +
-        '">All practice files & instructions →</a>'
+        '">All practice files & instructions <span class="ui-arrow" aria-hidden="true"></span></a>'
       : (p.downloads || [])
           .map(
             d =>
-              '<a class="download-action" download href="' + escapeText(d.href) + '">' + escapeText(d.title) + ' ↓</a>',
+              '<a class="download-action" download href="' +
+              escapeText(d.href) +
+              '">' +
+              escapeText(d.title) +
+              ' <span class="ui-arrow is-down" aria-hidden="true"></span></a>',
           )
           .join('')) +
     '<a class="download-action" href="#pack/' +
     p.id +
-    '">Printable course pack →</a></section>';
+    '">Printable course pack <span class="ui-arrow" aria-hidden="true"></span></a></section>';
   return print
     ? content
     : '<details class="path-details"><summary>Before you begin, outcomes & setup</summary>' + content + '</details>';
@@ -470,11 +474,11 @@ function exerciseView(l, print = false, p = null) {
 function traceFrame(trace, i) {
   const f = trace.frames[i];
   return (
-    '<p class="eyebrow">Step ' +
+    '<h3><span class="stage-no">Step ' +
     (i + 1) +
     ' of ' +
     trace.frames.length +
-    '</p><h3>' +
+    '</span> ' +
     escapeText(f.label) +
     '</h3><div class="trace-items">' +
     f.items.map(x => '<span>' + escapeText(x) + '</span>').join('') +
@@ -491,7 +495,7 @@ function traceView(l) {
         l.trace.frames.map((f, i) => '<li data-trace-index="' + i + '">' + escapeText(f.label) + '</li>').join('') +
         '</ol><div id="trace-frame" aria-live="polite">' +
         traceFrame(l.trace, 0) +
-        '</div><div class="trace-actions"><button class="quiet" id="trace-prev" disabled>← Previous step</button><button class="primary" id="trace-next">Next step →</button></div><section class="walkthrough-reading"><h3>Read all steps together</h3>' +
+        '</div><div class="trace-actions"><button class="quiet" id="trace-prev" disabled><span class="ui-arrow is-back" aria-hidden="true"></span>Previous step</button><button class="primary" id="trace-next">Next step <span class="ui-arrow" aria-hidden="true"></span></button></div><section class="walkthrough-reading"><h3>Read all steps together</h3>' +
         l.trace.frames.map((f, i) => traceFrame(l.trace, i)).join('') +
         '</section></section>'
     : '';
@@ -500,7 +504,7 @@ function coursePack(p) {
   return (
     '<article class="handbook"><div class="no-print"><a class="back-link" href="#path/' +
     p.id +
-    '">← ' +
+    '"><span class="ui-arrow is-back" aria-hidden="true"></span>' +
     escapeText(p.title) +
     '</a><button id="print-course" class="quiet">Print / save PDF</button></div><h1>' +
     escapeText(p.title) +
@@ -525,9 +529,9 @@ function coursePack(p) {
         (l, i) =>
           '<article id="pack-' +
           l.id +
-          '"><p class="eyebrow">Lesson ' +
+          '"><h1><span class="stage-no">Lesson ' +
           (i + 1) +
-          '</p><h1>' +
+          '</span> ' +
           escapeText(l.title) +
           '</h1><div class="takeaway">' +
           escapeText(l.takeaway) +
@@ -581,7 +585,7 @@ function completed(id) {
 }
 function catalog() {
   if (typeof learningLibraryView === 'function') return learningLibraryView();
-  return `<div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>Follow your curiosity.</h1><p class="intro">Choose a path, build the foundations, then practise. Each subject has its own lessons and progress.</p>${resumeView()}<p class="library-shortcuts"><a class="download-action" href="#search">Search all lessons & files →</a><a class="download-action" href="#backup">Progress & backups →</a></p>${recommendedRoutes()}<label for="path-search">Find a learning path</label><input class="search" id="path-search" type="search" placeholder="Search by topic or subject"><p class="muted" id="path-count" role="status" aria-live="polite">${LEARNING_PATHS.filter(p => p.status === 'ready').length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p><div class="path-grid" id="path-list">${cards('')}</div>${LEARNING_PATHS.some(p => p.status !== 'ready') ? '<p class="muted">Planned paths are ideas for future learning; their lessons are not available yet.</p>' : ''}`;
+  return `<div class="eyebrow">YOUR LEARNING LIBRARY</div><h1>Follow your curiosity.</h1>${resumeView()}<p class="library-shortcuts"><a class="download-action" href="#search">Search all lessons & files <span class="ui-arrow" aria-hidden="true"></span></a><a class="download-action" href="#backup">Progress & backups <span class="ui-arrow" aria-hidden="true"></span></a></p>${recommendedRoutes()}<label for="path-search">Find a learning path</label><input class="search" id="path-search" type="search" placeholder="Search by topic or subject"><p class="muted" id="path-count" role="status" aria-live="polite">${LEARNING_PATHS.filter(p => p.status === 'ready').length} available${LEARNING_PATHS.some(p => p.status !== 'ready') ? ' · ' + LEARNING_PATHS.filter(p => p.status !== 'ready').length + ' planned' : ''}</p><div class="path-grid" id="path-list">${cards('')}</div>${LEARNING_PATHS.some(p => p.status !== 'ready') ? '<p class="muted">Planned paths are ideas for future learning; their lessons are not available yet.</p>' : ''}`;
 }
 function normalizedPathQuery(query) {
   return String(query).trim().toLowerCase();
@@ -602,7 +606,7 @@ function cards(q) {
     ? paths
         .map(
           p =>
-            `<article class="path-card catalog-row"><span class="catalog-subject" aria-hidden="true">${typeof LIBRARY_ICONS === 'object' ? LIBRARY_ICONS[p.id] || '↗' : '↗'}</span><span class="badge">${escapeText(p.category)}</span><h2>${escapeText(p.title)}</h2><p class="catalog-description">${escapeText(p.description)}</p><p class="muted">${escapeText(p.level)}${p.status === 'ready' ? ' · ' + (Array.isArray(p.lessons) ? p.lessons.length : p.lessons) + ' lessons' : ''}</p>${p.status === 'ready' ? `<a class="primary" href="${escapeText(p.href || '#path/' + p.id)}">Explore ${escapeText(p.title)} →</a>` : '<span class="muted">Coming later</span>'}</article>`,
+            `<article class="path-card catalog-row"><span class="catalog-subject" aria-hidden="true">${typeof LIBRARY_ICONS === 'object' ? LIBRARY_ICONS[p.id] || '↗' : '↗'}</span><span class="badge">${escapeText(p.category)}</span><h2>${escapeText(p.title)}</h2><p class="catalog-description">${escapeText(p.description)}</p><p class="muted">${escapeText(p.level)}${p.status === 'ready' ? ' · ' + (Array.isArray(p.lessons) ? p.lessons.length : p.lessons) + ' lessons' : ''}</p>${p.status === 'ready' ? `<a class="primary" href="${escapeText(p.href || '#path/' + p.id)}">Explore ${escapeText(p.title)} <span class="ui-arrow" aria-hidden="true"></span></a>` : '<span class="muted">Coming later</span>'}</article>`,
         )
         .join('')
     : '<p role="status">No matching learning paths. Try a broader topic.</p>';
@@ -638,7 +642,7 @@ function renderCatalog() {
     body = glossaryView(p);
   } else if (route === 'path' && p) {
     const done = completed(p.id);
-    body = `<a class="back-link" href="#">← All learning paths</a>${atlasCourseCover(p, done)}${courseRelations(p)}${courseTools(p, null, true)}${activityLinks(p, p.activities)}${pathExtras(p)}<p>${done.filter(id => lessons.some(l => l.id === id)).length} of ${lessons.length} read</p>${typeof NotebookPractice !== 'undefined' ? NotebookPractice.overview(p) : ''}${stagedCurriculum(p)}<h2>Next steps</h2>${learningList(p.nextSteps)}${learningSources(p)}`;
+    body = `<a class="back-link" href="#"><span class="ui-arrow is-back" aria-hidden="true"></span>All learning paths</a>${atlasCourseCover(p, done)}${courseRelations(p)}${courseTools(p, null, true)}${activityLinks(p, p.activities)}${pathExtras(p)}<p>${done.filter(id => lessons.some(l => l.id === id)).length} of ${lessons.length} read</p>${typeof NotebookPractice !== 'undefined' ? NotebookPractice.overview(p) : ''}${stagedCurriculum(p)}<h2>Next steps</h2>${learningList(p.nextSteps)}${learningSources(p)}`;
   } else if (route === 'topic' && p && l) {
     const index = lessons.indexOf(l);
     const series = typeof librarySeries === 'function' ? librarySeries(p) : 'other';
@@ -653,7 +657,7 @@ function renderCatalog() {
               '',
             )}<p id="feedback" role="status"></p><p id="checkpoint-note" class="muted"></p>${(l.extraQuiz || []).map((q, i) => keyedQuiz(p, l.id + '/' + (i + 2), q)).join('')}</section>`
         : ''
-    }<div class="lesson-actions">${index > 0 ? `<a href="${lessonRoute(p, lessons[index - 1])}">← ${escapeText(lessons[index - 1].title)}</a>` : ''}${index + 1 < lessons.length ? `<button class="primary" id="read-next">Read & continue <span aria-hidden="true">→</span><small class="next-title">Next: ${escapeText(lessons[index + 1].title)}</small></button><a href="${lessonRoute(p, lessons[index + 1])}">Next without marking read →</a>` : `<button class="primary" id="read-next">Finish reading →</button>`}</div><details class="reading-status"><summary>Reading status</summary><button class="quiet" id="mark-done">${completed(p.id).includes(l.id) ? 'Read · mark unread' : 'Mark read'}</button><p>Change the saved reading status without leaving this lesson.</p></details><p id="save-status" role="status"></p></article></div>`;
+    }<div class="lesson-actions">${index > 0 ? `<a href="${lessonRoute(p, lessons[index - 1])}"><span class="ui-arrow is-back" aria-hidden="true"></span>${escapeText(lessons[index - 1].title)}</a>` : ''}${index + 1 < lessons.length ? `<button class="primary" id="read-next">Read & continue <span class="ui-arrow" aria-hidden="true"></span><small class="next-title">Next: ${escapeText(lessons[index + 1].title)}</small></button><a href="${lessonRoute(p, lessons[index + 1])}">Next without marking read <span class="ui-arrow" aria-hidden="true"></span></a>` : `<button class="primary" id="read-next">Finish reading <span class="ui-arrow" aria-hidden="true"></span></button>`}</div><details class="reading-status"><summary>Reading status</summary><button class="quiet" id="mark-done">${completed(p.id).includes(l.id) ? 'Read · mark unread' : 'Mark read'}</button><p>Change the saved reading status without leaving this lesson.</p></details><p id="save-status" role="status"></p></article></div>`;
   } else if (route && route !== 'main') {
     body =
       '<h1>Path unavailable</h1><p>This path or lesson is not available yet.</p><a href="#">Return to all learning paths</a>';

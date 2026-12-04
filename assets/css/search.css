@@ -1,6 +1,4 @@
 /* Search: a start screen before a query, then results grouped by course with the matched words marked. */
-.search-keys{margin:0 0 var(--space-2);font-size:var(--size-small);color:var(--muted)}
-@media(hover:none) and (pointer:coarse){.search-keys{display:none}}
 
 /* Recent searches, the course being read and suggested topics */
 #notebook-search-start{display:grid;gap:var(--space-5);max-width:940px;margin:var(--space-4) 0}
