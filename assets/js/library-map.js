@@ -276,7 +276,7 @@ function libraryProgress(p) {
 }
 function libraryNode(p) {
   const progress = libraryProgress(p);
-  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="node-band" aria-hidden="true">Volume ${libraryVolume(p)}</span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
+  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="node-band" aria-hidden="true">Volume ${libraryVolume(p)}${LIBRARY_ICONS[p.id] || ''}</span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
 }
 // In-progress rows show where the learner is and link the next unread lesson.
 function libraryFamily(p) {
@@ -478,7 +478,7 @@ function libraryToday() {
       LEARNING_PATHS.find(p => p.id === id && p.status === 'ready'),
     ]).filter(([, p]) => p);
     return starts.length
-      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>Learning Notebook</span><span>Volume ${libraryVolume(p)}</span></span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
+      ? `<section class="home-today home-start" aria-labelledby="today-title"><h2 id="today-title">Where to start</h2><ul class="start-grid">${starts.map(([why, p]) => `<li data-series="${librarySeries(p)}"><a href="${escapeText(p.href || '#path/' + p.id)}"><span class="cover-band"><span>Learning Notebook</span><span>Volume ${libraryVolume(p)}</span></span><span class="cover-icon" aria-hidden="true">${LIBRARY_ICONS[p.id] || ''}</span><strong>${escapeText(p.title)}</strong><span class="cover-line">${escapeText(libraryLine(p))}</span><small>${why}</small></a></li>`).join('')}</ul>${backup}</section>`
       : backup;
   }
   const quiet = review.includes('is-quiet');
@@ -528,7 +528,7 @@ function libraryShelf() {
   const spine = ({ p, no }) => {
     const x = libraryProgress(p),
       read = x.done ? (x.done === x.total ? ', all lessons read' : `, ${x.done} of ${x.total} read`) : '';
-    return `<li style="--lessons:${x.total || 1}"><a class="spine${x.done ? ' is-started' : ''}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="${escapeText(p.title)}, volume ${no}, ${x.total} lessons${read}"><span class="spine-no" aria-hidden="true">${no}</span><span class="spine-title" aria-hidden="true">${escapeText(p.title)}</span><span class="spine-count" aria-hidden="true">${x.total}</span></a></li>`;
+    return `<li style="--lessons:${x.total || 1}"><a class="spine${x.done ? ' is-started' : ''}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="${escapeText(p.title)}, volume ${no}, ${x.total} lessons${read}"><span class="spine-no" aria-hidden="true">${no}</span><span class="spine-icon" aria-hidden="true">${LIBRARY_ICONS[p.id] || ''}</span><span class="spine-title" aria-hidden="true">${escapeText(p.title)}</span><span class="spine-count" aria-hidden="true">${x.total}</span></a></li>`;
   };
   return `<section class="series-shelf" aria-labelledby="shelf-title"><h2 id="shelf-title" class="visually-hidden">The shelf</h2><ol class="shelf">${groups
     .map(

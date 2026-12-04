@@ -191,6 +191,20 @@ body > footer {
   display: grid;
   place-items: end center;
 }
+.spine-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  margin-top: var(--space-2);
+  color: color-mix(in srgb, var(--s) 72%, var(--text));
+}
+.spine-icon svg {
+  width: 16px;
+  height: 16px;
+}
+.spine-icon:empty {
+  display: none;
+}
 .spine-title {
   flex: 1;
   min-height: 0;
@@ -270,7 +284,7 @@ body > footer {
 }
 .start-grid a {
   display: grid;
-  grid-template-rows: auto 1fr auto auto;
+  grid-template-rows: auto auto auto 1fr auto;
   gap: 0;
   min-height: 300px;
   padding: 0;
@@ -300,13 +314,25 @@ body > footer {
   font-size: inherit;
   line-height: inherit;
 }
+.start-grid .cover-icon {
+  display: grid;
+  place-items: center;
+  padding-top: var(--space-6);
+  color: color-mix(in srgb, var(--s) 72%, var(--text));
+}
+.start-grid .cover-icon svg {
+  width: 44px;
+  height: 44px;
+  stroke-width: 1.6;
+}
 .start-grid strong {
-  align-self: end;
-  padding: var(--space-6) var(--space-4) var(--space-2);
+  align-self: start;
+  padding: var(--space-4) var(--space-4) var(--space-2);
   font: 700 var(--size-sub) / 1.15 var(--font-heading);
   letter-spacing: -0.01em;
 }
 .start-grid .cover-line {
+  align-self: start;
   padding: 0 var(--space-4) var(--space-5);
   color: var(--muted);
   font-size: var(--size-small);
@@ -335,16 +361,20 @@ body > footer {
 .course-card .catalog-subject,
 .course-card.is-started .catalog-subject,
 .catalog-item .catalog-subject {
-  width: 22px;
-  height: 32px;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
   border-radius: 0;
-  background: linear-gradient(var(--s) 0 26%, var(--surface) 26% 74%, var(--s) 74%);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--s) 70%, var(--text));
-  color: transparent;
+  background: var(--s);
+  box-shadow: none;
+  color: var(--on-s);
 }
 .course-card .catalog-subject svg,
 .catalog-item .catalog-subject svg {
-  display: none;
+  width: 20px;
+  height: 20px;
 }
 .course-card strong {
   font-family: var(--font-heading);
@@ -470,7 +500,17 @@ main[tabindex='-1']:focus {
   font-weight: 700;
 }
 .catalog .atlas-cover > .atlas-itinerary .atlas-course-icon {
-  display: none;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  background: var(--on-s);
+  color: var(--s);
+}
+.catalog .atlas-cover > .atlas-itinerary .atlas-course-icon svg {
+  width: 22px;
+  height: 22px;
 }
 .catalog .atlas-cover > .atlas-itinerary progress {
   accent-color: var(--on-s);
@@ -935,13 +975,19 @@ html[data-theme='dark'] .catalog .library-view-switch {
   overflow: hidden;
 }
 .catalog .map-node .node-band {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: var(--space-2) var(--space-3);
   background: var(--s);
   color: var(--on-s);
   font-family: var(--font-heading);
   font-size: var(--size-meta);
   font-weight: 700;
+}
+.catalog .map-node .node-band svg {
+  width: 18px;
+  height: 18px;
 }
 .catalog .map-node :is(strong, .node-meta, .node-progress) {
   margin-inline: var(--space-3);
