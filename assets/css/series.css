@@ -118,12 +118,11 @@ body > footer {
   color: var(--on-s);
   font: 700 var(--size-body) / 1.2 var(--font-heading);
   text-decoration: none;
-  box-shadow: 5px 5px 0 var(--text);
-  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
+/* Like a spine, the button answers hover by lifting, never by casting a shadow. */
 .catalog .library-hero .hero-action:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 7px 7px 0 var(--text);
+  transform: translateY(-4px);
 }
 .catalog .library-hero .hero-action:focus-visible {
   outline: var(--focus-ring);
@@ -1193,4 +1192,31 @@ main.handbook .pack-imprint {
     justify-self: start;
     margin-top: var(--space-2);
   }
+}
+
+/* Floating panels have no shadow. A full ink hairline and a 3px ink rule on top separate them from the page. */
+.catalog .course-menu-panel,
+.shortcuts-dialog {
+  border: 1px solid var(--text);
+  border-top-width: 3px;
+}
+
+/* Prose links carry a square highlight. Links that stand alone in a list keep it, and on course pages their tap area grows to 44px without moving the text. */
+.catalog .lesson-file-links a {
+  padding-inline: var(--space-3);
+}
+.catalog:has(> .atlas-cover) li > a:only-child {
+  position: relative;
+}
+.catalog:has(> .atlas-cover) li > a:only-child::after {
+  content: '';
+  position: absolute;
+  inset: -11px 0;
+}
+
+/* Notes, task steps and source lists keep a readable measure. */
+.catalog > :is(ul, ol) > li,
+.catalog > section > :is(ul, ol) > li,
+.catalog :is(.backup-panel, .task-kit, .course-activities, .source-register, .practice-setup) :is(p, li):not(:has(pre, table, .code-panel)) {
+  max-width: 62ch;
 }

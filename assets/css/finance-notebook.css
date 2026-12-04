@@ -5,7 +5,7 @@
 .finance-course aside .catalog-return{margin:0 0 22px;padding:8px 0;color:var(--green-text);font-size:var(--size-meta)}
 .finance-course aside .catalog-return:hover{background:transparent;color:var(--text);text-decoration:underline}
 .finance-sidebar-heading{display:flex;align-items:center;gap:12px;padding:0 0 22px;border-bottom:1px solid var(--line)}
-.finance-sidebar-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--logo-bg);color:var(--logo-text);border-radius:6px;font:400 var(--size-section)/1 var(--font-heading)}
+.finance-sidebar-icon{display:grid;place-items:center;flex:none;width:40px;height:40px;background:var(--logo-bg);color:var(--logo-text);border-radius:0;font:400 var(--size-section)/1 var(--font-heading)}
 .finance-sidebar-heading strong{display:block;font:400 var(--size-label)/1.2 var(--font-heading);color:var(--text)}
 .finance-sidebar-heading div>span{display:block;margin-top:3px;font-size:var(--size-meta);line-height:1.45;color:var(--green-text)}
 .finance-start{margin:22px 0 24px;padding:18px;background:var(--green-bg);border-radius:0 8px 8px 8px;position:relative;color:var(--text)}
@@ -19,7 +19,7 @@
 .finance-course #nav{display:block;margin:0 0 28px;overflow:visible}
 .finance-nav-group{margin:0 0 20px}
 .finance-nav-group p{margin:0 0 5px;padding:0 10px;color:var(--green-text);font-size:var(--size-meta);font-weight:700;line-height:1.5}
-.finance-course #nav a{display:block;min-height:42px;padding:9px 10px;border-radius:5px;color:var(--text);font-size:var(--size-small);line-height:1.5;font-weight:550;white-space:normal}
+.finance-course #nav a{display:block;min-height:42px;padding:9px 10px;border-radius:0;color:var(--text);font-size:var(--size-small);line-height:1.5;font-weight:550;white-space:normal}
 .finance-course #nav a:hover{background:var(--sunken);color:var(--text)}
 .finance-course #nav a.active,.finance-course #nav a[aria-current=page]{background:var(--feature-bg);color:var(--on-feature)}
 .finance-course .study-tools{padding:18px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent}

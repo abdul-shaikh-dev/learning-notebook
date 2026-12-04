@@ -32,7 +32,7 @@
  --focus:#c2185b;
  --code-bg:#f4f4f1;
  --code-header:#e7e7e3;
- --shadow:0 1px 2px rgb(20 20 20 / 8%),0 8px 24px rgb(20 20 20 / 8%);
+ --shadow:none;
  /* Subject colours: each area of the series has one flat cover colour and the ink that sits on it. */
  --series-programming:#1d5fa8;--on-series-programming:#ffffff;
  --series-engineering:#e2611c;--on-series-engineering:#151515;
