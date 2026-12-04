@@ -30,7 +30,7 @@
 .scene-dsa-sort-legend span{width:.8rem;height:.8rem;border:1px solid var(--green-text);border-radius:2px;background:var(--green-line);margin-left:.7rem}
 .scene-dsa-sort-legend span.is-pending{border-color:var(--blue-line);background:var(--sunken)}
 .scene-dsa-svg-wrap{overflow-x:auto;max-width:100%;scrollbar-color:var(--blue-line) transparent}
-.scene-dsa-svg-wrap:focus-visible{outline:3px solid var(--blue-text);outline-offset:-3px}
+.scene-dsa-svg-wrap:focus-visible{outline:var(--focus-ring);outline-offset:-3px}
 .scene-dsa-scroll-cue{display:none;padding:.3rem .7rem .45rem;font-size:var(--size-meta);color:var(--link)}
 .scene-dsa-svg-wrap svg{display:block;width:100%;min-width:700px;height:auto}
 .scene-dsa-linked{display:block;width:100%;min-width:720px;height:auto}
