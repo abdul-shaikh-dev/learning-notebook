@@ -10,7 +10,8 @@
     `<div class="data-caption"><strong>${e(title)}</strong><span>${e(detail)}</span></div>`;
   const notes = s =>
     `<ul class="data-notes">${s.nodes.map(n => `<li class="tone-${e(n.tone)}"><b>${e(n.label)}:</b> ${e(n.detail)}</li>`).join('')}</ul>`;
-  const action = label => `<button type="button" class="quiet data-action" data-scene-next>${e(label)} →</button>`;
+  const action = label =>
+    `<button type="button" class="quiet data-action" data-scene-next>${e(label)} <span class="ui-arrow" aria-hidden="true"></span></button>`;
 
   // Mean and median on one axis: equal values stack, missing values wait beside the axis.
   S.register('mean-median-and-outliers', (s, m) => {

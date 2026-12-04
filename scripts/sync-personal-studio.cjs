@@ -17,6 +17,8 @@ function sync(check = false) {
         .readFileSync(path.join(root, 'practice/personal-effectiveness-studio', name), 'utf8')
         .replace(/\r\n/g, '\n');
       if (name === 'lab.html') source = source.replace('data-start="week"', `data-start="${mode}"`);
+      // The copies sit one folder deeper, so the shared font path gains a level.
+      if (name === 'lab.css') source = source.replace('url(../../assets/fonts/', 'url(../../../assets/fonts/');
       const target = path.join(root, 'paths', id, 'practice', name);
       if (check) {
         if (fs.readFileSync(target, 'utf8').replace(/\r\n/g, '\n') !== source)

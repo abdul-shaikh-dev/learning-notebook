@@ -3,7 +3,7 @@
     "bond": {
       "name": "Bond value",
       "title": "Turn a quote into a position value",
-      "intro": "Change price or face amount and watch the value move. A negative face amount represents a short position. Accrued interest is entered as a signed currency amount.",
+      "intro": "A negative face amount represents a short position. Accrued interest is entered as a signed currency amount.",
       "fields": [
         [
           "face",

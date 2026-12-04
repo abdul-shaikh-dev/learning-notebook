@@ -176,7 +176,9 @@ const NotebookProgress = (() => {
         r.retired +
         '</dd></div></dl>' +
         (r.due
-          ? '<a class="progress-action" href="#review">Review ' + dueText(r) + ' <span aria-hidden="true">→</span></a>'
+          ? '<a class="progress-action" href="#review">Review ' +
+            dueText(r) +
+            ' <span class="ui-arrow" aria-hidden="true"></span></a>'
           : '<p>Nothing is due.' +
             (r.next ? ' The next question returns ' + when(r.next, now) + '.' : '') +
             (r.scheduled ? ' <a href="#review">See the schedule</a>' : '') +
@@ -221,7 +223,7 @@ const NotebookProgress = (() => {
       esc(c.step.href) +
       '">' +
       esc(c.step.label) +
-      ' <span aria-hidden="true">→</span></a></li>'
+      ' <span class="ui-arrow" aria-hidden="true"></span></a></li>'
     );
   }
   function view(now = Date.now()) {
@@ -257,7 +259,7 @@ const NotebookProgress = (() => {
         '</ol>' +
         (s.waiting.length ? waiting : '') +
         '</section>'
-      : '<section class="progress-empty" aria-labelledby="progress-courses-title"><h3 id="progress-courses-title">No progress yet</h3><p>Progress is recorded as you learn, and stays in this browser:</p><ul><li><strong>Mark as read</strong> at the end of a lesson counts it towards its course.</li><li>Answering a <strong>checkpoint</strong> question schedules it for review.</li><li>Writing an <strong>exercise</strong> answer saves it; rating it partly or missed schedules it for review.</li><li>Ticking a <strong>project self-check</strong> on a course page records the project.</li><li>Code you run in a <strong>challenge</strong> is saved as a draft.</li></ul><a class="progress-action" href="#">Choose a course <span aria-hidden="true">→</span></a></section>';
+      : '<section class="progress-empty" aria-labelledby="progress-courses-title"><h3 id="progress-courses-title">No progress yet</h3><p>Progress is recorded as you learn, and stays in this browser:</p><ul><li><strong>Mark as read</strong> at the end of a lesson counts it towards its course.</li><li>Answering a <strong>checkpoint</strong> question schedules it for review.</li><li>Writing an <strong>exercise</strong> answer saves it; rating it partly or missed schedules it for review.</li><li>Ticking a <strong>project self-check</strong> on a course page records the project.</li><li>Code you run in a <strong>challenge</strong> is saved as a draft.</li></ul><a class="progress-action" href="#">Choose a course <span class="ui-arrow" aria-hidden="true"></span></a></section>';
     return (
       '<section class="progress-dashboard" aria-labelledby="progress-title"><h2 id="progress-title" class="visually-hidden">Your progress</h2>' +
       (s.started.length
