@@ -4053,6 +4053,51 @@
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Scheduling problems often ask \"what happens next?\" in time order: which meeting ends first, which job has the highest priority, which server becomes free soonest. Scanning a list for the smallest item each time costs n steps per question. A heap keeps the smallest item ready in constant time and adds or removes items in logarithmic time.",
+          "Heaps power priority queues, task schedulers, shortest path algorithms and \"top k\" reports. Python provides one in the `heapq` module, built on an ordinary list."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "A min-heap is a list kept in a special order where `heap[0]` is always the smallest item. It is not fully sorted. `heapq.heappush(heap, item)` adds an item and `heapq.heappop(heap)` removes and returns the smallest, each in O(log n) time. Use only these functions on the list, otherwise the order is lost.",
+          "Items can be tuples, which compare element by element. `(priority, order, job)` sorts by priority, breaks ties by `order` and never needs to compare the jobs themselves. Adding a counter as the second element is the standard way to keep equal priorities in arrival order.",
+          "For time-ordered events, a common shape is: sort events by start time, then use a heap to track what is still running, keyed by when it ends. Before handling a new event, pop everything that has finished."
+        ]
+      },
+      {
+        "title": "Worked example: a print queue with priorities",
+        "paragraphs": [
+          "Jobs arrive with a priority, where a smaller number is more urgent. Equal priorities print in arrival order. Each push stores `(priority, arrival, name)`. The pops return the urgent job first, then the two normal jobs in the order they arrived."
+        ],
+        "example": "import heapq\n\nqueue = []\nfor arrival, (priority, name) in enumerate([(2, \"report\"), (1, \"invoice\"), (2, \"poster\")]):\n    heapq.heappush(queue, (priority, arrival, name))\n\nwhile queue:\n    priority, arrival, name = heapq.heappop(queue)\n    print(priority, name)\n\n# Expected output:\n# 1 invoice\n# 2 report\n# 2 poster"
+      },
+      {
+        "title": "A realistic case: when do the workers finish?",
+        "paragraphs": [
+          "A build system has two workers and a list of tasks in a fixed order, each with a duration. Each task goes to whichever worker becomes free first. A heap of \"free at\" times gives that worker immediately. Pop the earliest time, add the task's duration and push it back. The largest time at the end is when the whole build finishes.",
+          "Tasks of 4 and 2 start at time 0. The second worker is free at 2 and takes the 3, finishing at 5. The first worker is free at 4 and takes the 1, finishing at 5. The 6 goes to the worker free at 5 and ends at 11."
+        ],
+        "example": "import heapq\n\ndef finish_time(durations, workers):\n    free_at = [0] * workers\n    for duration in durations:\n        start = heapq.heappop(free_at)\n        heapq.heappush(free_at, start + duration)\n    return max(free_at)\n\nprint(finish_time([4, 2, 3, 1, 6], 2))\nprint(finish_time([], 3))\n\n# Expected output:\n# 11\n# 0"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Calling `list.sort()` or `append` on a heap list breaks its order for later `heappop` calls. Pushing items whose first elements tie and whose later elements cannot be compared, such as dictionaries, raises `TypeError`, so add a counter. For time intervals, mixing up whether an end time equal to a start time counts as free is the usual boundary error.",
+          "Test back-to-back intervals, identical intervals, nested intervals and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A heap keeps the smallest item at index 0 and supports push and pop in O(log n). Use `heapq` functions only, store tuples to control ordering and add a counter for stable ties. For scheduling, sort by start and keep a heap of end times for what is still running."
+        ]
+      }
     ]
   },
   {
@@ -4275,6 +4320,51 @@
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Folders inside folders, comments with replies, an organisation chart, JSON documents: all are trees, where each item can contain more items of the same shape. A loop handles a flat list, but a tree of unknown depth needs a function that calls itself on each child. That is recursion.",
+          "Many tree questions need a value that depends on the children's values, such as the size of a folder or the headcount under a manager. Computing those bottom-up, children first, visits every node once."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "A recursive function has a base case that needs no further calls and a recursive case that calls itself on smaller parts. For trees, the base case is often implicit: a node with no children simply skips the loop. Trust the function on each child, then combine the results for the current node.",
+          "When the function needs to report two things, such as a total and a count, return both as a tuple. This keeps each call self-contained and avoids a variable shared between calls.",
+          "Visiting children before finishing the parent is called post-order. It is the right order whenever the parent's answer depends on its children. Python limits recursion depth to about 1,000 calls by default, which is plenty for folder trees but not for arbitrarily deep data."
+        ]
+      },
+      {
+        "title": "Worked example: count items in nested lists",
+        "paragraphs": [
+          "A list can contain numbers and other lists. To count the numbers at every depth, a function counts a number as 1 and a list as the sum of the counts of its items. The base case is a number. The list `[1, [2, [3, 4]], [], 5]` holds five numbers at three depths."
+        ],
+        "example": "def count_numbers(item):\n    if not isinstance(item, list):\n        return 1\n    return sum(count_numbers(child) for child in item)\n\ndef depth(item):\n    if not isinstance(item, list):\n        return 0\n    return 1 + max((depth(child) for child in item), default=0)\n\ndata = [1, [2, [3, 4]], [], 5]\nprint(count_numbers(data), depth(data))\n\n# Expected output:\n# 5 3"
+      },
+      {
+        "title": "A realistic case: headcount under each manager",
+        "paragraphs": [
+          "An organisation chart is stored as a dictionary from each person to their direct reports. HR wants each manager's total headcount, counting everyone below them at any depth. The recursive function returns the headcount for one person and records it in a result dictionary on the way back up.",
+          "Raj has two direct reports, and Mei has two of her own, so Raj's total is four. Each person is visited once, because the answer for Mei is computed once and reused in Raj's total."
+        ],
+        "example": "reports = {\"raj\": [\"mei\", \"tom\"], \"mei\": [\"ana\", \"ben\"], \"tom\": [], \"ana\": [], \"ben\": []}\n\ndef headcounts(person, result):\n    total = 0\n    for report in reports[person]:\n        total += 1 + headcounts(report, result)\n    result[person] = total\n    return total\n\nresult = {}\nheadcounts(\"raj\", result)\nprint({name: n for name, n in result.items() if n})\n\n# Expected output:\n# {'mei': 2, 'raj': 4}"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Forgetting nested children, so only direct contents are counted, is the most common error. Calling a separate \"total size\" function from every folder recomputes deep subtrees again and again, which becomes quadratic. Using a global counter makes the function hard to test and wrong if it is called twice.",
+          "Test an empty folder, a single deep chain, a wide flat folder and a threshold of 0, which every folder meets."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Recursion fits trees: handle one node and let the function handle each child. When a parent's answer depends on its children, compute children first and combine. Return several results as a tuple instead of using shared state, and remember the recursion depth limit for very deep data."
+        ]
+      }
     ]
   },
   {
@@ -4397,6 +4487,51 @@
         "section": "String slicing, and list append and pop",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Undo, the browser back button and \"return to the previous screen\" all reverse the most recent action first. That is the same last in, first out order as bracket matching, applied to a history of actions instead of characters.",
+          "This lesson is also about reading commands carefully. Real command formats have edge cases, such as a note that contains the word \"undo\" or extra colons, and a parser that splits too eagerly corrupts data."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Keep the history as a list used as a stack. Each action pushes onto it. Undo pops the most recent entry, but only if there is one. If redo is not needed, the popped entry can be discarded.",
+          "Parse each command by its exact form. Compare the whole string for fixed commands such as `\"undo\"`. For commands with a fixed prefix, check the prefix with `startswith` and take the rest with a slice. Do not split at every separator, because the payload may contain the separator too.",
+          "When redo is needed, keep a second stack. Undo moves an entry from the history to the redo stack. A new action clears the redo stack, because the old future no longer follows from the current state."
+        ]
+      },
+      {
+        "title": "Worked example: a browser back button",
+        "paragraphs": [
+          "Visiting a page pushes the current page onto a history stack. \"Back\" pops the previous page, if there is one, and makes it current. Starting at home, the visitor opens news and then sport. Back returns to news. Another visit, to weather, pushes news. Two backs then return to news and home, and a third back has nothing to pop."
+        ],
+        "example": "def browse(actions):\n    history = []\n    current = \"home\"\n    for action in actions:\n        if action == \"back\":\n            if history:\n                current = history.pop()\n        else:\n            history.append(current)\n            current = action\n    return current, history\n\nprint(browse([\"news\", \"sport\", \"back\"]))\nprint(browse([\"news\", \"sport\", \"back\", \"weather\", \"back\", \"back\", \"back\"]))\n\n# Expected output:\n# ('news', ['home'])\n# ('home', [])"
+      },
+      {
+        "title": "A realistic case: undo by storing the inverse",
+        "paragraphs": [
+          "A stock counter accepts \"add N\" and \"remove N\" commands. Storing only the result would make undo expensive for large states. Instead, store the inverse of each action. Undo pops the inverse and applies it. This is how many editors and databases undo work: they record how to reverse each change.",
+          "After adding 10, removing 3 and adding 5, the stock is 12. Two undos apply the inverses, -5 and then +3, and return the stock to 10."
+        ],
+        "example": "def run(commands):\n    stock = 0\n    undo_stack = []\n    for command in commands:\n        if command == \"undo\":\n            if undo_stack:\n                stock += undo_stack.pop()\n            continue\n        verb, _, amount = command.partition(\" \")\n        change = int(amount) if verb == \"add\" else -int(amount)\n        stock += change\n        undo_stack.append(-change)\n    return stock\n\nprint(run([\"add 10\", \"remove 3\", \"add 5\"]))\nprint(run([\"add 10\", \"remove 3\", \"add 5\", \"undo\", \"undo\"]))\n\n# Expected output:\n# 12\n# 10"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Popping from an empty list raises `IndexError`, so check first. Testing `\"undo\" in command` treats a note that mentions undo as a command. Splitting at every colon loses the rest of a note such as `add:10:30 call Sam`. Removing the first matching note instead of the latest breaks the undo order when a note repeats.",
+          "Test undo on an empty notebook, repeated notes, empty notes and notes that contain colons or the word undo."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Undo is a stack: push each action and pop the latest when undoing, after checking the stack is not empty. Parse commands by their exact form and slice off fixed prefixes rather than splitting. For large states, store how to reverse each action instead of whole copies."
+        ]
       }
     ]
   },
@@ -4526,6 +4661,51 @@
         "section": "String methods, including strip with explicit characters, startswith and partition, and mapping assignment",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Programs read text written by people: configuration files, CSV exports, form input, log lines. That text has stray spaces, comments, typos and lines that should be ignored. A parser has to follow its format rules exactly and decide what happens to every line that breaks them.",
+          "The skill here is less about clever algorithms and more about precision. Each rule in the specification becomes one clear step in the code, in an order that cannot let a bad line damage good data."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Process one line at a time in stages. Normalise only what the rules mention, for example stripping spaces. Classify the line: blank, comment or a candidate. Split the candidate. Validate every part. Only then store the result. Writing these as separate steps makes each rule visible and testable.",
+          "`str.partition(sep)` splits at the first separator and returns three parts: before, the separator itself and after. If the separator is missing, the middle part is empty, which tells you the line was not an assignment. Because it splits once, a value that contains the separator stays whole.",
+          "Validate with an explicit allowed set when the rule names exact characters. Methods such as `isalpha` and `islower` accept letters from many languages, which is wider than \"lowercase ASCII letters\"."
+        ]
+      },
+      {
+        "title": "Worked example: parse HTTP-style headers",
+        "paragraphs": [
+          "Header lines look like `Name: value`. Names are case-insensitive, so they are stored in lowercase. `partition(\":\")` splits at the first colon only, so a value such as a time keeps its own colons. A line without a colon is skipped."
+        ],
+        "example": "def parse_headers(lines):\n    headers = {}\n    for line in lines:\n        name, colon, value = line.partition(\":\")\n        if not colon or not name.strip():\n            continue\n        headers[name.strip().lower()] = value.strip()\n    return headers\n\nprint(parse_headers([\"Content-Type: text/html\", \"X-Start: 10:30\", \"broken line\"]))\n\n# Expected output:\n# {'content-type': 'text/html', 'x-start': '10:30'}"
+      },
+      {
+        "title": "A realistic case: use a standard parser",
+        "paragraphs": [
+          "For established formats, a well tested library is usually the right choice. `configparser` reads INI files with sections, comments and default values. Knowing how to write a small parser helps you understand what such a library does and where its rules differ from yours. For example, `configparser` lowercases keys by default.",
+          "Here the `Theme` key is read as `theme`, and a later assignment inside the same section would be an error by default rather than replacing the earlier value. Read a library's rules before assuming they match your format."
+        ],
+        "example": "import configparser\n\ntext = \"\"\"\n[display]\n# comment\nTheme = dark\nsize = 12\n\"\"\"\nconfig = configparser.ConfigParser()\nconfig.read_string(text)\nprint(dict(config[\"display\"]))\nprint(config.getint(\"display\", \"size\") + 1)\n\n# Expected output:\n# {'theme': 'dark', 'size': '12'}\n# 13"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using `split(\"=\")` breaks values that contain `=`. Treating `#` in the middle of a line as a comment contradicts a format where values may contain it. Stripping all whitespace when the rule says spaces can damage tabs that belong to a value. Storing a line before validating its key lets an invalid later line overwrite a valid value.",
+          "Write one test per rule, including lines that break each rule in turn."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Parse line by line in stages: normalise, classify, split, validate, store. Use `partition` to split once and detect a missing separator. Validate against the exact characters the rules allow, and prefer a standard library parser for established formats."
+        ]
       }
     ]
   },
@@ -4731,6 +4911,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Data from devices, users and services rarely arrives in order. Messages are retried, batches are merged and clocks differ. When you need the latest state per item, you cannot assume the last row you read is the newest. You have to compare timestamps.",
+          "This is the dictionary accumulator again, but with a \"best so far\" per key instead of a total. The comparison and its tie rule decide whether the result is correct."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Keep a dictionary from each key to its best record so far. For each row, replace the stored record when the key is new or the row beats the stored record. \"Beats\" is defined by the problem: a larger timestamp, a lower price, a higher version number.",
+          "The tie rule is decided by `>` versus `>=`. With `>=`, a later row with an equal timestamp replaces the stored one, so the later row wins. With `>`, the first row with that timestamp stays.",
+          "Store a new object, such as a fresh list or tuple, rather than the input row itself. If the caller later changes its input, the result should not change with it."
+        ]
+      },
+      {
+        "title": "Worked example: cheapest offer per product",
+        "paragraphs": [
+          "Several shops offer the same products. For each product keep the cheapest offer, and on a price tie keep the shop that appears first. That tie rule calls for a strict `<`. The pen's cheapest offer is 1.5, from Corner. The pad is 3.0 at both shops, and Corner appears first, so Corner keeps it."
+        ],
+        "example": "offers = [(\"pen\", \"Main\", 2.0), (\"pad\", \"Corner\", 3.0), (\"pen\", \"Corner\", 1.5), (\"pad\", \"Main\", 3.0)]\ncheapest = {}\nfor product, shop, price in offers:\n    if product not in cheapest or price < cheapest[product][1]:\n        cheapest[product] = (shop, price)\nprint(cheapest)\n\n# Expected output:\n# {'pen': ('Corner', 1.5), 'pad': ('Corner', 3.0)}"
+      },
+      {
+        "title": "A realistic case: last login per user",
+        "paragraphs": [
+          "A security review needs each user's most recent login from logs merged across servers. Timestamps are ISO 8601 strings such as `2026-03-01T09:15:00`. Strings in this format, with the same length and time zone, compare correctly as text, because the largest unit comes first. That lets `max` with a key pick the latest row without parsing.",
+          "Grouping first with `setdefault` and then taking `max` per user is an alternative to updating a best-so-far value, and reads well when you need several results per group."
+        ],
+        "example": "logins = [\n    (\"ana\", \"2026-03-02T08:00:00\", \"laptop\"),\n    (\"ben\", \"2026-03-01T22:10:00\", \"phone\"),\n    (\"ana\", \"2026-03-01T09:15:00\", \"phone\"),\n]\nby_user = {}\nfor user, time, device in logins:\n    by_user.setdefault(user, []).append((time, device))\nfor user, rows in by_user.items():\n    print(user, max(rows))\n\n# Expected output:\n# ana ('2026-03-02T08:00:00', 'laptop')\n# ben ('2026-03-01T22:10:00', 'phone')"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Keeping the last row read instead of the newest timestamp is the most common mistake. Using the wrong strict or non-strict comparison breaks the tie rule. Comparing timestamps written in different formats or time zones as strings gives wrong orders. Storing the input row directly lets later changes to the input leak into the result.",
+          "Test rows in reverse time order, a timestamp tie for one device and several devices interleaved."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Keep a best-so-far record per key and replace it only when a row beats it by the problem's rule. The choice between `>` and `>=` sets the tie rule. Store fresh objects, and compare timestamps as values, or as ISO strings in one consistent format."
+        ]
+      }
     ]
   },
   {
@@ -4914,6 +5139,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Time ranges are everywhere: bookings, outages, shifts, maintenance windows. Questions about them include whether any overlap, what total time is covered and when two calendars are both free. Almost all of them start the same way: sort the intervals by start time.",
+          "After sorting, an interval can only interact with those near it in the order. That turns many comparisons between every pair into a single pass."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Represent each interval as `[start, end)`, with the end excluded. Two half-open intervals overlap when each starts before the other ends: `a_start < b_end and b_start < a_end`. Whether intervals that only touch, where one ends exactly when the next starts, count as connected is a rule you must take from the problem.",
+          "Sort by start with `sorted(intervals)`, which also returns a new list and leaves the input alone. Lists and tuples sort by their first element, then their second. In sorted order, the next interval starts no earlier than the current one, so you only need to compare it with what you have built so far.",
+          "Copy values rather than storing input rows, if you will change them later. Modifying a stored input row changes the caller's data."
+        ]
+      },
+      {
+        "title": "Worked example: do any bookings clash?",
+        "paragraphs": [
+          "To check whether a room is double booked, sort the bookings and compare each one with the one before it. After sorting, a clash with any earlier booking would also show up as a clash with an immediate neighbour, as long as you keep the latest end seen so far. A booking that starts exactly when another ends does not clash under half-open rules."
+        ],
+        "example": "def has_clash(bookings):\n    latest_end = None\n    for start, end in sorted(bookings):\n        if latest_end is not None and start < latest_end:\n            return True\n        latest_end = end if latest_end is None else max(latest_end, end)\n    return False\n\nprint(has_clash([[9, 10], [10, 12], [13, 14]]))\nprint(has_clash([[9, 12], [13, 14], [10, 11]]))\n\n# Expected output:\n# False\n# True"
+      },
+      {
+        "title": "A realistic case: when are both people free?",
+        "paragraphs": [
+          "Two calendars each list free periods, already sorted and non-overlapping. The times both people are free are the intersections. Walk both lists with one pointer each. The overlap of two intervals runs from the later start to the earlier end, and exists only if that start is before that end. Then advance whichever interval ends first, because it cannot overlap anything later in the other list.",
+          "This combines the interval overlap rule with the two-pointer walk from earlier lessons."
+        ],
+        "example": "def both_free(a, b):\n    i = j = 0\n    shared = []\n    while i < len(a) and j < len(b):\n        start = max(a[i][0], b[j][0])\n        end = min(a[i][1], b[j][1])\n        if start < end:\n            shared.append((start, end))\n        if a[i][1] < b[j][1]:\n            i += 1\n        else:\n            j += 1\n    return shared\n\nprint(both_free([(9, 11), (13, 17)], [(10, 14), (16, 18)]))\n\n# Expected output:\n# [(10, 11), (13, 14), (16, 17)]"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Forgetting to sort makes a single pass miss overlaps. Getting the touching rule backwards joins or splits intervals the problem treats differently. Replacing an end with a smaller one when a short interval sits inside a long one shrinks the coverage, so use `max`. Appending an input row and then extending it changes the caller's list.",
+          "Test unsorted input, nested intervals, touching intervals, duplicates and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Sort intervals by start, then compare each with what you have built so far. Half-open intervals overlap when each starts before the other ends, and the touching rule comes from the problem. Use `max` for ends, and copy values instead of changing input rows."
+        ]
+      }
     ]
   },
   {
@@ -5079,6 +5349,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Calendars, booking systems and resource planners all answer \"when is the next free time?\". The busy periods may overlap, arrive in any order or nest inside one another. A careful scan over sorted busy periods finds free gaps without first building a full list of them.",
+          "The key idea is a candidate: the earliest time not yet ruled out. Each busy period either leaves room before it or pushes the candidate forward."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Sort the busy periods by start. Keep `candidate`, the earliest moment that is free as far as the periods seen so far are concerned. Before each period there is a gap from `candidate` to that period's start. If the gap is long enough, the answer is found. If not, every time before the period's end is ruled out, so move `candidate` to the later of itself and that end.",
+          "Using `max` matters for nested periods. A short busy period inside a longer one ends earlier, and moving the candidate back to its end would reopen time that is still busy.",
+          "After the loop, one gap remains, from `candidate` to the end of the day. Check it too. With half-open intervals, a slot that ends exactly when a busy period starts fits, so the test is `candidate + duration <= start`."
+        ]
+      },
+      {
+        "title": "Worked example: the longest break",
+        "paragraphs": [
+          "A related question: given a sorted, non-overlapping list of lessons, what is the longest break between two of them? Each gap is the next start minus the previous end. Lessons 9 to 10, 10 to 11 and 13 to 15 have gaps of 0 and 2, so the longest break is 2 hours, starting at 11."
+        ],
+        "example": "def longest_break(lessons):\n    best_length, best_start = 0, None\n    for (_, previous_end), (next_start, _) in zip(lessons, lessons[1:]):\n        gap = next_start - previous_end\n        if gap > best_length:\n            best_length, best_start = gap, previous_end\n    return best_length, best_start\n\nprint(longest_break([(9, 10), (10, 11), (13, 15)]))\nprint(longest_break([(9, 10)]))\n\n# Expected output:\n# (2, 11)\n# (0, None)"
+      },
+      {
+        "title": "A realistic case: the lowest free locker number",
+        "paragraphs": [
+          "A gym assigns the lowest free locker number. The occupied numbers come as a list in any order. This is the same \"first gap\" question on single numbers instead of ranges. Putting the occupied numbers in a set makes each check constant time, and counting upward from 1 finds the first gap.",
+          "The search stops after at most one more than the number of occupied lockers, because n occupied lockers cannot fill all of the numbers from 1 to n + 1."
+        ],
+        "example": "def lowest_free(occupied):\n    taken = set(occupied)\n    number = 1\n    while number in taken:\n        number += 1\n    return number\n\nprint(lowest_free([3, 1, 2, 5]))\nprint(lowest_free([]))\n\n# Expected output:\n# 4\n# 1"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using `<` instead of `<=` rejects a slot that exactly fills a gap. Assigning `candidate = end` without `max` moves the candidate backwards after a nested period. Forgetting the final gap before the end of the day misses slots late in the day. Scanning unsorted periods finds gaps that a later period actually covers.",
+          "Test an empty schedule, a slot that exactly fits, nested and overlapping periods, a day with no room at all and a slot that only fits at the end."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Sort busy periods and keep a candidate, the earliest time not yet ruled out. Check the gap before each period, then move the candidate to the later of itself and the period's end. Check the final gap after the loop, and use `<=` so exactly fitting slots count."
+        ]
+      }
     ]
   },
   {
@@ -5202,6 +5517,51 @@
         "section": "Sequence indexing and integer arithmetic",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Rate limiters, fraud checks and capacity planning all ask how many events fall within a time window. \"At most 100 requests per minute\" and \"the busiest 5 seconds of the day\" are the same window question, measured on timestamps rather than list positions.",
+          "This lesson brings together the sliding window and half-open intervals. The window is defined by time, so its number of items changes as it moves."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "With timestamps sorted, keep a left pointer at the oldest request still in the window and move a right pointer over each new request. When the newest request is `width` or more seconds after the oldest, those two cannot share a window `[s, s + width)`, so advance the left pointer. When the window fits again, its size is `right - left + 1`.",
+          "The boundary needs care. A half-open window of width 3 starting at 1 holds times 1, 2 and 3 but not 4. So two timestamps fit together when their difference is less than the width, and the shrink condition is `difference >= width`.",
+          "Duplicate timestamps are separate events and stay as separate positions in the list. Both pointers only move forward, so the method is linear."
+        ]
+      },
+      {
+        "title": "Worked example: ignore double clicks",
+        "paragraphs": [
+          "A button should ignore a click that comes less than 300 milliseconds after the last accepted click. Keep the time of the last accepted click and compare each new click with it. The clicks at 120 and 290 are ignored because they are within 300 ms of 0. The click at 300 is accepted, which makes 550 too soon after it."
+        ],
+        "example": "def accepted_clicks(times, gap):\n    accepted = []\n    for time in times:\n        if not accepted or time - accepted[-1] >= gap:\n            accepted.append(time)\n    return accepted\n\nprint(accepted_clicks([0, 120, 290, 300, 550, 900], 300))\n\n# Expected output:\n# [0, 300, 900]"
+      },
+      {
+        "title": "A realistic case: a live rate limiter",
+        "paragraphs": [
+          "An API allows each client at most 3 requests in any 10-second window. Requests arrive one at a time, so the limiter keeps the times of recent accepted requests in a `deque`, a list with fast removal from the front. On each request it drops times that have left the window, then accepts the request if fewer than 3 remain.",
+          "The request at 4 is the fourth within 10 seconds and is refused. At 10, the request from time 0 has left the window, because 10 - 0 is not less than 10, so the request is accepted."
+        ],
+        "example": "from collections import deque\n\ndef limiter(limit, width):\n    recent = deque()\n    def allow(now):\n        while recent and now - recent[0] >= width:\n            recent.popleft()\n        if len(recent) < limit:\n            recent.append(now)\n            return True\n        return False\n    return allow\n\nallow = limiter(3, 10)\nprint([allow(t) for t in [0, 2, 3, 4, 10, 11]])\n\n# Expected output:\n# [True, True, True, False, True, False]"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using `>` instead of `>=` when shrinking treats the excluded right boundary as included. Removing duplicate timestamps undercounts bursts. Building a window for every possible start second, instead of using the timestamps themselves, is far slower for long time ranges. Forgetting that the input is empty causes an index error in code that reads the first timestamp before the loop.",
+          "Test duplicate timestamps, a gap exactly equal to the width, a single request and no requests."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "For time windows over sorted timestamps, move a right pointer over each event and advance the left pointer while the oldest event is `width` or more seconds older. Half-open windows mean the shrink test is `>=`. Keep duplicates, and use a `deque` when events arrive live."
+        ]
       }
     ]
   },
