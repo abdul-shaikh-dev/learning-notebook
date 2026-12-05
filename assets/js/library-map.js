@@ -276,7 +276,7 @@ function libraryProgress(p) {
 }
 function libraryNode(p) {
   const progress = libraryProgress(p);
-  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="node-band" aria-hidden="true">Volume ${libraryVolume(p)}${LIBRARY_ICONS[p.id] || ''}</span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
+  return `<a class="map-node${progress.done ? ' is-started' : ''}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}" href="${escapeText(p.href || '#path/' + p.id)}" aria-label="Open ${escapeText(p.title)} · ${progress.done} of ${progress.total} lessons read"><span class="node-station" aria-hidden="true">${LIBRARY_ICONS[p.id] || ''}</span><span class="node-band" aria-hidden="true">Volume ${libraryVolume(p)}</span><strong>${escapeText(p.title)}</strong><span class="node-meta">${progress.done ? progress.done + ' / ' + progress.total + ' lessons read' : progress.total + ' lessons'}</span>${progress.done ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</a>`;
 }
 // In-progress rows show where the learner is and link the next unread lesson.
 function libraryFamily(p) {
@@ -317,7 +317,8 @@ function libraryCard(p, progress) {
       : progress.done === progress.total
         ? 'All ' + progress.total + ' read'
         : progress.done + ' of ' + progress.total + ' read';
-  const body = `<span class="catalog-subject" aria-hidden="true">${LIBRARY_ICONS[p.id] || '↗'}</span><span class="course-text"><strong>${escapeText(p.title)}</strong><span class="course-line">${escapeText(libraryLine(p))}</span></span><span class="course-status">${status}${started ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</span>`;
+  const no = ready ? libraryVolume(p) : 0;
+  const body = `<span class="course-spine" aria-hidden="true">${no ? `<span class="course-no">${no}</span>` : ''}${LIBRARY_ICONS[p.id] || ''}</span><span class="course-text"><strong>${escapeText(p.title)}</strong><span class="course-line">${escapeText(libraryLine(p))}</span></span><span class="course-status">${status}${started ? `<span class="node-progress" aria-hidden="true"><span style="width:${progress.percent}%"></span></span>` : ''}</span>`;
   return `<li class="course-card${started ? ' is-started' : ''}${ready ? '' : ' is-planned'}" data-subject="${escapeText(p.id)}" data-series="${librarySeries(p)}">${ready ? `<a href="${href}">${body}</a>` : `<div>${body}</div>`}</li>`;
 }
 // Routes group the list; on a phone they start closed, since started courses already lead the page.
@@ -396,7 +397,7 @@ function libraryGraph(graph, ready) {
   const lines = edges
     .map(
       ([a, b, type = 'suggested']) =>
-        `<path class="relationship-${type}" d="${libraryConnector(graph, nodes, edges, a, b)}" marker-end="url(#arrow-${graph.id})"/>`,
+        `<path class="relationship-${type}" d="${libraryConnector(graph, nodes, edges, a, b)}" marker-end="url(#arrow-${graph.id})" data-series="${librarySeries(ready.find(p => p.id === a))}"/>`,
     )
     .join('');
   const height = graph.height || (graph.id === 'systems' ? 366 : 336);
@@ -419,10 +420,10 @@ function libraryGraph(graph, ready) {
         : '';
     })
     .join('');
-  return `<section class="branch-section" aria-labelledby="branch-${graph.id}"><div class="branch-heading"><h3 id="branch-${graph.id}">${graph.name}</h3>${graph.description ? `<p>${graph.description}</p>` : ''}</div><div class="branch-canvas branch-${graph.id}" style="--canvas-height:${height}px"><svg class="branch-lines" viewBox="0 0 1000 ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><marker id="arrow-${graph.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z"/></marker></defs>${lines}</svg><ul class="branch-nodes">${nodes
+  return `<section class="branch-section" aria-labelledby="branch-${graph.id}"><div class="branch-heading"><h3 id="branch-${graph.id}">${graph.name}</h3>${graph.description ? `<p>${graph.description}</p>` : ''}</div><div class="branch-canvas branch-${graph.id}" style="--canvas-height:${height}px"><svg class="branch-lines" viewBox="0 0 1000 ${height}" preserveAspectRatio="none" aria-hidden="true" focusable="false"><defs><marker id="arrow-${graph.id}" viewBox="0 0 12 12" refX="6" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse"><circle class="station-dot" cx="6" cy="6" r="4.5"/></marker></defs>${lines}</svg><ul class="branch-nodes">${nodes
     .map(([id, x, y, tone]) => {
       const p = ready.find(p => p.id === id);
-      return `<li class="branch-stop route-${tone}" style="--node-x:${x}%;--node-y:${y}px;--node-width:${graph.nodeWidth || 30}%">${libraryNode(p)}</li>`;
+      return `<li class="branch-stop route-${tone}" data-series="${librarySeries(p)}" style="--node-x:${x}%;--node-y:${y}px;--node-width:${graph.nodeWidth || 30}%">${libraryNode(p)}</li>`;
     })
     .join(
       '',
@@ -434,14 +435,14 @@ function libraryMap(query = '', route = 'all') {
   if (!matching.length)
     return '<p class="map-empty">No matching paths. Try a broader topic or search inside all lessons.</p>';
   if (query.trim())
-    return `<ul class="map-results">${matching.map(p => '<li class="route-green">' + libraryNode(p) + '</li>').join('')}</ul>`;
+    return `<ul class="map-results">${matching.map(p => `<li class="route-green" data-series="${librarySeries(p)}">` + libraryNode(p) + '</li>').join('')}</ul>`;
   const known = new Set(LIBRARY_GRAPHS.flatMap(g => g.nodes.map(n => n[0])));
   const extra = ready.filter(p => !known.has(p.id));
   const graphs = LIBRARY_GRAPHS.filter(g => route === 'all' || g.id === route);
   return (
     graphs.map(g => libraryGraph(g, ready)).join('') +
     (extra.length && (route === 'all' || route === 'independent')
-      ? `<section class="branch-section independent-paths"><div class="branch-heading"><h3>Finance & other subjects</h3></div><ul class="map-results">${extra.map(p => '<li class="route-amber">' + libraryNode(p) + '</li>').join('')}</ul></section>`
+      ? `<section class="branch-section independent-paths"><div class="branch-heading"><h3>Finance & other subjects</h3></div><ul class="map-results">${extra.map(p => `<li class="route-amber" data-series="${librarySeries(p)}">` + libraryNode(p) + '</li>').join('')}</ul></section>`
       : '')
   );
 }
