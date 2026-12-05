@@ -2353,41 +2353,94 @@
       "id": "concurrency-models",
       "stage": "advanced",
       "title": "23. Threads, futures and async tasks",
-      "takeaway": "Choose concurrency by workload and keep shared state controlled.",
+      "takeaway": "Threads overlap waiting, processes run Python code in parallel and asyncio switches tasks at each `await`. Pick by where the time goes, and keep shared state out of workers.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Concurrency lets tasks make progress in overlapping periods. Parallelism runs them at the same moment. Threads usually suit blocking I/O. CPU-bound Python often gains from processes on standard builds with the GIL. Free-threaded builds and extensions change the tradeoffs. `asyncio` schedules coroutines cooperatively at `await` points. `TaskGroup` gives bounded task lifetimes and passes failures on."
+            "Many programs spend most of their time waiting: for a web server to answer, a disk to read or a database to reply. While one request waits, the processor sits idle. Doing several things at once can turn ten one-second downloads from ten seconds into about one.",
+            "Concurrency is also where the hardest bugs live. Two workers that update the same total can lose updates in a way that appears once in a thousand runs. A task that fails can leave others running forever. This lesson explains Python's three models, threads, processes and `asyncio`, what each one is good for, and the rules that keep concurrent code correct."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works: concurrency and parallelism",
           "paragraphs": [
-            "`Executor.map` returns results in input order even if completion order differs. The caller aggregates returned values rather than workers changing shared totals. This tiny calculation demonstrates mechanics, not a speedup. The exercise uses simulated async I/O without any service."
+            "Two words are often mixed up. Concurrency means several tasks are in progress during the same period, taking turns. Parallelism means several tasks run at the very same instant, on different processor cores. Concurrency helps when tasks wait. Parallelism helps when tasks compute.",
+            "So the first question is always where the time goes. Work that mostly waits, such as network calls, file reads and database queries, is I/O-bound. Work that mostly calculates, such as parsing large files, image processing and number crunching, is CPU-bound.",
+            "In the standard CPython interpreter, a lock called the Global Interpreter Lock, or GIL, lets only one thread run Python code at a time. A thread releases the GIL while it waits for I/O, so other threads can run then. That is why threads speed up I/O-bound work but usually not CPU-bound Python code. Python 3.13 and later also offer a free-threaded build without the GIL, and libraries written in C, such as NumPy, can release it during heavy calculations. These change the trade-offs, so measure rather than assume."
+          ]
+        },
+        {
+          "title": "How it works: three models",
+          "paragraphs": [
+            "Threads run inside one process and share its memory. The operating system decides when to switch between them, at almost any moment. Sharing memory is convenient and dangerous: two threads can read and write the same object in an unlucky order. `concurrent.futures.ThreadPoolExecutor` manages a fixed pool of worker threads for you.",
+            "Processes each have their own interpreter and their own memory, so they run Python code truly in parallel on several cores. The cost is that data must be copied between them, by pickling it, and starting a process is slower than starting a thread. `ProcessPoolExecutor` has the same interface as the thread pool, which makes it easy to try both.",
+            "`asyncio` runs many tasks on one thread. A coroutine, defined with `async def`, runs until it reaches `await`, then hands control back to the event loop, which runs another task that is ready. Switching happens only at `await`, so between two awaits a coroutine cannot be interrupted. That makes shared state easier to reason about. But any code that blocks without `await`, such as `time.sleep` or a slow calculation, freezes every task.",
+            "An executor's `submit` returns a future, an object that will hold the result later. `future.result()` waits for it and re-raises any exception the worker raised. `executor.map(func, items)` returns results in input order even if workers finish in a different order. Leaving the executor's `with` block waits for all submitted work to finish."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The thread pool squares three numbers with two workers. `pool.map` returns results in the order of the inputs, [9, 1, 4], whatever order the workers finished in. The main thread then adds the returned values itself. The workers never touch a shared total. Returning results and combining them in one place is the simplest way to avoid races.",
+            "This tiny calculation demonstrates the mechanics, not a speed-up. The browser's Python cannot start threads, so run this example in a file on your own machine."
           ],
           "example": "from concurrent.futures import ThreadPoolExecutor\ndef score(value):\n    return value * value\nwith ThreadPoolExecutor(max_workers=2) as pool:\n    results = list(pool.map(score, [3, 1, 2]))\nprint(results)\nprint(sum(results))\n\n# Expected output:\n# [9, 1, 4]\n# 14",
           "exampleRunLocally": "Runs locally: the browser's Python cannot start threads, so copy this into a file and run it with Python."
         },
         {
-          "title": "From threads to async tasks",
+          "title": "Shared state and races",
           "paragraphs": [
-            "Calling an `async def` function creates a coroutine. `asyncio.run` starts an event loop and runs the top-level coroutine in a normal script. Inside it, `await` suspends the current coroutine while other tasks can make progress. The supplied `read_minutes` uses `sleep(0)` only to give another task a turn.",
-            "Enter a `TaskGroup` with `async with`. Call `group.create_task(read_minutes(value))` to schedule each coroutine and retain its task handle. A successful exit waits for every task in that group. Only then read `task.result()`. Keeping the handles in input order keeps the returned values in input order, even when tasks finish in a different order.",
-            "`TaskGroup` owns task lifetimes. It does not limit how many tasks you create. This exercise creates just two. The separate failure lab shows how a child failure cancels its siblings and how exceptions leave the group."
-          ]
+            "A race condition happens when the result depends on the timing of workers. `count += 1` looks like one step but is three: read the value, add one, write it back. If two threads both read 5 before either writes, both write 6, and one increment is lost. It may happen rarely, which makes it hard to reproduce and easy to ship.",
+            "There are three fixes, in order of preference. First, do not share: each worker returns its result and one place combines them, as in the worked example. Second, pass messages: workers put results on a `queue.Queue`, which is safe to use from many threads. Third, lock: `threading.Lock` used in a `with` block lets only one thread at a time run the protected code. Locks work but are easy to get wrong. Forgetting one is a race, and taking two in different orders can deadlock, with each thread waiting for the other forever.",
+            "The example below runs safely in one thread to show the steps. Read it as the sequence two threads could interleave: both read the same value, both write, and one update disappears."
+          ],
+          "example": "shared = {\"count\": 5}\n\nread_by_a = shared[\"count\"]\nread_by_b = shared[\"count\"]\nshared[\"count\"] = read_by_a + 1\nshared[\"count\"] = read_by_b + 1\nprint(\"after two increments:\", shared[\"count\"])\n\nresults = [1, 1]\nprint(\"combined from returned values:\", 5 + sum(results))\n\n# Expected output:\n# after two increments: 6\n# combined from returned values: 7"
         },
         {
-          "title": "Tradeoffs",
+          "title": "From threads to async tasks",
           "paragraphs": [
-            "A `future.result` timeout limits the wait. It does not stop a running thread. Leaving the executor context normally waits for work, so real blocking operations need their own deadlines.",
-            "Blocking code inside a coroutine stops the event loop from making progress. Cancellation is cooperative and must keep the cleanup. Limit the number of tasks and workers, because tiny tasks can cost more to schedule than to run. Do not let several workers rewrite one JSON file at the same time."
+            "Calling an `async def` function does not run it. It creates a coroutine object. `asyncio.run(main())` starts an event loop and runs the top-level coroutine in a normal script. Inside it, `await` suspends the current coroutine while other tasks make progress. The supplied `read_minutes` uses `sleep(0)` only to give another task a turn.",
+            "Enter a `TaskGroup` with `async with`. Call `group.create_task(read_minutes(value))` to schedule each coroutine and keep its task handle. A successful exit from the block waits for every task in the group. Only then read `task.result()`. Keeping the handles in input order keeps the returned values in input order, even when tasks finish in a different order.",
+            "`TaskGroup` owns the lifetimes of its tasks. If one task raises, the group cancels the others, waits for them to clean up and raises an `ExceptionGroup` holding every failure. Nothing is left running in the background. It does not limit how many tasks you create. Use an `asyncio.Semaphore` when you must cap how many run at once, for example to respect a server's rate limit.",
+            "The example below shows the shape. The browser runner cannot drive an event loop the way a script does, so it is shown as text. Copy it into a file and run it with Python 3.11 or later."
+          ],
+          "example": "import asyncio\n\nasync def read_minutes(value):\n    await asyncio.sleep(0)       # a real program awaits I/O here\n    return value * 10\n\nasync def main():\n    async with asyncio.TaskGroup() as group:\n        tasks = [group.create_task(read_minutes(v)) for v in [3, 1, 2]]\n    return [task.result() for task in tasks]\n\nprint(asyncio.run(main()))\n\n# Output when run as a script:\n# [30, 10, 20]",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Choosing a model",
+          "paragraphs": [
+            "For a handful of blocking I/O calls in ordinary code, use a `ThreadPoolExecutor`. It needs no change to the functions you already have. For thousands of network connections, use `asyncio` with async libraries, because tasks are much cheaper than threads. For CPU-bound Python code, use a `ProcessPoolExecutor`, or move the heavy work into a library that releases the GIL.",
+            "Bound everything. A pool size limits workers. A semaphore limits concurrent async tasks. Every network call needs a timeout. Without bounds, a burst of input can open thousands of connections or exhaust memory.",
+            "Measure before and after. Tiny tasks can cost more to schedule than to run, and a concurrent version that is slower and harder to debug is a bad trade. Lesson 24 covers measuring."
           ]
         },
         {
           "title": "Fail and cancel a task group",
           "paragraphs": [
-            "Run `practice/async_failure_lab.py` and `python -m unittest test_async_failure_lab.py` from practice with Python 3.14+. An `Event` makes sure the sibling is waiting before the failing child raises. Watch for an `ExceptionGroup` that contains `ValueError`, the sibling's cancellation and the `finally` cleanup before the group exits. The second test cancels the parent and asserts that `CancelledError` passes on after the child cleanup. Do not swallow cancellation. The lab does not show forced thread termination."
+            "Run `practice/async_failure_lab.py` and `python -m unittest test_async_failure_lab.py` from practice with Python 3.14+. An `Event` makes sure the sibling is waiting before the failing child raises. Watch for an `ExceptionGroup` that contains `ValueError`, the sibling's cancellation and the `finally` cleanup before the group exits.",
+            "The second test cancels the parent and asserts that `CancelledError` passes on after the child cleanup. Do not swallow cancellation. The lab does not show forced thread termination."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A timeout on `future.result(timeout=5)` limits how long you wait. It does not stop the thread, which keeps running. Python has no safe way to kill a thread, so real blocking operations need their own deadlines, such as a socket timeout.",
+            "Blocking code inside a coroutine stops the whole event loop. `time.sleep(1)` in an async function freezes every task for a second. Use `await asyncio.sleep(1)`, or run blocking calls with `await asyncio.to_thread(func)`.",
+            "Swallowing `asyncio.CancelledError` breaks cancellation. If you catch it for cleanup, re-raise it.",
+            "Exceptions in a thread pool are stored in the future. If nobody calls `result()`, the error is never seen.",
+            "Several workers rewriting one file at the same time corrupt it or lose updates. Collect results and write once, as lesson 27 does.",
+            "Processes copy their arguments. Changing a list inside a worker process does not change the parent's list."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Concurrency overlaps waiting. Parallelism computes at the same time. Find out whether your work is I/O-bound or CPU-bound first.",
+            "Threads share memory and suit blocking I/O. Processes avoid the GIL for CPU-bound Python. `asyncio` switches tasks only at `await`.",
+            "Avoid shared mutable state. Return results and combine them in one place, or use a queue or a lock.",
+            "Bound workers and tasks, give every wait a timeout and never swallow cancellation."
           ]
         }
       ],
@@ -2425,26 +2478,67 @@
       "id": "profiling-and-complexity",
       "stage": "advanced",
       "title": "24. Profiling and complexity",
-      "takeaway": "Check correctness, then measure representative workloads before optimizing.",
+      "takeaway": "Get it correct, then measure a realistic workload to find where time goes. Complexity tells you how cost grows. Profiles tell you where it is spent.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Big-O describes how cost grows, not the exact runtime. Repeated rescans can outweigh constant-factor changes. `cProfile` helps find where cumulative time goes, and `timeit` repeats focused measurements. Report the workload size, environment and method. `tracemalloc` tracks Python allocations, not every native allocation."
+            "Slow code is usually slow in one or two places, and those places are rarely where you guess. Programmers who optimise by instinct spend hours making fast code slightly faster while the real bottleneck, often a loop that rescans a list, stays untouched.",
+            "Two tools fix this. Complexity analysis predicts how cost grows as data grows, which tells you whether a design will survive ten times more input. Profiling measures where a real run spends its time, which tells you what to change today. Together they replace guessing with evidence."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works: complexity",
           "paragraphs": [
-            "The aggregation visits each row once. Its profile is inspected, but only deterministic data and the presence of call counts are printed. Real timings vary. The exercise compares equivalent algorithms without a fragile speed assertion."
-          ],
-          "example": "import cProfile, pstats\nfrom collections import defaultdict\ndef totals(rows):\n    result = defaultdict(int)\n    for topic, minutes in rows:\n        result[topic] += minutes\n    return dict(result)\nprofile = cProfile.Profile()\nanswer = profile.runcall(totals, [(\"Python\", 10), (\"Python\", 20), (\"Reading\", 5)])\nstats = pstats.Stats(profile)\nprint(answer)\nprint(stats.total_calls > 0)\n\n# Expected output:\n# {'Python': 30, 'Reading': 5}\n# True"
+            "Big-O notation describes how the number of steps grows with the size of the input, written n. It ignores constant factors and keeps the term that dominates for large n. O(1) means constant: a dictionary lookup takes about the same time for 10 or 10 million keys. O(n) means linear: one pass over the data. O(n log n) is typical of good sorting. O(n squared) means a loop inside a loop over the same data.",
+            "The difference matters more than any constant. With n of 10,000, a linear pass does about 10,000 steps and a quadratic one about 100 million. Doubling the data doubles the linear cost but quadruples the quadratic one.",
+            "Python's data structures have known costs. Indexing a list is O(1). Searching a list with `in` is O(n). Looking up a key in a dictionary or set is O(1) on average, because of hashing, as lesson 5 explained. Inserting at the front of a list is O(n), because every item shifts, while `deque.appendleft` is O(1). Sorting is O(n log n).",
+            "The most common hidden quadratic is a membership test or a `list.count` inside a loop. Each one is O(n), and doing it n times makes O(n squared). Replacing the list with a set, or counting in one pass with a dictionary, usually turns it back into O(n)."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: measuring",
           "paragraphs": [
-            "Compare equivalent behaviour before timing. A fast but wrong shortcut is not an optimisation. Include empty and edge cases.",
-            "Decide whether data setup belongs in timed work. Warm caches, build configuration and input distribution matter. Never turn a particular speedup into a universal unit-test expectation."
+            "`cProfile` runs a program and records every function call: how many times it was called, the time spent inside it and the cumulative time including everything it called. Run a whole script with `python -m cProfile -s cumulative script.py`, or profile one call in code with `cProfile.Profile().runcall(func, args)`. Read the top of the cumulative list to find which high-level step dominates, then follow it down.",
+            "`timeit` measures a small piece of code accurately by running it many times and reporting the best repeat. Use it to compare two versions of one function. `time.perf_counter()` around a block gives a quick single measurement.",
+            "`tracemalloc` tracks memory allocated by Python code and can show which lines allocated the most. It does not see memory allocated directly by C libraries.",
+            "Good measurements are honest about their conditions. Use realistic data, because a fast result on 100 rows says little about a million. Repeat measurements, because other programs on the machine add noise. Record the data size, the machine and the Python version with any result you share."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Both functions total minutes per topic and give the same answer. `totals_rescan` builds the list of topics, then for each topic scans every row again, which is O(topics times rows). `totals_one_pass` visits each row once with a `defaultdict`, which is O(rows). The `assert` checks that they agree before any timing, because a fast but wrong version is not an optimisation.",
+            "The profile records the calls. The example prints only facts that do not vary between runs: the answer, that the outputs match and that the profiler counted calls. Real timings change from machine to machine, so they are never part of the expected output."
+          ],
+          "example": "import cProfile\nimport pstats\nfrom collections import defaultdict\n\ndef totals_rescan(rows):\n    result = {}\n    for topic in sorted({t for t, _ in rows}):\n        result[topic] = sum(m for t, m in rows if t == topic)\n    return result\n\ndef totals_one_pass(rows):\n    result = defaultdict(int)\n    for topic, minutes in rows:\n        result[topic] += minutes\n    return dict(sorted(result.items()))\n\nrows = [(\"Python\", 10), (\"Python\", 20), (\"Reading\", 5)]\nassert totals_rescan(rows) == totals_one_pass(rows)\n\nprofile = cProfile.Profile()\nanswer = profile.runcall(totals_one_pass, rows)\nstats = pstats.Stats(profile)\nprint(answer)\nprint(stats.total_calls > 0)\n\n# Expected output:\n# {'Python': 30, 'Reading': 5}\n# True"
+        },
+        {
+          "title": "A realistic case: finding the quadratic loop",
+          "paragraphs": [
+            "An import checks each new record's ID against the IDs already accepted. With a list, each check scans every accepted ID, so 50,000 records cost about 1.25 billion comparisons. The profile of such a run shows almost all cumulative time inside the `in` test, called from the import loop. Switching the accepted IDs to a set makes each check O(1).",
+            "The example counts comparisons instead of timing, so its output is the same on every machine. The list version does 4,950 comparisons for 100 new IDs. The set version does one lookup per ID. The gap grows with the square of the input size."
+          ],
+          "example": "def accept_with_list(ids):\n    seen, comparisons = [], 0\n    for new_id in ids:\n        for old in seen:\n            comparisons += 1\n            if old == new_id:\n                break\n        seen.append(new_id)\n    return comparisons\n\ndef accept_with_set(ids):\n    seen, lookups = set(), 0\n    for new_id in ids:\n        lookups += 1\n        if new_id not in seen:\n            seen.add(new_id)\n    return lookups\n\nids = [f\"id-{n}\" for n in range(100)]\nprint(accept_with_list(ids), accept_with_set(ids))\n\n# Expected output:\n# 4950 100"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Optimising before the code is correct wastes effort and often adds bugs. Check equivalent behaviour, including empty and edge cases, before timing.",
+            "Timing tiny inputs hides growth. Two versions can look equal on 100 rows and differ by a factor of a thousand on 100,000.",
+            "Deciding what to time matters. Including data set-up in one version and not the other makes the comparison meaningless.",
+            "Never put a speed assertion such as \"must run under 50 ms\" in a unit test. It passes on your machine and fails on a slower CI server. Check correctness in tests and measure speed separately.",
+            "Profilers add overhead, especially for many small function calls, so profiled times are larger than real ones. Use the profile to find where time goes, not how long the real run takes.",
+            "Caching, compiling to C or adding concurrency are big changes. Try the cheap fix first: the right data structure, or not repeating work."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Big-O describes how cost grows. Watch for a linear operation inside a loop, which makes quadratic cost.",
+            "Use sets and dictionaries for membership and lookup, and one pass instead of repeated scans.",
+            "`cProfile` shows where time goes. `timeit` compares small alternatives.",
+            "Measure realistic workloads, record the conditions and never assert timings in unit tests."
           ]
         }
       ],
@@ -2481,26 +2575,68 @@
       "id": "security-and-input-boundaries",
       "stage": "advanced",
       "title": "25. External input and security boundaries",
-      "takeaway": "Parsing, schema validation and authorization are separate steps.",
+      "takeaway": "Treat every outside input as hostile until checked. Parsing, validating the shape and deciding permission are three separate steps.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "JSON decoding establishes syntax, not expected shape. Check exact fields, types, sizes and ranges before constructing domain objects. Bound bytes before parsing, plus record count and field lengths. Never eval user input or deserialize untrusted pickle."
+            "Once a program accepts input from anyone else, through a file, a web request or an upload, some of that input will be wrong, and some may be designed to cause harm. A 2 GB \"record\" can exhaust memory. A field set to `true` where a number was expected can slip through a loose check. A file path such as `../../secrets.txt` can reach outside the folder you meant.",
+            "Most security problems in ordinary programs come from a small number of habits: trusting the shape of parsed data, reading input without a size limit, building commands or queries from text and confusing \"the data is valid\" with \"this person may do this\". This lesson covers the defences that fix those habits in Python."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works: three separate steps",
           "paragraphs": [
-            "The parser limits the encoded bytes, requires exact fields and rejects booleans as minutes. Normalisation is an explicit policy. A record that matches the schema still does not prove that its sender has permission. The full project also rejects duplicate JSON keys."
-          ],
-          "example": "import json\ndef parse_record(text):\n    if len(text.encode(\"utf-8\")) > 1024:\n        raise ValueError(\"record too large\")\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"topic\", \"minutes\"}:\n        raise ValueError(\"invalid fields\")\n    topic, minutes = value[\"topic\"], value[\"minutes\"]\n    if not isinstance(topic, str) or not 1 <= len(topic.strip()) <= 80:\n        raise ValueError(\"invalid topic\")\n    if type(minutes) is not int or not 0 <= minutes <= 1440:\n        raise ValueError(\"invalid minutes\")\n    return {\"topic\": topic.strip(), \"minutes\": minutes}\nprint(parse_record('{\"topic\":\"  Python \",\"minutes\":0}'))\n\n# Expected output:\n# {'topic': 'Python', 'minutes': 0}"
+            "Parsing turns bytes into data. `json.loads` succeeding proves only that the text is valid JSON. It says nothing about which fields are present or what types they have.",
+            "Validation checks that the data has exactly the expected shape: the right fields, no extra ones, the right exact types, sensible lengths and values in range. Only data that passes becomes a domain object, such as a `Session`. From then on the rest of the program can trust it. This is the boundary idea from lesson 9, applied strictly.",
+            "Authorisation decides whether this sender may perform this action on this data. A perfectly valid request to delete another user's records is still refused. Validation cannot answer that question, so it must be a separate, explicit check, usually based on who is signed in.",
+            "Keeping the three steps separate makes each one testable and makes gaps visible. A function called `parse_record` that also decides permissions hides a decision that deserves its own review."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: limits and dangerous tools",
           "paragraphs": [
-            "A size check after reading an entire file does not prevent the allocation. Read at most limit+1 bytes at the real boundary and reject excess.",
-            "This local project assumes trusted directories. Checking that a path stays inside a folder cannot stop hostile symlink races. Production isolation and authentication need a separate deployment design. Size-limited JSON still needs care with deeply nested hostile documents."
+            "Bound everything before you do work. Limit the number of bytes read, before parsing, because a size check after reading a whole file is too late: the memory is already used. Read at most the limit plus one byte. If you got more than the limit, reject. Then limit the number of records and the length of each field.",
+            "Some tools must never see untrusted input. `eval` and `exec` run text as Python code. `pickle.loads` can run code while it rebuilds objects. `yaml.load` without the safe loader can too. Use `json`, or a safe loader, for data from others.",
+            "Never build a shell command, an SQL query or an HTML page by pasting input into a string. Pass a list of arguments to `subprocess.run` without `shell=True`. Use parameterised queries, where the database receives the values separately from the SQL text. Escape values when inserting them into HTML. In every case the rule is the same: keep data and code apart.",
+            "File paths from input need care. Resolve the path, then check that it is still inside the allowed folder with `Path.is_relative_to`. Refuse absolute paths outright. A path with an anchor, such as `/` on Linux or a drive such as `C:` on Windows, is absolute. Even then, on a shared machine another program can swap a folder for a link between your check and your use, so real isolation needs operating-system support.",
+            "Secrets such as API keys and passwords belong in environment variables or a secrets manager, never in source code or logs. Compare secrets with `hmac.compare_digest`, which takes the same time whatever the input, so an attacker cannot learn a token one character at a time from response times."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "`parse_record` follows the steps in order. It checks the encoded size first. It parses. It requires exactly the two fields, so an extra field is rejected rather than ignored. It checks the topic's type and trimmed length, and it uses `type(...) is int` so `true` is not accepted as 1 minute. Normalisation, trimming the topic, is an explicit policy.",
+            "Trace the four inputs. The first passes and comes back trimmed. The second has an extra \"admin\" field, the kind of mass-assignment trick that sets a field the form never offered, and is rejected. The third uses `true` for minutes. The fourth is over the size limit and is refused before parsing begins."
+          ],
+          "example": "import json\n\nLIMIT = 1024\n\ndef parse_record(text):\n    if len(text.encode(\"utf-8\")) > LIMIT:\n        raise ValueError(\"record too large\")\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"topic\", \"minutes\"}:\n        raise ValueError(\"invalid fields\")\n    topic, minutes = value[\"topic\"], value[\"minutes\"]\n    if not isinstance(topic, str) or not 1 <= len(topic.strip()) <= 80:\n        raise ValueError(\"invalid topic\")\n    if type(minutes) is not int or not 0 <= minutes <= 1440:\n        raise ValueError(\"invalid minutes\")\n    return {\"topic\": topic.strip(), \"minutes\": minutes}\n\nfor text in ['{\"topic\":\"  Python \",\"minutes\":0}', '{\"topic\":\"SQL\",\"minutes\":5,\"admin\":true}',\n             '{\"topic\":\"SQL\",\"minutes\":true}', '{\"topic\":\"' + \"x\" * 2000 + '\",\"minutes\":1}']:\n    try:\n        print(parse_record(text))\n    except ValueError as error:\n        print(\"rejected:\", error)\n\n# Expected output:\n# {'topic': 'Python', 'minutes': 0}\n# rejected: invalid fields\n# rejected: invalid minutes\n# rejected: record too large"
+        },
+        {
+          "title": "A realistic case: reading a bounded file and a safe path",
+          "paragraphs": [
+            "`read_bounded` reads at most `limit + 1` bytes from an open binary stream. If it got more than the limit, the input is too large, and nothing beyond that was read into memory. `safe_path` resolves a requested file name inside a base folder and refuses anything that escapes it.",
+            "The example uses an in-memory stream and a temporary folder so it runs anywhere. Trace the path checks: `notes.txt` stays inside the base, `../secret.txt` resolves outside it and an absolute path is refused before resolving."
+          ],
+          "example": "import io\nfrom pathlib import Path\nfrom tempfile import TemporaryDirectory\n\ndef read_bounded(stream, limit):\n    data = stream.read(limit + 1)\n    if len(data) > limit:\n        raise ValueError(f\"input larger than {limit} bytes\")\n    return data\n\ndef safe_path(base, name):\n    if Path(name).anchor:\n        raise ValueError(\"absolute paths are not allowed\")\n    target = (base / name).resolve()\n    if not target.is_relative_to(base.resolve()):\n        raise ValueError(\"path escapes the folder\")\n    return target\n\nprint(read_bounded(io.BytesIO(b\"small\"), 10))\ntry:\n    read_bounded(io.BytesIO(b\"x\" * 50), 10)\nexcept ValueError as error:\n    print(error)\n\nwith TemporaryDirectory() as folder:\n    base = Path(folder)\n    print(safe_path(base, \"notes.txt\").name)\n    for name in [\"../secret.txt\", \"/etc/passwd\"]:\n        try:\n            safe_path(base, name)\n        except ValueError as error:\n            print(error)\n\n# Expected output:\n# b'small'\n# input larger than 10 bytes\n# notes.txt\n# path escapes the folder\n# absolute paths are not allowed"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A size check after `read()` does not prevent the memory use. Bound the read itself.",
+            "Ignoring extra fields lets a sender set values you never meant to accept, such as an `is_admin` flag. Reject unknown fields at the boundary.",
+            "Size-limited JSON can still be deeply nested, such as thousands of brackets inside each other, which can exhaust Python's recursion limit. Keep the byte limit small for records, and treat a `RecursionError` while parsing as invalid input.",
+            "Python's `json` accepts duplicate keys and keeps the last one, so `{\"minutes\": 5, \"minutes\": 500}` gives 500. The full project in lesson 27 rejects duplicates with an `object_pairs_hook`.",
+            "Checking a path and then opening it leaves a gap in which another program can replace the folder with a link. This project assumes a trusted local folder. Production isolation needs separate design.",
+            "Error messages shown to outsiders should not include stack traces, file paths or secrets. Log the detail privately and show a short, safe message."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Parse, validate the exact shape, then decide permission. Each is a separate step.",
+            "Bound bytes before parsing, then records and field lengths.",
+            "Never pass untrusted input to `eval`, `exec` or `pickle`, or paste it into shell commands, SQL or HTML.",
+            "Resolve paths and confirm they stay inside the allowed folder. Keep secrets out of code and logs."
           ]
         }
       ],
@@ -2537,26 +2673,66 @@
       "id": "robust-storage",
       "stage": "advanced",
       "title": "26. Safe replacement and failure recovery",
-      "takeaway": "Prepare a complete new file before replacing previous output.",
+      "takeaway": "Write the complete new file first, then swap it into place with one rename, so a failure never leaves a half-written file.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Direct writing truncates an existing file before the new data is complete. A same-directory temporary file lets you write, `flush` and `fsync` its contents, close it, then replace the target with `os.replace`. Atomic visibility differs from power-loss durability and concurrency control."
+            "Lesson 10 saved data with `write_text`. That works until something fails halfway. Opening a file for writing empties it immediately. If the program crashes, the disk fills up or the power fails before the write finishes, the file is left empty or cut off, and the old data is gone too. For a study log that is annoying. For financial records or user settings it is unacceptable.",
+            "The fix is a standard pattern used by databases, editors and package managers: write the new version to a separate temporary file, make sure it is complete, then replace the old file with a single rename. At every moment, the target file is either the complete old version or the complete new version, never a mix."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "Closing before replacement matters on Windows. finally removes abandoned temporary files after preparation or replacement failure. Validate data before entering the write path. Tests inject a failure at the I/O boundary rather than relying on a real disk fault."
+            "The pattern has five steps. Create a temporary file in the same folder as the target. Write the full new content to it. Flush Python's buffer and call `os.fsync` so the operating system pushes the bytes to the disk. Close the file. Finally call `os.replace(temporary, target)`.",
+            "`os.replace` renames a file, replacing the destination if it exists. On the same file system, the rename is atomic: other programs see either the old file or the new one, never something in between. That is why the temporary file must be in the same folder. A rename across file systems becomes a copy, which is not atomic.",
+            "Writing goes through layers of buffers. `write` puts data in Python's buffer. `flush` hands it to the operating system, which may still hold it in memory. `fsync` asks the system to write it to the storage device. Without `fsync`, a power failure just after the rename can leave the new file empty even though the rename itself survived.",
+            "On Windows, a file that is still open cannot be replaced, so close the temporary file before calling `os.replace`. `NamedTemporaryFile` with `delete=False` creates the file and keeps it after closing, so you control when it goes away.",
+            "A `finally` block removes the temporary file if anything fails before the rename. After a successful rename, the temporary name no longer exists, so the cleanup does nothing. That keeps failed attempts from leaving stray files in the folder.",
+            "Validate the data before entering this path. A JSON value that cannot be serialised fails during the write, and the pattern keeps the old file safe, but the clearest failure is one reported before any file is touched."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Trace `replace_json` on the second call. A temporary file is created next to `log.json`. The list `[1, 2]` is written, flushed and synced. Leaving the `with` block closes the file. `os.replace` swaps it into place. The `finally` block checks whether the temporary file still exists. It does not, because it was renamed, so nothing is deleted. The folder holds exactly one file, which the last line confirms."
           ],
           "example": "from pathlib import Path\nfrom tempfile import TemporaryDirectory, NamedTemporaryFile\nimport json, os\ndef replace_json(path, value):\n    temporary = None\n    try:\n        with NamedTemporaryFile(\"w\", encoding=\"utf-8\", dir=path.parent, delete=False) as stream:\n            temporary = Path(stream.name)\n            json.dump(value, stream)\n            stream.flush()\n            os.fsync(stream.fileno())\n        os.replace(temporary, path)\n    finally:\n        if temporary is not None and temporary.exists():\n            temporary.unlink()\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"log.json\"\n    replace_json(path, [1])\n    replace_json(path, [1, 2])\n    print(json.loads(path.read_text(encoding=\"utf-8\")))\n    print(len(list(Path(folder).iterdir())))\n\n# Expected output:\n# [1, 2]\n# 1"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: proving the old data survives",
           "paragraphs": [
-            "Atomic replacement does not prevent two read-modify-write operations losing updates. Use coordinated ownership, a lock or transactional storage before accepting multiple writers.",
-            "Power-loss durability can require directory syncing and platform-specific guarantees. Do not hide malformed files or permission failures by pretending the log is empty."
+            "A claim such as \"the old file survives a failure\" needs a test, and real disk failures are hard to cause on demand. So the test injects the failure with `unittest.mock.patch`, as lesson 22 showed. It makes `os.replace` raise `OSError` at the exact moment between preparing the new file and swapping it in.",
+            "Trace the example. The first save writes \"version 1\". During the second save, the patched `os.replace` raises. The exception reaches the caller, which is correct: the save did fail and the caller must know. The target still holds \"version 1\", and the `finally` block deleted the temporary file, so the folder holds only `log.txt`."
+          ],
+          "example": "import os\nfrom pathlib import Path\nfrom tempfile import NamedTemporaryFile, TemporaryDirectory\nfrom unittest.mock import patch\n\ndef save_text(path, text):\n    temporary = None\n    try:\n        with NamedTemporaryFile(\"w\", encoding=\"utf-8\", dir=path.parent, delete=False) as stream:\n            temporary = Path(stream.name)\n            stream.write(text)\n            stream.flush()\n            os.fsync(stream.fileno())\n        os.replace(temporary, path)\n    finally:\n        if temporary is not None and temporary.exists():\n            temporary.unlink()\n\nwith TemporaryDirectory() as folder:\n    path = Path(folder) / \"log.txt\"\n    save_text(path, \"version 1\")\n    with patch(\"os.replace\", side_effect=OSError(\"disk failed\")):\n        try:\n            save_text(path, \"version 2\")\n        except OSError as error:\n            print(\"save failed:\", error)\n    print(path.read_text(encoding=\"utf-8\"))\n    print(sorted(p.name for p in Path(folder).iterdir()))\n\n# Expected output:\n# save failed: disk failed\n# version 1\n# ['log.txt']"
+        },
+        {
+          "title": "What this does not solve",
+          "paragraphs": [
+            "Atomic replacement protects one writer from its own failures. It does not stop two writers from losing each other's updates. If two programs each read the log, add a record and save, the second save replaces the first, and one record is lost. That needs coordination: a single owner process, a file lock or a database that handles transactions, such as SQLite.",
+            "Full power-loss durability can also require syncing the folder after the rename, so the new directory entry itself is on disk. The exact guarantees differ between operating systems and file systems. Do not promise more than you have tested.",
+            "Recovery is a separate design. Keeping the previous version as a backup, or keeping several numbered versions, lets a user go back after a bad but valid save. Never hide a malformed file or a permission error by pretending the log is empty."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A temporary file in the system temp folder, rather than next to the target, may be on a different file system, and `os.replace` then fails or copies.",
+            "Forgetting to close the temporary file before replacing fails on Windows with a permission error.",
+            "Catching the exception inside `save_text` and returning normally tells the caller the save worked when it did not. Let it propagate, or return a clear failure.",
+            "Skipping `fsync` is fine for data you can regenerate. For data that matters, the extra time is worth it.",
+            "Leaving temporary files behind after failures slowly fills the folder and confuses later runs. Clean them up in `finally`."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Never write directly over a file you care about. Write a complete temporary file in the same folder, flush, `fsync`, close, then `os.replace`.",
+            "The rename is atomic, so readers see the old file or the new one, never a mix.",
+            "Test the failure path by injecting an error at `os.replace` and checking that the old content survives.",
+            "Atomic replacement does not handle several writers. Use a single owner, a lock or a database for that."
           ]
         }
       ],
@@ -2593,27 +2769,64 @@
       "id": "robust-import-capstone",
       "stage": "advanced",
       "title": "27. Capstone: a bounded import pipeline",
-      "takeaway": "Validate a complete batch before one deliberate commit.",
+      "takeaway": "Bound the input, validate the whole batch, then commit once. A batch either imports completely or changes nothing.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Build an importer for newline-delimited records with id, topic and minutes. IDs must be unique. Bound input, validate all rows and save a versioned report only when all pass. This policy keeps partial success from looking like a complete import."
+            "Imports are where data quality is won or lost. A bank statement, a list of students or a product catalogue arrives as a file, and the program must decide what to accept. The dangerous result is a partial import: half the rows saved, the rest rejected and nobody sure which is which. The next import then duplicates the first half.",
+            "This capstone combines the advanced lessons into one policy: bounded input, strict validation of every row, a check across rows for duplicates and a single safe commit. Either every row is accepted and saved, or nothing changes and the report says exactly why."
           ]
         },
         {
-          "title": "Example",
+          "title": "Design",
           "paragraphs": [
-            "The mini example shows ordered workers and batch validation. `advanced_project.py` adds frozen domain records, duplicate JSON-key rejection, limits, logging and same-directory replacement. Run `--demo` with temporary files, then run `test_projects.py` before extending it. Threads demonstrate composition, not a promised speed advantage."
+            "The input is newline-delimited JSON: one record per line, each with `id`, `topic` and `minutes`. IDs must be unique within the batch. The importer works in phases, and each phase only starts when the previous one fully succeeded.",
+            "Phase one bounds the input: total bytes, number of lines and length of each line, as lesson 25 showed. Phase two parses and validates every line into a frozen domain record, collecting errors with their line numbers instead of stopping at the first, so one run reports every problem. Phase three checks rules across rows, such as duplicate IDs. Phase four commits: it writes the report with the safe replacement from lesson 26, exactly once.",
+            "Parsing lines is independent work, so it can run in a thread pool, as lesson 23 showed. `pool.map` keeps results in line order, so error reports stay readable. Threads demonstrate composition here, not a promised speed-up. Measure before claiming one.",
+            "The commit step is injected as a function, the dependency injection idea from lesson 12. In production it writes the file. In tests it records calls, so a test can prove that a bad batch publishes nothing and a good batch publishes exactly once."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The mini version shows ordered workers and batch validation. `parse_line` validates one line. `import_batch` parses all lines in a pool, then checks for duplicate IDs across the batch. Only when both pass does it return the rows. The browser's Python cannot start threads, so run this in a file."
           ],
           "example": "import json\nfrom concurrent.futures import ThreadPoolExecutor\ndef parse_line(text):\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"id\", \"minutes\"}:\n        raise ValueError(\"invalid fields\")\n    if not isinstance(value[\"id\"], str) or not value[\"id\"]:\n        raise ValueError(\"invalid id\")\n    if type(value[\"minutes\"]) is not int or value[\"minutes\"] < 0:\n        raise ValueError(\"invalid minutes\")\n    return value\ndef import_batch(lines):\n    with ThreadPoolExecutor(max_workers=2) as pool:\n        rows = list(pool.map(parse_line, lines))\n    if len({row[\"id\"] for row in rows}) != len(rows):\n        raise ValueError(\"duplicate id\")\n    return rows\nrows = import_batch(['{\"id\":\"a\",\"minutes\":10}', '{\"id\":\"b\",\"minutes\":20}'])\nprint([r[\"id\"] for r in rows])\nprint(sum(r[\"minutes\"] for r in rows))\n\n# Expected output:\n# ['a', 'b']\n# 30",
           "exampleRunLocally": "Runs locally: the browser's Python cannot start threads, so copy this into a file and run it with Python."
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: collect every error, publish once",
           "paragraphs": [
-            "Do not publish each worker's output as it finishes. Collect and validate the batch, then commit once. A failing worker does not forcefully terminate remaining threads.",
-            "The full project assumes one writer and a trusted local directory. It has no account system, network retries, sandbox, database transaction or power-loss certification. State those limits in your project review."
+            "This version runs without threads so you can trace it here. `validate_batch` checks each line and collects every error with its line number. Duplicate IDs are found with a set, in one pass. If there are any errors, it raises one `ValueError` listing them all, and `publish` is never called. Otherwise it calls `publish` once with the complete batch.",
+            "Trace the two batches. The first has a bad minutes value on line 2 and a duplicate ID on line 3. Both are reported together, and the publish log stays empty. The second batch is clean, so it publishes once with two rows. The `published` list is the test's evidence."
+          ],
+          "example": "import json\n\ndef parse_line(text):\n    value = json.loads(text)\n    if type(value) is not dict or set(value) != {\"id\", \"minutes\"}:\n        raise ValueError(\"invalid fields\")\n    if not isinstance(value[\"id\"], str) or not value[\"id\"]:\n        raise ValueError(\"invalid id\")\n    if type(value[\"minutes\"]) is not int or value[\"minutes\"] < 0:\n        raise ValueError(\"invalid minutes\")\n    return value\n\ndef validate_batch(lines, publish):\n    rows, errors, seen = [], [], set()\n    for number, text in enumerate(lines, start=1):\n        try:\n            row = parse_line(text)\n        except ValueError as error:\n            errors.append(f\"line {number}: {error}\")\n            continue\n        if row[\"id\"] in seen:\n            errors.append(f\"line {number}: duplicate id {row['id']}\")\n        seen.add(row[\"id\"])\n        rows.append(row)\n    if errors:\n        raise ValueError(\"; \".join(errors))\n    publish(rows)\n\npublished = []\nbad = ['{\"id\":\"a\",\"minutes\":10}', '{\"id\":\"b\",\"minutes\":-1}', '{\"id\":\"a\",\"minutes\":5}']\ntry:\n    validate_batch(bad, published.append)\nexcept ValueError as error:\n    print(error)\nprint(len(published))\nvalidate_batch(['{\"id\":\"a\",\"minutes\":10}', '{\"id\":\"b\",\"minutes\":20}'], published.append)\nprint(len(published), [r[\"id\"] for r in published[0]])\n\n# Expected output:\n# line 2: invalid minutes; line 3: duplicate id a\n# 0\n# 1 ['a', 'b']"
+        },
+        {
+          "title": "The full project",
+          "paragraphs": [
+            "`advanced_project.py` adds frozen domain records, duplicate JSON-key rejection, limits, logging and same-directory replacement. Run `--demo` with temporary files, then run `test_projects.py` before extending it.",
+            "When you review your version, check each promise with a test: an oversized file is refused before parsing, every invalid line is reported with its number, a duplicate ID blocks the batch, a failed commit leaves the previous report intact and a good batch publishes exactly once."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Publishing each worker's output as it finishes creates the partial import this design exists to prevent. Collect, validate, then commit once.",
+            "Stopping at the first error makes users fix one problem per run. Collect all row errors, but still keep a limit on how many you report for a huge bad file.",
+            "A failing worker does not stop the others in a thread pool. Their results are simply not used. Do not rely on cancellation to save work.",
+            "Validating rows one by one misses rules across rows, such as duplicates. Keep a separate batch-level phase.",
+            "The full project assumes one writer and a trusted local folder. It has no account system, network retries, sandbox, database transaction or power-loss certification. State those limits in your project review."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Bound the input, validate every row, check rules across rows, then commit once with safe replacement.",
+            "Report every error with its line number. A bad batch changes nothing.",
+            "Inject the commit step so tests can prove \"published zero times\" and \"published exactly once\".",
+            "Write down the limits of the design, such as a single writer and a trusted folder."
           ]
         }
       ],
