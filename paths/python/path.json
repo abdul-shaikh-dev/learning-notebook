@@ -1437,27 +1437,68 @@
       "id": "classes-and-dataclasses",
       "stage": "intermediate",
       "title": "14. Classes, invariants and dataclasses",
-      "takeaway": "Classes group state and behaviour. Dataclasses generate common methods, but they do not enforce types.",
+      "takeaway": "A class bundles data with the rules that keep it valid. A dataclass writes the routine methods for you, but it does not check types.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "A class groups data and its rules, and each instance carries its own state. Methods receive the instance as self. Use a class when this relationship helps explain behaviour. Do not wrap unrelated functions in one.",
-            "A dataclass generates construction, representation and equality from annotated fields. It does not enforce the annotated types. `__post_init__` can enforce invariants after construction. `frozen=True` blocks ordinary assignment, but it does not make nested objects immutable."
+            "Until now, a study session has been a dictionary: `{\"topic\": \"SQL\", \"minutes\": 30}`. Any code can put anything in it. Someone writes `\"minuts\"` by mistake, or sets minutes to -5, and nothing stops them until something breaks much later. The rules about what a valid session looks like are scattered across every function that touches one.",
+            "A class gives the data a home with its rules attached. A `Session` can refuse to exist with negative minutes, so every `Session` anywhere in the program is known to be valid. The functions that work with sessions can also live on the class, next to the data they need. This is the idea behind object-oriented programming, and Python uses it everywhere: strings, lists, files and dates are all objects of classes."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "Session is a value object with a nonnegative integer rule. The exact type check rejects booleans because `bool` subclasses `int`. `hours` is derived so it cannot drift away from minutes. Observe equality between independently constructed values."
-          ],
-          "example": "from dataclasses import dataclass\n@dataclass(frozen=True)\nclass Session:\n    topic: str\n    minutes: int\n    def __post_init__(self):\n        if not isinstance(self.topic, str) or not self.topic.strip():\n            raise ValueError(\"topic required\")\n        if type(self.minutes) is not int or self.minutes < 0:\n            raise ValueError(\"invalid minutes\")\n    def hours(self):\n        return self.minutes / 60\ns = Session(\"Python\", 90)\nprint(s.hours())\nprint(s == Session(\"Python\", 90))\n\n# Expected output:\n# 1.5\n# True"
+            "A class is a blueprint, and an instance is one object built from it. `class Session:` defines the blueprint. `Session(\"SQL\", 30)` calls the class, which creates a new empty object and then runs its `__init__` method to fill it in. Each instance has its own attributes: `a.minutes` and `b.minutes` are separate values.",
+            "A method is a function defined inside the class. When you call `session.hours()`, Python passes the instance itself as the first argument, which by convention is named `self`. So `session.hours()` is really `Session.hours(session)`. Inside the method, `self.minutes` reads that instance's attribute. Forgetting `self` in the parameter list is a common first error, and it shows up as \"takes 0 positional arguments but 1 was given\".",
+            "An invariant is a rule that must always hold for an object, such as \"minutes is never negative\". The class enforces it by checking in `__init__` and raising `ValueError` when the rule fails. If the object cannot be created invalid, and no code changes it afterwards into an invalid state, the rule holds for the object's whole life.",
+            "Writing `__init__`, a readable `__repr__` and `__eq__` for every simple data class is repetitive. The `@dataclass` decorator generates them from the field annotations. `@dataclass class Session: topic: str; minutes: int` gives you a constructor that takes `topic` and `minutes`, a `repr` that shows both and an equality check that compares fields. Your own validation goes in `__post_init__`, which the generated `__init__` calls at the end.",
+            "The annotations `topic: str` and `minutes: int` describe intent. The dataclass does not enforce them. `Session(topic=5, minutes=\"lots\")` is created without complaint unless `__post_init__` checks. Tools such as mypy use the annotations to warn before the program runs, as lesson 16 explains.",
+            "Options change the generated class. `frozen=True` blocks assignment to fields after creation and makes instances hashable, so they can go in sets. `order=True` adds `<` and the other comparisons, comparing fields in order. A default for a mutable field must use `field(default_factory=list)`, so each instance gets its own new list."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "Worked example",
           "paragraphs": [
-            "Mutable defaults need `field(default_factory=list)` to create a new list per instance. Prefer composition until inheritance has a clear substitutability contract.",
-            "Equality compares fields. It is not a lasting identity. Two records with the same topic and duration can still be separate events."
+            "`Session` is a frozen dataclass with two invariants. Trace the construction of `Session(\"Python\", 90)`. The generated `__init__` stores the two fields, then calls `__post_init__`, which checks the topic and then the minutes. Both pass. `hours()` derives the hours from the minutes on demand, so the two can never disagree.",
+            "Two sessions built separately with the same fields are equal, because the generated `__eq__` compares fields. The exact type check rejects `True`, which would otherwise pass as 1. Assigning to a field of a frozen instance raises `FrozenInstanceError`."
+          ],
+          "example": "from dataclasses import dataclass, FrozenInstanceError\n\n@dataclass(frozen=True)\nclass Session:\n    topic: str\n    minutes: int\n\n    def __post_init__(self):\n        if not isinstance(self.topic, str) or not self.topic.strip():\n            raise ValueError(\"topic required\")\n        if type(self.minutes) is not int or self.minutes < 0:\n            raise ValueError(\"invalid minutes\")\n\n    def hours(self):\n        return self.minutes / 60\n\ns = Session(\"Python\", 90)\nprint(s, s.hours())\nprint(s == Session(\"Python\", 90), s is Session(\"Python\", 90))\nfor bad in [(\"\", 5), (\"SQL\", True)]:\n    try:\n        Session(*bad)\n    except ValueError as error:\n        print(\"rejected:\", error)\ntry:\n    s.minutes = 5\nexcept FrozenInstanceError:\n    print(\"sessions cannot be changed\")\n\n# Expected output:\n# Session(topic='Python', minutes=90) 1.5\n# True False\n# rejected: topic required\n# rejected: invalid minutes\n# sessions cannot be changed"
+        },
+        {
+          "title": "A realistic case: an object that changes but stays valid",
+          "paragraphs": [
+            "Not every object should be frozen. A study plan collects sessions over a week, so it must change. The design question becomes: how can it change without ever becoming invalid? The answer is to change it only through methods that check their input, and to keep the internal list away from outside code.",
+            "`Plan` stores its sessions in a list made with `default_factory`, so two plans never share one list. `add` accepts only `Session` objects, which are already valid. `total` derives its value instead of storing a running number that could drift. `sessions` returns a tuple copy, so a caller cannot append to the plan's list behind its back. The leading underscore in `_sessions` tells other programmers that the attribute is internal. Python does not enforce it, but the convention is widely respected."
+          ],
+          "example": "from dataclasses import dataclass, field\n\n@dataclass(frozen=True)\nclass Session:\n    topic: str\n    minutes: int\n\n@dataclass\nclass Plan:\n    owner: str\n    _sessions: list = field(default_factory=list)\n\n    def add(self, session):\n        if not isinstance(session, Session):\n            raise TypeError(\"add a Session\")\n        self._sessions.append(session)\n\n    def total(self):\n        return sum(s.minutes for s in self._sessions)\n\n    @property\n    def sessions(self):\n        return tuple(self._sessions)\n\na, b = Plan(\"Ada\"), Plan(\"Lin\")\na.add(Session(\"SQL\", 30))\na.add(Session(\"Git\", 15))\nprint(a.total(), b.total(), len(a.sessions))\ntry:\n    a.add({\"topic\": \"SQL\", \"minutes\": -5})\nexcept TypeError as error:\n    print(error)\n\n# Expected output:\n# 45 0 2\n# add a Session"
+        },
+        {
+          "title": "When to use a class",
+          "paragraphs": [
+            "Use a class when data and rules belong together, when several functions keep passing the same group of values around, or when you need many objects of the same shape that each keep their own state. A `Session`, an `Account` or a `Parser` that holds its configuration are good fits.",
+            "Do not use a class to group unrelated functions. A module already does that. A class with one method and no state is usually a function in disguise.",
+            "Prefer composition to inheritance. `Plan` has sessions. It is not a kind of list. Holding another object and calling its methods is simpler and more flexible than inheriting from it. Lesson 15 covers inheritance and when it fits.",
+            "Equality is not identity. Two `Session(\"SQL\", 30)` objects are equal, but they can be two real events on two different days. If your program needs to tell apart equal-looking records, give each one an identifier field."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A mutable class attribute is shared by every instance. Writing `items = []` directly in the class body, outside any method, creates one list for the whole class. Create per-instance lists in `__init__`, or use `field(default_factory=list)` in a dataclass.",
+            "`frozen=True` freezes the fields, not what they point to. A frozen dataclass holding a list still allows `obj.items.append(x)`. Use tuples inside frozen objects when the contents must not change.",
+            "Validation in `__init__` does not protect against later assignment. In a normal class, `session.minutes = -5` is allowed after creation. Freeze the class, or route changes through a property with a validating setter, as lesson 15 shows.",
+            "Dataclass annotations are not checks. `Session(topic=5, minutes=3)` passes unless your `__post_init__` checks the type.",
+            "Forgetting `self` when reading an attribute inside a method, writing `minutes` instead of `self.minutes`, looks up a local or global name instead and usually raises `NameError`."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A class is a blueprint. Each instance has its own attributes, and methods receive the instance as `self`.",
+            "Enforce invariants when the object is created, and change state only through methods that check.",
+            "`@dataclass` writes `__init__`, `__repr__` and `__eq__`. Validate in `__post_init__`. Annotations are not enforced.",
+            "Use `frozen=True` for values that must not change and `default_factory` for mutable defaults."
           ]
         }
       ],
@@ -1497,36 +1538,72 @@
       "takeaway": "Special methods connect a class to Python's operators, properties guard attributes, inheritance must keep the base class's promises, and enums name a fixed set of choices.",
       "sections": [
         {
+          "title": "Why it matters",
+          "paragraphs": [
+            "Python's built-in types feel natural to use. You add numbers with `+`, compare strings with `<`, ask a list for its `len` and sort anything with `sorted`. Your own classes can feel the same way. When a `Duration` can be added and sorted like a number, code that uses it reads clearly and works with the standard tools.",
+            "This lesson covers four tools that make classes behave well: special methods, which connect your class to Python's operators; properties, which validate attribute changes; inheritance, which lets one class extend another; and enums, which name a fixed set of choices. Each one has a rule that, if broken, causes subtle bugs. The lesson explains those rules."
+          ]
+        },
+        {
           "title": "Special methods",
           "paragraphs": [
-            "Python's syntax calls methods with double underscores: `repr(x)` calls `__repr__`, `==` calls `__eq__`, `<` calls `__lt__`, `+` calls `__add__`, `len(x)` calls `__len__` and a `for` loop calls `__iter__`. Defining them lets your objects work with built-ins such as `sorted`, `sum` and `print`.",
-            "When the other operand is a type you do not support, return `NotImplemented` rather than `False` or raising. Python then tries the other operand's method and raises `TypeError` only if both decline. Defining `__eq__` sets `__hash__` to `None`, so the objects cannot go in a set or be dictionary keys unless you also define a consistent `__hash__`."
+            "Python's syntax calls methods with double underscores, often called dunder methods. `repr(x)` calls `x.__repr__()`, `a == b` calls `a.__eq__(b)`, `a < b` calls `a.__lt__(b)`, `a + b` calls `a.__add__(b)`, `len(x)` calls `x.__len__()` and a `for` loop calls `x.__iter__()`. Defining them lets your objects work with built-ins such as `sorted`, `sum`, `min` and `print`.",
+            "`__repr__` should return an unambiguous description, ideally one that looks like the code to rebuild the object, such as `Duration(25)`. It is what you see in the interactive prompt, in lists and in error messages, so it pays off every time you debug.",
+            "When the other operand is a type you do not support, return the special value `NotImplemented`, not `False` and not an exception. Python then gives the other operand a chance with its own method, such as `__radd__`. Only if both sides decline does Python raise `TypeError`. Returning `False` from `__eq__` would instead claim the values are unequal, which hides a likely mistake.",
+            "Equality and hashing are linked. Sets and dictionaries assume that equal objects have equal hashes. So when you define `__eq__`, Python sets `__hash__` to `None`, and the objects can no longer go in a set or be dictionary keys. If instances never change, define `__hash__` to hash the same fields `__eq__` compares, or use a frozen dataclass, which does this for you.",
+            "Trace the example. `a + b` calls `a.__add__(b)`, which returns a new `Duration(65)`. `sorted` uses `__lt__` to order the items. `a + 5` reaches `__add__` with an int, which returns `NotImplemented`. `int` does not know how to add a `Duration` either, so Python raises `TypeError`."
           ],
           "example": "class Duration:\n    def __init__(self, minutes):\n        if type(minutes) is not int or minutes < 0:\n            raise ValueError(\"minutes must be a nonnegative integer\")\n        self.minutes = minutes\n\n    def __repr__(self):\n        return f\"Duration({self.minutes})\"\n\n    def __eq__(self, other):\n        if not isinstance(other, Duration):\n            return NotImplemented\n        return self.minutes == other.minutes\n\n    def __lt__(self, other):\n        if not isinstance(other, Duration):\n            return NotImplemented\n        return self.minutes < other.minutes\n\n    def __add__(self, other):\n        if not isinstance(other, Duration):\n            return NotImplemented\n        return Duration(self.minutes + other.minutes)\n\na, b = Duration(25), Duration(40)\nprint(a + b)\nprint(a == Duration(25), a < b)\nprint(sorted([b, a]))\ntry:\n    a + 5\nexcept TypeError:\n    print(\"cannot add an int\")\nprint(Duration.__hash__ is None)\n\n# Expected output:\n# Duration(65)\n# True True\n# [Duration(25), Duration(40)]\n# cannot add an int\n# True"
         },
         {
           "title": "Properties",
           "paragraphs": [
-            "`@property` turns a method into an attribute that is computed on access, written without parentheses. A matching `@name.setter` runs validation on assignment, so callers keep writing `goal.target = 60` while the class enforces its rule. Assigning in `__init__` goes through the setter too.",
-            "A property without a setter is read-only, and assignment raises `AttributeError`. Keep properties cheap and free of surprising side effects. A slow network call that looks like an attribute read misleads the caller."
+            "A plain attribute can be set to anything at any time. If you later need to validate it, changing every `goal.target = 60` into `goal.set_target(60)` would break every caller. A property avoids that. `@property` turns a method into something read like an attribute, without parentheses. A matching `@name.setter` runs whenever the attribute is assigned, so it can validate. Callers keep writing `goal.target = 60`, and the class enforces its rule.",
+            "The value itself is stored under a different name, by convention with a leading underscore, such as `_target`. The property reads and writes that private name. Assigning `self.target = target` inside `__init__` goes through the setter too, so the starting value is checked by the same rule as later changes.",
+            "A property without a setter is read-only, and assigning it raises `AttributeError`. That suits derived values such as `remaining`, which is computed from other attributes and so can never be out of date. Keep properties cheap and free of surprising effects. A slow network call that looks like reading an attribute misleads the caller."
           ],
           "example": "class Goal:\n    def __init__(self, target):\n        self.target = target\n        self.done = 0\n\n    @property\n    def target(self):\n        return self._target\n\n    @target.setter\n    def target(self, value):\n        if type(value) is not int or value <= 0:\n            raise ValueError(\"target must be a positive integer\")\n        self._target = value\n\n    @property\n    def remaining(self):\n        return max(self.target - self.done, 0)\n\ngoal = Goal(120)\ngoal.done = 45\nprint(goal.remaining)\ngoal.target = 60\nprint(goal.remaining)\ntry:\n    goal.target = 0\nexcept ValueError as error:\n    print(error)\nprint(goal.target)\n\n# Expected output:\n# 75\n# 15\n# target must be a positive integer\n# 60"
         },
         {
           "title": "Inheritance and super()",
           "paragraphs": [
-            "A subclass inherits its base class's methods and can override them. `super()` calls the next class's version, which is how a subclass extends behaviour instead of copying it. `isinstance(obj, Base)` is true for every subclass instance.",
-            "Inheritance is a promise. Code written for the base class must keep working with any subclass. A subclass that rejects inputs the base accepts, or returns a different kind of result, breaks callers. An abstract base class from `abc` marks methods with `@abstractmethod`. Python refuses to create an instance until a subclass implements them. When you only want to reuse code, composition from lesson 14 is usually simpler."
+            "A subclass names a base class in brackets, `class CsvExporter(Exporter):`, and inherits all its methods. It can override a method by defining one with the same name. When Python looks up a method, it checks the instance's class first, then the base class, then that class's base, in a fixed order called the method resolution order. `isinstance(obj, Exporter)` is true for instances of every subclass.",
+            "`super()` calls the next class's version of the current method. A subclass uses it to extend behaviour instead of copying it. In the example, `LabelledCsvExporter.export` calls `super().export()` to get the normal CSV text and then adds a header. Its `__init__` calls `super().__init__(rows)` so the base class still sets up `rows`. Forgetting that call leaves the object half-built.",
+            "Inheritance is a promise. Code written for the base class must keep working when given any subclass. This is called the Liskov substitution principle. A subclass that rejects inputs the base accepts, raises new kinds of errors or returns a different kind of result breaks callers who trusted the base class.",
+            "An abstract base class from the `abc` module defines a shape without a full implementation. Methods marked `@abstractmethod` must be implemented by a subclass, and Python refuses to create an instance of any class that still has abstract methods. This turns a forgotten method into an immediate, clear error.",
+            "Use inheritance for real \"is a kind of\" relationships where substitution works. When you only want to reuse some code, composition is usually simpler: hold an object and call its methods."
           ],
           "example": "from abc import ABC, abstractmethod\n\nclass Exporter(ABC):\n    def __init__(self, rows):\n        self.rows = list(rows)\n\n    def export(self):\n        return \"\\n\".join(self.format_row(row) for row in self.rows)\n\n    @abstractmethod\n    def format_row(self, row): ...\n\nclass CsvExporter(Exporter):\n    def format_row(self, row):\n        return \",\".join(str(value) for value in row)\n\nclass LabelledCsvExporter(CsvExporter):\n    def __init__(self, rows, label):\n        super().__init__(rows)\n        self.label = label\n\n    def export(self):\n        return f\"# {self.label}\\n\" + super().export()\n\nrows = [(\"Python\", 25), (\"SQL\", 40)]\nprint(LabelledCsvExporter(rows, \"week 1\").export())\nprint(isinstance(LabelledCsvExporter(rows, \"x\"), Exporter))\ntry:\n    Exporter(rows)\nexcept TypeError:\n    print(\"Exporter is abstract\")\n\n# Expected output:\n# # week 1\n# Python,25\n# SQL,40\n# True\n# Exporter is abstract"
         },
         {
           "title": "Enums for fixed choices",
           "paragraphs": [
-            "An `Enum` names a closed set of values. `Status(\"active\")` looks up a member by value and raises `ValueError` for anything else. So invalid input is rejected at the boundary, instead of travelling on as a misspelt string. Members are singletons. Compare them with `is` or `==`, and loop over the class to list them.",
-            "A plain `Enum` member is not equal to its value: `Status.DONE == \"done\"` is `False`. Compare `.value`, convert input with `Status(text)`, or use `StrEnum` when members must behave as strings."
+            "Many values come from a small, fixed set: a status of planned, active or done. Storing them as plain strings invites typos. `\"actve\"` passes silently and simply never matches. An `Enum` names the allowed set once. `Status(\"active\")` looks up a member by value and raises `ValueError` for anything else, so invalid input is rejected at the boundary instead of travelling on as a misspelt string.",
+            "Each member has a `name`, such as `ACTIVE`, and a `value`, such as \"active\". Members are singletons: there is exactly one `Status.ACTIVE` object, so you can compare with `is`. Looping over the class lists the members in order.",
+            "A plain `Enum` member is not equal to its value: `Status.DONE == \"done\"` is `False`. That is deliberate, because it stops strings and members from mixing by accident. Convert input with `Status(text)`, compare `.value` when you must, or use `StrEnum` when members need to behave as strings, for example to write them straight into JSON."
           ],
           "example": "from enum import Enum\n\nclass Status(Enum):\n    PLANNED = \"planned\"\n    ACTIVE = \"active\"\n    DONE = \"done\"\n\nstatus = Status(\"active\")\nprint(status, status.value, status.name)\nprint(status is Status.ACTIVE)\nprint([s.value for s in Status])\nprint(Status.DONE == \"done\")\ntry:\n    Status(\"finished\")\nexcept ValueError:\n    print(\"unknown status rejected\")\n\n# Expected output:\n# Status.ACTIVE active ACTIVE\n# True\n# ['planned', 'active', 'done']\n# False\n# unknown status rejected"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Defining `__eq__` without thinking about hashing makes objects unusable in sets, with the error \"unhashable type\". Decide whether instances can change. If they cannot, define a matching `__hash__` or use a frozen dataclass.",
+            "Hashing a mutable object by its fields is worse than no hash. If the object changes after it was put in a set, it sits in the wrong slot and the set can no longer find it.",
+            "Returning `False` instead of `NotImplemented` from a comparison hides type mistakes and blocks the other operand's method.",
+            "A property setter that assigns to the property name itself, `self.target = value` instead of `self._target = value`, calls itself forever and ends with `RecursionError`.",
+            "Deep inheritance chains make it hard to know which method runs. If you need three levels of subclasses to share code, composition is probably a better design.",
+            "A subclass that overrides `__init__` without calling `super().__init__()` skips the base class set-up, and attributes the base methods rely on are missing."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Special methods connect your class to operators and built-ins. Return `NotImplemented` for unsupported operands.",
+            "Defining `__eq__` removes hashing. Restore it only for objects that never change.",
+            "Properties validate on assignment without changing how callers write code.",
+            "Inheritance must keep the base class's promises. `super()` extends behaviour, and abstract methods catch missing implementations.",
+            "Enums name a fixed set of values and reject anything else at the boundary."
+          ]
         }
       ],
       "exercise": {
@@ -1570,27 +1647,61 @@
       "id": "typing-and-protocols",
       "stage": "intermediate",
       "title": "16. Type contracts and protocols",
-      "takeaway": "Annotations express static contracts. Runtime validation still checks external data.",
+      "takeaway": "Type hints state a contract that tools check before the program runs. Data from outside still needs checking while it runs.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Annotations tell readers and static checkers the intended inputs and outputs. Python normally does not enforce them when it runs. A checker is a separate tool, and this lesson runs without installing one.",
-            "A Protocol describes required operations structurally. An object can satisfy it without inheriting from it, letting consumers depend on a small interface instead of a specific disk or network client."
+            "In a large program, a function is called from many places by people who did not write it. What should they pass? A list of numbers, or a list of strings? Can the result be `None`? Without types written down, the only way to know is to read the function body, or to run the program and see it fail.",
+            "Type hints write the answer next to the code. Editors use them to offer completions and to underline mistakes as you type. A type checker such as mypy or pyright reads the whole project and reports calls that do not fit, before any of it runs. Protocols go one step further and let you describe what a function needs from an object, rather than which class it must be."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "`summarize` accepts anything with `records()`. `MemorySource` gives predictable data without I/O. The declared `list[int]` is a contract, not a JSON validator. External data needs runtime checks before you use it."
-          ],
-          "example": "from typing import Protocol\nclass MinuteSource(Protocol):\n    def records(self) -> list[int]: ...\nclass MemorySource:\n    def records(self) -> list[int]:\n        return [10, 20]\ndef summarize(source: MinuteSource) -> int:\n    return sum(source.records())\nprint(summarize(MemorySource()))\n\n# Expected output:\n# 30"
+            "An annotation follows a name with a colon, and a return annotation follows the parameter list with an arrow: `def total(values: list[int]) -> int:`. Variables can be annotated too: `count: int = 0`.",
+            "Python stores annotations but does not enforce them. `total([\"a\", \"b\"])` runs, and fails only when the body tries to add strings. Checking is the job of a separate tool. Run `python -m mypy yourfile.py` or let your editor run a checker in the background. This lesson's examples run without one, so they show what happens at run time.",
+            "The common forms are simple. Built-in collections take their item types in brackets: `list[str]`, `dict[str, int]`, `tuple[int, int]` and `set[str]`. `int | None` means \"an int or `None`\", which is the honest type for a value that may be missing. A type checker then insists that you handle `None` before using the value as an int. `Callable[[int], bool]` from `collections.abc` describes a function that takes an int and returns a bool.",
+            "Functions that work for many types use type variables. In Python 3.12 and later, `def first[T](items: list[T]) -> T:` says that the result has the same type as the items, whatever that type is. Older code writes the same idea with `TypeVar`.",
+            "A Protocol describes behaviour by shape. `class MinuteSource(Protocol): def records(self) -> list[int]: ...` says \"anything with a `records` method that returns a list of ints\". A class does not need to inherit from the protocol to satisfy it. It just needs the method. This is called structural typing, and it matches how Python code already works, often described as duck typing: if it has the methods you need, you can use it.",
+            "Protocols let a function depend on the smallest interface it needs. `summarize(source: MinuteSource)` accepts a file reader, a database reader or a fake used in tests, as long as each has `records()`. The function does not know or care which, so it can be tested with in-memory data and no files."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "Worked example",
           "paragraphs": [
-            "Casting JSON to a desired type does not validate it. Check container and value types before constructing domain records.",
-            "A runtime-checkable Protocol checks attribute presence rather than full signature/value validity. It is a design aid, not a security boundary."
+            "`summarize` accepts any `MinuteSource`. `MemorySource` provides fixed data and never inherits from the protocol, yet it fits, because it has the right method. A type checker would accept both calls.",
+            "The second half shows that annotations are not enforced at run time. `average` is annotated to take a list of ints. Passing strings is a type error that mypy would report, but Python only finds out when `sum` fails."
+          ],
+          "example": "from typing import Protocol\n\nclass MinuteSource(Protocol):\n    def records(self) -> list[int]: ...\n\nclass MemorySource:\n    def __init__(self, values: list[int]) -> None:\n        self.values = values\n\n    def records(self) -> list[int]:\n        return list(self.values)\n\ndef summarize(source: MinuteSource) -> int:\n    return sum(source.records())\n\nprint(summarize(MemorySource([10, 20])))\n\ndef average(values: list[int]) -> float:\n    return sum(values) / len(values)\n\ntry:\n    average([\"10\", \"20\"])\nexcept TypeError as error:\n    print(\"run-time failure:\", error)\n\n# Expected output:\n# 30\n# run-time failure: unsupported operand type(s) for +: 'int' and 'str'"
+        },
+        {
+          "title": "A realistic case: from untyped JSON to a typed record",
+          "paragraphs": [
+            "`json.loads` returns whatever the text contained. Its honest type is \"anything\". A common mistake is to annotate the result as the type you hoped for, or to use `typing.cast`, which tells the checker to trust you without checking anything. The checker is then satisfied and the program still crashes on bad data.",
+            "The safe pattern takes `object`, checks the real value step by step and only then returns the typed result. After each `isinstance` check, a type checker narrows the type: it knows that inside the branch the value is a `dict`, then that `minutes` is an `int`. The function's return type is now backed by real checks. Lesson 9 introduced this as validation at the boundary. Types make the boundary visible in the signature: `object` comes in and `Session` goes out.",
+            "The exact check `type(minutes) is int` rejects `True`, which `isinstance(True, int)` would accept, because `bool` is a subclass of `int`."
+          ],
+          "example": "import json\nfrom dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Session:\n    topic: str\n    minutes: int\n\ndef parse_session(data: object) -> Session:\n    if not isinstance(data, dict):\n        raise ValueError(\"expected an object\")\n    topic, minutes = data.get(\"topic\"), data.get(\"minutes\")\n    if not isinstance(topic, str) or not topic.strip():\n        raise ValueError(\"topic must be text\")\n    if type(minutes) is not int or minutes < 0:\n        raise ValueError(\"minutes must be a nonnegative int\")\n    return Session(topic.strip(), minutes)\n\nfor text in ['{\"topic\": \"SQL\", \"minutes\": 30}', '[1, 2]', '{\"topic\": \"SQL\", \"minutes\": true}']:\n    try:\n        print(parse_session(json.loads(text)))\n    except ValueError as error:\n        print(\"rejected:\", error)\n\n# Expected output:\n# Session(topic='SQL', minutes=30)\n# rejected: expected an object\n# rejected: minutes must be a nonnegative int"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Annotations are not validation. A function annotated `-> int` can return a string, and nothing complains until something uses it. Data from files, networks and users always needs run-time checks.",
+            "`cast` silences the checker without checking anything. Use it only when you know more than the checker and can say why in a comment.",
+            "`Any` switches checking off for that value and everything derived from it. A single `Any` returned from a helper can hide errors across a whole module. Prefer `object`, which forces you to check before use.",
+            "A runtime-checkable Protocol, used with `isinstance`, only checks that the methods exist. It does not check their parameters or return types. It is a design aid, not a security boundary.",
+            "Annotating `list[int]` for a parameter you never change is stricter than needed. `Sequence[int]` or `Iterable[int]` from `collections.abc` also accept tuples and generators, which makes the function easier to reuse.",
+            "Type hints are a tool, not a goal. Very complex annotations that take minutes to read cost more than they save. Simplify the design first."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Annotations document intent. A separate checker such as mypy enforces them before the program runs. Python does not.",
+            "Use `X | None` for values that may be missing, and handle `None` before use.",
+            "A Protocol describes the methods a function needs, and any object with those methods fits.",
+            "Untrusted data enters as `object`. Narrow it with real checks before returning a typed value."
           ]
         }
       ],
@@ -1627,27 +1738,68 @@
       "id": "iterators-and-generators",
       "stage": "intermediate",
       "title": "17. Iterators and lazy pipelines",
-      "takeaway": "Iterators yield values until they run out. Generators support lazy processing, usually in one pass.",
+      "takeaway": "An iterator hands out values one at a time until it runs out. Generators build them lazily, which saves memory but allows only one pass.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "An iterable gives an iterator through `iter()`. `next()` gets values until `StopIteration`. Lists are reusable iterables. A generator object is usually a one-pass iterator.",
-            "A generator function yields values while preserving local state. Its body starts during iteration, so errors and effects can be delayed. Lazy stages avoid intermediate lists, but `list(...)` materializes all results."
+            "A `for` loop works on lists, strings, dictionaries, files and ranges. Something shared makes that possible, and understanding it explains several puzzles, such as why a second loop over some objects prints nothing at all.",
+            "It also unlocks a powerful way to process large data. A 5 GB log file does not fit comfortably in memory as a list. A generator can read it one line at a time, filter, convert and total it, using a few kilobytes no matter how big the file is. Many standard tools, such as `map`, `zip`, `enumerate` and file objects, already work this way."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "sum consumes the filtered stream, so a later list finds it exhausted. Call the generator function again for a fresh pass. This example makes consumption visible before introducing file streams."
-          ],
-          "example": "def valid_minutes(values):\n    for value in values:\n        if value >= 0:\n            yield value\nstream = valid_minutes([10, -1, 20])\nprint(sum(stream))\nprint(list(stream))\nprint(list(valid_minutes([0, 5])))\n\n# Expected output:\n# 30\n# []\n# [0, 5]"
+            "Two words matter. An iterable is anything you can loop over. An iterator is the object that does the walking and remembers its position. Calling `iter(iterable)` asks the iterable for a new iterator. Calling `next(iterator)` returns the next value. When there are no values left, `next` raises `StopIteration`.",
+            "A `for` loop is built on those two calls. `for x in items:` calls `iter(items)` once, then calls `next` before every pass, and stops quietly when `StopIteration` is raised. That is the whole mechanism.",
+            "A list is an iterable but not an iterator. Each `iter(my_list)` creates a fresh iterator that starts at the beginning, which is why you can loop over a list many times. Many other objects are their own iterator: `iter()` returns the same object, and its position is shared. Files, generators, `map` and `zip` work this way. Once you have walked through one, it is exhausted, and a second loop gets nothing.",
+            "A generator function is a function that contains `yield`. Calling it does not run the body. It returns a generator object straight away. Each `next` runs the body until the next `yield`, hands out that value and pauses with all its local variables intact. The next `next` resumes exactly where it paused. When the body ends, the generator raises `StopIteration`.",
+            "This is called lazy evaluation: values are produced only when asked for. Chaining generators builds a pipeline in which each value flows through every stage before the next value is read. Only the current item is held in memory. Calling `list(...)` on a generator forces it to produce everything at once, which is fine for small results and defeats the purpose for large ones.",
+            "`yield from other` hands out every value from another iterable, which keeps nested generators short. The `itertools` module adds ready-made lazy tools, such as `islice` to take the first n values and `chain` to join iterables."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "Worked example",
           "paragraphs": [
-            "Generators are not automatically faster. Choose streaming for its memory and lifetime properties, and measure the workloads that matter.",
-            "Do not return an iterator over a file you already closed. Iterate within with or let the generator own a with block and close it on early exit."
+            "Trace the first part. `iter(values)` makes an iterator over the list. The three `next` calls return 10, -1 and 20. A fourth `next` would raise `StopIteration`, and the `default` argument returns \"done\" instead.",
+            "Calling `valid_minutes(...)` returns a generator without running anything, which the print of `started` confirms. `sum(stream)` pulls values until the generator is exhausted, giving 30. `list(stream)` then gets nothing, because the same generator has already run to the end. Calling the generator function again makes a fresh one."
+          ],
+          "example": "values = [10, -1, 20]\nit = iter(values)\nprint(next(it), next(it), next(it), next(it, \"done\"))\n\nstarted = []\ndef valid_minutes(items):\n    started.append(True)\n    for value in items:\n        if value >= 0:\n            yield value\n\nstream = valid_minutes(values)\nprint(started)\nprint(sum(stream))\nprint(list(stream))\nprint(list(valid_minutes([0, 5])))\n\n# Expected output:\n# 10 -1 20 done\n# []\n# 30\n# []\n# [0, 5]"
+        },
+        {
+          "title": "A realistic case: a streaming pipeline",
+          "paragraphs": [
+            "A log has one session per line, some blank and some broken. The pipeline below has three small stages: read the lines, parse each valid one and keep the long sessions. Each stage is a generator, so no stage builds a list. The `print` in the parser shows the order of work: line 1 is parsed and passed on before line 2 is even read.",
+            "In real use the source would be an open file: `with open(path, encoding=\"utf-8\") as file:` and then pass `file` to `parse`. The file object yields one line at a time, so the memory used stays the same for a 100-line file or a 100-million-line file. `islice` takes just the first match and then stops pulling, so the rest of the input is never read."
+          ],
+          "example": "from itertools import islice\n\nlines = [\"Python,25\", \"\", \"SQL,40\", \"broken\", \"Git,50\"]\n\ndef parse(rows):\n    for number, row in enumerate(rows, start=1):\n        row = row.strip()\n        if not row:\n            continue\n        topic, sep, minutes = row.partition(\",\")\n        if not sep or not minutes.isdigit():\n            print(\"skip line\", number)\n            continue\n        print(\"parsed line\", number)\n        yield topic, int(minutes)\n\ndef long_sessions(sessions, limit):\n    for topic, minutes in sessions:\n        if minutes >= limit:\n            yield topic\n\nprint(list(islice(long_sessions(parse(lines), 30), 1)))\n\n# Expected output:\n# parsed line 1\n# parsed line 3\n# ['SQL']"
+        },
+        {
+          "title": "Writing your own iterator class",
+          "paragraphs": [
+            "A generator is the easy way to make an iterator, but the protocol is open to any class. An iterable class defines `__iter__`, which returns an iterator. An iterator class defines `__next__`, which returns the next value or raises `StopIteration`, and an `__iter__` that returns itself.",
+            "The cleanest design keeps the two separate: the collection class defines `__iter__` as a generator method, so each loop gets a fresh, independent iterator. Then the collection can be looped over many times, like a list."
+          ],
+          "example": "class Week:\n    def __init__(self, minutes):\n        self.minutes = list(minutes)\n\n    def __iter__(self):\n        for day, value in zip([\"Mon\", \"Tue\", \"Wed\"], self.minutes):\n            yield f\"{day}:{value}\"\n\nweek = Week([20, 0, 35])\nprint(list(week))\nprint(list(week))\nit = iter(week)\nprint(next(it), it is iter(it))\n\n# Expected output:\n# ['Mon:20', 'Tue:0', 'Wed:35']\n# ['Mon:20', 'Tue:0', 'Wed:35']\n# Mon:20 True"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Reusing an exhausted iterator is the most common bug. The second loop over a generator, a `map`, a `zip` or a file gets nothing, with no error. Create a new one, or build a list if you really need two passes.",
+            "Errors in a generator appear late. The body does not run when you call the function, so a bad argument is only noticed when the first value is requested, perhaps far away in the code.",
+            "Returning a generator over a file you have already closed fails. If a function opens a file in a `with` block and returns a generator over it, the file is closed before anyone reads. Either loop inside the `with` block, or put the `with` inside the generator so the generator owns the file.",
+            "Generators are not automatically faster. They save memory and let you stop early. For small data, a list is just as quick and easier to inspect. Measure before choosing for speed.",
+            "Changing a list while an iterator walks over it gives confusing results, as lesson 6 showed. The iterator only remembers a position, not a copy.",
+            "`len()` does not work on a generator, because it does not know how many values it will produce until it has produced them."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`iter()` creates an iterator and `next()` advances it. `for` uses both and stops at `StopIteration`.",
+            "Lists give a fresh iterator each time. Generators, files, `map` and `zip` are single-pass.",
+            "A generator function pauses at each `yield` and resumes with its local state intact. Nothing runs until the first value is requested.",
+            "Chain generators to process large data one item at a time. Use `list` only when you need everything at once."
           ]
         }
       ],
