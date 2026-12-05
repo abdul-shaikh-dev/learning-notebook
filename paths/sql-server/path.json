@@ -1731,31 +1731,75 @@
       "takeaway": "Pivot with a known column list, recurse with a bounded anchor, and compare dates with half-open ranges.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
+          "paragraphs": [
+            "Data rarely arrives in the shape a report needs. A finance team wants days as columns, a spreadsheet arrives with months as columns that must become rows, an organisation chart is stored as \"who reports to whom\", and a text field holds a comma-separated list. Each of these has a standard SQL technique, and each has a trap that produces quietly wrong output.",
+            "This lesson collects those techniques: reshaping rows and columns, walking a hierarchy with recursion, generating missing dates, and the text and date functions that come up in almost every report."
+          ]
+        },
+        {
+          "title": "How it works: pivoting and unpivoting",
           "paragraphs": [
             "`PIVOT` turns row values into columns, but the column list is fixed in the query text. Conditional aggregation (`SUM(CASE WHEN ... THEN Amount END)`) gives the same result, works in every SQL dialect and is easier to extend with several measures. A column list that must change with the data needs dynamic SQL, with the identifiers quoted by `QUOTENAME`.",
-            "`UNPIVOT` turns columns back into rows. It drops `NULL` values and requires the unpivoted columns to have exactly the same type. `CROSS APPLY (VALUES ...)` does the same job, keeps NULLs, and lets you cast each column explicitly.",
-            "A recursive common table expression has an anchor member, `UNION ALL`, and a recursive member that refers to the CTE itself. Each step joins the previous step's rows to find the next level, until a step returns no rows. The default limit is 100 levels. `OPTION (MAXRECURSION n)` changes it, and `0` removes it, which turns a cycle in the data into a query that never ends.",
-            "Text: `STRING_AGG(... ) WITHIN GROUP (ORDER BY ...)` joins values in a stated order, `CONCAT_WS` skips NULLs, and `TRIM` removes surrounding spaces. `STRING_SPLIT` returns no reliable order unless you pass its third argument (SQL Server 2022 and later) and sort by `ordinal`. Dates: `DATEDIFF` counts boundaries crossed, not elapsed time, so 31 December to 1 January is one year. `EOMONTH` finds a month end, and date ranges are safest as `>= start AND < next start`."
-          ],
-          "example": ""
+            "`UNPIVOT` turns columns back into rows. It drops `NULL` values and requires the unpivoted columns to have exactly the same type. `CROSS APPLY (VALUES ...)` does the same job, keeps `NULL` values and lets you cast each column explicitly."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: recursion, text and dates",
           "paragraphs": [
-            "The pivot and the conditional aggregation return the same three rows. The calendar CTE generates five days and the `LEFT JOIN` shows that 4 and 5 January have no orders, which a `GROUP BY` over orders alone could never report.",
-            "The hierarchy uses a table variable of four people. Each recursion step adds one level of depth and extends the path. `STRING_AGG` lists each customer's orders in order, and `STRING_SPLIT` with ordinals keeps the empty middle value in position."
-          ],
-          "example": "SELECT CustomerId, [2026-01-01] AS Jan01, [2026-01-02] AS Jan02, [2026-01-03] AS Jan03\nFROM (SELECT CustomerId, OrderDate, Amount FROM #LNOrders) AS s\nPIVOT (SUM(Amount) FOR OrderDate IN ([2026-01-01],[2026-01-02],[2026-01-03])) AS p\nORDER BY CustomerId;\nSELECT CustomerId,\n SUM(CASE WHEN OrderDate='20260101' THEN Amount END) AS Jan01,\n SUM(CASE WHEN OrderDate='20260102' THEN Amount END) AS Jan02,\n SUM(CASE WHEN OrderDate='20260103' THEN Amount END) AS Jan03\nFROM #LNOrders GROUP BY CustomerId ORDER BY CustomerId;\n--Both: 1/100.00/50.00/NULL, 2/NULL/80.00/120.00, 3/NULL/NULL/40.00\n\nWITH Days AS (\n SELECT CAST('20260101' AS date) AS Day\n UNION ALL\n SELECT DATEADD(day, 1, Day) FROM Days WHERE Day < '20260105'\n)\nSELECT d.Day, COUNT(o.OrderId) AS Orders\nFROM Days d LEFT JOIN #LNOrders o ON o.OrderDate = d.Day\nGROUP BY d.Day ORDER BY d.Day;\n--2026-01-01/1, 01-02/2, 01-03/2, 01-04/0, 01-05/0\n\nDECLARE @Staff TABLE(StaffId int PRIMARY KEY, ManagerId int NULL, Name nvarchar(20) NOT NULL);\nINSERT @Staff VALUES (1,NULL,N'Ada'),(2,1,N'Ben'),(3,1,N'Chen'),(4,3,N'Dia');\nWITH Chain AS (\n SELECT StaffId, Name, 0 AS Depth, CAST(Name AS nvarchar(200)) AS Path FROM @Staff WHERE ManagerId IS NULL\n UNION ALL\n SELECT s.StaffId, s.Name, c.Depth+1, CAST(c.Path + N' > ' + s.Name AS nvarchar(200))\n FROM @Staff s JOIN Chain c ON s.ManagerId = c.StaffId\n)\nSELECT StaffId, Depth, Path FROM Chain ORDER BY Path OPTION (MAXRECURSION 10);\n--1/0/Ada, 2/1/Ada > Ben, 3/1/Ada > Chen, 4/2/Ada > Chen > Dia\n\nSELECT CustomerId, STRING_AGG(CAST(OrderId AS nvarchar(10)), N',') WITHIN GROUP (ORDER BY OrderId) AS Orders\nFROM #LNOrders GROUP BY CustomerId ORDER BY CustomerId;\n--1/101,102  2/103,104  3/105\nSELECT DATEDIFF(year, '20251231', '20260101') AS YearBoundaries,\n EOMONTH('20260215') AS MonthEnd,\n CONCAT_WS(N' | ', N'Ada', NULL, N'ada@example.test') AS Joined;\n--1/2026-02-28/Ada | ada@example.test\nSELECT value FROM STRING_SPLIT(N'101,,104', N',', 1) ORDER BY ordinal;\n--101, (empty), 104"
+            "A recursive common table expression has an anchor member, `UNION ALL`, and a recursive member that refers to the CTE itself. The anchor produces the first rows. Each recursive step joins the previous step's rows to find the next level, until a step returns no rows. The default limit is 100 levels. `OPTION (MAXRECURSION n)` changes it, and `0` removes it, which turns a cycle in the data into a query that never ends.",
+            "For text, `STRING_AGG(...) WITHIN GROUP (ORDER BY ...)` joins values in a stated order, `CONCAT_WS` joins with a separator and skips `NULL` values, and `TRIM` removes surrounding spaces. `STRING_SPLIT` returns no reliable order unless you pass its third argument (SQL Server 2022 and later) and sort by `ordinal`.",
+            "For dates, `DATEDIFF` counts boundaries crossed, not elapsed time, so 31 December to 1 January is one year. `EOMONTH` finds a month end, `DATEADD` moves a date and `DATEFROMPARTS` builds one. Date ranges are safest as `>= start AND < next start`."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "Worked example",
           "paragraphs": [
-            "`UNPIVOT` failed on this fixture until the name was cast: `CustomerName` is `nvarchar(50)` and `Email` is `nvarchar(100)`, and the engine raised error 8167. After the cast it returned three rows for customers 1 and 2, silently dropping Ben's `NULL` email. The `CROSS APPLY (VALUES ...)` form returned all four.",
+            "Both queries turn order dates into three columns, one per day, with each customer's total for that day. `PIVOT` names the output columns in its `IN` list. The conditional aggregation names them with aliases and gets the same three rows. A cell with no orders is `NULL`, not zero, because no row contributed to it. Wrap the expression in `COALESCE` if the report should show 0."
+          ],
+          "example": "SELECT CustomerId, [2026-01-01] AS Jan01, [2026-01-02] AS Jan02, [2026-01-03] AS Jan03\nFROM (SELECT CustomerId, OrderDate, Amount FROM #LNOrders) AS s\nPIVOT (SUM(Amount) FOR OrderDate IN ([2026-01-01], [2026-01-02], [2026-01-03])) AS p\nORDER BY CustomerId;\n\nSELECT CustomerId,\n       SUM(CASE WHEN OrderDate = '20260101' THEN Amount END) AS Jan01,\n       SUM(CASE WHEN OrderDate = '20260102' THEN Amount END) AS Jan02,\n       SUM(CASE WHEN OrderDate = '20260103' THEN Amount END) AS Jan03\nFROM #LNOrders\nGROUP BY CustomerId\nORDER BY CustomerId;\n\n-- Expected output:\n-- CustomerId | Jan01 | Jan02 | Jan03\n-- 1 | 100.00 | 50.00 | NULL\n-- 2 | NULL | 80.00 | 120.00\n-- 3 | NULL | NULL | 40.00\n-- CustomerId | Jan01 | Jan02 | Jan03\n-- 1 | 100.00 | 50.00 | NULL\n-- 2 | NULL | 80.00 | 120.00\n-- 3 | NULL | NULL | 40.00"
+        },
+        {
+          "title": "Generate the missing days",
+          "paragraphs": [
+            "A daily report built from orders alone can never show a day with no orders, because there is no row to group. The recursive CTE generates the days instead. The anchor is 1 January, and each step adds one day until the `WHERE` stops it at 5 January. A `LEFT JOIN` to the orders then counts zero for 4 and 5 January. `COUNT(o.OrderId)` counts matches only, so empty days show 0."
+          ],
+          "example": ";WITH Days AS (\n  SELECT CAST('20260101' AS date) AS Day\n  UNION ALL\n  SELECT DATEADD(day, 1, Day) FROM Days WHERE Day < '20260105'\n)\nSELECT d.Day, COUNT(o.OrderId) AS Orders\nFROM Days AS d\nLEFT JOIN #LNOrders AS o ON o.OrderDate = d.Day\nGROUP BY d.Day\nORDER BY d.Day;\n\n-- Expected output:\n-- Day | Orders\n-- 2026-01-01 | 1\n-- 2026-01-02 | 2\n-- 2026-01-03 | 2\n-- 2026-01-04 | 0\n-- 2026-01-05 | 0"
+        },
+        {
+          "title": "A realistic case: walk a reporting line",
+          "paragraphs": [
+            "Staff records store only each person's manager. To show the full chain, the anchor selects the person with no manager at depth 0. Each recursive step joins staff to the rows found so far, adding one to the depth and extending the path. Ben and Chen report to Ada, and Dia reports to Chen, so Dia appears at depth 2.",
+            "`OPTION (MAXRECURSION 10)` sets a limit suited to the data. If a bad record made two people each other's manager, the query would stop with an error at level 10 instead of running forever. The path column is cast to a fixed type in both members, because the anchor and the recursive member must return identical types."
+          ],
+          "example": "DECLARE @Staff TABLE (StaffId int PRIMARY KEY, ManagerId int NULL, Name nvarchar(20) NOT NULL);\nINSERT @Staff VALUES (1, NULL, N'Ada'), (2, 1, N'Ben'), (3, 1, N'Chen'), (4, 3, N'Dia');\n\n;WITH Chain AS (\n  SELECT StaffId, Name, 0 AS Depth, CAST(Name AS nvarchar(200)) AS Path\n  FROM @Staff WHERE ManagerId IS NULL\n  UNION ALL\n  SELECT s.StaffId, s.Name, c.Depth + 1, CAST(c.Path + N' > ' + s.Name AS nvarchar(200))\n  FROM @Staff AS s\n  JOIN Chain AS c ON s.ManagerId = c.StaffId\n)\nSELECT StaffId, Depth, Path FROM Chain ORDER BY Path\nOPTION (MAXRECURSION 10);\n\n-- Expected output:\n-- StaffId | Depth | Path\n-- 1 | 0 | Ada\n-- 2 | 1 | Ada > Ben\n-- 3 | 1 | Ada > Chen\n-- 4 | 2 | Ada > Chen > Dia"
+        },
+        {
+          "title": "Unpivot without losing NULL values",
+          "paragraphs": [
+            "`UNPIVOT` failed on this fixture until the name was cast: `CustomerName` is `nvarchar(50)` and `Email` is `nvarchar(100)`, and the engine raised error 8167. After the cast it returns three rows for customers 1 and 2, silently dropping Ben's `NULL` email. The `CROSS APPLY (VALUES ...)` form returns all four, so a report of missing emails still sees Ben."
+          ],
+          "example": "SELECT CustomerId, Field, Value\nFROM (SELECT CustomerId, CAST(CustomerName AS nvarchar(100)) AS Name, Email\n      FROM #LNCustomers WHERE CustomerId IN (1, 2)) AS s\nUNPIVOT (Value FOR Field IN (Name, Email)) AS u\nORDER BY CustomerId, Field;\n\nSELECT c.CustomerId, v.Field, v.Value\nFROM #LNCustomers AS c\nCROSS APPLY (VALUES (N'Email', c.Email), (N'Name', CAST(c.CustomerName AS nvarchar(100)))) AS v (Field, Value)\nWHERE c.CustomerId IN (1, 2)\nORDER BY c.CustomerId, v.Field;\n\n-- Expected output:\n-- CustomerId | Field | Value\n-- 1 | Email | ada@example.test\n-- 1 | Name | Ada\n-- 2 | Name | Ben\n-- CustomerId | Field | Value\n-- 1 | Email | ada@example.test\n-- 1 | Name | Ada\n-- 2 | Email | NULL\n-- 2 | Name | Ben"
+        },
+        {
+          "title": "Text and date functions",
+          "paragraphs": [
+            "`STRING_AGG` lists each customer's orders in identifier order. `DATEDIFF` counts one year boundary between 31 December and 1 January, although only a day passed. `EOMONTH` finds the last day of February, and `CONCAT_WS` skips the `NULL` middle value instead of producing two separators. `STRING_SPLIT` with its third argument returns an `ordinal`, so the empty value between the two commas keeps its position."
+          ],
+          "example": "SELECT CustomerId, STRING_AGG(CAST(OrderId AS nvarchar(10)), N',') WITHIN GROUP (ORDER BY OrderId) AS Orders\nFROM #LNOrders\nGROUP BY CustomerId\nORDER BY CustomerId;\n\nSELECT DATEDIFF(year, '20251231', '20260101') AS YearBoundaries,\n       EOMONTH('20260215') AS MonthEnd,\n       CONCAT_WS(N' | ', N'Ada', NULL, N'ada@example.test') AS Joined;\n\nSELECT ordinal, value FROM STRING_SPLIT(N'101,,104', N',', 1) ORDER BY ordinal;\n\n-- Expected output:\n-- CustomerId | Orders\n-- 1 | 101,102\n-- 2 | 103,104\n-- 3 | 105\n-- YearBoundaries | MonthEnd | Joined\n-- 1 | 2026-02-28 | Ada | ada@example.test\n-- ordinal | value\n-- 1 | 101\n-- 2 |\n-- 3 | 104"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
             "Recursive CTEs are clear for hierarchies and short series, but they work row by row per level. For a long calendar, a permanent calendar table or `GENERATE_SERIES` (SQL Server 2022 and later) is cheaper and easier to index. Always bound recursion so bad data cannot loop forever.",
-            "Functions on a column in `WHERE`, such as `YEAR(OrderDate) = 2026`, usually stop the optimiser from seeking an index on that column. The equivalent half-open range on the bare column keeps the predicate sargable and handles `datetime2` values with time parts correctly."
-          ],
-          "example": ""
+            "Functions on a column in `WHERE`, such as `YEAR(OrderDate) = 2026`, usually stop the optimiser from seeking an index on that column. The equivalent half-open range on the bare column keeps the predicate sargable and handles `datetime2` values with time parts correctly. A pivot column list built from data without `QUOTENAME` is an injection risk, and a value containing the separator breaks a `STRING_AGG` list that someone later splits."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Pivot with a fixed column list or conditional aggregation, and unpivot with `CROSS APPLY (VALUES ...)` when `NULL` values matter. A recursive CTE needs an anchor, `UNION ALL` and a recursive member, plus a recursion limit. Generate calendars to show empty periods. Order `STRING_AGG` and `STRING_SPLIT` explicitly, remember that `DATEDIFF` counts boundaries and filter dates with half-open ranges."
+          ]
         }
       ],
       "exercise": {
@@ -1816,35 +1860,61 @@
       "takeaway": "An index proposal needs a workload, a predicate contract and measured evidence.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "Sargability describes whether a filter can give an access structure useful search arguments. Avoid unneeded functions or implicit conversions on indexed columns. Match parameter types to column types, so the engine does not have to convert the column to compare it. This makes a seek possible. It does not force one.",
-            "For the query \"one customer during a date range,\" an index beginning with `CustomerId` then `OrderDate` is a candidate. Amount is output only, so it can be included. Reversing the key order may help other date-only queries instead. Index order is a workload trade-off, not a universal selectivity slogan.",
-            "Statistics help estimate cardinality, which is how many rows flow through an operator. A histogram describes the leading statistics key and has a limited number of steps. Skew and correlation can still make estimates wrong. An existing index does not mean its estimates match today's data."
-          ],
-          "example": ""
+            "Lesson 11 showed how to read a plan. This lesson is about why the optimiser chose it. The optimiser does not run your query several ways and keep the fastest. It estimates how many rows each step will produce and picks the plan that looks cheapest for those estimates. When the estimates are wrong, a sensible-looking plan can do a thousand times more work than needed.",
+            "Designing an index is therefore not about the columns in a `WHERE` clause alone. It is about which queries run, which values they use, how the data is distributed and what the statistics tell the optimiser. An index proposal needs a workload, a predicate contract and measured evidence."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: sargability and key order",
           "paragraphs": [
-            "This repeats the small index lab with explicit parameter types and a half-open date range. It is suitable for reading a plan, not proving speed. Record actual versus estimated rows and logical reads with the same parameters and fixture.",
-            "On a large representative training dataset, compare a common customer with a rare one. A plan that works well for one distribution may be expensive for the other. Capture query, parameters, indexes, statistics state and compatibility level before drawing a conclusion."
-          ],
-          "example": "IF OBJECT_ID('tempdb..#LNIndexLab') IS NOT NULL DROP TABLE #LNIndexLab;\nSELECT OrderId,CustomerId,OrderDate,Amount INTO #LNIndexLab FROM #LNOrders;\nCREATE INDEX IX_LNIndex_CustomerDate ON #LNIndexLab(CustomerId,OrderDate) INCLUDE(Amount);\nDECLARE @Customer int=2,@Start date='20260101',@End date='20260201';\nSET STATISTICS IO ON;\nSELECT OrderDate,Amount FROM #LNIndexLab\nWHERE CustomerId=@Customer AND OrderDate>=@Start AND OrderDate<@End;\nSET STATISTICS IO OFF;\n--80 and 120; record actual reads and plan on your instance, do not invent them."
+            "Sargability describes whether a filter can give an access structure useful search arguments. A predicate on the bare column, such as `OrderDate >= @Start`, can seek. Wrapping the column in a function, or comparing it with a value of a different type, forces the engine to compute something for every row first. Match parameter types to column types, so the engine does not have to convert the column to compare it. This makes a seek possible. It does not force one.",
+            "For the query \"one customer during a date range\", an index beginning with `CustomerId` then `OrderDate` is a candidate. It can seek to the customer and then read only the date range within it. Amount is output only, so it can be included. Reversing the key order may help other date-only queries instead. Index order is a workload trade-off, not a universal selectivity slogan."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: statistics and estimates",
           "paragraphs": [
-            "Every extra index costs space and write work. A covering index that adds many wide columns may not be worth it. Update statistics or change an index only in a controlled experiment. Clearing a shared plan cache again and again is not an acceptable way to benchmark."
+            "Statistics help estimate cardinality, which is how many rows flow through an operator. SQL Server creates statistics for every index and, by default, for columns used in predicates. Each statistics object holds a histogram of up to 200 steps describing the leading key column, plus density information about how many distinct values the columns have.",
+            "Statistics are updated automatically after enough rows change, but on a large table that threshold can be crossed long after the data shifted. Skew and correlation can still make estimates wrong: if 99 percent of rows share one value, the estimate for that value is very different from the estimate for a rare one. An existing index does not mean its estimates match today's data.",
+            "In an actual plan, compare the estimated and actual rows on each operator. When they differ by a large factor, the optimiser planned for the wrong amount of work. Typical results are a nested loop with thousands of lookups where a scan would have been cheaper, or a memory grant too small for a sort, which spills to `tempdb`."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "This repeats the small index lab with explicit parameter types and a half-open date range. The parameters are typed to match the columns exactly, so the predicate is sargable. It is suitable for reading a plan, not proving speed. Record actual versus estimated rows and logical reads with the same parameters and fixture. The query returns customer 2's orders, 80.00 on 2 January and 120.00 on 3 January."
           ],
-          "example": ""
+          "example": "IF OBJECT_ID('tempdb..#LNIndexLab') IS NOT NULL DROP TABLE #LNIndexLab;\nSELECT OrderId, CustomerId, OrderDate, Amount INTO #LNIndexLab FROM #LNOrders;\nCREATE INDEX IX_LNIndex_CustomerDate ON #LNIndexLab (CustomerId, OrderDate) INCLUDE (Amount);\nDECLARE @Customer int = 2, @Start date = '20260101', @End date = '20260201';\nSET STATISTICS IO ON;\nSELECT OrderDate, Amount FROM #LNIndexLab\nWHERE CustomerId = @Customer AND OrderDate >= @Start AND OrderDate < @End;\nSET STATISTICS IO OFF;\n-- Rows: 80.00 and 120.00. Record the actual reads and plan on your instance. Do not invent them."
+        },
+        {
+          "title": "A realistic case: read the histogram of a skewed column",
+          "paragraphs": [
+            "Imagine 10,000 tickets where 9,990 are Closed and 10 are Open. The script builds that table from a cross join of digits, which generates 10,000 numbered rows without a loop. It creates an index on `Status` and updates its statistics with a full scan. `DBCC SHOW_STATISTICS` then prints the histogram.",
+            "Each histogram step names a value and how many rows equal it. The optimiser reads these numbers when it estimates `WHERE Status = 'Open'` at 10 rows and `WHERE Status = 'Closed'` at 9,990. A seek with lookups suits the first, and a scan suits the second. The filter text is the same, but the right plan is not."
+          ],
+          "example": "SET NOCOUNT ON;\n;WITH Digits AS (SELECT d FROM (VALUES (0),(1),(2),(3),(4),(5),(6),(7),(8),(9)) AS v (d)),\nNumbers AS (\n  SELECT a.d + 10 * b.d + 100 * c.d + 1000 * e.d + 1 AS n\n  FROM Digits AS a CROSS JOIN Digits AS b CROSS JOIN Digits AS c CROSS JOIN Digits AS e\n)\nSELECT n AS TicketId, CAST(CASE WHEN n <= 10 THEN 'Open' ELSE 'Closed' END AS varchar(10)) AS Status\nINTO #LNTickets FROM Numbers;\nCREATE INDEX IX_LNTickets_Status ON #LNTickets (Status);\nUPDATE STATISTICS #LNTickets IX_LNTickets_Status WITH FULLSCAN;\n\nSELECT Status, COUNT(*) AS Tickets FROM #LNTickets GROUP BY Status ORDER BY Status;\nDBCC SHOW_STATISTICS ('tempdb..#LNTickets', IX_LNTickets_Status) WITH HISTOGRAM, NO_INFOMSGS;\n\n-- Expected output:\n-- Status | Tickets\n-- Closed | 9990\n-- Open | 10\n-- RANGE_HI_KEY | RANGE_ROWS | EQ_ROWS | DISTINCT_RANGE_ROWS | AVG_RANGE_ROWS\n-- Closed | 0 | 9990 | 0 | 1\n-- Open | 0 | 10 | 0 | 1"
         },
         {
           "title": "Explain why the same query can choose different work",
           "paragraphs": [
-            "Imagine 100,000 rows. 99,900 have status Closed and 100 have status Open. A noncovering index on status can help for Open, but it needs many lookups for Closed. The filter text is the same. The value distribution changes how much work each access path means. An index is not automatically useful just because a `WHERE` clause mentions its first column.",
+            "With the tickets table, a noncovering index on status can help for Open, but it needs thousands of lookups for Closed. The filter text is the same. The value distribution changes how much work each access path means. An index is not automatically useful just because a `WHERE` clause mentions its first column.",
             "In an isolated copy of the training data, compare the two parameter values with actual plans and logical reads. Record the rows returned separately from the rows read. Repeat after you change the distribution and update statistics through the supported lab procedure. A tiny teaching table may rightly scan. Do not force an index to make the example look successful.",
             "Now add a covering column and compare write cost and storage as well as read work. The question is whether this workload benefits, not whether a plan contains the word Seek. Use `query-store-lab.sql` to distinguish one execution's observations from a historical change."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Every extra index costs space and write work. A covering index that adds many wide columns may not be worth it. Update statistics or change an index only in a controlled experiment. Clearing a shared plan cache again and again is not an acceptable way to benchmark.",
+            "A local variable in a `WHERE` clause hides its value from the optimiser at compile time, so it estimates from average density rather than the histogram. A parameter, by contrast, is sniffed on first compilation and the plan is reused for later values, which lesson 22 shows going wrong. Statistics on a temporary table in a test may look nothing like production statistics."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "The optimiser chooses plans from estimated row counts, and those come from statistics histograms and density. Write sargable predicates with matching types, order index keys for the queries that matter and include output-only columns. Compare estimated with actual rows to find bad estimates, and judge an index by measured reads, write cost and storage on representative data."
           ]
         }
       ],
@@ -1885,28 +1955,54 @@
       "takeaway": "A reusable procedure must specify inputs, outputs, transaction ownership and failures.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "A procedure contract includes permitted input ranges, result columns, expected row counts and error semantics. \"It returned no SQL exception\" is insufficient if an update silently matched zero rows. Check `@@ROWCOUNT` immediately after the modification.",
-            "Decide whether a procedure owns the transaction or takes part in its caller's transaction. This lab owns it explicitly and rejects an outer transaction. Nested `BEGIN TRAN` statements in SQL Server do not create independent inner transactions, so a plain `ROLLBACK` can undo the outer work. A production design that composes needs a deliberate policy for savepoints and transaction state.",
-            "`TRY`/`CATCH` handles many execution errors, but not every failure at the same execution level. Compile errors and client disconnections need application handling too. In `CATCH`, inspect transaction state, roll back owned work as appropriate, and `THROW` so the caller does not mistake failure for success."
-          ],
-          "example": ""
+            "A procedure that other code calls is an interface, just like a function in a library. Callers need to know what it accepts, what it returns, whether it commits and how it reports failure. If those rules are vague, the bugs appear far from the procedure: a caller assumes an update worked because no error came back, or a procedure rolls back work its caller had already done.",
+            "This lesson makes the contract explicit. It covers input validation, row-count checks, who owns the transaction and how errors travel back, so that success and failure are both unmistakable."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: the parts of a contract",
           "paragraphs": [
-            "The temporary procedure changes only #LNProcedureWork. A valid call changes order 103 from 80 to 81. An unknown order raises 51102 and leaves the work copy unchanged. Invalid amounts fail before any transaction starts.",
-            "The sample does not write an audit record or return a version token. A caller that must prove which update succeeded needs those as extra contract requirements. Rerun this snippet's setup to recreate the work copy. The permanent fixture tables do not change."
-          ],
-          "example": "IF OBJECT_ID('tempdb..#LNSafeAmount') IS NOT NULL DROP PROCEDURE #LNSafeAmount;\nGO\nCREATE PROCEDURE #LNSafeAmount @OrderId int,@NewAmount decimal(12,2)\nAS\nBEGIN\n SET NOCOUNT ON;\n SET XACT_ABORT ON;\n IF @@TRANCOUNT<>0 THROW 51100,'This lab procedure requires no outer transaction.',1;\n IF @NewAmount IS NULL OR @NewAmount<0 THROW 51101,'Amount must be nonnegative.',1;\n BEGIN TRY\n  BEGIN TRAN;\n  UPDATE #LNProcedureWork SET Amount=@NewAmount WHERE OrderId=@OrderId;\n  IF @@ROWCOUNT<>1 THROW 51102,'Expected exactly one order.',1;\n  COMMIT;\n END TRY\n BEGIN CATCH\n  IF XACT_STATE()<>0 ROLLBACK;\n  THROW;\n END CATCH;\nEND;\nGO\nIF OBJECT_ID('tempdb..#LNProcedureWork') IS NOT NULL DROP TABLE #LNProcedureWork;\nSELECT OrderId,Amount INTO #LNProcedureWork FROM #LNOrders;\nEXEC #LNSafeAmount @OrderId=103,@NewAmount=81;\nSELECT Amount FROM #LNProcedureWork WHERE OrderId=103; --81"
+            "A procedure contract includes permitted input ranges, result columns, expected row counts and error semantics. Validate inputs first and fail before any transaction starts, so invalid calls cost nothing and change nothing. Each failure gets its own error number and a clear message, so callers can react to specific cases.",
+            "\"It returned no SQL exception\" is insufficient if an update silently matched zero rows. Check `@@ROWCOUNT` immediately after the modification and treat an unexpected count as an error. A targeted update that changes zero rows usually means a wrong key or a row someone else already changed."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: transaction ownership and errors",
           "paragraphs": [
-            "Do not catch every error and return an empty table that looks like success. Keep useful error context, but do not expose credentials or sensitive values. A rollback can also undo an audit table insert in the same transaction. Decide how failure logs are captured outside that unit."
+            "Decide whether a procedure owns the transaction or takes part in its caller's transaction. A procedure that owns it starts and finishes it, and can refuse to run inside an outer one. Nested `BEGIN TRAN` statements in SQL Server do not create independent inner transactions, so a plain `ROLLBACK` can undo the outer work. A procedure that takes part uses a savepoint, `SAVE TRAN name`, and on failure rolls back only to that point, leaving the caller's earlier work intact.",
+            "`TRY`/`CATCH` handles many execution errors, but not every failure at the same execution level. Compile errors and client disconnections need application handling too. In `CATCH`, inspect transaction state, roll back owned work as appropriate, and `THROW` so the caller does not mistake failure for success. `THROW` without arguments keeps the original number, message and line."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The temporary procedure changes only `#LNProcedureWork`. It owns its transaction and rejects an outer one. Invalid amounts fail before any transaction starts. A valid call changes order 103 from 80.00 to 81.00, and the row-count check confirms exactly one row changed. An unknown order would raise 51102 and leave the work copy unchanged, which the exercise asks you to prove.",
+            "The sample does not write an audit record or return a version token. A caller that must prove which update succeeded needs those as extra contract requirements. Rerun the setup lines to recreate the work copy. The fixture tables do not change."
           ],
-          "example": ""
+          "example": "IF OBJECT_ID('tempdb..#LNSafeAmount') IS NOT NULL DROP PROCEDURE #LNSafeAmount;\nGO\nCREATE PROCEDURE #LNSafeAmount @OrderId int, @NewAmount decimal(12,2)\nAS\nBEGIN\n  SET NOCOUNT ON;\n  SET XACT_ABORT ON;\n  IF @@TRANCOUNT <> 0 THROW 51100, 'This lab procedure requires no outer transaction.', 1;\n  IF @NewAmount IS NULL OR @NewAmount < 0 THROW 51101, 'Amount must be nonnegative.', 1;\n  BEGIN TRY\n    BEGIN TRAN;\n    UPDATE #LNProcedureWork SET Amount = @NewAmount WHERE OrderId = @OrderId;\n    IF @@ROWCOUNT <> 1 THROW 51102, 'Expected exactly one order.', 1;\n    COMMIT;\n  END TRY\n  BEGIN CATCH\n    IF XACT_STATE() <> 0 ROLLBACK;\n    THROW;\n  END CATCH;\nEND;\nGO\nIF OBJECT_ID('tempdb..#LNProcedureWork') IS NOT NULL DROP TABLE #LNProcedureWork;\nSELECT OrderId, Amount INTO #LNProcedureWork FROM #LNOrders;\nEXEC #LNSafeAmount @OrderId = 103, @NewAmount = 81;\nSELECT Amount FROM #LNProcedureWork WHERE OrderId = 103;\n\n-- Expected output:\n-- Amount\n-- 81.00"
+        },
+        {
+          "title": "A realistic case: a procedure that joins its caller's transaction",
+          "paragraphs": [
+            "Sometimes a procedure is one step inside a bigger unit of work. This one records a payment. If a transaction is already open, it sets a savepoint instead of starting its own. When the amount is invalid, it rolls back to the savepoint, which undoes only its own work, and rethrows. The caller catches the error, sees that its transaction can still commit, and decides to keep its own earlier insert.",
+            "The procedure does not use `SET XACT_ABORT ON`, because that would doom the whole transaction on error and make a savepoint rollback impossible. That is the trade-off: composable procedures need more careful error handling. The output shows the caller's note kept and the payment row absent."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #Notes (Note nvarchar(40));\nCREATE TABLE #Paid (OrderId int, Amount decimal(12,2));\nGO\nCREATE PROCEDURE #RecordPayment @OrderId int, @Amount decimal(12,2)\nAS\nBEGIN\n  SET NOCOUNT ON;\n  DECLARE @own bit = CASE WHEN @@TRANCOUNT = 0 THEN 1 ELSE 0 END;\n  IF @own = 1 BEGIN TRAN; ELSE SAVE TRAN RecordPayment;\n  BEGIN TRY\n    INSERT #Paid VALUES (@OrderId, @Amount);\n    IF @Amount <= 0 THROW 51200, N'Payment must be positive.', 1;\n    IF @own = 1 COMMIT;\n  END TRY\n  BEGIN CATCH\n    IF @own = 1 AND @@TRANCOUNT > 0 ROLLBACK;\n    ELSE IF XACT_STATE() = 1 ROLLBACK TRAN RecordPayment;\n    THROW;\n  END CATCH;\nEND;\nGO\nBEGIN TRAN;\nINSERT #Notes VALUES (N'caller work');\nBEGIN TRY\n  EXEC #RecordPayment 101, -5.00;\nEND TRY\nBEGIN CATCH\n  PRINT CONCAT(N'caller saw: ', ERROR_MESSAGE(), N' state ', XACT_STATE());\nEND CATCH;\nCOMMIT;\nSELECT (SELECT COUNT(*) FROM #Notes) AS NotesKept, (SELECT COUNT(*) FROM #Paid) AS PaymentsKept;\n\n-- Expected output:\n-- caller saw: Payment must be positive. state 1\n-- NotesKept | PaymentsKept\n-- 1 | 0"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Do not catch every error and return an empty table that looks like success. Keep useful error context, but do not expose credentials or sensitive values. A rollback can also undo an audit table insert in the same transaction. Decide how failure logs are captured outside that unit, for example by copying them into a table variable before the rollback.",
+            "A savepoint cannot be used when the transaction is doomed, which is what `XACT_STATE() = -1` reports. Some errors doom the transaction even without `XACT_ABORT`, so a composable procedure must check the state before choosing a partial rollback. Mixing procedures that own transactions with ones that join them, without a written rule, is how outer work gets undone by surprise."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Write a procedure's contract down: valid inputs, result shape, expected row counts, transaction ownership and error numbers. Validate before starting a transaction, check `@@ROWCOUNT` after every targeted change and rethrow errors with `THROW`. A procedure either owns its transaction or joins the caller's with a savepoint, and the choice decides how it rolls back."
+          ]
         }
       ],
       "exercise": {
@@ -1945,33 +2041,59 @@
       "takeaway": "Idempotency means a repeated logical input does not create a second business effect.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "A watermark such as \"latest ingestion timestamp\" helps select work but does not identify an event. Events can arrive late, clocks can differ, and a retry can replay an earlier batch. Keep stable source/event identifiers and a defined revision policy.",
-            "Tell identical duplicates apart from conflicting reuse of the same identifier. Two copies of E1 with amount 10 are a replay. E1 with 10 and with 11 is a conflict that needs investigation or an explicit correction event. Choosing `MAX(amount)` would invent a business decision.",
-            "A unique key on the target is the last line of defence. In this single-session demonstration, `NOT EXISTS` skips known rows. Two sessions at the same time can both see that a row is missing. A production loader needs a transaction and isolation design and a way to handle duplicate conflicts. Adding `WHERE NOT EXISTS` alone does not prove concurrency safety."
-          ],
-          "example": ""
+            "Data pipelines load new data repeatedly, every hour or every night, and things go wrong in the middle. A job times out after inserting half a batch. A file is delivered twice. An upstream system resends yesterday's events. If running the load again creates duplicate payments or skips events, every downstream total is wrong, and nobody may notice for weeks.",
+            "The goal is an idempotent load: replaying the same logical input has no second business effect. That depends less on clever SQL than on a few firm rules about identity, ordering and when progress is recorded."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: identity and replays",
           "paragraphs": [
-            "Run this snippet twice without replacing `#LNReplayTarget`. The first run inserts two events, the second inserts none, and the total stays 30. If you change E1 to 11, this simple loader skips it without detecting the conflict. That shows a deliberate limitation.",
+            "A watermark, such as \"the latest ingestion timestamp we loaded\", helps select new work but does not identify an event. Events can arrive late, clocks can differ, and a retry can replay an earlier batch. Keep stable source and event identifiers and a defined revision policy, and enforce them with a unique key on the target.",
+            "Tell identical duplicates apart from conflicting reuse of the same identifier. Two copies of E1 with amount 10 are a replay, and skipping the second is correct. E1 with 10 and with 11 is a conflict that needs investigation or an explicit correction event. Choosing `MAX(Amount)` would invent a business decision."
+          ]
+        },
+        {
+          "title": "How it works: progress and concurrency",
+          "paragraphs": [
+            "Record progress in the same transaction as the work. If the target insert and the watermark update commit together, a crash leaves either both or neither, and the next run picks up exactly where the last committed run ended. Updating the watermark first and loading second can lose a batch. Loading first and updating the watermark in a separate transaction can load a batch twice, which is safe only if the load is idempotent.",
+            "A unique key on the target is the last line of defence. In this single-session demonstration, `NOT EXISTS` skips known rows. Two sessions at the same time can both see that a row is missing and both insert it, and then one fails on the key. A production loader needs a transaction and isolation design, such as `UPDLOCK` and `HOLDLOCK` hints on the existence check, and a way to handle duplicate conflicts. Adding `WHERE NOT EXISTS` alone does not prove concurrency safety."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The same load runs twice in one script. The first run inserts E1 and E2, so `InsertedNow` is 2 and the target holds two events totalling 30.00. The second run finds both events already present and inserts nothing, so the target is unchanged. If you changed E1 to 11, this simple loader would skip it without detecting the conflict. That shows a deliberate limitation, which the exercise fixes.",
             "The advanced capstone adds explicit validation, conflict and replay checks. Keep source observations long enough to explain why a row was accepted, rejected, quarantined or already processed."
           ],
-          "example": "IF OBJECT_ID('tempdb..#LNReplayTarget') IS NULL\n CREATE TABLE #LNReplayTarget(EventId nvarchar(20) NOT NULL PRIMARY KEY,Amount decimal(12,2) NOT NULL);\nINSERT #LNReplayTarget(EventId,Amount)\nSELECT s.EventId,s.Amount FROM (VALUES(N'E1',CAST(10 AS decimal(12,2))),(N'E2',CAST(20 AS decimal(12,2)))) s(EventId,Amount)\nWHERE NOT EXISTS(SELECT 1 FROM #LNReplayTarget t WHERE t.EventId=s.EventId);\nSELECT @@ROWCOUNT AS InsertedNow;\nSELECT COUNT(*) AS Events,SUM(Amount) AS Total FROM #LNReplayTarget;\n--First run 2, then 0; target always 2/30. Single-session demo only."
+          "example": "SET NOCOUNT ON;\nIF OBJECT_ID('tempdb..#LNReplayTarget') IS NULL\n  CREATE TABLE #LNReplayTarget (EventId nvarchar(20) NOT NULL PRIMARY KEY, Amount decimal(12,2) NOT NULL);\nGO\nINSERT #LNReplayTarget (EventId, Amount)\nSELECT s.EventId, s.Amount\nFROM (VALUES (N'E1', CAST(10 AS decimal(12,2))), (N'E2', CAST(20 AS decimal(12,2)))) AS s (EventId, Amount)\nWHERE NOT EXISTS (SELECT 1 FROM #LNReplayTarget AS t WHERE t.EventId = s.EventId);\nSELECT @@ROWCOUNT AS InsertedNow;\nSELECT COUNT(*) AS Events, SUM(Amount) AS Total FROM #LNReplayTarget;\nGO 2\n\n-- Expected output:\n-- InsertedNow\n-- 2\n-- Events | Total\n-- 2 | 30.00\n-- InsertedNow\n-- 0\n-- Events | Total\n-- 2 | 30.00"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: commit the watermark with the data",
           "paragraphs": [
-            "Do not update the watermark before you commit the target changes. A crash between those steps can lose work. Commits that are safe to replay and durable source identifiers protect recovery when the timing goes wrong. A schema migration must keep those identifiers too."
+            "A loader copies source rows with an identifier above the stored watermark. The insert and the watermark update share one transaction. The first attempt fails after inserting, simulated with `THROW`, and the rollback removes both the rows and the watermark change. The retry loads all three rows and moves the watermark to 3. A third run finds nothing new.",
+            "Because progress and data commit together, the failure costs nothing but time. Had the watermark been updated in its own transaction before the failure, the retry would have started after row 3 and those rows would never have been loaded."
           ],
-          "example": ""
+          "example": "SET NOCOUNT ON;\nSET XACT_ABORT ON;\nCREATE TABLE #Source (SourceId int PRIMARY KEY, Amount decimal(12,2));\nINSERT #Source VALUES (1, 10.00), (2, 20.00), (3, 30.00);\nCREATE TABLE #Target (SourceId int PRIMARY KEY, Amount decimal(12,2));\nCREATE TABLE #Watermark (LastSourceId int NOT NULL);\nINSERT #Watermark VALUES (0);\nGO\nCREATE PROCEDURE #Load @FailAfterInsert bit\nAS\nBEGIN\n  DECLARE @from int = (SELECT LastSourceId FROM #Watermark), @rows int, @mark int, @kept int;\n  BEGIN TRY\n    BEGIN TRAN;\n    INSERT #Target SELECT SourceId, Amount FROM #Source WHERE SourceId > @from;\n    SET @rows = @@ROWCOUNT;\n    IF @FailAfterInsert = 1 THROW 51300, N'Simulated crash', 1;\n    UPDATE #Watermark SET LastSourceId = COALESCE((SELECT MAX(SourceId) FROM #Target), 0);\n    COMMIT;\n    SET @mark = (SELECT LastSourceId FROM #Watermark);\n    PRINT CONCAT(N'loaded ', @rows, N', watermark ', @mark);\n  END TRY\n  BEGIN CATCH\n    IF @@TRANCOUNT > 0 ROLLBACK;\n    SET @kept = (SELECT COUNT(*) FROM #Target);\n    PRINT CONCAT(N'failed: ', ERROR_MESSAGE(), N', target rows ', @kept);\n  END CATCH;\nEND;\nGO\nEXEC #Load @FailAfterInsert = 1;\nEXEC #Load @FailAfterInsert = 0;\nEXEC #Load @FailAfterInsert = 0;\n\n-- Expected output:\n-- failed: Simulated crash, target rows 0\n-- loaded 3, watermark 3\n-- loaded 0, watermark 3"
         },
         {
-          "title": "Visible decimal normalization",
+          "title": "Validate amounts before loading",
           "paragraphs": [
-            "Run `rounding-lab.sql`. Raw 1.004 becomes 1.00 as `decimal(12,2)`, and raw 1.005 becomes 1.01. Under this loader policy, both are accepted scale conversions. Malformed, blank and negative amounts are rejected. The loader result shows `AmountText` and `ParsedAmount` side by side. Rejecting values with too many decimal places needs a separate policy."
+            "A replayable load also needs a stable rule for converting incoming text. Run `rounding-lab.sql` to see the policy this course uses. Raw 1.004 becomes 1.00 as `decimal(12,2)`, and raw 1.005 becomes 1.01. Malformed, blank and negative amounts are rejected, and the loader result shows `AmountText` and `ParsedAmount` side by side. If the conversion rule changed between two runs, a replayed row could be judged a conflict with itself, so record the rule with the data."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Do not update the watermark before you commit the target changes. A crash between those steps can lose work. Commits that are safe to replay and durable source identifiers protect recovery when the timing goes wrong. A schema migration must keep those identifiers too.",
+            "A watermark on a timestamp misses rows that commit late with an earlier timestamp, so overlap the window slightly and rely on the business key to skip repeats. `MERGE` looks like a one-statement upsert but has had concurrency and correctness issues, so test it under concurrent load or use separate, keyed `INSERT` and `UPDATE` statements."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "An idempotent load identifies every event by a stable business key, skips exact replays, reports conflicting reuse instead of choosing a winner, and enforces uniqueness on the target. Record progress in the same transaction as the data. `NOT EXISTS` is enough for one session, but concurrent loaders need locking hints or a key violation strategy."
           ]
         }
       ],
