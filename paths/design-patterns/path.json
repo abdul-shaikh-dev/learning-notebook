@@ -2007,10 +2007,10 @@
         {
           "title": "Worked example: the same outline, two ways",
           "paragraphs": [
-            "The first version is a class with a fixed `run` method and two hooks. `CsvJob` overrides `load` and `render`. The second version is a function `run_pipeline` that takes `load` and `render` as arguments. Both apply the same validation between the two steps.",
-            "Trace both runs on the same data. The class version calls `self.load()`, which returns two rows, validates them, then calls `self.render` and gets a CSV line. The function version does exactly the same with the functions it was given. The output is identical. The difference is in how you change it: the class needs a new subclass per combination, while the pipeline accepts any loader with any renderer."
+            "The first version is a class with a fixed `run` method and two hooks. `TextJob` overrides `load` and `render`. The second version is a function `run_pipeline` that takes `load` and `render` as arguments. Both apply the same validation between the two steps.",
+            "Trace both runs on the same data. The class version calls `self.load()`, which returns two rows, validates them, then calls `self.render` and gets one line of text. The function version does exactly the same with the functions it was given. The output is identical. The difference is in how you change it: the class needs a new subclass per combination, while the pipeline accepts any loader with any renderer."
           ],
-          "example": "def validate(rows):\n    if any(r[\"minutes\"] < 0 for r in rows):\n        raise ValueError(\"negative minutes\")\n\nclass ReportJob:\n    def run(self):\n        rows = self.load()\n        validate(rows)\n        return self.render(rows)\n\nclass CsvJob(ReportJob):\n    def load(self):\n        return [{\"title\": \"SQL\", \"minutes\": 30}, {\"title\": \"Git\", \"minutes\": 10}]\n    def render(self, rows):\n        return \";\".join(f\"{r['title']},{r['minutes']}\" for r in rows)\n\ndef run_pipeline(load, render):\n    rows = load()\n    validate(rows)\n    return render(rows)\n\njob = CsvJob()\nprint(job.run())\nprint(run_pipeline(job.load, job.render))\nprint(run_pipeline(job.load, lambda rows: sum(r[\"minutes\"] for r in rows)))\n\n# Expected output:\n# SQL,30;Git,10\n# SQL,30;Git,10\n# 40"
+          "example": "def validate(rows):\n    if any(r[\"minutes\"] < 0 for r in rows):\n        raise ValueError(\"negative minutes\")\n\nclass ReportJob:\n    def run(self):\n        rows = self.load()\n        validate(rows)\n        return self.render(rows)\n\nclass TextJob(ReportJob):\n    def load(self):\n        return [{\"title\": \"SQL\", \"minutes\": 30}, {\"title\": \"Git\", \"minutes\": 10}]\n    def render(self, rows):\n        return \"; \".join(f\"{r['title']}: {r['minutes']}\" for r in rows)\n\ndef run_pipeline(load, render):\n    rows = load()\n    validate(rows)\n    return render(rows)\n\njob = TextJob()\nprint(job.run())\nprint(run_pipeline(job.load, job.render))\nprint(run_pipeline(job.load, lambda rows: sum(r[\"minutes\"] for r in rows)))\n\n# Expected output:\n# SQL: 30; Git: 10\n# SQL: 30; Git: 10\n# 40"
         },
         {
           "title": "A realistic case: test framework setup and teardown",
@@ -2277,6 +2277,13 @@
       "takeaway": "Dependency injection supplies collaborators from outside a component.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A function that reads the current time, opens its own database connection and imports a global settings object is easy to write and hard to test. To check what it does on a leap day, you have to change the system clock or patch the module. To test it without a database, you have to intercept the connection call. Each workaround couples the test to private details of the code.",
+            "Dependency injection fixes this by passing those collaborators in from outside. The function receives a clock, a store and its settings, and the caller decides which ones. In production that is the real clock and database; in a test it is a fixed time and a list. The idea is simple, and it does not need a framework. Most of the skill is in deciding who creates each dependency and how long it lives."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Dependency injection supplies collaborators from outside a component. A composition root is the place that assembles concrete implementations and owns their lifetimes.",
@@ -2294,6 +2301,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Injection does not decide whether an object is safe to share. A request-scoped transaction must not be captured by a process-lifetime service. Too many constructor dependencies may indicate mixed responsibilities, but an arbitrary parameter limit is not a design law. Avoid injecting trivial pure operations merely to create more mocks."
+          ]
+        },
+        {
+          "title": "Worked example: a streak that depends on time",
+          "paragraphs": [
+            "A streak counter decides whether a learner studied today, yesterday or earlier. Reading `date.today()` inside the function would make tests depend on the day they run. The version below receives a `today` function. The tests pass fixed dates and check each case, including the boundary between months.",
+            "Trace the calls. With today as 1 March and the last study on 28 February in a non-leap year, the gap is one day, so the streak continues. With the last study on 27 February, the gap is two days, so it resets. With the last study on 1 March, the learner already studied today. The function never touches the real clock, so these results are the same whenever the tests run."
+          ],
+          "example": "from datetime import date\n\ndef streak_status(last_study, today):\n    gap = (today() - last_study).days\n    if gap == 0:\n        return \"studied today\"\n    if gap == 1:\n        return \"continue streak\"\n    return \"streak reset\"\n\ndef fixed(day):\n    return lambda: day\n\nmarch_first = fixed(date(2027, 3, 1))\nfor last in [date(2027, 2, 28), date(2027, 2, 27), date(2027, 3, 1)]:\n    print(last, streak_status(last, march_first))\n\n# Expected output:\n# 2027-02-28 continue streak\n# 2027-02-27 streak reset\n# 2027-03-01 studied today"
+        },
+        {
+          "title": "A realistic case: lifetimes in a web service",
+          "paragraphs": [
+            "A web service has dependencies with three lifetimes. The clock and the connection pool live as long as the process: they are created once at startup in the composition root. The database transaction lives for one request: it is opened when the request starts and committed or rolled back when it ends. A per-call helper, such as a formatter, can be created whenever it is needed.",
+            "Injection makes these lifetimes visible, which is where bugs are caught. If the process-wide progress service receives a request's transaction in its constructor, every later request writes through a transaction that has already been committed. The fix is to pass the transaction to each method call, or to build a new service per request. Frameworks with containers express the same choice as singleton, scoped and transient registrations.",
+            "Writing the composition root by hand for a small service is often clearer than a container. It is one function that builds the pool, the clock and the services in order, and reading it top to bottom tells you everything the application depends on."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Injection breaks when lifetimes are mixed, as in the transaction example. It also degrades when constructors take a long list of dependencies. Ten parameters usually means the class has several responsibilities, and splitting it is better than hiding the list inside a container.",
+            "A service locator is the common imitation. Code calls `container.get(\"clock\")` wherever it needs something, which looks like injection but hides the dependency inside the method body. Readers cannot see what a class needs from its constructor, and tests fail only when the hidden lookup runs. Pass dependencies explicitly, and keep the container, if any, at the composition root."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Dependency injection passes collaborators in rather than letting code create or look them up. Tests can then supply fixed clocks and fake stores without patching. Build long-lived dependencies once in a composition root, pass request-scoped ones per request, and treat a long constructor list as a sign of mixed responsibilities rather than a reason for a container."
           ]
         }
       ],
@@ -2333,6 +2369,13 @@
       "takeaway": "Repository provides a domain-facing way to retrieve and persist entities while isolating storage details.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Business rules get harder to read and test when they are mixed with SQL. A rule such as a learner may enrol in at most three courses at once ends up between a connection string, a query and a cursor loop. Testing it needs a database, and moving to a different storage system means rewriting the rule.",
+            "Repository puts a collection-like interface between the business code and storage. The rule asks the repository for the learner's enrolments and adds a new one; the repository turns those requests into SQL, or into dictionary lookups in a test. The rule is now plain code you can test in milliseconds, and the storage code is in one place you can test against the real database."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Repository provides a domain-facing way to retrieve and persist entities while isolating storage details. Its API should reflect useful domain operations rather than blindly duplicate every database operation.",
@@ -2350,6 +2393,36 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "A generic CRUD wrapper around an ORM can add indirection without a useful boundary. Some ORMs already behave much like a repository and unit of work. Fakes cannot prove SQL constraints, isolation, collation, query performance or how the provider translates queries. Run integration tests against the real provider for those guarantees."
+          ]
+        },
+        {
+          "title": "Worked example: one rule, two repositories",
+          "paragraphs": [
+            "The enrolment rule below depends only on a repository with `active_for(learner)` and `add(enrolment)`. Two implementations exist: an in-memory one for tests and one backed by SQLite, which ships with Python and stands in for a real database here. The same function runs against both.",
+            "Trace the calls against each repository. Ana has two active enrolments, so adding Git succeeds and she now has three. Adding Docker would make four, so the rule raises before anything is written. Both repositories give the same result because the rule never sees how enrolments are stored. The SQL version also enforces a uniqueness constraint the memory version does not, a reminder that a fake cannot prove database behaviour."
+          ],
+          "example": "import sqlite3\n\nclass MemoryEnrolments:\n    def __init__(self):\n        self.rows = []\n    def active_for(self, learner):\n        return [c for l, c in self.rows if l == learner]\n    def add(self, learner, course):\n        self.rows.append((learner, course))\n\nclass SqlEnrolments:\n    def __init__(self):\n        self.db = sqlite3.connect(\":memory:\")\n        self.db.execute(\"CREATE TABLE e (learner TEXT, course TEXT, UNIQUE(learner, course))\")\n    def active_for(self, learner):\n        rows = self.db.execute(\"SELECT course FROM e WHERE learner = ? ORDER BY rowid\", (learner,))\n        return [course for (course,) in rows]\n    def add(self, learner, course):\n        self.db.execute(\"INSERT INTO e VALUES (?, ?)\", (learner, course))\n\ndef enrol(repo, learner, course, limit=3):\n    if len(repo.active_for(learner)) >= limit:\n        raise ValueError(f\"{learner} already has {limit} courses\")\n    repo.add(learner, course)\n\nfor repo in [MemoryEnrolments(), SqlEnrolments()]:\n    enrol(repo, \"ana\", \"SQL\")\n    enrol(repo, \"ana\", \"Python\")\n    enrol(repo, \"ana\", \"Git\")\n    try:\n        enrol(repo, \"ana\", \"Docker\")\n    except ValueError as error:\n        print(type(repo).__name__, repo.active_for(\"ana\"), \"|\", error)\n\n# Expected output:\n# MemoryEnrolments ['SQL', 'Python', 'Git'] | ana already has 3 courses\n# SqlEnrolments ['SQL', 'Python', 'Git'] | ana already has 3 courses",
+          "exampleRunLocally": "Runs locally: the browser's Python does not include sqlite3, so copy this into a file and run it with Python."
+        },
+        {
+          "title": "A realistic case: contract tests for both implementations",
+          "paragraphs": [
+            "A team keeps an in-memory repository for fast unit tests and a SQL Server repository in production. Six months later, a bug appears only in production: the SQL version returns enrolments in a different order, and a report that assumed insertion order prints them shuffled. The memory version had always returned them in order, so no unit test caught it.",
+            "The fix was a shared contract test suite. The same tests run against both implementations: adding and reading back, missing IDs returning `None`, duplicates being rejected, and an explicit ordering rule that the SQL query now enforces with `ORDER BY`. A second, smaller set of tests runs only against SQL Server, checking what a fake cannot: constraints, collation, transaction isolation and the speed of the key queries."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Repository breaks when it is a thin wrapper that copies every database operation. A class with `find_by_column`, `update_column` and `execute_query` methods gives callers the same SQL-shaped thinking with an extra layer in between. Name methods after what the business needs, such as `active_for(learner)`, and add new ones when a use case needs them.",
+            "It also breaks when the in-memory version is trusted too much. A dictionary does not enforce unique constraints, case-insensitive collation or transaction isolation, and it returns objects that callers can mutate in place. Return immutable objects or copies, and test storage guarantees against the real database. Many ORMs already provide a repository-like session, so check whether you need another layer at all.",
+            "A last warning concerns queries. A repository method that loads every enrolment and filters in Python works on test data and becomes slow on a table with millions of rows. Push filtering and counting into the query, and measure the methods that run on every request."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Repository gives business code a collection-like interface for storing and finding entities, keeping SQL out of the rules. Name its methods after domain needs, run shared contract tests against every implementation, and test constraints, ordering and performance against the real database, because an in-memory fake cannot prove them."
           ]
         }
       ],
@@ -2389,6 +2462,13 @@
       "takeaway": "Unit of Work coordinates changes belonging to one business operation and defines when they commit or roll back.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Most business operations change more than one thing. Completing a course marks the last lesson done, updates the learner's total, and records a certificate. If the program crashes or raises after the first change and before the last, the data is left half updated: the lesson is done but there is no certificate. Users see the inconsistency, and support has to fix it by hand.",
+            "Unit of Work groups the changes for one operation and decides together whether they are kept or discarded. With a database, the real guarantee comes from a transaction, and the pattern decides where that transaction starts and ends. Understanding that boundary, and what it cannot cover, is what keeps multi-step operations from leaving partial results."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Unit of Work coordinates changes belonging to one business operation and defines when they commit or roll back. Durable atomicity comes from the storage transaction, not the pattern name.",
@@ -2420,6 +2500,35 @@
           "paragraphs": [
             "A successful export updates the payload, the version and a count history. If the payload changes but the history does not, a later observer sees a partial outcome. The `MemoryStore` fixture replaces one immutable snapshot after its checks. Its injected failure happens before the replacement, so all three observations stay unchanged.",
             "This is a teaching boundary in one process, not proof that a file writer and remote audit service commit together. With separate external systems, identify the authoritative commit and recovery policy. Moving calls into a method named commit does not make an external multi-step workflow atomic."
+          ]
+        },
+        {
+          "title": "Worked example: a database transaction as the unit",
+          "paragraphs": [
+            "The example uses SQLite with a connection used as a context manager, which commits when the block succeeds and rolls back when it raises. Completing a course writes a lesson status and a certificate row in one block. The second run fails between the two writes.",
+            "Trace both runs. In the first, both statements succeed, the block exits normally, and both rows are committed. In the second, the lesson update runs, then the certificate insert raises because the certificate already exists. The connection rolls back, so the lesson update from the same block is discarded too. The final counts show one certificate and only the first lesson marked done."
+          ],
+          "example": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE lessons (id TEXT PRIMARY KEY, done INTEGER)\")\ndb.execute(\"CREATE TABLE certs (learner TEXT PRIMARY KEY)\")\ndb.executemany(\"INSERT INTO lessons VALUES (?, 0)\", [(\"final-1\",), (\"final-2\",)])\ndb.commit()\n\ndef complete(lesson_id, learner):\n    with db:\n        db.execute(\"UPDATE lessons SET done = 1 WHERE id = ?\", (lesson_id,))\n        db.execute(\"INSERT INTO certs VALUES (?)\", (learner,))\n\ncomplete(\"final-1\", \"ana\")\ntry:\n    complete(\"final-2\", \"ana\")\nexcept sqlite3.IntegrityError as error:\n    print(\"rolled back:\", error)\nprint(db.execute(\"SELECT id, done FROM lessons ORDER BY id\").fetchall())\nprint(db.execute(\"SELECT COUNT(*) FROM certs\").fetchone()[0])\n\n# Expected output:\n# rolled back: UNIQUE constraint failed: certs.learner\n# [('final-1', 1), ('final-2', 0)]\n# 1",
+          "exampleRunLocally": "Runs locally: the browser's Python does not include sqlite3, so copy this into a file and run it with Python."
+        },
+        {
+          "title": "A realistic case: the email that cannot be rolled back",
+          "paragraphs": [
+            "A checkout writes the order and the payment record in one transaction and sends a confirmation email inside the same block. One day the email is sent, then the commit fails on a constraint. The customer has an email for an order that does not exist. The transaction rolled back the rows, but nothing can roll back an email.",
+            "The team moved the email out of the transaction. Inside it, they now insert an outbox row saying an email should be sent, alongside the order. Both commit together or not at all. A separate worker reads the outbox and sends the emails, marking each row as sent. If the worker crashes, it sends the email again on restart, so the email service is given a key that lets it ignore duplicates."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Unit of Work breaks at the edge of the transaction. Anything outside the database, such as emails, files, HTTP calls or messages on another system, is not covered by the rollback. Either do those effects after commit, or record them in the same transaction as an outbox entry and perform them afterwards.",
+            "It also breaks when units are too large or too long. Holding a transaction open while waiting for user input or a slow external call keeps locks and blocks other requests. Keep each unit to one business operation, gather everything you need before it starts, and commit promptly."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Unit of Work groups the changes of one business operation so they commit or roll back together, with a database transaction providing the real guarantee. External effects are not covered, so move them after commit or record them in an outbox. Keep units short, and never assume a method called commit makes several systems atomic."
           ]
         }
       ],
@@ -2488,6 +2597,13 @@
       "takeaway": "Architectural patterns divide a whole application: MVC separates presentation from domain rules, CQRS separates writes from reads, and event sourcing stores what happened instead of only the latest state.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "The patterns so far shape a few classes or functions. Architectural patterns shape a whole application: where the business rules live, how screens get their data, and what is stored. These decisions are expensive to change later, because every feature is written on top of them.",
+            "Most applications do well with a simple layered design: plain domain code, a storage layer and a presentation layer. MVC is a version of that. CQRS and event sourcing solve specific problems, such as very different read and write needs or a requirement for a full history, and add real costs when those problems are absent. This lesson is about recognising which situation you are in."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Model-View-Controller splits an interactive application three ways. The model holds domain state and rules, the view presents it, and the controller turns input into model operations. Model-View-ViewModel, common with data binding, replaces the controller with a view model. The view model exposes state that is ready to display, plus commands. React components blend view and controller. The lasting lesson is to keep domain rules in plain modules, as the reducer lessons in the React course do.",
@@ -2506,6 +2622,35 @@
           "paragraphs": [
             "A CRUD screen over one table gains nothing from CQRS. Separate read models need synchronising. When they update asynchronously, users may not see their own change straight away. The System Design and Messaging courses cover read-your-writes and the outbox for that boundary.",
             "Event sourcing gives a complete audit trail and lets you answer questions about the past. Events are permanent, though. Their schema must evolve in a compatible way, replay must stay fast (snapshots help), and deleting personal data needs a plan, such as storing that data outside the events. Choose it when the history itself is a requirement. Do not make it your default style of persistence."
+          ]
+        },
+        {
+          "title": "Worked example: answer a question about the past",
+          "paragraphs": [
+            "Event sourcing earns its cost when you need to ask about history. A CRUD table stores only the latest minutes for each lesson, so it cannot say what the total was last Monday. An event log can, by replaying only the events up to that time.",
+            "Trace the replay. The log has four timed events. Replaying events up to day 2 gives 40 minutes for SQL. Replaying up to day 4 adds the second SQL session and the Python session, giving 65 and 25. The CRUD row would hold only the latest totals. Nothing in the event version had to be planned in advance to answer the day-2 question."
+          ],
+          "example": "events = [\n    (1, \"sql\", 40),\n    (3, \"sql\", 25),\n    (4, \"python\", 25),\n    (6, \"python\", 10),\n]\n\ndef totals_at(day):\n    totals = {}\n    for when, lesson, minutes in events:\n        if when <= day:\n            totals[lesson] = totals.get(lesson, 0) + minutes\n    return totals\n\nfor day in [2, 4, 7]:\n    print(day, totals_at(day))\n\n# Expected output:\n# 2 {'sql': 40}\n# 4 {'sql': 65, 'python': 25}\n# 7 {'sql': 65, 'python': 35}"
+        },
+        {
+          "title": "A realistic case: one slow dashboard",
+          "paragraphs": [
+            "A learning platform stores enrolments, lessons and progress in normalised tables, which suits the write side well. The instructor dashboard needs completion rates per cohort per week, and its query joins five tables and takes eight seconds. Adding indexes helps a little, but the shape of the query is the real problem.",
+            "The team adds one read model: a table with one row per cohort and week, updated whenever progress changes. The dashboard reads that table in milliseconds. That is CQRS applied to one screen, not to the whole system. They did not adopt event sourcing, because nobody needed to replay history, and the rest of the application stayed plain CRUD.",
+            "The cost is visible in the code: a projection that updates the read table, and a short delay before a new completion shows on the dashboard. The team wrote down that instructors may see figures up to a minute old, which was acceptable for this screen and would not have been for a learner's own progress page."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "CQRS breaks user expectations when the read model lags. A learner completes a lesson and the progress page still shows it unfinished, because the projection has not caught up. Either read the learner's own changes from the write side, or show that the update is in progress.",
+            "Event sourcing breaks on change over time. Events are permanent, so renaming a field means every reader must handle both versions, and deleting a person's data needs a plan such as encrypting it with a key you can destroy. Replaying millions of events is slow without snapshots. MVC breaks when business rules leak into controllers or views, which is the most common failure in practice."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Architectural patterns shape the whole application. Keep business rules in plain domain code, as MVC intends. Add CQRS read models where specific screens need differently shaped data, and accept the delay they bring. Choose event sourcing when the history itself is a requirement, and plan for schema changes, replay speed and data deletion."
           ]
         }
       ],
@@ -2559,6 +2704,13 @@
       "takeaway": "Bound every wait, retry only safe operations with backoff, stop calling a failing dependency for a while, and keep one slow dependency from exhausting shared capacity.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Every call to another service can be slow, fail or succeed without you hearing about it. When a dependency slows down, callers that wait forever hold threads and connections until the caller itself stops responding, and the failure spreads up the chain. Many large outages start this way: one slow component, and everything that depends on it waiting.",
+            "Resilience patterns limit how far one failure spreads. Timeouts stop waiting. Retries recover from brief faults. Circuit breakers stop calling a dependency that is clearly down. Bulkheads keep one dependency from using all the capacity. Each one is simple, and each one causes harm when configured without thought, which is what this lesson's worked example measures."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "A timeout bounds how long one call may wait, and a deadline bounds the whole operation, including retries. Without them a slow dependency holds threads, connections and the user indefinitely.",
@@ -2579,6 +2731,34 @@
           "paragraphs": [
             "Retries multiply load. Three layers that each retry three times turn one request into 27 during an outage. Retry at one layer, inside the overall deadline. Never retry an operation whose effect may already have happened, unless it is idempotent. The Networking and System Design courses work through these budgets in detail.",
             "A breaker needs sensible thresholds and a fallback the user can understand, such as cached data marked as stale, or a clear error. Count only failures that show the dependency is unhealthy. A validation error from your own request should not open the circuit. Log the state changes, because an open circuit hides the dependency's own errors."
+          ]
+        },
+        {
+          "title": "Worked example: retries multiply load",
+          "paragraphs": [
+            "The lesson warns that retries at several layers multiply. The example makes that concrete. A request passes through three layers, each of which tries a failing call up to three times. The code counts how many calls reach the bottom service when it is down.",
+            "Trace one request. The top layer tries the middle layer three times. Each of those tries the lower layer three times, and each of those calls the service three times. That is 27 calls to a service that is already failing, from one user action. With retries only at the top layer, the service sees 3 calls. The second figure is the one you want during an outage."
+          ],
+          "example": "calls = 0\n\ndef service():\n    global calls\n    calls += 1\n    raise ConnectionError(\"down\")\n\ndef with_retries(fn, attempts):\n    def wrapper():\n        for attempt in range(attempts):\n            try:\n                return fn()\n            except ConnectionError:\n                if attempt == attempts - 1:\n                    raise\n    return wrapper\n\ndef run(stack):\n    global calls\n    calls = 0\n    try:\n        stack()\n    except ConnectionError:\n        pass\n    return calls\n\nevery_layer = with_retries(with_retries(with_retries(service, 3), 3), 3)\ntop_only = with_retries(service, 3)\nprint(\"retry at every layer:\", run(every_layer))\nprint(\"retry at top only:\", run(top_only))\n\n# Expected output:\n# retry at every layer: 27\n# retry at top only: 3"
+        },
+        {
+          "title": "A realistic case: a payment call with a deadline",
+          "paragraphs": [
+            "A checkout calls a payment provider. Users will wait about ten seconds before giving up. The team sets an overall deadline of eight seconds for the payment step, a timeout of three seconds per attempt, and at most two attempts with jittered backoff between them. Every attempt carries the same idempotency key, so if the first charge succeeded but its response was lost, the second attempt returns the original result instead of charging twice.",
+            "A circuit breaker wraps the provider. After five consecutive timeouts it opens for thirty seconds, and checkout shows a clear message that card payments are temporarily unavailable, instead of making every user wait eight seconds to fail. A bulkhead limits payment calls to twenty at a time, so a slow provider cannot take every worker away from browsing and search."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Resilience settings break when they are copied without measuring. A timeout shorter than the dependency's normal slowest response turns ordinary slowness into errors. A breaker threshold that is too low opens on a handful of unlucky requests, and one that counts the caller's own validation errors opens when nothing is wrong with the dependency.",
+            "Retries break on operations that are not safe to repeat. Retrying a charge, an email or a stock reservation without an idempotency key can repeat the effect. And a fallback that silently returns stale or default data can be worse than an error if the user makes a decision based on it. Show users when data is stale."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Put a timeout on every remote call and a deadline on the whole operation. Retry only idempotent operations, at one layer, with capped jittered backoff. Use a circuit breaker to fail fast while a dependency is down and a bulkhead to cap its share of capacity. Base the numbers on measurements, and show users when a fallback is in use."
           ]
         }
       ],
@@ -2625,6 +2805,13 @@
       "takeaway": "Refactoring changes structure while preserving externally relevant behavior.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Most pattern work happens in existing code, not new code. You find a function that has grown three format branches, a permission check and two storage calls, and you want to introduce a seam without breaking anything that depends on it. Rewriting from scratch is tempting and risky, because the old code encodes behaviour nobody wrote down.",
+            "Refactoring changes the structure in small steps while keeping observable behaviour the same, and each step is checked by tests. This lesson ties the course together: the patterns tell you where you might go, and refactoring is how you get there safely, one reviewable change at a time."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Refactoring changes structure while preserving externally relevant behavior. Introduce a pattern through small, observable steps rather than replacing working code in one leap.",
@@ -2650,6 +2837,34 @@
           "paragraphs": [
             "The larger `batch_export_legacy.py` first checks version and format, then validates every row, formats the complete batch and calls storage once. A second row owned by B must reject an A export even when the first row is valid. If a refactor writes each accepted row immediately, it has changed behavior despite producing the same success output.",
             "Run `test_batch_export.py` against both supplied versions. Then copy the legacy version into your own candidate, and swap it into the test import. Refactor in small steps. Extract the preparation, extract choosing the format, then keep the orchestration explicit. Keep rejection before effects, input immutability, behaviour for stale versions and the error types."
+          ]
+        },
+        {
+          "title": "Worked example: a characterisation test catches a changed failure",
+          "paragraphs": [
+            "The legacy exporter below checks every row before writing any. A tidier rewrite writes each row as soon as it is checked. On valid input, both produce the same output, so a test that checks only successful exports passes. A characterisation test also records what happens when the second row is invalid.",
+            "Trace the invalid batch. The legacy version raises before writing, so the store stays empty. The rewrite writes the first row, then raises on the second, leaving one row behind. The characterisation test compares the store after the failure and shows the difference. Without it, the refactor would have shipped a change in failure behaviour labelled as a cleanup."
+          ],
+          "example": "def legacy(rows, store):\n    for row in rows:\n        if not row.strip():\n            raise ValueError(\"blank row\")\n    store.extend(rows)\n\ndef rewrite(rows, store):\n    for row in rows:\n        if not row.strip():\n            raise ValueError(\"blank row\")\n        store.append(row)\n\ndef characterise(export, rows):\n    store = []\n    try:\n        export(rows, store)\n        outcome = \"ok\"\n    except ValueError as error:\n        outcome = f\"error: {error}\"\n    return outcome, store\n\nfor rows in [[\"SQL\", \"Git\"], [\"SQL\", \" \"]]:\n    print(characterise(legacy, rows), characterise(rewrite, rows))\n\n# Expected output:\n# ('ok', ['SQL', 'Git']) ('ok', ['SQL', 'Git'])\n# ('error: blank row', []) ('error: blank row', ['SQL'])"
+        },
+        {
+          "title": "A realistic case: a refactor split across pull requests",
+          "paragraphs": [
+            "An exporter function has grown to 200 lines. The team wants to introduce a Strategy for formats and an Adapter for the storage client. Instead of one large pull request, they plan four small ones. First, add characterisation tests for success, invalid rows, permission failures and stale versions. Second, extract the formatting into functions with no other change. Third, pass the formatter in and move the format choice to the caller. Fourth, wrap the storage client in an adapter.",
+            "Each pull request is small enough to review in minutes, and the tests run unchanged after each one. When the third step accidentally changed the error type for an unknown format, a characterisation test failed and the reviewer saw it immediately. If all four steps had been one change, that difference would have been buried in a large diff."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Refactoring breaks when it is mixed with behaviour changes. If one pull request both restructures the code and fixes a bug, reviewers cannot tell which differences are intended. Fix the bug before or after the refactor, in its own change with its own test.",
+            "It also breaks when tests are tied to structure rather than behaviour. Tests that mock every private method and assert the exact call order fail on every structural change, even correct ones. Test inputs, outputs, errors and side effects at the boundary, so the structure underneath can change freely."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Refactoring changes structure while keeping observable behaviour, in small steps checked by tests. Start with characterisation tests that record outputs, errors and side effects, including failure timing. Keep refactors separate from bug fixes, test at the boundary rather than through private calls, and introduce a pattern only as far as the current requirement needs."
           ]
         }
       ],
@@ -2696,6 +2911,13 @@
       "takeaway": "Good pattern selection explains why the simplest acceptable design is insufficient and which cost the chosen collaboration introduces.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Knowing many patterns creates a new risk: using them because you know them. A design review full of factories, registries and abstract base classes for a feature with one format is harder to change than the plain function it replaced. The skill this course has been building is not memorising the catalogue but choosing the smallest design that handles the change in front of you.",
+            "Good selection starts from the pressure, names the simplest acceptable design, and explains why it is not enough before reaching for a pattern. It also states the cost the pattern adds. That reasoning, written down, is what makes a design decision reviewable and reversible."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Use a decision record with the context, options, decision and consequences. A strategy varies a policy. An adapter translates at a boundary. A facade offers a workflow. A decorator adds compatible behaviour in layers. A proxy controls access. A state machine governs a lifecycle. Similar diagrams do not make their intentions interchangeable."
@@ -2719,6 +2941,34 @@
           "paragraphs": [
             "Add CSV as a new format without changing the row validation or commit order. A title containing a comma or quote distinguishes real CSV serialization from joining with commas. Keep empty input and Unicode examples. If adding CSV requires only a new formatter, the refactor has let you add a format without altering validation or storage.",
             "A future remote store is a different axis of change. Its timeout can mean an unknown outcome, instead of certainly no write. The local failure injection cannot show that remote retries are safe. Add an adapter contract and a reconciliation design only when that requirement becomes real. Do not add those protocols to the local exercise in advance."
+          ]
+        },
+        {
+          "title": "Worked example: match the pressure to the pattern",
+          "paragraphs": [
+            "The table in the example maps a short description of a design pressure to the pattern whose intent matches it, and the cost that pattern adds. A small lookup function returns the advice for a given pressure, and falls back to a plain function when no listed pressure applies.",
+            "Trace the queries. A policy that varies maps to Strategy, at the cost of one more parameter. A third-party interface that does not fit maps to Adapter, at the cost of a translation layer to test. A one-off formatting need matches nothing, so the advice is a plain function. The fallback is the important line: the default answer is no pattern."
+          ],
+          "example": "GUIDE = {\n    \"policy varies\": (\"Strategy\", \"one more parameter to pass\"),\n    \"interface mismatch\": (\"Adapter\", \"a translation layer to test\"),\n    \"many steps for one use case\": (\"Facade\", \"a class that can grow too large\"),\n    \"lifecycle rules\": (\"State\", \"a transition table to maintain\"),\n    \"add behaviour around calls\": (\"Decorator\", \"wrapper order to get right\"),\n}\n\ndef advise(pressure):\n    pattern, cost = GUIDE.get(pressure, (\"plain function\", \"nothing extra\"))\n    return f\"{pressure}: {pattern} (cost: {cost})\"\n\nfor pressure in [\"policy varies\", \"interface mismatch\", \"format one report\"]:\n    print(advise(pressure))\n\n# Expected output:\n# policy varies: Strategy (cost: one more parameter to pass)\n# interface mismatch: Adapter (cost: a translation layer to test)\n# format one report: plain function (cost: nothing extra)"
+        },
+        {
+          "title": "A realistic case: a short decision record",
+          "paragraphs": [
+            "A team needs to support CSV export next to JSON. The decision record is five lines long. Context: one exporter, two formats, a third requested for next quarter. Options: an `if` on format name, a dictionary of formatter functions, or a class hierarchy with a registry. Decision: a dictionary of formatter functions, chosen at the request boundary. Consequences: adding a format is one function and one entry; formats that need configuration will need revisiting.",
+            "Six months later a PDF format arrives that needs page size and fonts. The team reads the record, sees that the consequence it predicted has arrived, and promotes PDF to a small class with its own settings while the other formats stay functions. The record made the original choice easy to revisit without an argument about who designed it badly."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Selection breaks when patterns are chosen for imagined futures. Speculative generality, abstractions for variations that never arrive, is the most common design smell in codebases that know their patterns. Wait for the second real case, or for a test that needs the seam, before extracting it.",
+            "It also breaks when abstractions are never removed. A Strategy with one remaining implementation, or a Factory that now builds a single class, still costs every reader a jump. Deleting an abstraction that no longer earns its place is as much a design skill as adding one, and the decision record tells you when its reason has gone."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Choose patterns from the pressure, not from the catalogue. Name the simplest acceptable design, explain why it is not enough, choose the pattern whose intent matches, and state its cost in a short decision record. Wait for real variation, and remove abstractions when the reason for them has gone."
           ]
         }
       ],
