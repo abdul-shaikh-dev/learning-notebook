@@ -779,6 +779,12 @@
       "takeaway": "An unbalanced BST keeps keys in order, but its cost depends on its height.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A dictionary finds an exact key quickly but cannot answer ordered questions cheaply: the smallest key above 50, every key between two dates, the next appointment after now. A sorted list answers those but makes inserting slow. A binary search tree keeps keys ordered and still supports insertion and deletion, which is why ordered maps in many languages, and database indexes, are trees."
+          ]
+        },
+        {
           "title": "Connect a tree picture to node references",
           "paragraphs": [
             "A node is a record containing a key and references to its left and right children. `None` means that child is absent. A class constructor uses `self` to attach these fields to the new object. Child references point to other nodes rather than copying their entire subtrees.",
@@ -816,6 +822,27 @@
             "Self-balancing trees repair their shape after each change with local rotations. AVL trees keep the heights of sibling subtrees within one of each other. Red-black trees allow a little more imbalance in exchange for fewer rotations. Databases use B-trees, whose wide nodes hold many keys per disk page. Python has no built-in balanced tree. Use a `dict` for exact lookups, and `bisect` on a sorted list for ordered queries."
           ],
           "example": "import random\n\ndef bst_height(values):\n    def insert(node, value):\n        if node is None:\n            return [value, None, None]\n        side = 1 if value < node[0] else 2\n        node[side] = insert(node[side], value)\n        return node\n\n    def height(node):\n        return 0 if node is None else 1 + max(height(node[1]), height(node[2]))\n\n    root = None\n    for value in values:\n        root = insert(root, value)\n    return height(root)\n\nn = 127\nordered = list(range(n))\nshuffled = ordered[:]\nrandom.Random(4).shuffle(shuffled)\nprint(\"sorted inserts:\", bst_height(ordered))\nprint(\"random inserts:\", bst_height(shuffled))\nprint(\"balanced:\", n.bit_length())\n\n# Expected output:\n# sorted inserts: 127\n# random inserts: 13\n# balanced: 7"
+        },
+        {
+          "title": "A realistic case: range queries with an inorder walk",
+          "paragraphs": [
+            "A booking system stores appointment times as keys and needs every booking between two times. An inorder walk visits keys in sorted order. Pruning makes it efficient: when the current key is below the range, nothing in its left subtree can qualify, so skip it, and symmetrically on the right. Only the paths along the range boundaries and the matching keys are visited.",
+            "For the tree built from 50, 30, 70, 20, 40, 60 and 80, the query from 35 to 65 visits the root, goes left to 30, skips its left child 20, takes 40, returns to 50, then goes right to 70, takes 60 and skips 80."
+          ],
+          "example": "def insert(node, key):\n    if node is None:\n        return {\"key\": key, \"left\": None, \"right\": None}\n    side = \"left\" if key < node[\"key\"] else \"right\"\n    node[side] = insert(node[side], key)\n    return node\n\ndef in_range(node, low, high, out):\n    if node is None:\n        return out\n    if low < node[\"key\"]:\n        in_range(node[\"left\"], low, high, out)\n    if low <= node[\"key\"] <= high:\n        out.append(node[\"key\"])\n    if node[\"key\"] < high:\n        in_range(node[\"right\"], low, high, out)\n    return out\n\nroot = None\nfor key in [50, 30, 70, 20, 40, 60, 80]:\n    root = insert(root, key)\nprint(in_range(root, 35, 65, []))\n\n# Expected output:\n# [40, 50, 60]"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "The tree is only as fast as it is short. Sorted or nearly sorted insertions build a chain, and every operation becomes linear. Checking the ordering rule only between a parent and its direct children misses a descendant that is on the wrong side of a higher ancestor, so validators must carry lower and upper bounds down the tree.",
+            "Deletion is where most hand-written trees break: forgetting to reconnect the successor right child loses a subtree, and copying a key without removing its old node leaves a duplicate."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A binary search tree keeps smaller keys on the left and larger keys on the right, so search, insertion and deletion follow one path and cost O(h). Inorder traversal yields sorted keys and supports range queries with pruning. Balance decides whether h is about log n or n."
+          ]
         }
       ],
       "exercise": {
@@ -853,6 +880,14 @@
       "takeaway": "Use a queue to explore unweighted shortest paths by layers.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Road maps, social networks, web links, package dependencies and network cables are all graphs: things connected by relationships. Many questions about them, such as how many hops separate two people or which machines a fault can reach, are graph search questions. Once you can model a problem as a graph, a small set of algorithms answers a very wide range of questions.",
+            "Modelling is a decision. Vertices might be people, intersections or states of a puzzle, and edges might be friendships, roads or legal moves. Directed edges model one-way relationships such as following someone or calling a service, while undirected edges model mutual ones such as a cable. Getting this right matters more than the search code that follows.",
+            "Breadth-first search is the first of those algorithms. It explores in rings of increasing distance from the start, which makes it the right tool whenever every edge counts the same."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "A graph stores vertices and edges. Unlike a tree, it can contain cycles and more than one route. An adjacency list maps each vertex to its neighbours. Directed edges have a direction.",
@@ -871,6 +906,35 @@
           "paragraphs": [
             "A has a direct edge to B that costs nine, and an edge to C that costs one. C reaches B for one more. BFS reports one hop to B, which correctly answers the question of fewest edges. It does not choose the cheaper route with two edges. Before you trace a queue, say whether you minimise hops, weight, elapsed time or something else.",
             "The method-selection lab runs both BFS and Dijkstra on this same graph. An unreachable Z is absent from both reachable-distance maps. Reporting zero for Z would confuse unreachable with the legitimate zero distance from A to itself. Use the result representation to preserve that distinction."
+          ]
+        },
+        {
+          "title": "Worked example: trace the queue layer by layer",
+          "paragraphs": [
+            "Take the undirected graph where A links to B and C, B links to D, C links to D and E, and E links to F. Start at A with distance 0. The queue holds A. Taking A discovers B and C at distance 1, so the queue is B, C. Taking B discovers D at distance 2. Taking C finds D already seen, so it only adds E at distance 2. The queue is D, E. D adds nothing new, and E adds F at distance 3.",
+            "Each vertex entered the queue exactly once, because it was marked seen at that moment. The `parent` map records who discovered each vertex, and walking it backwards from F gives one shortest route: F, E, C, A, reversed to A, C, E, F."
+          ],
+          "example": "from collections import deque\n\ngraph = {\"A\": [\"B\", \"C\"], \"B\": [\"A\", \"D\"], \"C\": [\"A\", \"D\", \"E\"],\n         \"D\": [\"B\", \"C\"], \"E\": [\"C\", \"F\"], \"F\": [\"E\"]}\n\ndef bfs_route(graph, start, goal):\n    parent = {start: None}\n    queue = deque([start])\n    while queue:\n        node = queue.popleft()\n        print(\"visit\", node, \"queue now\", list(queue))\n        if node == goal:\n            break\n        for neighbor in graph[node]:\n            if neighbor not in parent:\n                parent[neighbor] = node\n                queue.append(neighbor)\n    if goal not in parent:\n        return None\n    route = []\n    while goal is not None:\n        route.append(goal)\n        goal = parent[goal]\n    return route[::-1]\n\nprint(bfs_route(graph, \"A\", \"F\"))\n\n# Expected output:\n# visit A queue now []\n# visit B queue now ['C']\n# visit C queue now ['D']\n# visit D queue now ['E']\n# visit E queue now []\n# visit F queue now []\n# ['A', 'C', 'E', 'F']"
+        },
+        {
+          "title": "A realistic case: blast radius of an outage",
+          "paragraphs": [
+            "An operations team keeps a map of which services call which. When the database fails, every service that depends on it, directly or through others, is affected. Reverse the edges so they point from a service to the services that call it, then run BFS from the failed service. The distances tell responders how many hops away each affected service is.",
+            "The billing report never calls the database, directly or indirectly, so it does not appear in the result. Unreachable means unaffected here, which is why the result keeps only reachable vertices."
+          ],
+          "example": "from collections import deque, defaultdict\n\ncalls = {\"web\": [\"api\"], \"api\": [\"auth\", \"db\"], \"auth\": [\"db\"], \"worker\": [\"db\"], \"billing-report\": [\"files\"]}\ncallers = defaultdict(list)\nfor service, targets in calls.items():\n    for target in targets:\n        callers[target].append(service)\n\ndef affected_by(failed):\n    distance = {failed: 0}\n    queue = deque([failed])\n    while queue:\n        node = queue.popleft()\n        for caller in callers[node]:\n            if caller not in distance:\n                distance[caller] = distance[node] + 1\n                queue.append(caller)\n    return distance\n\nprint(affected_by(\"db\"))\n\n# Expected output:\n# {'db': 0, 'api': 1, 'auth': 1, 'worker': 1, 'web': 2}"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Marking vertices as seen when they leave the queue, instead of when they enter, lets the same vertex be queued many times in a dense graph. Forgetting a seen set entirely loops forever on any cycle. Storing an undirected graph with only one direction of each edge makes some vertices unreachable by accident.",
+            "BFS answers fewest edges, not lowest cost. As soon as edges carry different weights, it can return a route that is longer in time or money, and Dijkstra in lesson 20 is needed."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A graph is vertices plus edges, usually stored as an adjacency list. BFS uses a queue to visit vertices in order of edge distance and finds fewest-hop routes in O(V + E). Mark vertices as seen when you enqueue them, keep a parent map to rebuild routes and leave unreachable vertices out of the result."
           ]
         }
       ],
@@ -909,6 +973,12 @@
       "takeaway": "A heap efficiently exposes an extreme, not a fully sorted sequence.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Many programs repeatedly need \"the most urgent thing next\": the earliest timer, the highest priority job, the closest unexplored location, the cheapest open order. Sorting everything after each change costs O(n log n) per change. A heap keeps just enough order to hand over the smallest item in O(log n), which makes schedulers, event simulations and Dijkstra efficient."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "A min-heap keeps the smallest element at its root. In Python, `heapq` works on a list. Pushing or popping takes time logarithmic in the heap's size. Reading the minimum takes constant time when the heap is not empty.",
@@ -941,6 +1011,27 @@
           "title": "Common misconception",
           "paragraphs": [
             "A heap is a poor structure for searching. Finding any given item, or checking whether it is present, still means scanning the list, because only parents and children are ordered. Note also that the `heapq` functions work on a min-heap. The usual way to get the largest first is to push negated priorities, such as `(-priority, sequence, task)`."
+          ]
+        },
+        {
+          "title": "A realistic case: the top k from a stream",
+          "paragraphs": [
+            "A dashboard shows the five largest orders of the day while orders keep arriving. Keeping every order and sorting is wasteful. Instead keep a min-heap of at most k orders. Its root is the smallest of the current top k. A new order larger than the root replaces it with `heapreplace`, and a smaller order is ignored. Memory stays at k and each order costs O(log k).",
+            "With k = 3 the heap keeps 900, 700 and 1200 at the end. `heapq.nlargest(k, values)` does the same for a finished list, and the result matches."
+          ],
+          "example": "import heapq\n\ndef top_k(stream, k):\n    heap = []\n    for amount in stream:\n        if len(heap) < k:\n            heapq.heappush(heap, amount)\n        elif amount > heap[0]:\n            heapq.heapreplace(heap, amount)\n    return sorted(heap, reverse=True)\n\norders = [120, 900, 45, 700, 300, 1200, 80]\nprint(top_k(orders, 3))\nprint(heapq.nlargest(3, orders))\n\n# Expected output:\n# [1200, 900, 700]\n# [1200, 900, 700]"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`heapq.heapify` turns an existing list into a heap in O(n), which is cheaper than pushing items one at a time. Modifying the heap list directly, by appending or sorting part of it, breaks the heap property, and later pops return wrong items without any error. Entries whose first fields tie fall back to comparing later fields, so storing uncomparable objects such as dictionaries raises `TypeError` unless a sequence number comes first.",
+            "Changing the priority of an item already in the heap is not supported by `heapq`. The common workaround is lazy deletion: push a new entry and skip stale ones when they are popped, as Dijkstra does."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A min-heap keeps every parent no larger than its children, stored in a list where the children of i are 2i + 1 and 2i + 2. Push and pop cost O(log n) and the minimum is always at index 0. Use tuples with a sequence number for priorities, negate keys for a max-heap and use a bounded heap for top k problems."
           ]
         }
       ],
@@ -979,6 +1070,13 @@
       "takeaway": "Reuse solutions to overlapping subproblems with a clearly defined state.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Some problems branch into the same smaller questions again and again. Plain recursion answers each repeat from scratch, so the work grows exponentially. Computing the 40th stair count recursively makes hundreds of millions of calls, while a table makes forty. Dynamic programming is the discipline of noticing the repeats and solving each one once.",
+            "It powers spell checkers, route planners, DNA alignment, text diff tools and resource planning. The technique is general, but each problem needs its own carefully defined state."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Dynamic programming stores answers to repeated subproblems. Define what each state means before writing a recurrence. For ways to climb n steps using moves of one or two, ways(n)=ways(n−1)+ways(n−2).",
@@ -997,6 +1095,35 @@
           "paragraphs": [
             "With unlimited coins of values 1, 3 and 4, define best[a] as the fewest coins for amount a. The last coin c leaves amount a-c, so each reachable best[a-c]+1 is a candidate. Start with best[0]=0. Represent amounts you cannot reach with `None`, not zero. At six, using three after three gives two coins, while a greedy four leaves two ones.",
             "The reference computes states in increasing order of amount, because every positive coin leads to a smaller amount. For target T and k denominations it does O(Tk) candidate work and uses O(T) storage. T is the numeric amount, so a huge value can be expensive even when its decimal input is short. The exercise oracle explores reachable amounts with BFS instead. When the two agree on small cases, that is evidence from a different mechanism."
+          ]
+        },
+        {
+          "title": "Worked example: count the repeated work",
+          "paragraphs": [
+            "Plain recursion for the stair count calls `ways(n - 1)` and `ways(n - 2)`, and each of those calls repeats the pattern. Counting calls shows the explosion: n = 10 needs 177 calls, n = 20 needs 21,891 and n = 30 needs over 2.6 million. The memoised version computes each n once, so n = 30 needs 31 distinct computations.",
+            "The cache turns a tree of calls into a chain. The table version makes the same idea explicit: fill counts from 0 upwards, each entry reading two earlier entries, so every subproblem is solved exactly once in a fixed order."
+          ],
+          "example": "from functools import cache\n\ncalls = 0\ndef slow(n):\n    global calls\n    calls += 1\n    return 1 if n <= 1 else slow(n - 1) + slow(n - 2)\n\nfor n in [10, 20, 30]:\n    calls = 0\n    result = slow(n)\n    print(n, result, calls)\n\n@cache\ndef fast(n):\n    return 1 if n <= 1 else fast(n - 1) + fast(n - 2)\n\nprint(fast(30), fast.cache_info().currsize)\n\n# Expected output:\n# 10 89 177\n# 20 10946 21891\n# 30 1346269 2692537\n# 1346269 31"
+        },
+        {
+          "title": "A realistic case: edit distance between two words",
+          "paragraphs": [
+            "A spell checker suggests words that need the fewest single-character edits. Define `d[i][j]` as the edits needed to turn the first i letters of one word into the first j letters of the other. The last step was an insertion, a deletion or a substitution, which is free when the letters already match. So each cell is the minimum of three neighbours plus their costs.",
+            "Turning \"kitten\" into \"sitting\" takes three edits: substitute k with s, substitute e with i and insert g. The table has (m + 1) × (n + 1) cells, each filled once, so the cost is O(mn)."
+          ],
+          "example": "def edit_distance(a, b):\n    d = [[0] * (len(b) + 1) for _ in range(len(a) + 1)]\n    for i in range(len(a) + 1):\n        d[i][0] = i\n    for j in range(len(b) + 1):\n        d[0][j] = j\n    for i in range(1, len(a) + 1):\n        for j in range(1, len(b) + 1):\n            same = a[i - 1] == b[j - 1]\n            d[i][j] = min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (0 if same else 1))\n    return d[-1][-1]\n\nprint(edit_distance(\"kitten\", \"sitting\"), edit_distance(\"\", \"abc\"), edit_distance(\"same\", \"same\"))\n\n# Expected output:\n# 3 3 0"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A vague state is the most common failure. \"Best answer so far\" is not a state. \"Fewest coins for exactly amount a\" is. Filling a table in an order where some cell reads a neighbour that is not computed yet gives silently wrong answers. Using 0 for \"impossible\" confuses it with a real answer of zero.",
+            "Memory can also be the limit. A table of 10,000 by 10,000 cells holds 100 million entries. When each row reads only the previous row, as in edit distance, keep two rows instead of the whole table and the memory drops from O(mn) to O(n). Memoising a function whose result depends on something outside its arguments, such as a global list, caches wrong answers. Huge numeric parameters, such as an amount of a billion, make table methods impractical even when the code is correct."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Dynamic programming solves each overlapping subproblem once. Define the state in a sentence, derive the recurrence from the last choice, set base cases and compute in an order where every dependency is ready. Use a cache for a recursive version or a table for an iterative one, and mark impossible states explicitly."
           ]
         }
       ],
@@ -1102,6 +1229,14 @@
       "takeaway": "Changing a link changes what is reachable. Finding the link is often the expensive part.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Python hides most pointer work, but references are everywhere: variables, list slots and object attributes all refer to objects rather than containing them. Linked nodes make those references visible. Working with them teaches the reasoning behind trees, graphs, undo histories and the internals of structures such as `deque` and the LRU cache.",
+            "A singly linked node knows only its successor, so removing a node needs a reference to the node before it. A doubly linked node also knows its predecessor, which makes removal possible from the node alone at the cost of one more reference to keep correct. The empty chain needs a policy too: many implementations keep a dummy head node so that inserting at the front is no different from inserting anywhere else.",
+            "Linked structures are also where order of operations matters most. Reassigning one reference in the wrong order can make the rest of a chain unreachable, and Python will quietly reclaim it. No error is raised, and the data is simply gone."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Model a chain as a node with a value and a next reference. To insert after a known node, first point the new node at the old successor, then point the known node at the new node. Reversing that order can lose the remainder of the chain. Empty lists need an explicit head policy."
@@ -1118,6 +1253,36 @@
           "title": "Correctness and cost",
           "paragraphs": [
             "Inserting after a node you already hold takes O(1) time. Searching by value takes O(n). The traversal assumes a chain with no cycle. A cycle needs a detection policy. A Python list is usually simpler when indexed access and locality matter."
+          ]
+        },
+        {
+          "title": "Worked example: reverse a chain in place",
+          "paragraphs": [
+            "Reversing a chain means pointing every `next` reference backwards. Walk the chain with three names: `previous`, `current` and the saved `following`. Save the successor first, point the current node back, then step both names forward. If you point back before saving the successor, the rest of the chain is lost.",
+            "Trace 1, 2, 3. Start with previous = None and current = 1. Save 2, point 1 at None, move on: previous = 1, current = 2. Save 3, point 2 at 1, move on. Save None, point 3 at 2, move on. Current is None, so previous, node 3, is the new head, and the chain reads 3, 2, 1. Each node was visited once and no new nodes were created."
+          ],
+          "example": "class Node:\n    def __init__(self, value, next=None):\n        self.value, self.next = value, next\n\ndef reverse(head):\n    previous, current = None, head\n    while current is not None:\n        following = current.next     # save the rest first\n        current.next = previous\n        previous, current = current, following\n    return previous\n\ndef show(head):\n    out = []\n    while head:\n        out.append(head.value)\n        head = head.next\n    return out\n\nhead = Node(1, Node(2, Node(3)))\nprint(show(reverse(head)))\nprint(show(reverse(None)))\n\n# Expected output:\n# [3, 2, 1]\n# []"
+        },
+        {
+          "title": "A realistic case: a least recently used cache",
+          "paragraphs": [
+            "A web service caches the results of slow lookups but has room for only a few. When it is full, it evicts the entry used least recently. This needs two operations to be fast: find an entry by key, and move an entry to the \"recently used\" end. A dictionary does the first, and a doubly linked list does the second, because unlinking a known node is constant time.",
+            "Python packages that combination as `OrderedDict`, whose `move_to_end` and `popitem(last=False)` are constant time. With capacity 2, reading `a` makes `b` the oldest entry, so adding `c` evicts `b`. `functools.lru_cache` uses the same idea for function results."
+          ],
+          "example": "from collections import OrderedDict\n\nclass LRUCache:\n    def __init__(self, capacity):\n        self.capacity, self.data = capacity, OrderedDict()\n\n    def get(self, key):\n        if key not in self.data:\n            return None\n        self.data.move_to_end(key)\n        return self.data[key]\n\n    def put(self, key, value):\n        self.data[key] = value\n        self.data.move_to_end(key)\n        if len(self.data) > self.capacity:\n            self.data.popitem(last=False)\n\ncache = LRUCache(2)\ncache.put(\"a\", 1); cache.put(\"b\", 2)\ncache.get(\"a\")\ncache.put(\"c\", 3)\nprint(list(cache.data), cache.get(\"b\"))\n\n# Expected output:\n# ['a', 'c'] None"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Reassigning a reference before saving what it pointed to loses the rest of the chain. Forgetting the empty chain, where the head is `None`, causes `AttributeError` on the first `.next`. A chain that accidentally loops back on itself makes every traversal run forever. Floyd cycle detection, with one pointer moving one step and another moving two, finds such loops in O(1) extra space.",
+            "Linked lists are rarely the fastest choice in Python, because each node is a separate object and following references is slow compared with indexing a list. Use them when you hold references to nodes and need constant-time splicing."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A linked node holds a value and a reference to the next node. Inserting or removing next to a node you already hold is O(1), but finding a node is O(n). Save a reference before overwriting it, handle the empty chain and use a doubly linked structure, as `OrderedDict` does, when you need fast moves and removals.",
+            "When you test linked code, draw the boxes and arrows for a three-node chain and update the drawing one assignment at a time. Most pointer bugs become obvious on paper, and the same three cases, empty, one node and several nodes, catch the rest."
           ]
         }
       ],
@@ -1156,6 +1321,14 @@
       "takeaway": "Merge two sorted runs while preserving the invariant that the output prefix is sorted.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Merge sort is the clearest example of divide and conquer: split the problem in half, solve each half and combine the results. It guarantees O(n log n) time on every input, keeps equal items in order and works on data too large for memory, because merging only reads each sorted run from front to back.",
+            "The correctness argument is short. A list of zero or one item is sorted. If both halves come back sorted, the merge keeps an invariant: the output built so far is sorted, and every item in it is no larger than any item still waiting in either half. Taking the smaller front item keeps that true, so when both halves are empty the output is the whole input in sorted order. Induction on the length then proves the full algorithm.",
+            "Its merge step is also a pattern of its own. Combining two sorted streams appears in database joins, log processing and the external sorts that handle files larger than RAM. Learning merge sort is learning that pattern."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Divide the input until runs have size zero or one. During merging, the smallest unconsumed value must be at the front of one of the runs. Select that value, advance its pointer, and repeat. Taking from the left on equal keys preserves stability."
@@ -1172,6 +1345,36 @@
           "title": "Correctness and cost",
           "paragraphs": [
             "Each level of recursion merges O(n) values, and there are O(log n) levels. The time is O(n log n) when comparisons cost a constant amount. This copying implementation uses O(n) extra storage at its peak, plus recursion bookkeeping. The total allocated over the run is larger. In most Python applications the built-in sort is the better choice."
+          ]
+        },
+        {
+          "title": "Worked example: trace the splits and merges",
+          "paragraphs": [
+            "Sort `[5, 2, 4, 1]`. The list splits into `[5, 2]` and `[4, 1]`, and each of those into single items, which are already sorted. Merging 5 and 2 compares the two fronts and takes 2 first, giving `[2, 5]`. Merging 4 and 1 gives `[1, 4]`. The final merge compares 2 with 1 and takes 1, then 2 with 4 and takes 2, then 5 with 4 and takes 4, and the leftover 5 is appended.",
+            "The printed trace shows each merge with its inputs. There are log₂ 4 = 2 levels of merging, and each level handles all four items, which is where n log n comes from."
+          ],
+          "example": "def merge_sort(items, depth=0):\n    if len(items) < 2:\n        return list(items)\n    mid = len(items) // 2\n    left = merge_sort(items[:mid], depth + 1)\n    right = merge_sort(items[mid:], depth + 1)\n    out, i, j = [], 0, 0\n    while i < len(left) and j < len(right):\n        if left[i] <= right[j]:\n            out.append(left[i]); i += 1\n        else:\n            out.append(right[j]); j += 1\n    out += left[i:] + right[j:]\n    print(\"  \" * depth + f\"merge {left} + {right} -> {out}\")\n    return out\n\nmerge_sort([5, 2, 4, 1])\n\n# Expected output:\n#   merge [5] + [2] -> [2, 5]\n#   merge [4] + [1] -> [1, 4]\n# merge [2, 5] + [1, 4] -> [1, 2, 4, 5]"
+        },
+        {
+          "title": "A realistic case: merge sorted files without loading them",
+          "paragraphs": [
+            "Three servers each write a log sorted by time, and an analyst wants one combined timeline. The merge step generalises to any number of sorted inputs with a heap of the current front items. `heapq.merge` does exactly this lazily: it reads one item at a time from each input, so the inputs can be files far larger than memory.",
+            "Because the inputs are already sorted, merging costs O(n log k) for n items across k inputs, much less than sorting everything again."
+          ],
+          "example": "import heapq\n\nweb = [(1, \"web start\"), (5, \"web ready\")]\ndb = [(2, \"db start\"), (3, \"db ready\")]\ncache = [(4, \"cache warm\")]\nfor time, event in heapq.merge(web, db, cache):\n    print(time, event)\n\n# Expected output:\n# 1 web start\n# 2 db start\n# 3 db ready\n# 4 cache warm\n# 5 web ready"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Using `<` instead of `<=` when the two fronts are equal takes from the right first and loses stability. Forgetting to append the leftovers of whichever run is not exhausted drops items. Slicing at every level copies data, which is fine for learning but costs memory, and recursion depth grows with log n, which is safe even for large lists.",
+            "Python itself uses Timsort, which merges naturally occurring runs and is much faster on partly sorted data than a plain top-down merge sort. Merge sort needs O(n) extra space for merging. When memory is tight and stability does not matter, an in-place method such as heapsort or quicksort may be preferred."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Merge sort splits the input, sorts each half and merges the sorted halves by repeatedly taking the smaller front item. It always takes O(n log n) time, is stable when ties take from the left and uses O(n) extra space. The merge step on its own combines sorted streams, and `heapq.merge` does it lazily for many inputs.",
+            "To test a hand-written sort, compare it with `sorted` on many random lists that include duplicates, and check stability by sorting pairs on their first field only and confirming that equal keys keep their original order."
           ]
         }
       ],
@@ -1210,6 +1413,14 @@
       "takeaway": "Partitioning puts one value in its final place. Recursing on both sides sorts the list. Recursing on one side selects a value.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Quicksort is the sort many libraries chose for decades, because its inner loop is short and it works in place. Its partition step is useful on its own: it splits data around a value in one pass, and quickselect uses it to find a median or a percentile without sorting everything.",
+            "The difference from merge sort is where the work happens. Merge sort splits blindly and does its work when combining. Quicksort does its work when splitting, by partitioning, so combining is free: the sorted left side, the pivot values and the sorted right side are already in order. Partitioning in place needs no extra list, which is why quicksort uses less memory than merge sort.",
+            "Quicksort also teaches a lesson about worst cases. Its average is excellent, but a naive pivot choice turns it quadratic on sorted input, which is exactly the input real systems often see. The fix is cheap once you know the cause."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Divide and conquer splits a problem, solves the parts and combines the answers. Merge sort does its work in the combine step. Quicksort does it in the split. It partitions around a pivot so smaller values sit to the left and larger values to the right, then sorts each side. Nothing needs combining.",
@@ -1232,6 +1443,27 @@
             "Quickselect takes O(n) on average and has the same quadratic worst case. Quicksort is not stable. No comparison sort can beat O(n log n) in the worst case. Counting sort avoids comparisons and runs in O(n + k) when the keys are small integers below k. Python's `sorted` uses Timsort, which is stable, O(n log n) and fast on partly sorted data. Write your own sort only to learn or for a special case."
           ],
           "example": "import random\n\ndef comparisons(a):\n    count = 0\n    def sort(lo, hi):\n        nonlocal count\n        while lo < hi:\n            pivot, p = a[hi], lo\n            for i in range(lo, hi):\n                count += 1\n                if a[i] < pivot:\n                    a[i], a[p] = a[p], a[i]\n                    p += 1\n            a[p], a[hi] = a[hi], a[p]\n            if p - lo < hi - p:        # recurse into the smaller side\n                sort(lo, p - 1)\n                lo = p + 1\n            else:\n                sort(p + 1, hi)\n                hi = p - 1\n    sort(0, len(a) - 1)\n    return count\n\nn = 400\nshuffled = list(range(n))\nrandom.Random(1).shuffle(shuffled)\nprint(\"already sorted:\", comparisons(list(range(n))))\nprint(\"shuffled:\", comparisons(shuffled))\nprint(\"n(n-1)/2 =\", n * (n - 1) // 2)\n\n# Expected output:\n# already sorted: 79800\n# shuffled: 3476\n# n(n-1)/2 = 79800"
+        },
+        {
+          "title": "A realistic case: the median response time",
+          "paragraphs": [
+            "A monitoring job needs the median of 100,001 response times every minute. Sorting costs O(n log n). Quickselect finds the middle value in O(n) on average, and `statistics.median` gives an independent check. Percentiles work the same way: the 95th percentile of n values is the value at index about 0.95 × (n - 1) in sorted order.",
+            "Quickselect reorders its input, so call it on a copy if the original order matters. With a random pivot, inputs that are already sorted cause no slowdown."
+          ],
+          "example": "import random, statistics\n\ndef quickselect(values, k, rng):\n    while True:\n        pivot = values[rng.randrange(len(values))]\n        less = [v for v in values if v < pivot]\n        equal = [v for v in values if v == pivot]\n        if k < len(less):\n            values = less\n        elif k < len(less) + len(equal):\n            return pivot\n        else:\n            k -= len(less) + len(equal)\n            values = [v for v in values if v > pivot]\n\nrng = random.Random(3)\ntimes = [rng.randint(20, 900) for _ in range(100_001)]\nmiddle = quickselect(times, len(times) // 2, random.Random(1))\nprint(middle == statistics.median(times))\nprint(quickselect(list(range(10)), 9, random.Random(1)))\n\n# Expected output:\n# True\n# 9"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A first or last element pivot on sorted or reverse sorted input makes every partition remove one item, giving O(n²) time and, in recursive versions, a stack depth of n. Many equal values cause the same problem with a two-way partition, which is why the three-way split into less, equal and greater matters.",
+            "Partition code is easy to get subtly wrong at the boundaries. Test empty input, one item, all equal items, already sorted input and reverse sorted input, and compare against `sorted` on many random lists."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Quicksort partitions around a pivot so the pivot lands in its final place, then sorts each side. Random pivots give O(n log n) expected time, and a three-way split handles duplicates. Quickselect recurses into one side only and finds the k-th smallest value in expected O(n). Use Python `sorted` for real work, and keep quicksort and quickselect for learning, for selection problems and for special cases."
+          ]
         }
       ],
       "exercise": {
