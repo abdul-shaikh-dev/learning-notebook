@@ -6,4 +6,7 @@ assert.ok(rows.length>0&&rows.every(r=>Number.isInteger(r.words)&&typeof r.worke
 assert.equal(s.lessons,rows.length);assert.equal(s.withoutWorkedExample,rows.filter(r=>!r.worked).length);assert.ok(s.p10<=s.median&&s.median<=s.p90);
 const expanded=['data-structures-algorithms/stacks-queues','cloud-infrastructure/dependencies','data-structures-algorithms/maps','messaging-events/launch-review','networking-web/protocol-evolution','full-stack-journey/response-validation','cloud-infrastructure/launch-review','full-stack-journey/parameters','testing-debugging/debug-report','data-structures-algorithms/heaps','networking-web/request-journey','networking-web/certificates','testing-debugging/failures','testing-debugging/fixtures','testing-debugging/contracts-adapters'];
 for(const id of expanded){const r=rows.find(x=>x.course+'/'+x.lesson===id);assert.ok(r,id);assert.ok(r.worked,id+' has a worked example');assert.ok(r.words>=150,id+' has at least 150 words of explanation ('+r.words+')');}
-console.log('Depth report: '+s.lessons+' lessons measured; '+expanded.length+' expanded lessons keep a worked example and 150+ words.');
+// Python was rewritten to the depth standard (#275): every lesson keeps a worked example and at least 700 words.
+const python=rows.filter(r=>r.course==='python');assert.ok(python.length>=27,'Python lessons are measured');
+for(const r of python){assert.ok(r.worked,'python/'+r.lesson+' has a worked example');assert.ok(r.words>=700,'python/'+r.lesson+' has at least 700 words of explanation ('+r.words+')');}
+console.log('Depth report: '+s.lessons+' lessons measured; '+expanded.length+' expanded lessons keep a worked example and 150+ words; '+python.length+' Python lessons keep 700+ words.');
