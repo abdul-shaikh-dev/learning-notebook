@@ -135,6 +135,13 @@
       "takeaway": "C# is the language. The SDK builds and runs .NET projects.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "C# runs on .NET, which is used for web APIs, desktop applications, games built with Unity, cloud services and command-line tools. Before any of that, you need a reliable loop: write code, build it, run it, read what happened, and change it. Most early frustration comes from not knowing which part of that loop failed.",
+            "This lesson separates the pieces. The SDK is the toolset you develop with. The runtime runs finished programs. The compiler turns C# into an intermediate form the runtime executes. Knowing which one produced an error message tells you where to look, and that saves more time than any language feature."
+          ]
+        },
+        {
           "title": "The project and runtime",
           "paragraphs": [
             "The SDK includes tools for creating projects, compiling C#, restoring packages and running applications. The runtime executes compiled applications. Installing only a runtime is insufficient for these lessons.",
@@ -149,6 +156,36 @@
             "Every console example in lessons 1 to 8 is a separate complete `Program.cs` unless it says otherwise. Do not add all the examples to one file. A missing semicolon or an unclosed quote is a compiler error. Read the first error and its line before you change unrelated code."
           ],
           "example": "Console.WriteLine(\"Hello, C#!\");\n// Expected: Hello, C#!"
+        },
+        {
+          "title": "Worked example: read the program top to bottom",
+          "paragraphs": [
+            "A C# program with top-level statements runs its statements in order, from the top of `Program.cs` downwards. The example declares two variables, prints a line built from them, then prints a calculation. Each `Console.WriteLine` call writes one line and moves to the next.",
+            "Trace it. `name` holds the text `Ana` and `minutes` holds the whole number 25. The first line inserts both into an interpolated string. The second line multiplies 25 by 4 before printing, so the arithmetic happens first and the result, 100, is what appears. Nothing runs until `dotnet run` builds the file; if the build fails, no line is printed at all."
+          ],
+          "example": "string name = \"Ana\";\nint minutes = 25;\nConsole.WriteLine($\"{name} plans {minutes} minutes today.\");\nConsole.WriteLine($\"Four days: {minutes * 4} minutes\");\n\n// Expected output:\n// Ana plans 25 minutes today.\n// Four days: 100 minutes"
+        },
+        {
+          "title": "A realistic case: it works on my machine",
+          "paragraphs": [
+            "A new team member clones a project and runs `dotnet run`. It fails with an error saying the required SDK version is not installed. The project contains a `global.json` file that pins the SDK to a specific major version, and the newcomer has a different one. Nothing is wrong with the code.",
+            "Running `dotnet --info` shows every installed SDK and runtime, and `dotnet --list-sdks` shows just the SDKs. The fix is to install the pinned version, not to delete `global.json`, because the pin exists so that everyone, including the build server, compiles with the same tools. Reading the first line of the error, rather than the whole wall of text, found the cause in a minute.",
+            "The same habit helps with compiler errors. Each one names a file, a line, a column and an error code such as CS1002, which means a semicolon is expected. Fix the first error and build again, because one missing character often causes several later errors that disappear with it."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Beginners often install only the runtime, which can run programs but cannot build them, and then wonder why `dotnet new` is missing. Others install a preview SDK because its number is higher, and later find that a library or a build server does not support it. Use the current supported SDK unless a project pins another.",
+            "Copying several lesson examples into one `Program.cs` is another common trap. Top-level statements must come before type declarations, and two examples that both declare a class with the same name will not compile together. Keep each example in its own project, or replace the file each time."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "The SDK builds and runs C# projects; the runtime only runs them. A top-level `Program.cs` runs its statements from top to bottom. Use `dotnet --info` when tools are missing, read the first compiler error with its line and code, and keep each example in its own file.",
+            "When something fails, ask which part of the loop failed: the tools, the build or the running program. The answer tells you which message to read first."
+          ]
         }
       ],
       "exercise": {
@@ -187,6 +224,13 @@
       "takeaway": "Choose types deliberately and handle null before using a value.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Every value in C# has a type that the compiler checks before the program runs. That catches a whole class of mistakes early: adding a word to a number, passing a date where a price was expected. It also means choosing the wrong type leads to quiet errors, such as money rounded wrongly or a fraction discarded by integer division.",
+            "Missing data is the other everyday problem. Input can be absent, a lookup can find nothing, a file can be empty. C# marks values that may be missing with nullable types, and the compiler warns when you use one without checking. Learning to read those warnings, rather than silencing them, prevents the most common crash in .NET code."
+          ]
+        },
+        {
           "title": "Numbers and strings",
           "paragraphs": [
             "`int` holds whole numbers. `decimal` suits decimal money arithmetic. `bool` holds `true` or `false`, and `string` holds text. `var` asks the compiler to infer a type. It does not make a variable dynamically typed.",
@@ -208,6 +252,35 @@
             "Nullable annotations guide the compiler's analysis. They do not validate user input at runtime. Do not add `!` just to silence a warning. `TryParse` handles expected invalid input without an exception."
           ],
           "example": "string? input = \"12\";\nif (int.TryParse(input, out int age))\n    Console.WriteLine(age + 1);\nelse\n    Console.WriteLine(\"Enter a whole number\");\n// Expected: 13"
+        },
+        {
+          "title": "Worked example: the same calculation with three types",
+          "paragraphs": [
+            "The example splits a bill of 10 between 3 people using `int`, `double` and `decimal`. Each type follows different rules, and printing the result shows the difference directly.",
+            "Trace each line. Integer division of 10 by 3 discards the remainder and gives 3, so one unit of money disappears. The `double` result is 3.3333333333333335, because binary floating point cannot represent one third exactly, and the last digit shows the error. The `decimal` result is 3.3333333333333333333333333333, which is still rounded, but in base ten, the way people expect money to behave. The last line rounds it to two places for display."
+          ],
+          "example": "int whole = 10 / 3;\ndouble approx = 10.0 / 3;\ndecimal money = 10m / 3;\nConsole.WriteLine(whole);\nConsole.WriteLine(approx.ToString(\"R\", System.Globalization.CultureInfo.InvariantCulture));\nConsole.WriteLine(money.ToString(System.Globalization.CultureInfo.InvariantCulture));\nConsole.WriteLine(Math.Round(money, 2).ToString(System.Globalization.CultureInfo.InvariantCulture));\n\n// Expected output:\n// 3\n// 3.3333333333333335\n// 3.3333333333333333333333333333\n// 3.33"
+        },
+        {
+          "title": "A realistic case: a price that drifted by a cent",
+          "paragraphs": [
+            "A shop stored prices as `double`. A basket of three items at 0.10 each was shown as 0.30, but a check `total == 0.30` was false, because the stored sum was 0.30000000000000004. A discount rule that applied only to totals of exactly 0.30 or more failed on some baskets and not others, and customers noticed.",
+            "Switching prices to `decimal` fixed the comparison, because 0.10 is exact in base ten. The team also wrote down a rounding rule, round half away from zero to two places at the end of the calculation, and applied it in one method, so that every screen and every invoice rounded the same way."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Type choices break at boundaries. Converting a large `long` to `int` silently wraps around unless the code runs in a `checked` context, and converting a `double` to `decimal` can carry the binary error into money. Choose the type at the edge where data enters, and convert deliberately.",
+            "Nullable analysis breaks when it is silenced. Adding `!` after a value tells the compiler to trust you, and if you are wrong, the program throws `NullReferenceException` at run time, often far from the real cause. Check for null where the value enters your code, return early or supply a default, and let the compiler confirm the rest."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Use `int` for whole counts, `decimal` for money and `double` for measurements where tiny binary errors are acceptable. Integer division discards the fraction. Mark possibly missing values with `?`, check them where they enter, prefer `TryParse` for input, and do not silence nullable warnings with `!`.",
+            "When in doubt about a type, ask what operations the value needs and what a wrong answer would cost. Money and counts deserve exact types."
+          ]
         }
       ],
       "exercise": {
@@ -247,6 +320,13 @@
       "takeaway": "Use branches for decisions and collections for groups of values.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Almost every program makes decisions and handles groups of things: a list of tasks, scores for a class, prices by product code. Branches decide what to do with one value; loops repeat work for each value; collections hold the values and decide how you can find them again.",
+            "Choosing the right collection matters more than it first appears. A list is good for keeping order and visiting every item. A dictionary is good for finding one item by key. Picking the wrong one leads to slow lookups or awkward code, and the bugs that come with it, such as an index one past the end."
+          ]
+        },
+        {
           "title": "Branch and loop",
           "paragraphs": [
             "`if` chooses code based on a boolean condition. `foreach` visits each item in a collection. It is clearer than tracking indexes by hand when you only need the values.",
@@ -261,6 +341,37 @@
             "Decide whether duplicate keys should be rejected or replace a value. A loop boundary using <= instead of < can access one element beyond an array."
           ],
           "example": "var names = new Dictionary<int, string> { [1] = \"Read\" };\nConsole.WriteLine(names.TryGetValue(2, out string? name) ? name : \"Missing\");\n// Expected: Missing"
+        },
+        {
+          "title": "Worked example: group and count with a dictionary",
+          "paragraphs": [
+            "The example counts how many tasks each person owns. A `Dictionary<string, int>` maps each owner to a count. For each task, the loop reads the current count with `TryGetValue`, which returns false and a default of 0 for a new owner, then stores the count plus one.",
+            "Trace the five tasks. Ana is new, so her count becomes 1. Ben becomes 1. Ana again becomes 2. Cy becomes 1. Ana a third time becomes 3. The final loop sorts the keys so the output order does not depend on how the dictionary stores them internally. A dictionary does not promise any particular order."
+          ],
+          "example": "string[] owners = [\"Ana\", \"Ben\", \"Ana\", \"Cy\", \"Ana\"];\nvar counts = new Dictionary<string, int>();\nforeach (string owner in owners)\n{\n    counts.TryGetValue(owner, out int current);\n    counts[owner] = current + 1;\n}\nforeach (string owner in counts.Keys.Order())\n    Console.WriteLine($\"{owner}: {counts[owner]}\");\nConsole.WriteLine(counts.ContainsKey(\"Dee\") ? \"Dee found\" : \"Dee has no tasks\");\n\n// Expected output:\n// Ana: 3\n// Ben: 1\n// Cy: 1\n// Dee has no tasks"
+        },
+        {
+          "title": "A realistic case: a slow import",
+          "paragraphs": [
+            "An import job matched 50,000 incoming orders to 50,000 customers. For each order, it searched a `List<Customer>` for the matching ID. Each search looked at up to 50,000 customers, so the job did up to 2.5 billion comparisons and took over an hour.",
+            "Building a `Dictionary<int, Customer>` from the list once, keyed by customer ID, turned each search into a single lookup. The job finished in under a second. The lists were the same size and the logic was the same; only the collection changed. When code finds one item by a key many times, a dictionary is usually the right choice.",
+            "Sets help in the same way. A `HashSet<int>` of IDs answers whether an ID is present in about the same time however many IDs it holds, which makes it the right choice for checks such as has this order already been imported. A `List<int>` answers the same question by scanning, which grows with the list."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Collections break when they are changed while being looped over. Adding or removing items from a `List<T>` inside a `foreach` over that list throws `InvalidOperationException`. Collect the changes in a second list and apply them after the loop, or loop over a copy.",
+            "Indexes break at the edges. An array of length 3 has indexes 0, 1 and 2, so a loop that runs while `i <= array.Length` reads one past the end and throws `IndexOutOfRangeException`. Prefer `foreach` when you only need the values, and when you need indexes, use `<` with `Length` or `Count`.",
+            "Dictionaries break on missing and duplicate keys. Reading `counts[\"Dee\"]` for a missing key throws `KeyNotFoundException`, and `Add` with an existing key throws `ArgumentException`. Use `TryGetValue` and `ContainsKey` for lookups that may miss, and decide whether a repeated key should replace or be rejected."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Use `if` for decisions and `foreach` to visit every item. Use `List<T>` for ordered groups and `Dictionary<TKey, TValue>` to find items by key quickly. Do not change a collection while looping over it, use `<` for index bounds, and use `TryGetValue` when a key may be missing. Dictionaries do not promise an order, so sort when order matters.",
+            "Before choosing a collection, ask how the code will use it most often: visiting everything in order, finding one item by key, or checking whether something is present."
+          ]
         }
       ],
       "exercise": {
@@ -300,6 +411,13 @@
       "takeaway": "A method names a small operation with explicit inputs and output.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "As soon as a calculation is needed in two places, copying it creates two versions that will eventually disagree. A method gives the calculation one name and one home. Callers pass inputs and get a result, and when the rule changes, it changes in one place.",
+            "A method is also a contract. Its name, parameters and return type promise what it does, and its validation decides which inputs it accepts. Getting that contract right, including what happens with bad input, is what lets other code, and tests, rely on it without reading its body."
+          ]
+        },
+        {
           "title": "Parameters and return values",
           "paragraphs": [
             "A method puts logic in one place so callers do not repeat it. Parameters are local names for the values passed in. A return type describes the result, and void means there is no result.",
@@ -321,6 +439,34 @@
             "Complete the console exercise first. You can return to this optional HTTP example after the integration-checks lesson.",
             "The focused HTTP client returns Session? because a documented 404 means no session exists. A 503 is not an empty result. It throws, so the caller can show a service problem without wrongly saying the record is absent. A successful response with minutes 0 is valid, and it must not be confused with missing data.",
             "The client checks that the ID is positive before it sends anything. The test counts handler calls and proves that an invalid ID sends nothing. It combines two observations: the exception, and the absence of any external attempt. A test that checks only the exception could miss a method that sends first and rejects afterward."
+          ]
+        },
+        {
+          "title": "Worked example: one rule, several callers",
+          "paragraphs": [
+            "The `Discount` method below returns a discount percentage for a basket total and a membership flag. Three callers use it: a price display, a checkout total and a test-style check. None of them repeats the rule; each calls the method and uses the result.",
+            "Trace the calls. A total of 40 without membership gets 0 percent, because it is under the 50 threshold. A total of 80 without membership gets 5 percent. A member with 80 gets 10 percent. The checkout line applies the 10 percent to 80 and prints 72. If the threshold changes to 60, only the method changes, and every caller follows."
+          ],
+          "example": "Console.WriteLine($\"40, guest: {Discount(40m, false)}%\");\nConsole.WriteLine($\"80, guest: {Discount(80m, false)}%\");\nConsole.WriteLine($\"80, member: {Discount(80m, true)}%\");\nConsole.WriteLine($\"Checkout: {Apply(80m, Discount(80m, true))}\");\nConsole.WriteLine(Discount(50m, false) == 5 ? \"boundary ok\" : \"boundary wrong\");\n\nstatic int Discount(decimal total, bool member)\n{\n    if (total < 0) throw new ArgumentOutOfRangeException(nameof(total));\n    if (total < 50m) return 0;\n    return member ? 10 : 5;\n}\n\nstatic decimal Apply(decimal total, int percent) => total - total * percent / 100;\n\n// Expected output:\n// 40, guest: 0%\n// 80, guest: 5%\n// 80, member: 10%\n// Checkout: 72\n// boundary ok"
+        },
+        {
+          "title": "A realistic case: a method that printed instead of returning",
+          "paragraphs": [
+            "A team wrote `PrintInvoiceTotal(order)`, which calculated the total and wrote it to the console. Later they needed the same total in a web API, in an email and in a test. None of those could use a method that printed, so each copied the calculation, and within months the three copies handled tax slightly differently.",
+            "They replaced it with `InvoiceTotal(order)`, which returns a `decimal` and does nothing else. The console, the API, the email and the tests all call it and decide for themselves how to show the result. Separating calculation from output is one of the simplest changes that makes code reusable."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Methods break when their contract is unclear about bad input. A method that returns 0 for a negative quantity hides a bug in the caller; one that throws makes the bug visible at the point it happens. Decide which inputs are invalid, reject them at the start of the method, and name the parameter in the exception.",
+            "They also break through hidden side effects. A method that changes a list it was given, writes to a file or updates a static field does more than its name says, and callers are surprised. Prefer methods that take inputs and return results, and when a method must change something, make that clear in its name, such as `AddTo` or `Save`."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A method gives one rule one name and one home. Choose parameters and a return type that describe the job, return results instead of printing them, validate inputs at the start and throw with the parameter name for invalid ones. Keep side effects visible in the name, so callers know what a call changes."
           ]
         }
       ],
@@ -361,6 +507,13 @@
       "takeaway": "Model related data and protect the operations that change it.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Programs model things that have both data and rules: a task that can be completed but not uncompleted, an account whose balance cannot go below zero, an order that cannot ship before it is paid. If any code can change the data directly, every piece of code has to remember the rules, and one that forgets creates an impossible state.",
+            "Classes put the data and its rules together. Fields and properties hold the state; methods are the only way to change it; the constructor makes sure every new object starts valid. Records cover the other common case, plain data compared by value. Choosing between them is one of the first design decisions in any C# program."
+          ]
+        },
+        {
           "title": "An object with behavior",
           "paragraphs": [
             "A class combines state with operations. A constructor creates a valid instance. Properties expose data, and a private setter lets only the class change a property.",
@@ -375,6 +528,36 @@
             "An interface describes behavior without prescribing storage. Later an API can depend on a service interface and tests can substitute an implementation. Avoid inheritance merely to share a few lines."
           ],
           "example": "var first = new TaskRequest(\"Read\");\nvar second = new TaskRequest(\"Read\");\nConsole.WriteLine(first == second);\nrecord TaskRequest(string Title);\n// Expected: True"
+        },
+        {
+          "title": "Worked example: an object that protects its rules",
+          "paragraphs": [
+            "The `Account` class below keeps its balance private to changes from outside. The constructor rejects a negative opening balance. `Withdraw` refuses to go below zero and reports whether it succeeded. Code outside the class can read `Balance` but cannot set it.",
+            "Trace the calls. The account opens with 50. Withdrawing 20 succeeds and leaves 30. Withdrawing 40 would leave minus 10, so it returns false and the balance stays 30. Creating an account with minus 5 throws in the constructor, so an invalid account never exists. Every rule is enforced in one place, whatever code uses the class."
+          ],
+          "example": "var account = new Account(50m);\nConsole.WriteLine($\"{account.Withdraw(20m)} {account.Balance}\");\nConsole.WriteLine($\"{account.Withdraw(40m)} {account.Balance}\");\ntry\n{\n    new Account(-5m);\n}\ncatch (ArgumentOutOfRangeException)\n{\n    Console.WriteLine(\"Rejected negative opening balance\");\n}\n\nclass Account\n{\n    public decimal Balance { get; private set; }\n\n    public Account(decimal opening)\n    {\n        ArgumentOutOfRangeException.ThrowIfNegative(opening);\n        Balance = opening;\n    }\n\n    public bool Withdraw(decimal amount)\n    {\n        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(amount);\n        if (amount > Balance) return false;\n        Balance -= amount;\n        return true;\n    }\n}\n\n// Expected output:\n// True 30\n// False 30\n// Rejected negative opening balance"
+        },
+        {
+          "title": "A realistic case: a record for a request, a class for an entity",
+          "paragraphs": [
+            "A task API receives requests such as `CreateTask(\"Read chapter 3\", 30)`. These are plain data: two requests with the same title and minutes mean the same thing, and they never change after arrival. A positional record fits exactly, and its value equality makes tests simple, because an expected request can be compared directly with an actual one.",
+            "The task itself is different. It has an ID, it moves from open to done, and two tasks with the same title are still different tasks. That is an entity, and it fits a class with private setters and methods such as `Complete`. Mixing the two, for example making the entity a record with public setters, would let any code change a task's state and would compare two different tasks as equal."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Objects break when their state is exposed. Public fields or public setters let any code put the object into a state its rules forbid, and the bug shows up far away. Expose read access freely, and allow changes only through methods that check the rules.",
+            "Records break when they hold mutable collections. A record with a `List<string>` property compares the list by reference, so two records with identical lists are not equal, and code holding the record can still change the list inside it. Use immutable collections or arrays copied on creation when a record must hold several values.",
+            "A third trap is putting too much in one class. A `Task` class that also sends emails, writes to the database and formats reports changes for every one of those reasons, and testing any rule means setting up all of them. Keep the rules about the task's own state in the class, and move storage, notifications and formatting into separate services that use it."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A class combines state with the methods that change it. Use the constructor to make every object valid, private setters to stop outside changes, and methods that enforce the rules. Use records for plain data compared by value, and classes for entities with identity and changing state.",
+            "A useful test of a class design: can any code outside the class put an object into a state that its rules forbid? If so, a setter or a field is too open."
+          ]
         }
       ],
       "exercise": {
@@ -415,6 +598,13 @@
       "takeaway": "Overrides decide behaviour at run time, properties guard state, and struct values are copied while class instances are shared.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Inheritance lets one class build on another, and polymorphism lets code work with a base type while each derived type supplies its own behaviour. That is how a drawing program can ask any shape for its area, or a payment system can process any payment method through one interface.",
+            "It is also one of the easiest features to overuse. Deep hierarchies make behaviour hard to follow, and a subclass that disables something its base class promised breaks every caller that trusted the base. This lesson pairs the mechanics, including properties and the difference between value and reference types, with the judgement about when to use them."
+          ]
+        },
+        {
           "title": "Virtual, override and abstract",
           "paragraphs": [
             "A derived class inherits members from its base class. A `virtual` member has a default that derived classes may `override`. An `abstract` member has no body, so every concrete derived class must provide one, and you cannot create the abstract class itself. When code holds a `Shape` that is really a `Square`, calling `Area()` runs the `Square` override. This is polymorphism.",
@@ -437,6 +627,34 @@
             "Choose a struct for small, immutable values that are copied cheaply. Large or mutable structs cause confusing copies, and boxing a struct into `object` or an interface allocates. Most domain types should be classes or records."
           ],
           "example": "var a = new PointStruct(1, 2);\nvar b = a;          // copies the whole value\nb.X = 10;\nConsole.WriteLine($\"{a.X} {b.X}\");\n\nvar c = new PointClass { X = 1, Y = 2 };\nvar d = c;          // copies the reference: one object, two names\nd.X = 10;\nConsole.WriteLine($\"{c.X} {d.X}\");\n\nvar price = new Money(5m, \"EUR\");\nvar raised = price with { Amount = 7m };\nConsole.WriteLine($\"{price} | {raised} | {price == new Money(5m, \"EUR\")}\");\n\nstruct PointStruct(int x, int y)\n{\n    public int X = x;\n    public int Y = y;\n}\n\nclass PointClass\n{\n    public int X;\n    public int Y;\n}\n\nreadonly record struct Money(decimal Amount, string Currency);\n// Expected:\n// 1 10\n// 10 10\n// Money { Amount = 5, Currency = EUR } | Money { Amount = 7, Currency = EUR } | True"
+        },
+        {
+          "title": "Worked example: a struct copy surprise in a list",
+          "paragraphs": [
+            "Value-type copies cause a classic surprise with collections. A `List<T>` indexer returns a copy of a struct, so changing a field on that copy does not change the item stored in the list. The compiler blocks the direct form, `list[0].X = 5`, for that reason. The example shows what happens with the copy and the correct way to update.",
+            "Trace it. `p` receives a copy of the first point, and setting `p.X` to 5 changes only the copy, so the list still holds 1. Assigning the modified copy back with `points[0] = p` replaces the stored value, and the list now holds 5. With a class, the first change would have been visible immediately, because both names would refer to one object."
+          ],
+          "example": "var points = new List<Point> { new Point { X = 1 } };\nPoint p = points[0];\np.X = 5;\nConsole.WriteLine($\"copy {p.X}, stored {points[0].X}\");\npoints[0] = p;\nConsole.WriteLine($\"after write-back, stored {points[0].X}\");\n\nstruct Point\n{\n    public int X;\n}\n\n// Expected output:\n// copy 5, stored 1\n// after write-back, stored 5"
+        },
+        {
+          "title": "A realistic case: a subclass that broke its base contract",
+          "paragraphs": [
+            "A library had a `Stream`-like base class with a `Write` method. A team created a `ReadOnlyLogStream` subclass whose `Write` threw `NotSupportedException`. Code that accepted the base type and called `Write` worked with every other subclass and crashed with this one. The type system said it was a valid substitute; its behaviour said otherwise.",
+            "The fix was to stop inheriting. The read-only log implemented a smaller interface with only read operations, and code that needed writing asked for the writable type explicitly. The general rule is that a subclass must keep every promise its base type makes to callers, or it should not be a subclass. .NET's own `Stream` handles this case with `CanWrite`, so callers can check before writing."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Inheritance breaks when base classes change. A new virtual method or a changed default in the base class reaches every subclass, including ones written by other teams. Keep base classes small, mark classes `sealed` unless they are designed for derivation, and prefer composition for sharing behaviour that is not a true is-a relationship.",
+            "Value types break when they are large or mutable. Copying a large struct on every assignment and method call costs time, and mutable structs produce the copy surprise shown above. Keep structs small and immutable, such as a `readonly record struct`, and use classes or records for everything else."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Virtual and abstract members let derived classes supply behaviour that callers reach through the base type. A subclass must keep every promise of its base. Properties with `init`, `required` and validating setters guard state. Structs copy their whole value on assignment, classes share one object, so keep structs small and immutable."
+          ]
         }
       ],
       "exercise": {
@@ -489,6 +707,13 @@
       "takeaway": "Handle failures at a boundary and release resources reliably.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Programs fail in ways their authors did not choose: files go missing, networks drop, disks fill up, input is malformed. C# reports these as exceptions, which stop normal flow and travel up the call stack until something catches them. Where you catch them, and what you do there, decides whether a failure becomes a clear message or a silent wrong result.",
+            "Resources such as files, network connections and database connections must be released even when something fails, or the program slowly runs out of them. `using` and `Dispose` handle that. Together, sensible exception handling and reliable cleanup are what separate a program that works in a demo from one that keeps working."
+          ]
+        },
+        {
           "title": "Expected versus exceptional",
           "paragraphs": [
             "A failed `TryParse` is normal invalid input. An inaccessible file is an operation failure that may throw. Catch an exception only where you can recover or present a useful message.",
@@ -503,6 +728,36 @@
             "`Dispose` does not replace handling a failure. Do not catch every exception and report success. The next layer needs to know whether the save succeeded."
           ],
           "example": "using var reader = new StringReader(\"Read\\nPractice\");\nConsole.WriteLine(reader.ReadLine());\n// Expected: Read; reader is disposed when its scope ends"
+        },
+        {
+          "title": "Worked example: trace an exception up the stack",
+          "paragraphs": [
+            "The example has three levels: the top-level code calls `ImportAll`, which calls `ParseLine` for each line. `ParseLine` throws `FormatException` for a malformed line. `ImportAll` does not catch it, and the top level catches it, reports which line failed and stops. A `finally` block in `ImportAll` runs on the way out, whether or not an exception occurred.",
+            "Trace the run. The first line parses to 30. The second line, `abc`, throws inside `ParseLine`. Control leaves `ParseLine` and `ImportAll` immediately; the third line is never read. The `finally` block prints its message as `ImportAll` exits. The top level catches the exception and prints the message, which names the bad value. The total of 30 is never reported as success."
+          ],
+          "example": "try\n{\n    int total = ImportAll([\"30\", \"abc\", \"15\"]);\n    Console.WriteLine($\"Imported {total} minutes\");\n}\ncatch (FormatException ex)\n{\n    Console.WriteLine($\"Import failed: {ex.Message}\");\n}\n\nstatic int ImportAll(string[] lines)\n{\n    int total = 0;\n    try\n    {\n        foreach (string line in lines)\n        {\n            total += ParseLine(line);\n            Console.WriteLine($\"Read {line}\");\n        }\n        return total;\n    }\n    finally\n    {\n        Console.WriteLine(\"Closing import\");\n    }\n}\n\nstatic int ParseLine(string line) =>\n    int.TryParse(line, out int minutes) ? minutes : throw new FormatException($\"Not a number: {line}\");\n\n// Expected output:\n// Read 30\n// Closing import\n// Import failed: Not a number: abc"
+        },
+        {
+          "title": "A realistic case: a swallowed exception",
+          "paragraphs": [
+            "A nightly job saved reports to a network share. Its save method wrapped everything in `try { ... } catch (Exception) { }`, so a full disk or a permissions change produced no error at all. The job reported success every night for three weeks while saving nothing. Nobody noticed until someone needed an old report.",
+            "The fix removed the empty catch. Specific, expected cases such as a missing folder are handled where the job can do something useful, like creating the folder. Everything else propagates to the top of the job, where it is logged with its stack trace and the job exits with a failure code, so the scheduler marks the run as failed and someone is alerted."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Exception handling breaks when exceptions are used for ordinary control flow. Throwing and catching for every invalid form field is slow and hides real failures among expected ones. Use `TryParse` and validation results for expected bad input, and keep exceptions for situations the current method cannot handle.",
+            "It also breaks when the original error is lost. `throw ex;` resets the stack trace to the current method, hiding where the failure started; `throw;` keeps it. When wrapping an exception in a more meaningful one, pass the original as the inner exception, so the full chain is still available in logs.",
+            "Cleanup breaks when ownership is unclear. If a method receives a stream from its caller and disposes it, the caller's later use fails; if neither side disposes it, the file stays locked. The rule is simple: whoever creates a disposable object disposes it, usually with `using`, and code that only borrows one leaves it open. Lesson 12 returns to ownership in more depth, including asynchronous cleanup."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Exceptions travel up the call stack until something catches them. Catch specific types only where you can recover or report usefully, never swallow them silently, and use `throw;` to rethrow. Use `finally` or `using` so resources are released on every path, and use `TryParse` and validation for expected bad input.",
+            "A good failure is one that someone notices: a clear message to the user, a log entry with the stack trace and a failure status that the caller or the scheduler can act on."
+          ]
         }
       ],
       "exercise": {
