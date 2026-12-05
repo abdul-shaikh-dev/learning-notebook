@@ -1217,6 +1217,279 @@ main.handbook .pack-imprint {
 /* Notes, task steps and source lists keep a readable measure. */
 .catalog > :is(ul, ol) > li,
 .catalog > section > :is(ul, ol) > li,
-.catalog :is(.backup-panel, .task-kit, .course-activities, .source-register, .practice-setup) :is(p, li):not(:has(pre, table, .code-panel)) {
+.catalog
+  :is(.backup-panel, .task-kit, .course-activities, .source-register, .practice-setup)
+  :is(p, li):not(:has(pre, table, .code-panel)) {
   max-width: 62ch;
+}
+
+/* Series catalogue (#271): each course is a row in a publisher's list. A spine in the subject colour
+   carries the volume number and icon; the full first sentence is never cut off. */
+.catalog .course-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0;
+  border-top: 1px solid var(--line);
+}
+@media (min-width: 1000px) {
+  .catalog .course-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--space-6);
+  }
+}
+.catalog .course-grid > li {
+  border-bottom: 1px solid var(--line);
+}
+.catalog .course-card > :is(a, div) {
+  grid-template-columns: 52px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4);
+  height: 100%;
+  padding: var(--space-3) 0;
+  border: 0;
+  background: transparent;
+  transition: transform 0.18s ease-out;
+}
+.catalog .course-card > a:hover {
+  border: 0;
+  transform: translateX(4px);
+}
+.catalog .course-card > a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.catalog .course-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  align-self: stretch;
+  min-height: 72px;
+  padding: var(--space-2) 0;
+  box-sizing: border-box;
+  background: var(--s);
+  color: var(--on-s);
+  font: 700 var(--size-small) / 1 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+.catalog .course-spine svg {
+  width: 22px;
+  height: 22px;
+}
+.catalog .course-spine:not(:has(.course-no)) {
+  justify-content: center;
+}
+.catalog .course-card .course-text {
+  gap: var(--space-1);
+}
+.catalog .course-card strong {
+  font-size: var(--size-body);
+  line-height: 1.25;
+}
+.catalog .course-card .course-line {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.catalog .course-card .course-status {
+  grid-column: 3;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: var(--space-2);
+  min-width: 96px;
+  font-family: var(--font-heading);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.catalog .course-card .course-status .node-progress {
+  flex: none;
+  width: 96px;
+  max-width: none;
+  height: 4px;
+  background: var(--sunken);
+}
+.catalog .course-card .course-status .node-progress > span {
+  background: var(--text);
+}
+.catalog .course-card.is-planned > div {
+  border: 0;
+  color: var(--muted);
+}
+.catalog .course-card.is-planned .course-spine {
+  background: transparent;
+  color: var(--muted);
+  outline: 1px dashed var(--line);
+  outline-offset: -1px;
+}
+@media (max-width: 700px) {
+  .catalog .course-card > :is(a, div) {
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: var(--space-1) var(--space-3);
+    align-items: start;
+  }
+  .catalog .course-spine {
+    grid-row: 1 / span 2;
+    min-height: 64px;
+  }
+  .catalog .course-card .course-status {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+  }
+  .catalog .course-card .course-line {
+    -webkit-line-clamp: unset;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .catalog .course-card > a {
+    transition: none;
+  }
+  .catalog .course-card > a:hover {
+    transform: none;
+  }
+}
+
+/* Route map (#272): each course is a station. Its icon sits in a roundel of the subject colour,
+   and routes are thick lines in the colour of the course they leave from, ending in a station dot. */
+.catalog :is(.branch-stop, .map-results) .map-node {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  grid-auto-rows: min-content;
+  align-content: center;
+  column-gap: var(--space-3);
+  row-gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.catalog :is(.branch-stop, .map-results) .map-node:hover {
+  border-color: var(--text);
+}
+.catalog :is(.branch-stop, .map-results) .map-node.is-started {
+  border-color: var(--text);
+  box-shadow: none;
+}
+.catalog .map-node .node-station {
+  grid-row: 1 / span 4;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--s);
+  color: var(--on-s);
+  box-shadow:
+    0 0 0 4px var(--surface),
+    0 0 0 6px var(--s);
+}
+.catalog .map-node .node-station svg {
+  width: 24px;
+  height: 24px;
+}
+.catalog .map-node :is(.node-band, strong, .node-meta, .node-progress) {
+  grid-column: 2;
+  margin: 0;
+}
+.catalog .map-node .node-band {
+  display: block;
+  padding: 0;
+  background: transparent;
+  color: var(--muted);
+  font: 700 var(--size-meta) / 1.2 var(--font-heading);
+  font-variant-numeric: tabular-nums;
+}
+.catalog .map-node strong {
+  font-size: var(--size-body);
+  line-height: 1.25;
+}
+.catalog .map-node .node-meta {
+  margin-top: 0;
+  color: var(--muted);
+  font-size: var(--size-meta);
+  font-variant-numeric: tabular-nums;
+}
+.catalog .map-node .node-progress {
+  height: 4px;
+  margin-top: var(--space-1);
+  background: var(--sunken);
+}
+.catalog .map-node .node-progress > span {
+  background: var(--text);
+}
+.branch-lines > path,
+.branch-systems .branch-lines > path {
+  stroke: var(--text);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.branch-lines > path[data-series] {
+  stroke: var(--s);
+}
+.branch-lines > path.relationship-background {
+  stroke-width: 4;
+  stroke-dasharray: 10 8;
+  stroke-linecap: butt;
+}
+.branch-lines > path.relationship-alternative {
+  stroke-width: 5;
+  stroke-dasharray: 0 11;
+}
+.branch-lines .station-dot {
+  fill: var(--surface);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+/* Phones: each route is one vertical line, with the stations threaded along it. */
+@media (max-width: 900px) {
+  .catalog .branch-nodes,
+  .catalog .map-results {
+    gap: 0;
+  }
+  .catalog :is(.branch-stop, .map-results > li) {
+    position: relative;
+  }
+  .catalog :is(.branch-stop, .map-results > li):not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 0;
+    left: calc(var(--space-4) + 23px);
+    top: 50%;
+    height: 100%;
+    width: 6px;
+    background: var(--s, var(--text));
+  }
+  .catalog :is(.branch-stop, .map-results) .map-node {
+    position: relative;
+    min-height: 0;
+    height: auto;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    background: transparent;
+  }
+  .catalog .map-node .node-station {
+    position: relative;
+    z-index: 1;
+  }
+  .catalog .branch-section .map-connections {
+    margin-top: var(--space-3);
+  }
+}
+@media (max-width: 900px) {
+  .catalog .branch-programming .branch-nodes {
+    display: flex;
+    flex-direction: column;
+  }
+}
+@media (max-width: 900px) {
+  .catalog .branch-stop {
+    inset: auto;
+    width: auto;
+  }
 }
