@@ -1596,6 +1596,13 @@
       "takeaway": "Ordered delegation chooses one handler. Broadcast has a different contract.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Some requests can be handled in several ways, and the right handler depends on the request itself. A support ticket goes to the bot if it matches a known question, to first-line support otherwise, and to an engineer if both decline. An HTTP request passes through authentication, rate limiting and routing before a page handler sees it. Writing all of that as one long `if` block puts unrelated rules in one function.",
+            "Chain of Responsibility makes each rule a separate handler and puts them in an ordered list. Each handler either handles the request or passes it on. Adding a rule means adding a handler at the right position. The pattern is simple, and the hard parts are the ones this lesson stresses: what counts as declining, what happens when no one accepts, and why the order is a policy decision."
+          ]
+        },
+        {
           "title": "Contract and collaboration",
           "paragraphs": [
             "A request passes through handlers until one accepts it. In `collaboration.py`, `None` means decline, and `False` and empty strings are accepted results. Requests that nobody handles raise `LookupError`. Handler exceptions pass straight up instead of quietly falling through to the next handler. The order is a policy, because reordering handlers can change which result wins.",
@@ -1616,6 +1623,35 @@
           "title": "Compare failure and fan-out contracts",
           "paragraphs": [
             "`test_collaboration.py` checks the short circuit, the order of overlapping handlers, the case where no handler accepts, and an exception that must not trigger a fallback. Its Observer comparison calls both subscribers for the same event. Use an explicit chain to choose in order. Use broadcast when you mean to notify every subscriber, and choose how to handle subscriber failures. A Command can capture either operation to call later, but it does not decide these delivery rules."
+          ]
+        },
+        {
+          "title": "Worked example: route a support ticket",
+          "paragraphs": [
+            "The chain below has three handlers. The FAQ bot answers tickets whose text contains a known phrase. The billing desk accepts tickets tagged `billing`. The engineer accepts anything marked urgent. Each returns `None` to decline. A small `route` function tries them in order and raises `LookupError` when all decline.",
+            "Trace the tickets. The password ticket matches the FAQ phrase, so the bot answers and nobody else is asked. The refund ticket is not a FAQ, but it is tagged billing, so the billing desk takes it. The crash ticket is urgent and reaches the engineer. The last ticket matches nothing and is not urgent, so `route` raises instead of silently dropping it."
+          ],
+          "example": "def faq_bot(ticket):\n    if \"reset password\" in ticket[\"text\"]:\n        return \"bot: sent reset link\"\n    return None\n\ndef billing(ticket):\n    return \"billing desk\" if \"billing\" in ticket[\"tags\"] else None\n\ndef engineer(ticket):\n    return \"engineer on call\" if ticket[\"urgent\"] else None\n\ndef route(ticket, handlers):\n    for handler in handlers:\n        result = handler(ticket)\n        if result is not None:\n            return result\n    raise LookupError(f\"no handler for {ticket['text']!r}\")\n\nchain = [faq_bot, billing, engineer]\ntickets = [\n    {\"text\": \"please reset password\", \"tags\": [], \"urgent\": False},\n    {\"text\": \"refund for March\", \"tags\": [\"billing\"], \"urgent\": False},\n    {\"text\": \"app crashes on save\", \"tags\": [], \"urgent\": True},\n    {\"text\": \"feature idea\", \"tags\": [], \"urgent\": False},\n]\nfor ticket in tickets:\n    try:\n        print(route(ticket, chain))\n    except LookupError as error:\n        print(\"unrouted:\", error)\n\n# Expected output:\n# bot: sent reset link\n# billing desk\n# engineer on call\n# unrouted: no handler for 'feature idea'"
+        },
+        {
+          "title": "A realistic case: web middleware",
+          "paragraphs": [
+            "Web frameworks build request handling as a chain. A request passes authentication, then rate limiting, then caching, then reaches the route handler. Any layer can stop the chain: authentication returns 401, the rate limiter returns 429, the cache returns a stored page. Only requests that pass every layer reach the application code.",
+            "Order matters here in ways that affect security and cost. If the cache comes before authentication, a cached private page can be served to anyone. If the rate limiter comes after an expensive database lookup, an attacker can still overload the database. Teams that treat middleware order as configuration often learn this from an incident, which is why the order belongs in code review.",
+            "Middleware chains are slightly different from the classic pattern, because most layers do some work and then pass the request on, rather than either handling it or declining. The same questions still apply: which layer can stop the chain, what each layer assumes has already happened, and what happens when no layer produces a response."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A chain breaks when declining is ambiguous. If a handler signals decline by returning a falsy value, a legitimate result of `0`, `False` or an empty string looks like a decline and the request moves on. Use `None` or a dedicated sentinel, and test that a falsy result still stops the chain.",
+            "It also breaks when requests fall off the end. A chain with no final handler and no error turns an unhandled case into silence, and nobody notices until a user complains. End every chain with either an explicit fallback handler or an exception, and log which handler accepted each request so routing decisions can be traced later."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Chain of Responsibility tries ordered handlers until one accepts. Make declining explicit with `None` or a sentinel, raise or fall back when no handler accepts, and let handler errors propagate. Treat the order as policy, because it decides which handler wins and, for middleware, which checks run before which costs."
           ]
         }
       ],
@@ -1662,6 +1698,13 @@
       "takeaway": "Command packages an operation and its inputs so a caller can pass, queue or record it separately from execution.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Usually an action happens the moment you call a function. Sometimes you need the action itself as a value: to put it in a queue, run it later, send it to another process, log it for audit, or undo it. A function call cannot be stored and inspected that way, but an object that describes the call can.",
+            "Command packages an operation and its arguments into an object with an `execute` method. Undo stacks, job queues, macro recording and transaction logs are all built on this idea. The lesson's warning is the important part: having a command object does not make an action reversible or safe to run later. Those are properties you must design."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Command packages an operation and its inputs so a caller can pass, queue or record it separately from execution. Undo requires a valid inverse or compensation strategy.",
@@ -1679,6 +1722,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "This example assumes string titles that are not None, used locally and in sequence. Comparing values cannot detect an A, B, A history, or concurrent edits that restore the same value. Use a version check for stronger conflict detection. Sending email has no true inverse. A follow-up message compensates for it. It does not erase it."
+          ]
+        },
+        {
+          "title": "Worked example: an undo stack",
+          "paragraphs": [
+            "The editor below keeps a list of executed commands. `run` executes a command and pushes it onto the stack. `undo` pops the most recent command and calls its `undo`. Two command types exist: adding a lesson and renaming the notebook. Each knows how to reverse its own effect.",
+            "Trace the session. Adding SQL, adding Git and renaming the notebook give three commands on the stack. The first undo reverses the rename, so the title goes back to `Notes`. The second undo removes Git. The stack now holds only the SQL command, and the state matches what it was after the first action. Undo works in reverse order because each command assumes the state its successor left behind."
+          ],
+          "example": "class AddLesson:\n    def __init__(self, book, title):\n        self.book, self.title = book, title\n    def execute(self):\n        self.book[\"lessons\"].append(self.title)\n    def undo(self):\n        self.book[\"lessons\"].remove(self.title)\n\nclass Rename:\n    def __init__(self, book, title):\n        self.book, self.title, self.before = book, title, None\n    def execute(self):\n        self.before = self.book[\"title\"]\n        self.book[\"title\"] = self.title\n    def undo(self):\n        self.book[\"title\"] = self.before\n\nbook = {\"title\": \"Notes\", \"lessons\": []}\nhistory = []\ndef run(command):\n    command.execute()\n    history.append(command)\n\nrun(AddLesson(book, \"SQL\"))\nrun(AddLesson(book, \"Git\"))\nrun(Rename(book, \"Week 3\"))\nprint(book)\nhistory.pop().undo()\nhistory.pop().undo()\nprint(book, len(history))\n\n# Expected output:\n# {'title': 'Week 3', 'lessons': ['SQL', 'Git']}\n# {'title': 'Notes', 'lessons': ['SQL']} 1"
+        },
+        {
+          "title": "A realistic case: background jobs",
+          "paragraphs": [
+            "A learning platform sends weekly summary emails. The web request that triggers them should not wait for 10,000 emails, so it puts a command such as `{\"type\": \"send_summary\", \"learner_id\": 42}` on a queue, and workers run it later. The command is now data: it can be stored, retried, inspected and counted.",
+            "Running later raises questions that running now did not. The learner may have unsubscribed since the command was queued, so the worker must check permission again when it runs. The worker may crash after sending the email but before marking the job done, so the command may run twice; it needs an idempotency key so a second run is recognised. And sending an email cannot be undone, only followed by a correction.",
+            "These are the details that separate a working job system from one that sends duplicate or unwanted messages. The command object makes them visible, because each one becomes a field or a check you can see in review."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Undo breaks when the state has moved on. The simple `Rename.undo` above restores the old title even if someone renamed the notebook again in between, overwriting their change. The lesson's version checks that the title is still the one it set, and a version number is stronger still. Any undo that runs on shared state needs a check like this.",
+            "Commands also break when they capture too much. A command that holds a reference to a live database connection or a large object cannot be stored or sent anywhere, and one that captures a mutable list sees changes made after it was created. Capture plain values that describe the action, and look up live resources when the command runs."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Command turns an action and its inputs into an object that can be queued, logged, retried or undone. Undo needs a valid inverse and a check that the state has not moved on. Commands that run later must re-check permission, handle duplicate runs and capture plain values rather than live resources."
           ]
         }
       ],
@@ -1718,6 +1790,13 @@
       "takeaway": "State organizes legal behavior around a lifecycle.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Many objects behave differently depending on where they are in a lifecycle. A study session can be started only from draft, finished only while active, and changed not at all once done. Without an explicit model, these rules end up as scattered `if` checks on a status string, and sooner or later one code path forgets a check and a finished session gets restarted.",
+            "The State pattern, or its lighter form, a transition table, puts all the legal moves in one place. Anything not listed is illegal by default. That turns a class of bugs, impossible states reached through an unchecked path, into an immediate error. It also gives you a single place to read when someone asks what a session can do next."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "State organizes legal behavior around a lifecycle. For small workflows, an explicit transition table can express the allowed transitions without separate state classes.",
@@ -1735,6 +1814,36 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "A state machine does not solve concurrent updates on its own. Two callers that read draft may both start a session, unless the persistence layer enforces a conditional update. State and Strategy have different intents. Strategy chooses a policy. State models behaviour that depends on the lifecycle, and its transitions."
+          ]
+        },
+        {
+          "title": "Worked example: state objects with different behaviour",
+          "paragraphs": [
+            "When each state needs more than a target in a table, for example different messages or side effects, the State object pattern gives each state its own class. The session below delegates `start`, `finish` and `describe` to its current state object. Each state returns the next state or raises.",
+            "Trace the session. It starts in `Draft`, whose `start` returns `Active`. `Active.finish` returns `Done` and records the minutes. Calling `start` on `Done` raises, because finished sessions cannot restart. The session class itself has no `if` statements about status; every rule lives with the state it belongs to."
+          ],
+          "example": "class Draft:\n    def start(self, session):\n        return Active()\n    def finish(self, session, minutes):\n        raise ValueError(\"cannot finish a draft\")\n    def describe(self):\n        return \"draft\"\n\nclass Active:\n    def start(self, session):\n        raise ValueError(\"already active\")\n    def finish(self, session, minutes):\n        session.minutes = minutes\n        return Done()\n    def describe(self):\n        return \"active\"\n\nclass Done:\n    def start(self, session):\n        raise ValueError(\"finished sessions cannot restart\")\n    def finish(self, session, minutes):\n        raise ValueError(\"already done\")\n    def describe(self):\n        return \"done\"\n\nclass Session:\n    def __init__(self):\n        self.state, self.minutes = Draft(), 0\n    def start(self):\n        self.state = self.state.start(self)\n    def finish(self, minutes):\n        self.state = self.state.finish(self, minutes)\n\ns = Session()\ns.start()\ns.finish(25)\nprint(s.state.describe(), s.minutes)\ntry:\n    s.start()\nexcept ValueError as error:\n    print(error)\n\n# Expected output:\n# done 25\n# finished sessions cannot restart"
+        },
+        {
+          "title": "A realistic case: order status in a shop",
+          "paragraphs": [
+            "An order moves through placed, paid, shipped and delivered, with cancelled and refunded as side branches. Customer service, the warehouse system and the payment webhook all update the status. Before the team added a transition table, a late payment webhook could mark a cancelled order as paid, and the warehouse then shipped it.",
+            "The fix was a table listing every allowed move, such as placed to paid, paid to shipped and placed to cancelled, and a single function that every component calls to change status. The late webhook now fails with an illegal transition error, which goes to an alert instead of a shipment. The table also became the documentation the support team reads.",
+            "The database enforced the same rule. Each update included the expected current status in its `WHERE` clause, so two systems that read the same status at the same time could not both move it. Only one update matched; the other affected zero rows and was retried with fresh data."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A state model breaks under concurrent updates if the check and the change are separate. Two requests that both read active can both finish the session. The transition rule has to be enforced where the data lives, with a conditional update or a version number, not only in application memory.",
+            "It also breaks when the model grows without design. Adding flags such as `is_paused` or `needs_review` next to the main status creates combinations the table does not cover, and the bugs come back. Either fold the new condition into the states, or model it as a separate, explicitly independent state machine.",
+            "Test the table as well as the code. A short test that tries every state with every action, and checks that only the listed pairs succeed, catches a missing or extra transition as soon as someone edits the table."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "State organises behaviour around a lifecycle so only listed transitions are possible. Use a transition table for small lifecycles and state objects when each state has its own behaviour. Enforce transitions where the data is stored to handle concurrency, and resist side flags that create states the model does not know about."
           ]
         }
       ],
@@ -1774,6 +1883,13 @@
       "takeaway": "A coordinator centralizes interaction rules while collaborators avoid peer dependencies.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "When several components must cooperate, the easy path is to let them call each other. The lesson list tells the progress bar, the progress bar tells the badge panel, the badge panel tells the notifier. Each new component adds connections to the others, and soon nobody can say where the rules of the workflow live, because they are spread across every component.",
+            "Mediator gives the workflow one owner. Components report to the mediator and receive instructions from it, and they no longer know about each other. The rules about order, prerequisites and side effects are in one place you can read and test. The cost is that the mediator itself can grow too large, which is why this lesson keeps it to one workflow."
+          ]
+        },
+        {
           "title": "Contract and collaboration",
           "paragraphs": [
             "`CompletionMediator` accepts copied lesson states and prerequisites. It validates active state and completed prerequisites before a state update and a local notification record. Missing prerequisites, missing IDs and repeated completion fail without changing state or notifications. Collaborators depend on the coordinator rather than calling one another.",
@@ -1794,6 +1910,35 @@
           "title": "Keep the coordinator boundary honest",
           "paragraphs": [
             "The tests check rejected prerequisites, missing IDs and repeated completion, with no leaked effects. The caller's input dictionary also stays unchanged. This coordinator copies local state and appends notification records in one sequential process. An external notifier can fail after a database commit. Add a separate transaction and a contract for durable delivery before you treat that case as reliable. Each unrelated policy you add to the mediator makes more components depend on it. Keep only the rules this workflow needs."
+          ]
+        },
+        {
+          "title": "Worked example: a form whose fields depend on each other",
+          "paragraphs": [
+            "A booking form has a course picker, a date picker and a submit button. Choosing a course changes the available dates, and the button is enabled only when both are chosen. Without a mediator, the course picker would call the date picker and the button directly. Here every widget only calls `changed` on the mediator, and the mediator decides what to update.",
+            "Trace the events. Choosing SQL makes the mediator load SQL dates and clear any old date, and the button stays disabled. Choosing a date enables the button. Choosing Git afterwards resets the dates and the chosen date, so the button is disabled again. None of the widgets knows the others exist."
+          ],
+          "example": "DATES = {\"SQL\": [\"Mon\", \"Wed\"], \"Git\": [\"Fri\"]}\n\nclass BookingForm:\n    def __init__(self):\n        self.course, self.date, self.options, self.enabled = None, None, [], False\n    def changed(self, widget, value):\n        if widget == \"course\":\n            self.course = value\n            self.options = DATES[value]\n            self.date = None\n        elif widget == \"date\":\n            if value not in self.options:\n                raise ValueError(f\"{value} not offered\")\n            self.date = value\n        self.enabled = self.course is not None and self.date is not None\n    def show(self):\n        return f\"{self.course} {self.options} {self.date} enabled={self.enabled}\"\n\nform = BookingForm()\nform.changed(\"course\", \"SQL\")\nprint(form.show())\nform.changed(\"date\", \"Wed\")\nprint(form.show())\nform.changed(\"course\", \"Git\")\nprint(form.show())\n\n# Expected output:\n# SQL ['Mon', 'Wed'] None enabled=False\n# SQL ['Mon', 'Wed'] Wed enabled=True\n# Git ['Fri'] None enabled=False"
+        },
+        {
+          "title": "A realistic case: an air traffic style coordinator",
+          "paragraphs": [
+            "The classic illustration is an airport tower. Planes do not negotiate runway use with each other; each talks to the tower, and the tower decides who lands next. Software has many smaller towers: a checkout coordinator that decides when stock is reserved, payment is taken and the order confirmed, or a chat room object that decides who receives which message.",
+            "In the lesson's completion workflow, the mediator checks that a lesson is active and its prerequisites are done before it changes state and records a notification. The lesson objects do not know their prerequisites, and the notifier does not know about states. When a rule changes, for example allowing completion with one unfinished optional prerequisite, the change is in one method.",
+            "The tower comparison also shows the limit. The tower coordinates landing, not catering, fuel prices or crew rosters. A mediator stays useful when it owns one workflow and delegates the actual work to its components."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A mediator breaks when it becomes the place for every rule that involves two components. It then knows every detail of every component, and every change touches it. Keep one mediator per workflow, let components keep their own internal rules, and split the mediator when parts of it no longer relate to each other.",
+            "It also hides failures between steps. The lesson's mediator works in memory and in sequence. If its steps include a database write and an external email, the write can succeed and the email fail, leaving the workflow half done. Decide which steps must be atomic, which can be retried and how a partial result is reported."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Mediator moves the rules of a multi-component workflow into one coordinator so components stop depending on each other. Check prerequisites before making changes, keep the mediator to one workflow, and plan for partial failure when its steps reach outside memory."
           ]
         }
       ],
@@ -1833,6 +1978,13 @@
       "takeaway": "Template Method fixes an algorithm skeleton in a base class while subclasses provide selected steps.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Several jobs often share the same outline and differ in a few steps. Every report loads rows, checks them, renders them and saves the result, but the source of rows and the output format change. Copying the outline into each job means fixing a bug in the checking step in six places, and someone always misses one.",
+            "Template Method puts the outline in a base class and lets subclasses fill in the steps that vary. In Python you will also see the same idea expressed by passing functions into a fixed pipeline. Comparing the two forms is the point of this lesson, because the choice decides how easy the code is to test and extend."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Template Method fixes an algorithm skeleton in a base class while subclasses provide selected steps. Use it when the order and extension points form a stable contract.",
@@ -1850,6 +2002,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Too many hooks make it hard to understand which subclass controls the algorithm. Subclass hooks can also violate sequencing assumptions or return lazy iterators consumed twice. This example assumes a reusable list. If steps vary independently, a pipeline of injected functions may be easier to test."
+          ]
+        },
+        {
+          "title": "Worked example: the same outline, two ways",
+          "paragraphs": [
+            "The first version is a class with a fixed `run` method and two hooks. `CsvJob` overrides `load` and `render`. The second version is a function `run_pipeline` that takes `load` and `render` as arguments. Both apply the same validation between the two steps.",
+            "Trace both runs on the same data. The class version calls `self.load()`, which returns two rows, validates them, then calls `self.render` and gets a CSV line. The function version does exactly the same with the functions it was given. The output is identical. The difference is in how you change it: the class needs a new subclass per combination, while the pipeline accepts any loader with any renderer."
+          ],
+          "example": "def validate(rows):\n    if any(r[\"minutes\"] < 0 for r in rows):\n        raise ValueError(\"negative minutes\")\n\nclass ReportJob:\n    def run(self):\n        rows = self.load()\n        validate(rows)\n        return self.render(rows)\n\nclass CsvJob(ReportJob):\n    def load(self):\n        return [{\"title\": \"SQL\", \"minutes\": 30}, {\"title\": \"Git\", \"minutes\": 10}]\n    def render(self, rows):\n        return \";\".join(f\"{r['title']},{r['minutes']}\" for r in rows)\n\ndef run_pipeline(load, render):\n    rows = load()\n    validate(rows)\n    return render(rows)\n\njob = CsvJob()\nprint(job.run())\nprint(run_pipeline(job.load, job.render))\nprint(run_pipeline(job.load, lambda rows: sum(r[\"minutes\"] for r in rows)))\n\n# Expected output:\n# SQL,30;Git,10\n# SQL,30;Git,10\n# 40"
+        },
+        {
+          "title": "A realistic case: test framework setup and teardown",
+          "paragraphs": [
+            "The `unittest` module is a Template Method you already use. `TestCase` owns the outline: call `setUp`, call the test method, call `tearDown`, report the result. Your subclass fills in the hooks. The framework guarantees that `tearDown` runs after a test that fails, which is exactly the kind of fixed ordering rule a template is good at.",
+            "That fixed outline works because the framework's contract is stable and widely understood. In application code, the outline often changes as requirements change, and a base class with eight hooks becomes hard to follow. That is why many Python codebases prefer a plain function that takes the varying steps as arguments, keeping inheritance for framework boundaries like this one.",
+            "pytest shows the other approach. Fixtures are functions that the test receives as arguments, and setup and teardown are written as a generator around a `yield`. The same guarantee, cleanup after a failure, is achieved by composition instead of a base class, which is one reason many teams find pytest tests shorter."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Template Method breaks when subclasses need to change the outline. In Python nothing stops a subclass from overriding `run`, and once one does, the shared validation silently stops applying to it. Name the outline method clearly, document that it should not be overridden, and test each subclass through the outline rather than through its hooks alone.",
+            "It also breaks when hooks make assumptions about each other. If `load` returns a generator, `validate` consumes it, and `render` receives an empty iterator. The example's validation would pass on an empty list and the report would be blank. Document what each hook must return, such as a list that can be read more than once."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Template Method fixes the outline of an algorithm in a base class and lets subclasses supply selected steps. It suits stable framework contracts such as `unittest`. For application code, a function that receives its varying steps is often easier to test and combine. Document what each step must return, and keep the outline from being overridden."
           ]
         }
       ],
@@ -1889,6 +2070,13 @@
       "takeaway": "Iterator gives a traversal interface without requiring callers to know the underlying representation.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Code that walks through a collection often knows too much about how it is stored. It indexes into a list of modules, then into each module's lesson list, and breaks when the storage changes to a dictionary or a database query. It also tends to load everything into memory first, even when the caller only needs the first ten items.",
+            "Iterator separates walking from storage. The caller asks for the next item until there are none, and does not care where the items come from. Python builds the whole language around this idea: `for` loops, `list()`, `sum()` and comprehensions all consume iterators, and generator functions with `yield` make writing one almost free."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Iterator gives a traversal interface without requiring callers to know the underlying representation. Python generators provide a compact way to implement lazy traversal.",
@@ -1906,6 +2094,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Laziness moves errors to iteration time and may keep resources open longer. Do not return a generator over a file that has already been closed. Mutation during traversal must have a defined policy. A remote paged iterator may make network calls on `next()`, so document deadlines and page failures."
+          ]
+        },
+        {
+          "title": "Worked example: laziness shows when work happens",
+          "paragraphs": [
+            "The generator below reads pages of lessons from a pretend remote source and records each page it fetches. The caller asks for only the first three lessons using `itertools.islice`. Because the generator is lazy, it fetches pages only as the caller needs them.",
+            "Trace the run. The first two lessons come from page 1. The third lesson needs page 2, so the generator fetches it. The caller stops after three items, so page 3 is never fetched. The fetch log shows two calls instead of three. With a function that built the whole list first, all three pages would be fetched even though most of page 2 and all of page 3 were never used."
+          ],
+          "example": "from itertools import islice\n\nPAGES = {1: [\"Variables\", \"Loops\"], 2: [\"Functions\", \"Classes\"], 3: [\"Tests\"]}\nfetched = []\n\ndef lessons():\n    page = 1\n    while page in PAGES:\n        fetched.append(page)\n        yield from PAGES[page]\n        page += 1\n\nprint(list(islice(lessons(), 3)))\nprint(fetched)\nprint(sum(1 for _ in lessons()), fetched)\n\n# Expected output:\n# ['Variables', 'Loops', 'Functions']\n# [1, 2]\n# 5 [1, 2, 1, 2, 3]"
+        },
+        {
+          "title": "A realistic case: processing a large export file",
+          "paragraphs": [
+            "A nightly job reads a 4 GB file of activity events and counts completions per lesson. Reading the whole file into a list would need more memory than the server has. Iterating over the file object yields one line at a time, and a generator that parses each line and filters completions keeps memory use flat, no matter how large the file grows.",
+            "The pipeline reads like a series of steps: open the file, parse lines, keep completions, count by lesson. Each step is a generator that consumes the previous one. Only one line is in memory at a time. The one rule to remember is that the file must stay open until the last step has finished, so the counting happens inside the `with` block that opened it.",
+            "The same approach works for database results and paged APIs. Most database drivers can fetch rows in batches through a cursor, and a generator can wrap a paged API so callers loop over items without seeing page tokens. In each case the caller's code stays a plain `for` loop while the source decides how much to load at once."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Iterators break when they are consumed twice. A generator is used up after one pass, so a function that calls `len(list(items))` and then loops over `items` finds nothing on the second pass and returns an empty result without an error. If a caller needs two passes, either store the items in a list or accept a function that creates a new iterator each time.",
+            "They also break when the underlying resource changes or closes. Returning a generator over a file from inside a `with` block closes the file before the caller iterates, and changing a dictionary while iterating over it raises `RuntimeError`. Remote iterators add a third problem: each `next` may make a network call that can time out halfway through the sequence."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Iterator lets a caller walk a sequence without knowing how it is stored. Python generators make iterators easy and lazy, so work happens only when items are requested. Remember that a generator can be consumed once, keep the underlying resource open until iteration ends, and expect remote iterators to fail partway through."
           ]
         }
       ],
@@ -1952,6 +2169,13 @@
       "takeaway": "Memento saves and restores state without exposing it, Visitor adds operations over a fixed set of node types, and Interpreter evaluates a small language represented as a tree.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "These three patterns appear in specific kinds of software rather than everywhere. Memento is behind undo in editors and save points in games. Visitor and Interpreter are how compilers, linters, query builders and rule engines work: a small language is represented as a tree, and operations walk that tree.",
+            "You may never write a compiler, but you will meet these shapes in tools you configure and extend. A linter plugin is a visitor. A feature flag rule such as `country is UK and plan is pro` is an interpreted language. Recognising the shape tells you where to add a new rule or operation and what it will cost."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Memento lets an object hand out a snapshot of its state that only it can interpret, and restore from that snapshot later. Undo history stores mementos without knowing what is inside them. Compare Command from lesson 16, which undoes by running an inverse action. A memento restores the whole state, and each snapshot costs memory."
@@ -1971,6 +2195,35 @@
           "paragraphs": [
             "Visitor makes adding an operation easy and adding a node type hard, because every operation must change. Use it when the set of node types is stable and operations keep growing, as in compilers and document formats.",
             "Interpreter suits small rule languages. Parsing, error messages and performance grow quickly with the language. For anything larger, use an existing format such as JSON with a schema, or a real parser. Mementos of large objects need limits, or the undo history becomes a memory leak. Never let callers change a memento."
+          ]
+        },
+        {
+          "title": "Worked example: the cost of adding a node type",
+          "paragraphs": [
+            "The lesson's rule language has `Is`, `AtLeast`, `All` and `AnyOf` nodes, and two operations, `matches` and `describe`. Adding a third operation, such as counting nodes, is one new function. Adding a new node type, such as `Not`, needs a new case in every existing operation. The example adds `Not` to a small version and shows the unknown-node error that protects you when one operation is forgotten.",
+            "Trace the calls. `matches` has been updated for `Not`, so the rule `Not(Is(\"done\", True))` matches a row whose done flag is false. `describe` has not been updated, so calling it raises `TypeError` naming the unknown node instead of returning a wrong description. That error is the reminder to update every operation when the language grows."
+          ],
+          "example": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Is:\n    field: str\n    value: object\n\n@dataclass(frozen=True)\nclass Not:\n    rule: object\n\ndef matches(rule, row):\n    match rule:\n        case Is(field, value):\n            return row.get(field) == value\n        case Not(inner):\n            return not matches(inner, row)\n    raise TypeError(f\"matches: unknown rule {type(rule).__name__}\")\n\ndef describe(rule):\n    match rule:\n        case Is(field, value):\n            return f\"{field} is {value}\"\n    raise TypeError(f\"describe: unknown rule {type(rule).__name__}\")\n\nrule = Not(Is(\"done\", True))\nprint(matches(rule, {\"done\": False}), matches(rule, {\"done\": True}))\ntry:\n    describe(rule)\nexcept TypeError as error:\n    print(error)\n\n# Expected output:\n# True False\n# describe: unknown rule Not"
+        },
+        {
+          "title": "A realistic case: feature flag rules",
+          "paragraphs": [
+            "A product team wants to switch features on for some users: everyone in the UK on the pro plan, plus anyone in the beta group. Hard-coding each rule needs a deploy per change. Instead, rules are stored as JSON trees such as `{\"all\": [{\"is\": [\"country\", \"UK\"]}, {\"is\": [\"plan\", \"pro\"]}]}`, parsed into node objects, and interpreted for each request.",
+            "Operations then grow around the same nodes: evaluating a rule for a user, describing it in the admin screen, and checking it for mistakes such as a field name that does not exist. Each is a visitor over the rule tree. When the team later adds a percentage rollout node, every operation must learn about it, and the unknown-node error makes any forgotten case fail loudly in testing.",
+            "Mementos appear in the same product. The admin screen keeps a snapshot of each rule before an edit, so an operator can restore the previous version in one click if a change locks users out."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Memento breaks on memory. Storing a full snapshot of a large document after every keystroke grows without limit, so real editors cap the history or store differences. A memento also breaks if callers can change it, because restoring then produces a state the object never had.",
+            "Interpreter breaks when the language grows. Each new operator brings parsing, precedence, error messages and performance concerns, and a homemade rule language can quietly become a programming language that nobody designed. Visitor breaks when node types change often, because every operation must change with them. Use these patterns for small, stable languages, and reach for existing parsers and formats beyond that."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Memento saves opaque snapshots for undo, and needs limits on memory. Interpreter represents a small language as a tree and evaluates it recursively. Visitor keeps operations separate from node classes, so adding operations is cheap and adding node types is expensive. Raise on unknown nodes so a forgotten case fails loudly."
           ]
         }
       ],
