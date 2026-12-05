@@ -107,26 +107,73 @@
     {
       "id": "run-a-program",
       "title": "1. Run your first program",
-      "takeaway": "A program is a sequence of instructions executed by an interpreter.",
+      "takeaway": "Python reads the whole file first, then runs its statements from top to bottom.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "Python reads your source code and carries out its instructions. A script is a plain text file ending in .py. The interpreter is the program that runs it. A terminal is where you ask the interpreter to run a file.",
-            "Save the example as `hello.py` in a folder you can find. Open a terminal in that folder and run `python hello.py`. On Windows, `py hello.py` may work instead. On macOS or Linux the command is often `python3 hello.py`. Use the same interpreter command throughout this path."
+            "A computer does exactly what its instructions say, in the order they say it. It does not guess what you meant. Python lets you write those instructions as ordinary text, which a program called the interpreter then carries out.",
+            "Every later lesson depends on one small loop. You edit a file, save it, run it and read what it prints. If that loop is slow or confusing, every mistake costs you minutes. If it is quick and you understand each step, you can try an idea, see the result and adjust it in seconds. This lesson makes that loop reliable."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "`print` sends a value to the terminal. Quotation marks mark the start and end of text, called a string. They do not appear in the output. Python runs these lines from top to bottom."
-          ],
-          "example": "print(\"Hello, Python!\")\nprint(\"One small step\")\n\n# Expected output:\n# Hello, Python!\n# One small step"
+            "A script is a plain text file whose name ends in `.py`. It holds Python source code: the instructions as you wrote them. The interpreter is the program that reads source code and carries it out. A terminal is a text window where you type commands, including the command that starts the interpreter.",
+            "When you run `python hello.py`, three things happen. First, the terminal looks for a program called `python` and starts it. Second, the interpreter opens `hello.py` and reads the whole file. It checks that every line is valid Python before it runs anything. This check is called parsing. Third, if parsing succeeds, the interpreter runs the statements one at a time, from the top of the file to the bottom. Each statement finishes before the next one starts.",
+            "The parsing step explains a surprise you will meet soon. If one line near the end of the file has a missing quotation mark, nothing runs at all, not even the lines above it. Python refuses to start a program it cannot read completely.",
+            "The terminal also has a current folder, called the working directory. `python hello.py` looks for `hello.py` in that folder. If the file is somewhere else, Python reports that it cannot open the file, even though the file exists. Use `cd` followed by a folder path to move the terminal into the right folder.",
+            "The command that starts Python differs between systems. On Windows it is often `py`. On macOS and Linux it is often `python3`. Run `python --version`, `py --version` or `python3 --version` to see which one answers and which version it reports. Pick the one that shows Python 3 and use it throughout this course.",
+            "`print` is a function: a named piece of behaviour you call by writing its name followed by parentheses. Whatever you put inside the parentheses is the argument. `print` turns its argument into text, writes it to the terminal and then moves to a new line. Text in quotation marks is called a string. The quotation marks mark where the string starts and ends. They are not part of the output."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "The interactive prompt shows `>>>` and runs one instruction at a time. Do not copy `>>>` into a script. If the terminal cannot find Python, fix the installation or interpreter selection before debugging your code. A file named `python.py` can also shadow library imports later."
+            "Save these lines as `hello.py`, open a terminal in the same folder and run it. Then trace it line by line. Line 1 prints the string and ends the line. Line 2 does the same, so its text appears on the next line. Line 3 passes three arguments to one `print` call. `print` puts a single space between them by default. Line 4 calls `print` with no argument, which writes nothing but still ends the line, giving an empty line.",
+            "Lines 5 and 6 use two optional settings. `sep` replaces the space placed between arguments, and `end` replaces the line ending written at the end. Line 5 ends with `\" | \"` instead of a new line, so line 6 continues on the same line of output."
+          ],
+          "example": "print(\"Hello, Python!\")\nprint(\"One small step\")\nprint(\"Lesson\", 1, \"of 27\")\nprint()\nprint(\"plan\", \"run\", \"read\", sep=\" then \", end=\" | \")\nprint(\"done\")\n\n# Expected output:\n# Hello, Python!\n# One small step\n# Lesson 1 of 27\n#\n# plan then run then read | done"
+        },
+        {
+          "title": "A realistic case: running from the wrong folder",
+          "paragraphs": [
+            "You save `hello.py` in a folder called `python-course` on your desktop. You open a new terminal, which starts in your home folder, and type `python hello.py`. Python answers with an error like the one below and runs nothing. The message names the file it tried to open and the folder it looked in. That is the clue. The file is fine and Python is fine. The terminal is in the wrong place.",
+            "Move into the folder and run the same command again. On every system, `cd` changes the folder. `pwd` on macOS and Linux, or `cd` on its own on Windows, shows where you are. When you run a script and see a \"can't open file\" or \"No such file or directory\" message, check the working directory before you change any code."
+          ],
+          "example": "$ python hello.py\npython: can't open file '/home/asha/hello.py': [Errno 2] No such file or directory\n\n$ cd Desktop/python-course\n$ python hello.py\nHello, Python!\nOne small step",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Reading an error message",
+          "paragraphs": [
+            "Errors are not a sign that you have failed. They are Python telling you exactly where it got stuck, and they are the fastest teacher you have. Learn to read them from the bottom up.",
+            "When a valid program fails while running, Python prints a traceback. The last line names the kind of error and gives a message, such as `NameError: name 'pront' is not defined`. The lines above it show where the program was when it failed: the file, the line number and the line of code itself. In a short script there is one such location. In later lessons, when functions call other functions, the traceback lists each call in order, with the most recent call last.",
+            "There are two broad kinds of error. A syntax error means Python could not read the file, so nothing ran. It is reported before the first line runs. A runtime error, called an exception, happens while the program runs, so the lines before it have already done their work. You can see this in the output: anything printed before the failing line still appears above the traceback.",
+            "A good habit is to read the error, form a guess about the cause, change one thing and run again. Changing several things at once makes it hard to know which change fixed the problem, or which one caused a new one."
+          ],
+          "example": "print(\"Starting\")\npront(\"Next step\")\n\nStarting\nTraceback (most recent call last):\n  File \"hello.py\", line 2, in <module>\n    pront(\"Next step\")\n    ^^^^^\nNameError: name 'pront' is not defined. Did you mean: 'print'?",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A missing quotation mark stops the whole file. In the example below the first line is valid, but Python never runs it. The message points at line 2 and says the string was never closed. Read the line number and the caret under the code, then look just before that point.",
+            "The interactive prompt starts when you run `python` with no file name. It shows `>>>` and runs one statement at a time, which is useful for quick checks. The `>>>` is the prompt, not code. Copying it into a script causes a syntax error. Type `exit()` to leave the prompt.",
+            "Word processors and some chat tools replace straight quotes with curly ones. Python only accepts straight quotes, so pasted code can fail with an \"invalid character\" message. Write code in a code editor, not a word processor.",
+            "Do not name your own file after a Python module, such as `random.py` or `json.py`. Later, when another file imports that module, Python finds your file first and the import breaks in confusing ways.",
+            "On Windows, a file saved as `hello.py` can secretly be `hello.py.txt` when file extensions are hidden. Turn on file extensions in the file explorer, or let your editor save the file."
+          ],
+          "example": "print(\"This line is fine\")\nprint(\"This one never closes)\n\n  File \"hello.py\", line 2\n    print(\"This one never closes)\n          ^\nSyntaxError: unterminated string literal (detected at line 2)",
+          "exampleFormat": "text"
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A script is a text file of instructions. The interpreter reads the whole file, refuses to run it if any line is invalid, and then runs it from top to bottom.",
+            "The terminal runs the interpreter from its working directory. Many \"file not found\" problems are about the folder, not the code.",
+            "`print` writes text and ends the line. `sep` and `end` change what goes between arguments and at the end.",
+            "When something fails, read the message, the file name and the line number before changing anything."
           ]
         }
       ],
@@ -164,26 +211,71 @@
     {
       "id": "values-and-names",
       "title": "2. Values, variables, and numbers",
-      "takeaway": "Variables name values. Arithmetic produces new values.",
+      "takeaway": "A variable is a name attached to a value. Arithmetic builds new values and never changes the old ones.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "An assignment such as count = 3 binds a name to a value. Reading count later gets that value back. Reassigning count changes what the name refers to. = is assignment, and == compares values.",
-            "Integers represent whole numbers, floats represent approximate fractional numbers, strings represent text, and booleans are `True` or `False`. Choose names that describe the value, such as `minutes_per_day`, and use `type(value)` when you need to inspect a type."
+            "Programs work with data: minutes studied, prices, counts, names. To compute with data, you need a way to keep a value and refer to it later. Variables do that. They also make code readable. `minutes_per_day * days` explains itself, while `25 * 4` hides what the numbers mean.",
+            "A wrong mental model of variables causes many beginner bugs. Learn the right one now: a variable is a label on a value, not a box that holds it. The difference starts to matter as soon as you work with lists in lesson 5."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "The example totals study time and uses an f-string to insert values into text. Division `/` produces a `float`. The `//` operator gives floor division, and `%` gives a remainder."
-          ],
-          "example": "minutes_per_day = 25\ndays = 4\ntotal = minutes_per_day * days\nprint(f\"Total: {total} minutes\")\nprint(f\"Hours: {total / 60:.2f}\")\n\n# Expected output:\n# Total: 100 minutes\n# Hours: 1.67"
+            "An assignment such as `count = 3` does two things. Python first evaluates the right-hand side, which produces the value 3. Then it binds the name `count` to that value. Later, when Python meets `count` in an expression, it looks the name up and uses the value it is bound to.",
+            "The right side is always evaluated first. That is why `count = count + 1` works. Python reads the current value of `count`, adds 1 to make a new value and then moves the name `count` to that new value. The old value is not edited. If nothing else refers to it, Python frees it.",
+            "A single `=` means assign. A double `==` asks whether two values are equal and produces `True` or `False`. Mixing them up is one of the most common early errors.",
+            "Every value has a type, which decides what you can do with it. An `int` is a whole number of any size, such as 3 or -12. A `float` is a number with a fractional part, such as 2.5. A `str` is text. A `bool` is `True` or `False`. `type(value)` shows a value's type.",
+            "Arithmetic follows the usual order of operations. `**` (power) goes first, then `*`, `/`, `//` and `%`, then `+` and `-`. Use parentheses whenever the order is not obvious. Division with `/` always gives a `float`, even for `6 / 3`, which gives `2.0`. Floor division `//` rounds down to a whole number, and `%` gives the remainder. Together they split a quantity into units, such as minutes into hours and minutes.",
+            "An f-string is a string with an `f` before the opening quote. Inside it, any expression in braces is evaluated and inserted as text. A format specification after a colon controls how a number appears. `{value:.2f}` shows two digits after the decimal point and `{value:,}` adds thousands separators."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "Decimal floats can have tiny representation errors, so `0.1 + 0.2` need not equal `0.3` exactly. Avoid exact equality for measured fractional values. For money, use whole numbers of the smallest unit or learn `decimal.Decimal`. Names are case sensitive, so `Minutes` and `minutes` are different names."
+            "This program totals a week of study and splits it into hours and minutes. Trace it with the values in your head. `total` becomes 25 times 4, which is 100. `100 // 60` is 1, because 60 fits into 100 once. `100 % 60` is 40, the minutes left over. `100 / 60` is 1.666..., and the format `.2f` rounds the displayed text to 1.67. The stored value keeps its full precision.",
+            "The last two lines show reassignment. `total = total + 15` reads 100, makes 115 and moves the name. The final `print` shows the new value. Nothing that printed earlier changes."
+          ],
+          "example": "minutes_per_day = 25\ndays = 4\ntotal = minutes_per_day * days\nhours = total // 60\nminutes = total % 60\nprint(f\"Total: {total} minutes\")\nprint(f\"That is {hours} h {minutes} min\")\nprint(f\"Hours as a decimal: {total / 60:.2f}\")\ntotal = total + 15\nprint(f\"After a bonus session: {total} minutes\")\n\n# Expected output:\n# Total: 100 minutes\n# That is 1 h 40 min\n# Hours as a decimal: 1.67\n# After a bonus session: 115 minutes"
+        },
+        {
+          "title": "A realistic case: money in whole cents",
+          "paragraphs": [
+            "A `float` stores numbers in binary. Most decimal fractions, such as 0.1, have no exact binary form, just as one third has no exact decimal form. Python stores the closest binary value. The tiny error is usually invisible, but it shows up when you add many amounts or compare totals exactly.",
+            "The safe habit for money is to count whole units of the smallest currency, such as cents, using `int`. Integers are exact. Convert to a decimal display only when you print. The example adds three prices both ways. The float total is not exactly 0.6, so an equality check fails. The cent total is exact. When you do need decimal fractions, `decimal.Decimal` from the standard library stores them exactly."
+          ],
+          "example": "float_total = 0.1 + 0.2 + 0.3\nprint(float_total)\nprint(float_total == 0.6)\n\ncents_total = 10 + 20 + 30\nprint(cents_total == 60)\nprint(f\"${cents_total / 100:.2f}\")\n\n# Expected output:\n# 0.6000000000000001\n# False\n# True\n# $0.60"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Using a name before assigning it raises `NameError`. Python reads top to bottom, so the assignment must run first. A typo in a name has the same effect, because names are case sensitive. `Minutes` and `minutes` are two different names.",
+            "Mixing text and numbers with `+` raises `TypeError`. `\"Total: \" + 100` fails because Python does not guess whether you meant text or arithmetic. Use an f-string, or convert explicitly with `str(100)`.",
+            "Integer division surprises people with negative numbers. `-7 // 2` is -4, not -3, because `//` always rounds down toward negative infinity. If you need to drop the fraction toward zero, use `int(-7 / 2)`.",
+            "Do not reuse built-in names such as `sum`, `list`, `str` or `type` for your own variables. Python allows it, but the original function becomes hidden for the rest of the file, and a later call fails with a confusing message.",
+            "Formatting rounds the display, not the value. `f\"{x:.2f}\"` can show 1.67 while `x` still holds 1.6666... Round the stored value with `round` only when the rounded value is what you mean to keep.",
+            "`round` itself can surprise you. `round(2.5)` is 2 and `round(3.5)` is 4, because Python rounds halves to the nearest even number. This avoids a bias when many values are rounded. It is not the \"round half up\" rule taught in school."
+          ]
+        },
+        {
+          "title": "Names, values and identity",
+          "paragraphs": [
+            "Two names can refer to the same value. After `a = 7` and `b = a`, both names point at one value 7. Assigning `a = 8` later moves only `a`. `b` still refers to 7. For numbers and strings this never causes trouble, because those values cannot change. Lesson 5 shows why it matters for lists, which can change.",
+            "Python integers have no size limit. `2 ** 100` gives the exact 31-digit result. Floats are different. They have about 15 to 17 significant digits and a largest value around 1.8 times 10 to the power 308. Beyond that a float becomes `inf`.",
+            "Shortcuts such as `total += 15` mean `total = total + 15`. The same form exists for `-=`, `*=`, `/=` and the others. They do not create a new kind of operation. They save typing and make the update easier to read.",
+            "Mixing types in arithmetic follows a simple rule: an `int` combined with a `float` produces a `float`. `3 + 0.5` is 3.5. Converting goes the other way only when you ask: `int(3.9)` drops the fraction and gives 3. It does not round.",
+            "A `bool` is a special kind of `int`. `True` behaves like 1 and `False` like 0 in arithmetic. `sum` over a list of booleans therefore counts the true ones. This is handy for counting, but it can also hide a bug when a function receives `True` where it expected a number. Lesson 9 returns to this."
+          ],
+          "example": "a = 7\nb = a\na = 8\nprint(a, b)\nprint(2 ** 100)\nprint(3 + 0.5, int(3.9), round(2.5), round(3.5))\nprint(True + True, sum([True, False, True]))\n\n# Expected output:\n# 8 7\n# 1267650600228229401496703205376\n# 3.5 3 2 4\n# 2 2"
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Assignment evaluates the right side first, then binds the name to the result. Reassigning moves the name. It does not edit the old value.",
+            "`int`, `float`, `str` and `bool` are the basic types. `/` gives a float, `//` rounds down and `%` gives the remainder.",
+            "Floats are approximate. Count money in whole cents, or use `decimal.Decimal`.",
+            "f-strings insert values into text, and the format after the colon controls the display."
           ]
         }
       ],
@@ -221,26 +313,69 @@
     {
       "id": "text-and-input",
       "title": "3. Text and user input",
-      "takeaway": "Convert text deliberately before doing numeric work.",
+      "takeaway": "Text from outside your program is always a string. Clean it and convert it on purpose before you use it.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "Strings are sequences of Unicode code points. Indexing starts at zero: `name[0]` is the first character. A slice such as `name[:3]` selects a portion. `len(name)` counts code points, which may differ from the number of visible characters. Methods such as `strip` and `lower` return transformed strings.",
-            "`input` displays an optional prompt and returns a string, even when the user types digits. `int` converts suitable text to an integer. `float` converts suitable text to a floating-point number. This lesson uses fixed input text, so the example runs without waiting for a person."
+            "Almost every useful program reads text from somewhere: a person typing, a file, a form or another program. That text arrives messy. It has extra spaces, mixed capital letters and numbers that are really digits in a string. A program that trusts raw text compares \"Python \" with \"python\" and decides they differ, or adds \"20\" and 1 and crashes.",
+            "This lesson teaches how strings work underneath, how to clean them and how to convert text to numbers deliberately. Those skills come back in every lesson that reads a file or user input."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "Trimming surrounding spaces and normalizing case helps compare user input. The example converts the age before adding one. Try replacing `raw_age` with `input(\"Age: \")` after you understand the deterministic version."
-          ],
-          "example": "raw_name = \"  Mira  \"\nraw_age = \"20\"\nname = raw_name.strip()\nage = int(raw_age)\nprint(f\"Hi {name}, next year you will be {age + 1}.\")\nprint(name.lower())\n\n# Expected output:\n# Hi Mira, next year you will be 21.\n# mira"
+            "A string is an ordered sequence of characters. Each character has a position, called its index. Indexes start at 0, so `word[0]` is the first character. Negative indexes count from the end: `word[-1]` is the last character. Reading an index that does not exist raises `IndexError`.",
+            "A slice selects a range: `word[start:stop]` takes characters from `start` up to, but not including, `stop`. Leaving out `start` means \"from the beginning\", and leaving out `stop` means \"to the end\". Slicing never raises an error for positions past the end. It just returns fewer characters. `len(word)` counts the characters.",
+            "Strings are immutable: once created, a string never changes. Methods such as `strip`, `lower`, `upper` and `replace` do not alter the original. They return a new string. If you do not assign the result, it is lost. This is the most common string bug.",
+            "Useful cleaning methods: `strip()` removes spaces, tabs and line endings from both ends. `lower()` makes every letter lowercase, which helps compare words. `casefold()` does the same more thoroughly for languages such as German. `split()` breaks text into a list of words, and `\"-\".join(words)` glues a list back together with a separator.",
+            "`input(\"Prompt: \")` shows the prompt, waits for the person to press Enter and returns what they typed as a string. It never returns a number, even when the person types digits. `int(text)` converts suitable text to an integer and `float(text)` to a float. Both accept surrounding spaces. Both raise `ValueError` when the text is not a number. Lesson 9 shows how to handle that.",
+            "In Python 3, a character is a Unicode code point. Letters from any language and most symbols are single characters. Some visible symbols, such as some emoji or a letter with a separate accent mark, are built from several code points, so `len` can count more than you see."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "Strings do not change in place. `name.strip()` returns a value that you must use or assign. `int(\"twenty\")` raises `ValueError`, and lesson 9 shows how to handle it. Never use `eval` to interpret user input. Indexing an empty string fails, so check the length before you read the first character."
+            "The example cleans a name and an age that arrived as text. Trace each step. `raw_name.strip()` returns \"Mira\" without the spaces, and the name `name` is bound to that new string. `raw_name` still holds the spaces, which the `len` call proves. `int(raw_age)` turns the text \"20\" into the integer 20, so `age + 1` is arithmetic, not text.",
+            "The last lines show indexing and slicing. `name[0]` is \"M\" and `name[-1]` is \"a\". `name[:2]` takes positions 0 and 1. The final line chains two methods. Each returns a new string that the next one works on."
+          ],
+          "example": "raw_name = \"  Mira  \"\nraw_age = \"20\"\nname = raw_name.strip()\nage = int(raw_age)\nprint(f\"Hi {name}, next year you will be {age + 1}.\")\nprint(len(raw_name), len(name))\nprint(name[0], name[-1], name[:2])\nprint(name.lower().replace(\"m\", \"k\"))\n\n# Expected output:\n# Hi Mira, next year you will be 21.\n# 8 4\n# M a Mi\n# kira"
+        },
+        {
+          "title": "A realistic case: matching a typed answer",
+          "paragraphs": [
+            "A quiz asks \"Which language are we learning?\" People type \"Python\", \" python\", \"PYTHON \" or \"python\\n\". All of them mean the same answer. Comparing the raw text with \"python\" accepts only one of them. Normalise both sides the same way before comparing: strip the ends, then casefold.",
+            "The example checks four typed answers. It also splits a line of typed tags into a clean list, which you will need for files in lesson 10. `split(\",\")` cuts at each comma, and the expression in brackets strips each piece. Lesson 8 explains that expression fully. For now, read it as \"the stripped version of each piece\"."
+          ],
+          "example": "expected = \"python\"\nfor typed in [\"Python\", \" python\", \"PYTHON \", \"pyhton\"]:\n    answer = typed.strip().casefold()\n    print(repr(typed), answer == expected)\n\nraw_tags = \" loops, strings ,files \"\ntags = [tag.strip() for tag in raw_tags.split(\",\")]\nprint(tags)\n\n# Expected output:\n# 'Python' True\n# ' python' True\n# 'PYTHON ' True\n# 'pyhton' False\n# ['loops', 'strings', 'files']"
+        },
+        {
+          "title": "Searching, special characters and formatting",
+          "paragraphs": [
+            "`in` checks whether one string appears inside another: `\"py\" in \"python\"` is `True`. `startswith` and `endswith` check the ends, which is useful for file names such as `name.endswith(\".csv\")`. `find` returns the index where a piece first appears, or -1 when it does not. `count` counts how many times it appears.",
+            "Some characters cannot be typed directly inside quotes. A backslash starts an escape sequence. `\\n` is a new line, `\\t` is a tab, `\\\"` is a quotation mark inside a double-quoted string and `\\\\` is one backslash. Windows paths such as `C:\\new\\data` are a trap, because `\\n` becomes a new line. Write the path with forward slashes, or as a raw string, `r\"C:\\new\\data\"`, where backslashes are kept as they are.",
+            "Triple quotes, `\"\"\"like this\"\"\"`, make a string that can span several lines. Each line break inside becomes a `\\n` character.",
+            "f-strings can align text into columns. `{name:<10}` pads the value to 10 characters, aligned left. `{count:>5}` aligns right in 5 characters, which lines numbers up. `{ratio:.1%}` shows a fraction as a percentage. `repr(text)` shows a string with its quotes and escape sequences visible, which helps when you debug hidden spaces or line endings."
+          ],
+          "example": "path = \"notes/week1.csv\"\nprint(\"week\" in path, path.endswith(\".csv\"), path.find(\"/\"))\nprint(repr(\"tab\\there\"), r\"C:\\new\\data\")\nfor name, count in [(\"loops\", 12), (\"strings\", 7)]:\n    print(f\"{name:<10}|{count:>5}|{count / 19:.1%}\")\n\n# Expected output:\n# True True 5\n# 'tab\\there' C:\\new\\data\n# loops     |   12|63.2%\n# strings   |    7|36.8%"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Calling a method without keeping its result does nothing useful. `name.strip()` on its own line returns a cleaned string and throws it away. Write `name = name.strip()`.",
+            "Adding text that looks like a number joins strings instead of adding. `\"20\" + \"1\"` is \"201\". Convert first, then calculate.",
+            "`int(\"3.5\")` fails, because \"3.5\" is not a whole number. Use `float` for decimal text. `int(\"\")` also fails, which happens when a person presses Enter without typing. Check for empty text before converting.",
+            "Reading `text[0]` on an empty string raises `IndexError`. Check `if text:` first. An empty string counts as false.",
+            "Never pass typed text to `eval`. It runs the text as Python code, so a person could make your program do anything. Convert with `int` or `float` instead.",
+            "`input` needs a real person at a terminal. Examples in this course use fixed strings instead so they run the same every time. Replace a fixed string with `input(...)` once the fixed version works."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Strings are immutable sequences. Index from 0, slice up to but not including the stop, and keep the result of every method call.",
+            "Clean text before comparing it: `strip` the ends and `casefold` for case-insensitive matches.",
+            "`input` always returns a string. Convert with `int` or `float`, and expect `ValueError` for text that is not a number."
           ]
         }
       ],
@@ -278,26 +413,72 @@
     {
       "id": "conditions",
       "title": "4. Make decisions",
-      "takeaway": "Conditions select which instructions run.",
+      "takeaway": "An if/elif/else chain runs exactly one branch: the first whose condition is true.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A comparison returns a boolean: score >= 50 asks whether the score meets a threshold. An `if` block runs only when its condition is true. `elif` tests another condition, and `else` handles the remaining cases.",
-            "Indentation marks the body of a block. Use four spaces every time. Combine conditions with and, or, and not. Use parentheses when the grouping you mean is not obvious."
+            "A program that always does the same thing is a calculator. Real programs react to their data. They show a warning when a value is too high, skip an empty line or give a different message to a new user. Conditions are how a program chooses.",
+            "Most bugs in conditions sit at the edges: the exact threshold, the empty case or the branch that can never run because an earlier one always wins. This lesson teaches how Python evaluates conditions so you can reason about those edges instead of guessing."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "The first matching branch wins. Test the highest threshold first here so a score of 85 does not get caught by the lower passing threshold."
-          ],
-          "example": "score = 85\nif score >= 80:\n    result = \"excellent\"\nelif score >= 50:\n    result = \"pass\"\nelse:\n    result = \"retry\"\nprint(result)\n\n# Expected output:\n# excellent"
+            "A comparison produces a boolean. `score >= 50` is `True` or `False`. The comparison operators are `==` (equal), `!=` (not equal), `<`, `<=`, `>` and `>=`. Python also allows chained comparisons, so `50 <= score < 80` means \"at least 50 and below 80\".",
+            "An `if` statement evaluates its condition. If the result is true, Python runs the indented block below it. Otherwise it skips the block. Indentation is part of the syntax: the block is every following line indented further than the `if`. Use four spaces per level.",
+            "An `elif` adds another condition to the same chain, and `else` catches everything left. Python checks the conditions in order and runs only the first branch whose condition is true. It then skips the rest of the chain, even if later conditions would also be true. So the order of branches is part of the logic.",
+            "`and`, `or` and `not` combine conditions. `a and b` is true only when both are. `a or b` is true when at least one is. Both short-circuit: Python stops as soon as the answer is known. In `name and name[0] == \"A\"`, the second part runs only if `name` is not empty, which protects the index.",
+            "A condition does not have to be a comparison. Python treats some values as false: `0`, `0.0`, an empty string, an empty list, `None` and `False`. Everything else counts as true. `if items:` therefore means \"if the list is not empty\". This is called truthiness.",
+            "For a simple two-way choice, a conditional expression fits on one line: `label = \"pass\" if score >= 50 else \"retry\"`."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "Use == to compare, not =. Separate conditions such as score >= 50 and score < 80 must each be a full comparison. Python also supports 50 <= score < 80. Put boundary values in your checks, because > and >= differ exactly at the threshold."
+            "The function below grades a score. Trace three inputs. For 85, the first condition `85 >= 80` is true, so the result is \"excellent\" and Python never looks at the other branches. For 50, the first condition is false, the second `50 >= 50` is true, and the result is \"pass\". For 49, both conditions are false, so `else` gives \"retry\".",
+            "Now swap the first two branches in your head. With `>= 50` first, a score of 85 matches it and returns \"pass\". The \"excellent\" branch can never run. When thresholds overlap, put the most specific condition first.",
+            "The function checks four values, including both boundaries, 50 and 80. Lesson 7 explains functions. For now, read `def grade(score):` as \"here is a named set of steps that takes a score\"."
+          ],
+          "example": "def grade(score):\n    if score >= 80:\n        return \"excellent\"\n    elif score >= 50:\n        return \"pass\"\n    else:\n        return \"retry\"\n\nfor score in [85, 80, 50, 49]:\n    print(score, grade(score))\n\n# Expected output:\n# 85 excellent\n# 80 excellent\n# 50 pass\n# 49 retry"
+        },
+        {
+          "title": "A realistic case: validating a booking",
+          "paragraphs": [
+            "A study room can be booked for 15 to 120 minutes, on a weekday, by a member. Each rule is a condition, and the checks must run in a sensible order. Check that the data exists before checking its details, and give one clear reason when a booking is refused.",
+            "Trace the third booking. `minutes` is 150, so the first condition is false, but `minutes > 120` is true and the function returns the reason \"too long\". The day is never checked. Python does not need to, because one reason is enough. The fourth booking passes every check and reaches the final `return`."
+          ],
+          "example": "def check_booking(minutes, day, member):\n    if not member:\n        return \"members only\"\n    if minutes < 15:\n        return \"too short\"\n    if minutes > 120:\n        return \"too long\"\n    if day in (\"Sat\", \"Sun\"):\n        return \"weekdays only\"\n    return \"ok\"\n\nprint(check_booking(30, \"Mon\", False))\nprint(check_booking(10, \"Mon\", True))\nprint(check_booking(150, \"Sun\", True))\nprint(check_booking(120, \"Fri\", True))\n\n# Expected output:\n# members only\n# too short\n# too long\n# ok"
+        },
+        {
+          "title": "Shaping conditions so they stay readable",
+          "paragraphs": [
+            "Deeply nested `if` blocks are hard to follow, because the reader must remember every outer condition while reading the inner one. The booking example avoids nesting with guard clauses: each check handles one failure and returns early. What remains at the bottom is the success path. Prefer this shape when a function has several reasons to refuse.",
+            "Negating a combined condition flips both the parts and the operator. \"Not (weekend or holiday)\" is the same as \"not weekend and not holiday\". This rule, called De Morgan's law, helps when you rewrite `if not (a or b):` into a form that reads more naturally.",
+            "Membership with `in` replaces long chains of `or`. `day in (\"Sat\", \"Sun\")` is shorter and harder to get wrong than `day == \"Sat\" or day == \"Sun\"`.",
+            "For choosing between many fixed values, Python 3.10 added the `match` statement. Each `case` lists a pattern. The first that matches runs, and `case _:` catches the rest. For simple value checks an `if` chain is just as clear. `match` becomes more useful in later lessons, when it can also unpack structured data.",
+            "Compare against `None` with `is None` and `is not None`, not with `==`. `None` is a single special value, and `is` checks that the value is that exact object. It also cannot be fooled by a class that redefines `==`."
+          ],
+          "example": "def describe(day):\n    match day:\n        case \"Sat\" | \"Sun\":\n            return \"weekend\"\n        case \"Mon\" | \"Tue\" | \"Wed\" | \"Thu\" | \"Fri\":\n            return \"weekday\"\n        case _:\n            return \"unknown\"\n\nweekend, holiday = False, True\nprint((not (weekend or holiday)) == (not weekend and not holiday))\nprint(describe(\"Sun\"), describe(\"Wed\"), describe(\"Funday\"))\n\n# Expected output:\n# True\n# weekend weekday unknown"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Off-by-one boundaries are the classic bug. `>` and `>=` differ only at the threshold itself, so test the threshold, one below and one above. In the booking example, 15 and 120 minutes must be accepted, and 14 and 121 refused.",
+            "`if x == 1 or 2:` is always true. Python reads it as `(x == 1) or 2`, and 2 counts as true. Write `if x == 1 or x == 2:`, or `if x in (1, 2):`.",
+            "Truthiness hides real values. `if minutes:` treats 0 the same as \"missing\", so a valid zero-minute record is skipped. When 0 is a legitimate value, test what you mean: `if minutes is None:`.",
+            "Comparing floats exactly with `==` can fail because of rounding, as lesson 2 showed. Compare with a tolerance, such as `abs(a - b) < 1e-9`, or use `math.isclose`.",
+            "Mixing tabs and spaces in indentation raises `TabError` or makes code run in a different block than it looks. Set your editor to insert four spaces when you press Tab.",
+            "Comparing strings compares them character by character by code point. \"Zebra\" sorts before \"apple\", because capital letters come first. Normalise case before comparing text."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Comparisons produce booleans. An if/elif/else chain runs only the first branch whose condition is true, so put specific conditions first.",
+            "`and` and `or` short-circuit, which lets you guard a risky check behind a safe one.",
+            "Empty values, zero and `None` count as false. Test `is None` when zero is a real value.",
+            "Always test the boundary value, one below it and one above it."
           ]
         }
       ],
