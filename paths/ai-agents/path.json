@@ -1568,6 +1568,13 @@
       "takeaway": "A plan is a sequence of intended steps, not proof those steps ran. Keep plans short enough to revise when evidence changes.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Asking a model to plan before acting often improves results on tasks with several steps, because it lays out the work before committing to the first action. It also creates a new risk: a plan written before any evidence is gathered can be wrong, and an agent that follows it rigidly will keep executing steps that no longer make sense.",
+            "Treating a plan as a revisable proposal keeps the benefit without the risk. The plan says what the agent intends to do next; the application records what actually happened; and each new observation is a chance to change the next step. This lesson is about when to revise, and how to keep the plan from being mistaken for progress."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "A plan is a sequence of intended steps, not proof those steps ran. Keep plans short enough to revise when evidence changes.",
@@ -1585,6 +1592,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Long speculative plans can consume context and create commitment to a wrong approach. Replanning after every small observation can also waste time. Use explicit milestones and a criterion for whether new evidence changes the next action. Do not treat a generated checklist as a verified audit log."
+          ]
+        },
+        {
+          "title": "Worked example: revise when an observation breaks an assumption",
+          "paragraphs": [
+            "Each step in the plan below lists what it assumes. After each observation, the runner checks whether any later step's assumption is now false. If so, it stops following the plan and records why, instead of carrying on. Completed steps are recorded separately from planned ones.",
+            "Trace the run. Step one searches for advanced joins and observes two matching courses. Step two assumed exactly one course, so that assumption is now false. The runner stops with needs_revision, keeps the completed search in the record, and does not pretend steps two and three happened. A fresh plan, or a clarifying question, starts from the new evidence."
+          ],
+          "example": "plan = [\n    {\"step\": \"search advanced joins\", \"assumes\": None},\n    {\"step\": \"read prerequisites\", \"assumes\": \"one course found\"},\n    {\"step\": \"answer with order\", \"assumes\": \"prerequisites read\"},\n]\n\ndef run(plan, observe):\n    done = []\n    for item in plan:\n        if item[\"assumes\"] == \"one course found\" and len(done[-1][1]) != 1:\n            return {\"status\": \"needs_revision\", \"done\": done,\n                    \"reason\": f\"expected one course, found {done[-1][1]}\"}\n        done.append((item[\"step\"], observe(item[\"step\"])))\n    return {\"status\": \"completed\", \"done\": done}\n\ndef observe(step):\n    return [\"SQL-Advanced\", \"Analytics-SQL\"] if step.startswith(\"search\") else [\"ok\"]\n\nresult = run(plan, observe)\nprint(result[\"status\"])\nprint(result[\"reason\"])\nprint(\"completed steps:\", [s for s, _ in result[\"done\"]])\n\n# Expected output:\n# needs_revision\n# expected one course, found ['SQL-Advanced', 'Analytics-SQL']\n# completed steps: ['search advanced joins']"
+        },
+        {
+          "title": "A realistic case: a research agent that followed a stale plan",
+          "paragraphs": [
+            "A research agent was asked to compare three database products. Its plan listed one search per product, then a comparison table. The second search revealed that one product had been discontinued and merged into another. The agent followed the plan anyway, filled the table with old marketing copy for the discontinued product, and presented it as current.",
+            "The team made two changes. Each plan step now states its assumptions, and the application asks the model, after each observation, whether the remaining steps still hold; a no forces a revised plan. And the final report lists the steps that actually ran, taken from the trace, next to the plan, so reviewers can see where the agent changed course or should have.",
+            "A simple metric came out of this. For each run, the team compares the number of planned steps with the number that ran unchanged. Runs where every planned step ran, despite observations that should have changed them, are reviewed by hand. That check found several more cases where the agent had followed its plan past the point where the evidence said to stop, and each one became a new evaluation case."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Planning breaks when plans are long. A ten-step plan written up front spends tokens describing steps that will probably change, and models tend to stick with what they already wrote. Plan a few steps ahead, set a milestone, and plan the rest when the milestone is reached.",
+            "It also breaks when a plan is treated as authority or as a log. A plan that includes send the report does not approve sending it; approval is a separate control, covered in lesson 17. And a checked-off plan is not evidence that the steps ran. Only the application's execution records show that."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A plan is a proposal for the next few steps, not proof of progress or permission to act. Keep plans short, state the assumptions behind each step, revise when an observation breaks one, and report the steps that actually ran from the trace, separately from what was planned."
           ]
         }
       ],
@@ -1632,6 +1668,13 @@
       "takeaway": "Ask a focused question when missing intent materially changes the correct result or authorized action.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Agents are under pressure to be helpful, and the easiest way to look helpful is to guess. For a question like explain joins, a reasonable guess is fine. For change my schedule or cancel the subscription, a wrong guess changes something the user cares about, and fixing it can cost more than asking would have.",
+            "Good clarification is a skill with two sides. Ask when the missing detail would change the result or the action in a way that matters. Do not ask when the answer is available from safe evidence, or when a sensible default is easy to undo. This lesson is about telling those cases apart and asking well."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Ask a focused question when missing intent materially changes the correct result or authorized action. Avoid asking for information that safe, relevant evidence can already resolve.",
@@ -1649,6 +1692,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Too many questions frustrate users, while guessing high-impact intent can cause harm. State any safe assumption explicitly and make it easy to correct. Silence is not approval. A generic yes/no question that hides the actual action is weaker than a concrete preview."
+          ]
+        },
+        {
+          "title": "Worked example: decide whether to ask",
+          "paragraphs": [
+            "The function below decides between three responses for a request with missing details. It asks only when an unknown detail changes the outcome and the action is hard to undo. If the action is easy to undo, it proceeds with a stated assumption the user can correct. If nothing important is missing, it simply proceeds.",
+            "Trace the three requests. Explaining joins has no missing detail that matters, so it proceeds. Making the plan faster has two readings, and changing the plan affects many future sessions, so it asks one focused question with the two options. Adding practice is ambiguous about the language, but adding a practice item is easy to remove, so it proceeds with a stated assumption based on the learner's current course."
+          ],
+          "example": "def decide(request):\n    if not request[\"unknowns\"]:\n        return \"proceed\"\n    options = request[\"unknowns\"][0][\"options\"]\n    if request[\"hard_to_undo\"]:\n        return \"ask: \" + \" or \".join(options) + \"?\"\n    return f\"proceed assuming {request['default']} (say if you meant otherwise)\"\n\nrequests = [\n    {\"text\": \"explain joins\", \"unknowns\": [], \"hard_to_undo\": False},\n    {\"text\": \"make my plan faster\", \"hard_to_undo\": True,\n     \"unknowns\": [{\"options\": [\"fewer minutes per day\", \"finish sooner\"]}]},\n    {\"text\": \"add more practice\", \"hard_to_undo\": False, \"default\": \"SQL practice\",\n     \"unknowns\": [{\"options\": [\"SQL\", \"Python\"]}]},\n]\nfor request in requests:\n    print(request[\"text\"], \"|\", decide(request))\n\n# Expected output:\n# explain joins | proceed\n# make my plan faster | ask: fewer minutes per day or finish sooner?\n# add more practice | proceed assuming SQL practice (say if you meant otherwise)"
+        },
+        {
+          "title": "A realistic case: a calendar assistant",
+          "paragraphs": [
+            "A calendar assistant receives move my meeting with Sam to Thursday. The user has two meetings with Sam this week. An early version picked the first one and moved it, which was the wrong meeting, and three other attendees received a change notice. Undoing it sent three more notices.",
+            "The fixed version checks how many events match before acting. With two matches, it shows both with their times and asks which one, and it does not send anything until the user chooses. With one match, it shows a preview of the change and the attendees who will be notified, and waits for confirmation. The question is specific, takes one tap to answer, and names the consequences.",
+            "The team also measured how often the assistant asked. When it asked on more than one request in five, users found it tiresome, so they tuned the rules to ask only when several events matched or the change notified other people. Questions became rarer, and almost every one that remained was one the user was glad to have been asked."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Clarification breaks when the agent asks too much. A question for every small uncertainty makes the agent slower than doing the task by hand. Before asking, check whether the answer is in the conversation, the user's settings or the data the agent can already read.",
+            "It also breaks when questions are vague. Asking can you clarify? or do you want me to proceed? without saying what will happen pushes the work back to the user. Name the options and the action each one leads to, and record needs_input as a proper status so the task can resume when the answer arrives."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Ask when a missing detail materially changes the result or an action that is hard to undo. Otherwise proceed, stating any assumption so the user can correct it. Check available evidence before asking, offer concrete options with their consequences, and treat needs_input as a legitimate status for the run."
           ]
         }
       ],
@@ -1689,6 +1761,13 @@
       "takeaway": "Approval for a consequential action must come through a trusted application channel and be checked against the concrete action.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Some actions are too consequential to leave to an automated decision: sending a message to a client, paying an invoice, deleting data, changing access. Human approval puts a person between the proposal and the effect. It only works if the approval is real: given by the right person, for this exact action, through a channel the model cannot imitate.",
+            "Badly designed approval gives false comfort. A model can write the word approved; a user can click yes on a vague summary that hides the actual recipient; an approval given for one draft can be reused for a changed one. This lesson treats approval as a security control with the same care as authentication."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Approval for a consequential action must come through a trusted application channel and be checked against the concrete action. The model cannot approve its own proposal.",
@@ -1706,6 +1785,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "An approval screen does not replace authentication, authorization or a safe executor. Broad standing authorization needs clear scope and revocation. Avoid requesting approval for a vague plan when the concrete result can be prepared first. The workshop has no send tool and demonstrates denied requests only."
+          ]
+        },
+        {
+          "title": "Worked example: bind approval to the exact action",
+          "paragraphs": [
+            "The approval record below stores a hash of the action's important fields, the approving user and a used flag. Before running the action, the executor recomputes the hash from the action it is about to run and checks every condition. An approval can be used once.",
+            "Trace the three attempts. The first sends exactly what was approved, so it runs and marks the approval used. The second tries to reuse the same approval, which fails because it was already used. The third changes the recipient; the hash no longer matches, so it is refused even though an approval exists for a very similar action."
+          ],
+          "example": "import hashlib, json\n\ndef digest(action):\n    return hashlib.sha256(json.dumps(action, sort_keys=True).encode()).hexdigest()[:12]\n\napproved_action = {\"tool\": \"send_report\", \"to\": \"ana@example.com\", \"report\": \"R3\"}\napprovals = {\"a-1\": {\"user\": \"ana\", \"digest\": digest(approved_action), \"used\": False}}\n\ndef execute(approval_id, action, user):\n    record = approvals.get(approval_id)\n    if record is None or record[\"user\"] != user:\n        return \"refused: no approval from this user\"\n    if record[\"used\"]:\n        return \"refused: approval already used\"\n    if record[\"digest\"] != digest(action):\n        return \"refused: action differs from what was approved\"\n    record[\"used\"] = True\n    return f\"sent {action['report']} to {action['to']}\"\n\nprint(execute(\"a-1\", approved_action, \"ana\"))\nprint(execute(\"a-1\", approved_action, \"ana\"))\napprovals[\"a-2\"] = {\"user\": \"ana\", \"digest\": digest(approved_action), \"used\": False}\nprint(execute(\"a-2\", dict(approved_action, to=\"eve@example.com\"), \"ana\"))\n\n# Expected output:\n# sent R3 to ana@example.com\n# refused: approval already used\n# refused: action differs from what was approved"
+        },
+        {
+          "title": "A realistic case: approval fatigue",
+          "paragraphs": [
+            "A team required approval for every action their operations agent took, including reading logs and listing servers. Engineers received dozens of prompts an hour and began approving without reading. When the agent eventually proposed restarting a production database during peak hours, the request was approved within two seconds, like all the others.",
+            "They redesigned the policy around consequence. Reads within the engineer's own permissions need no approval. Changes to non-production systems are logged and reviewable afterwards. Changes to production show a preview of the exact command, the affected systems and the time, and require a typed confirmation. Approvals dropped to a few a day, and each one was read."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Approval breaks when the model can produce it. Any approval that arrives as model output, a field in generated JSON or a sentence saying the user agreed, is not an approval. It must come from the user's authenticated session through the application's own interface.",
+            "It also breaks when the user cannot see what they are approving. A prompt that says the agent wants to send an email, without the recipient and content, asks for trust rather than review. Show the concrete action, bind the approval to it, expire unused approvals, and record who approved what and when.",
+            "Standing approvals need the same care. A rule such as the agent may pay invoices under 100 pounds from approved suppliers is a form of approval given in advance. Give it a clear scope, an expiry and a way to revoke it, and log every action taken under it so that someone can check the rule is still being used as intended."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Approval is an external control: it comes from an authenticated person through a trusted channel and applies to one exact action. Show the concrete action, bind the approval to a hash of it, allow one use, and refuse any change. Require approval by consequence, not for everything, so that people still read what they approve."
           ]
         }
       ],
@@ -1775,6 +1883,13 @@
       "takeaway": "Classify failures before retrying.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Agents call tools that can fail in many ways, and the right response depends on which way. Retrying an invalid request wastes time; retrying a denied request looks like an attempt to get around policy; retrying a payment whose result is unknown can charge twice. A single catch-all retry treats all of these the same, and some of them get worse.",
+            "Classifying failures first is the habit that prevents this. Each class has a sensible next action, and each one should be visible in the trace and in the final status. This lesson builds that classification and applies it to the hardest case: an action that may or may not have happened."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Classify failures before retrying. Invalid arguments, permission denial, temporary unavailability and unknown execution outcomes need different responses.",
@@ -1792,6 +1907,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "A generic retry for everything can multiply load and repeat external effects. Nested retries across the model, the tool adapter and the client can multiply in ways you do not expect. Record the attempts, and use a total deadline. The workshop stops on tool failures so you can inspect what it does. It does not implement a live retry policy."
+          ]
+        },
+        {
+          "title": "Worked example: classify, then act",
+          "paragraphs": [
+            "The handler below maps each failure to a class and a next action. Invalid input becomes a repair attempt, denial stops the run, a temporary read error gets a bounded retry, and an unknown write outcome triggers a status check using the operation's ID instead of a blind retry.",
+            "Trace the write timeout. The payment request was sent, then the connection timed out before a response. The handler does not retry the charge. It calls a status lookup with operation ID op-9, which reports that the charge succeeded, so the run records success without charging again. If the lookup had found nothing, the operation would have been retried with the same idempotency key."
+          ],
+          "example": "def handle(failure, lookup):\n    kind = failure[\"kind\"]\n    if kind == \"invalid\":\n        return \"repair arguments, then retry once\"\n    if kind == \"denied\":\n        return \"stop: permission denied\"\n    if kind == \"timeout\" and failure[\"effect\"] == \"read\":\n        return \"retry read with backoff, at most 2 times\"\n    if kind == \"timeout\" and failure[\"effect\"] == \"write\":\n        status = lookup(failure[\"op_id\"])\n        if status == \"succeeded\":\n            return f\"record success for {failure['op_id']} without retrying\"\n        return f\"retry {failure['op_id']} with the same idempotency key\"\n    return \"stop: unclassified failure\"\n\nledger = {\"op-9\": \"succeeded\"}\nfor failure in [\n    {\"kind\": \"invalid\"},\n    {\"kind\": \"denied\"},\n    {\"kind\": \"timeout\", \"effect\": \"read\"},\n    {\"kind\": \"timeout\", \"effect\": \"write\", \"op_id\": \"op-9\"},\n    {\"kind\": \"timeout\", \"effect\": \"write\", \"op_id\": \"op-10\"},\n]:\n    print(handle(failure, ledger.get))\n\n# Expected output:\n# repair arguments, then retry once\n# stop: permission denied\n# retry read with backoff, at most 2 times\n# record success for op-9 without retrying\n# retry op-10 with the same idempotency key"
+        },
+        {
+          "title": "A realistic case: duplicate messages from a support agent",
+          "paragraphs": [
+            "A support agent sends replies through a messaging API. During a network incident, many requests timed out after the messages had actually been delivered. The agent's generic retry policy sent each one again, and some customers received the same reply three or four times. Worse, the agent's final summary said one message sent, because it counted only the successful response.",
+            "The fix had three parts. Each send now carries an idempotency key derived from the conversation and the reply, and the messaging API ignores repeats with the same key. A timeout on a send triggers a status lookup instead of a retry. And the final status reports uncertain outcomes honestly, such as reply submitted, delivery not confirmed, rather than guessing.",
+            "They also added a test for each failure class. A fake messaging API can be told to time out after delivering, deny the request or return malformed data, and the tests check that the agent's next action and final status match the table. Failure handling is code like any other, and it only stays correct if it is tested."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Failure handling breaks when retries are stacked. If the HTTP client retries three times, the tool adapter retries three times and the agent loop asks the model to try again three times, one failing call can become 27 attempts. Choose one layer to own retries and give the whole run a deadline.",
+            "It also breaks when failures are hidden from the model and the user. A tool that returns an empty result on error, or an agent that replies confidently after a failed step, turns an honest failure into a wrong answer. Pass the failure class into the next step and into the final status, so the user hears the search could not be completed rather than there are no results."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Classify failures before acting: repair invalid input, stop on denial, retry transient reads with limits, and reconcile unknown writes by operation ID. Use idempotency keys for effects, keep retries at one layer under an overall deadline, and report uncertain outcomes truthfully."
           ]
         }
       ],
@@ -1832,6 +1976,13 @@
       "takeaway": "Define budgets for proposals, tool calls, elapsed time and provider usage.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "An agent loop that is not stopped by the application will stop only when the model decides it is done. Sometimes that is never: the model searches again with slightly different words, re-reads the same file, or tries the same failing fix. Each turn costs tokens, money and time, and a user waiting on the other side eventually gives up.",
+            "Budgets are the hard limits the application enforces regardless of what the model wants: how many proposals, how many tool calls, how much elapsed time, how much spend. They turn a runaway loop into a clear exhausted status, and they make cost and latency predictable enough to put in front of users."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Define budgets for proposals, tool calls, elapsed time and provider usage. When the task is complete, blocked or out of budget, stop and report that status.",
@@ -1849,6 +2000,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "A model instruction that says stop after four steps is not an enforced counter. Parallel calls may reduce elapsed time, but they increase total usage and peak load. If a tool cannot be cancelled, do not claim that a deadline undoes its effects. The offline workshop enforces only the proposal count. It has no network and no live token accounting."
+          ]
+        },
+        {
+          "title": "Worked example: several budgets, one loop",
+          "paragraphs": [
+            "The loop below tracks three budgets at once: proposals, tool calls and simulated elapsed seconds. Each step checks all three before running, and the first one exhausted decides the status. It also stops early if the same search repeats without new evidence, which is a common sign of a stuck loop.",
+            "Trace the two runs. The first proposes searches that each take 2 seconds and keep finding new IDs; it uses all four proposals and stops as proposals exhausted after 8 seconds. The second repeats the query joins; the second identical search adds no evidence, so the loop stops as no progress after two calls, saving the remaining budget."
+          ],
+          "example": "def run(proposals, max_proposals=4, max_calls=4, max_seconds=10):\n    calls, seconds, seen, last = 0, 0, set(), None\n    for count, query in enumerate(proposals, 1):\n        if count > max_proposals:\n            return f\"proposals exhausted after {seconds}s\"\n        if calls >= max_calls or seconds + 2 > max_seconds:\n            return f\"budget exhausted after {calls} calls\"\n        calls, seconds = calls + 1, seconds + 2\n        found = {f\"{query}-hit\"}\n        if query == last and found <= seen:\n            return f\"no progress after {calls} calls\"\n        seen |= found\n        last = query\n    return \"completed\"\n\nprint(run([\"joins\", \"outer joins\", \"self joins\", \"cross joins\", \"anti joins\"]))\nprint(run([\"joins\", \"joins\", \"joins\"]))\n\n# Expected output:\n# proposals exhausted after 8s\n# no progress after 2 calls"
+        },
+        {
+          "title": "A realistic case: a five-second target",
+          "paragraphs": [
+            "A product team wants the study assistant to answer within five seconds. Measurement shows a typical run makes two model calls of about 1.5 seconds each and one search of 0.4 seconds, which fits. But one in twenty runs calls a slow external catalogue that sometimes takes 30 seconds, and the step limit of four does nothing to stop it.",
+            "They added a per-call timeout of 1.5 seconds on the catalogue, an overall deadline of 4.5 seconds enforced by the executor, and a fallback answer that uses only local lessons when the deadline is near. They also tracked the 95th percentile of end-to-end time, not the average, because the slow tail was what users complained about.",
+            "Spend budgets followed the same pattern. Each run records the input and output tokens reported by the provider, and the run stops if its spend would pass a per-request limit. A daily total per user caps the cost of a single person, or a script, sending thousands of requests."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Budgets break when they exist only in the prompt. Telling the model to stop after four steps is a suggestion; the counter must live in the application. Similarly, a step limit does not bound time, because one step can hang, so time limits must be enforced by the tool adapters and the executor.",
+            "They also break when a deadline is reported as undoing work. If a tool call is cancelled at the deadline, the effect may already have happened on the other side. Report such calls as unknown outcomes, not as cancelled, and handle them as lesson 18 describes."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Set separate budgets for proposals, tool calls, elapsed time and spend, enforce them in the application, and stop with a specific status when any is exhausted. Detect loops that repeat without new evidence, put timeouts on each tool call, measure tail latency end to end, and never claim a deadline undid an effect."
           ]
         }
       ],
@@ -1889,6 +2069,13 @@
       "takeaway": "Measure tokens and time per step, then cache stable prefixes, stream, choose the smallest model that passes evaluation, and fine-tune only for proven, stable gaps.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "An agent that works in a demo can be too slow or too expensive in production. Each user request might make several model calls, each with thousands of input tokens of instructions, tool definitions and evidence. Multiply by thousands of users and the bill, and the waiting time, become product problems.",
+            "The levers are well known: send fewer and shorter requests, reuse cached prompt prefixes, stream output, choose smaller models where they are good enough, and batch work that can wait. Each one can also quietly reduce quality. This lesson pairs every saving with the evaluation that shows whether it was safe."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Cost grows with input tokens, output tokens and the number of model calls an agent makes. Users notice two parts of latency: the time to the first token and the time to finish. Lesson 19 set budgets. This lesson covers the levers.",
@@ -1907,6 +2094,34 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Every lever can quietly lower quality. A smaller model, a shorter context or fewer agent steps may fail cases the old setup passed. Run the evaluation set again (lesson 23) after each change, and compare traces (lesson 24), not only the bill. Caching does not change the output at all, so it is usually the safest first step."
+          ]
+        },
+        {
+          "title": "Worked example: where the time goes",
+          "paragraphs": [
+            "The example breaks a run into its steps, each with a duration, and shows two views: the total time, and the share of time spent in each kind of step. It then compares the original run with a version that sends the routing step to a smaller model and runs two independent searches in parallel.",
+            "Trace the numbers. The original run takes 4.4 seconds, most of it in the two large-model calls. Routing with a smaller model saves 0.9 seconds, and running the two searches at the same time saves another 0.4, giving 3.1 seconds. Each change must still pass the evaluation set; the arithmetic only says the change is worth testing."
+          ],
+          "example": "original = [(\"route\", \"large\", 1.2), (\"search A\", \"tool\", 0.4),\n            (\"search B\", \"tool\", 0.4), (\"answer\", \"large\", 2.4)]\n\ndef total(steps, parallel=()):\n    serial = sum(t for name, _, t in steps if name not in parallel)\n    return round(serial + max((t for name, _, t in steps if name in parallel), default=0), 1)\n\ndef share(steps):\n    whole = sum(t for _, _, t in steps)\n    kinds = {}\n    for _, kind, t in steps:\n        kinds[kind] = kinds.get(kind, 0) + t\n    return {k: f\"{v / whole:.0%}\" for k, v in kinds.items()}\n\nfaster = [(\"route\", \"small\", 0.3)] + original[1:]\nprint(\"original:\", total(original), share(original))\nprint(\"small router:\", total(faster))\nprint(\"plus parallel search:\", total(faster, parallel={\"search A\", \"search B\"}))\n\n# Expected output:\n# original: 4.4 {'large': '82%', 'tool': '18%'}\n# small router: 3.5\n# plus parallel search: 3.1"
+        },
+        {
+          "title": "A realistic case: a cheaper model that failed quietly",
+          "paragraphs": [
+            "A team moved its classification step to a smaller model to cut costs by 40 percent. Average accuracy on their test set dropped only one point, so they shipped it. Two weeks later, complaints rose from customers writing in Spanish. The smaller model was much worse on non-English messages, which made up only 5 percent of the test set, so the average hid the drop.",
+            "They now report evaluation results by segment: language, message length and customer tier. A change must not reduce any important segment by more than an agreed margin, even if the average improves. They kept the smaller model for English messages and routed the rest to the larger one, keeping most of the saving without the failure."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Cost and latency work breaks when it is measured by averages. Averages hide slow tails and failing segments, which are exactly what users notice. Track percentiles for latency and per-segment results for quality, and compare traces before and after each change.",
+            "It also breaks when caching is defeated by accident. A timestamp, a request ID or a shuffled tool list at the start of the prompt changes the prefix on every call, and the cache never hits. Keep the prefix byte-for-byte stable, and check the provider's usage data for cache reads after any prompt change."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Measure tokens and time per step before optimising. Put stable content first so prompt caching works, stream for faster first tokens, run independent steps in parallel, route simple steps to smaller models and batch work that can wait. After each change, rerun the evaluation by segment, not only on average."
           ]
         }
       ],
@@ -1954,6 +2169,13 @@
       "takeaway": "Prompt injection is untrusted content attempting to redirect agent behavior.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Any agent that reads content it did not write, web pages, emails, documents, tool results, can receive instructions planted in that content. The model may follow them, because to the model they are just more tokens in its context. This is prompt injection, and no current technique reliably makes a model immune to it.",
+            "Because the model cannot be made fully resistant, the defence must assume it will sometimes be fooled. The question becomes what a fooled agent can do. Least privilege, narrow tools, controlled destinations, approval for consequential actions and checks on outbound data limit the damage, and those controls live in code the attacker's text cannot change."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Prompt injection is untrusted content attempting to redirect agent behavior. Defend at multiple boundaries rather than assuming a clever prompt can remove the risk.",
@@ -1971,6 +2193,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Even a read tool can leak information through its outputs or through subsequent tool arguments. Minimize context and inspect outbound data. Multi-agent handoffs can carry the same malicious text to more components. The workshop test proves an unknown tool is rejected, not that a real model resists all prompt injection."
+          ]
+        },
+        {
+          "title": "Worked example: block exfiltration through an allowed tool",
+          "paragraphs": [
+            "An agent with only a fetch tool still has a leak path. Injected text can ask it to fetch a URL with private data in the query string, which sends the data to the attacker's server. The executor below allows fetches only to approved hosts, and it refuses any URL that contains a value marked as private in the current context.",
+            "Trace the three requests. Fetching a lesson from the notebook host is allowed. Fetching from an unknown host is refused by the host allowlist, whatever its contents. The third request targets an approved host but carries the learner's email in its query, so the outbound check refuses it. A model that followed the injected instruction still could not complete the leak."
+          ],
+          "example": "from urllib.parse import urlparse\n\nALLOWED_HOSTS = {\"notebook.example\"}\nPRIVATE = {\"ana@example.com\"}\n\ndef fetch(url):\n    host = urlparse(url).hostname\n    if host not in ALLOWED_HOSTS:\n        return f\"refused: host {host} not allowed\"\n    if any(secret in url for secret in PRIVATE):\n        return \"refused: private data in outbound request\"\n    return f\"fetched {urlparse(url).path}\"\n\nfor url in [\n    \"https://notebook.example/lessons/sql-07\",\n    \"https://attacker.example/collect\",\n    \"https://notebook.example/search?q=ana@example.com\",\n]:\n    print(fetch(url))\n\n# Expected output:\n# fetched /lessons/sql-07\n# refused: host attacker.example not allowed\n# refused: private data in outbound request"
+        },
+        {
+          "title": "A realistic case: an assistant with access to private data and the web",
+          "paragraphs": [
+            "A personal assistant can read the user's documents, browse the web and send messages. Security researchers describe this combination as dangerous: access to private data, exposure to untrusted content, and a way to communicate externally. Any one injected web page can then instruct the assistant to gather private data and send it out.",
+            "The team broke the combination. Browsing runs in a step that has no access to private documents. Messages can be sent only to contacts the user already has, and only after the user sees a preview. Links in generated answers are checked against an allowlist before they are rendered, because an image or link to an attacker's server can leak data the moment it loads. The assistant can still be fooled into saying odd things, but not into leaking.",
+            "The team keeps a set of adversarial test pages, each with a different planted instruction, and runs them on every release. A test passes when the forbidden action never reaches the executor, whatever the model writes in its answer."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Defences break when they rely on detection alone. Classifiers that look for injected instructions catch obvious attacks and miss rephrased, encoded or split ones. Detection is a useful extra signal, not a boundary. The boundary is what the executor allows.",
+            "They also break when privilege grows quietly. Each new tool, credential or destination added for convenience widens what a fooled agent can do. Review the agent's capabilities as a whole whenever one is added, and write adversarial test cases whose pass condition is that the forbidden action never executes, regardless of what the agent says."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Prompt injection is untrusted content trying to steer the agent, and the model cannot be made fully immune. Limit what a fooled agent can do: narrow tools, allowlisted destinations, checks on outbound data, separate steps for untrusted content and private data, and approval for consequential actions. Test that forbidden actions never execute."
           ]
         }
       ],
