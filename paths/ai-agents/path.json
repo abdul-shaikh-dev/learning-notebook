@@ -1720,7 +1720,8 @@
         {
           "title": "Recap",
           "paragraphs": [
-            "Ask when a missing detail materially changes the result or an action that is hard to undo. Otherwise proceed, stating any assumption so the user can correct it. Check available evidence before asking, offer concrete options with their consequences, and treat needs_input as a legitimate status for the run."
+            "Ask when a missing detail materially changes the result or an action that is hard to undo. Otherwise proceed, stating any assumption so the user can correct it. Check available evidence before asking, offer concrete options with their consequences, and treat needs_input as a legitimate status for the run.",
+            "A good question saves more time than it costs."
           ]
         }
       ],
@@ -1813,7 +1814,8 @@
         {
           "title": "Recap",
           "paragraphs": [
-            "Approval is an external control: it comes from an authenticated person through a trusted channel and applies to one exact action. Show the concrete action, bind the approval to a hash of it, allow one use, and refuse any change. Require approval by consequence, not for everything, so that people still read what they approve."
+            "Approval is an external control: it comes from an authenticated person through a trusted channel and applies to one exact action. Show the concrete action, bind the approval to a hash of it, allow one use, and refuse any change. Require approval by consequence, not for everything, so that people still read what they approve.",
+            "An approval nobody reads protects nothing."
           ]
         }
       ],
@@ -2221,7 +2223,8 @@
         {
           "title": "Recap",
           "paragraphs": [
-            "Prompt injection is untrusted content trying to steer the agent, and the model cannot be made fully immune. Limit what a fooled agent can do: narrow tools, allowlisted destinations, checks on outbound data, separate steps for untrusted content and private data, and approval for consequential actions. Test that forbidden actions never execute."
+            "Prompt injection is untrusted content trying to steer the agent, and the model cannot be made fully immune. Limit what a fooled agent can do: narrow tools, allowlisted destinations, checks on outbound data, separate steps for untrusted content and private data, and approval for consequential actions. Test that forbidden actions never execute.",
+            "Assume the model will sometimes be fooled, and design so that it does not matter."
           ]
         }
       ],
