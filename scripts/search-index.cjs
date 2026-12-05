@@ -49,7 +49,8 @@ function searchEntries() {
           '#topic/' + p.id + '/' + l.id,
           [
             l.takeaway,
-            l.sections,
+            // Section prose is searched; code examples are left out to keep the index small (#274).
+            (l.sections || []).map(s => [s.title, s.paragraphs, s.exampleNote, s.evidence]),
             l.exercise?.prompt,
             (l.practice || []).map(step => step.prompt),
             l.diagram?.summary,
