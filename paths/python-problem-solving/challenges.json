@@ -1331,6 +1331,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "The accumulators so far kept one number. Many real questions need one number per something: sales per product, minutes per person, errors per server. You do not know the keys in advance, and they arrive in any order. A dictionary of running totals answers all of these with the same few lines.",
+          "This is the pattern behind most summary reports and behind `GROUP BY` in SQL. Once it is familiar you will see it everywhere, and you will stop writing one variable per category."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Keep a dictionary whose keys are the categories and whose values are the totals so far. For each record, work out its key, read the current total for that key, add the record's amount and store the result back. A key that has not been seen yet has an implied total of 0.",
+          "`totals.get(key, 0)` expresses that implied zero. It returns the stored value when the key exists and 0 otherwise, so one line handles both the first and the later appearances of a key. Writing `totals[key] += amount` on its own fails with `KeyError` the first time a key appears.",
+          "The order of keys in the result is the order in which each key first appeared, because Python dictionaries keep insertion order. That makes the output stable and easy to test. Negative amounts need no special handling, since adding a negative number is a subtraction."
+        ]
+      },
+      {
+        "title": "Worked example: count words in a sentence",
+        "paragraphs": [
+          "Here the amount is always 1, so the dictionary counts occurrences. \"the\" appears first with a count of 1, then \"cat\" and \"sat\". When \"the\" appears again, `get` returns 1 and the stored count becomes 2. The standard library's `Counter` does the same job, and is shown for comparison."
+        ],
+        "example": "from collections import Counter\n\nwords = \"the cat sat on the mat\".split()\ncounts = {}\nfor word in words:\n    counts[word] = counts.get(word, 0) + 1\nprint(counts)\nprint(Counter(words)[\"the\"])\n\n# Expected output:\n# {'the': 2, 'cat': 1, 'sat': 1, 'on': 1, 'mat': 1}\n# 2"
+      },
+      {
+        "title": "A realistic case: hours per project",
+        "paragraphs": [
+          "A timesheet export lists `(project, hours)` rows, including corrections entered as negative hours. The summary needs the total per project. `defaultdict(float)` is a dictionary that creates a missing key with a starting value of `0.0`, so the update becomes a plain `+=`.",
+          "The correction of -1.5 on \"web\" brings it from 5.5 back to 4.0. \"infra\" ends at exactly 0.0 and is still reported, which tells the reader the project had activity that cancelled out. Dropping it would hide that fact."
+        ],
+        "example": "from collections import defaultdict\n\nrows = [(\"web\", 3.0), (\"infra\", 2.0), (\"web\", 2.5), (\"infra\", -2.0), (\"web\", -1.5)]\nhours = defaultdict(float)\nfor project, amount in rows:\n    hours[project] += amount\nfor project, total in hours.items():\n    print(project, total)\n\n# Expected output:\n# web 4.0\n# infra 0.0"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "The usual mistake is assignment instead of accumulation: `totals[item] = quantity` keeps only the last row for each item. The second is a `KeyError` from `+=` on a new key. The third is quietly filtering the output, for example removing zero totals, when the problem did not ask for it.",
+          "Test with a key that appears several times, a key whose rows cancel to zero and an empty input."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A dictionary of running totals is an accumulator with one value per key. `get(key, 0)` or `defaultdict` supplies the starting value for a new key. Add to the stored value rather than replacing it, and keep every key that appeared unless the rule says otherwise."
+        ]
+      }
     ]
   },
   {
@@ -1488,6 +1533,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Real tables are often ragged. A CSV export drops empty trailing fields, a survey has optional questions at the end, and a sensor sends fewer readings when it starts late. Code that assumes every row has the same length either crashes or silently loses data.",
+          "This lesson is about an accumulator whose shape is not known in advance. The result grows as wider rows appear, and you decide what a missing value means before writing any arithmetic."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Process the rows one at a time and, inside each row, the values with their positions from `enumerate`. The position is the column. The result list holds one total per column seen so far. When a value arrives for a column the list does not have yet, append a 0 for it first, then add the value.",
+          "Why is 0 the right starting value for a new column? Because every earlier row was shorter, and the problem says a missing position contributes nothing. That rule must come from the problem statement. A different problem might say a missing value makes the whole column unknown.",
+          "A tempting shortcut is `zip(*rows)`, which pairs up columns. It stops at the shortest row, so it drops data. `itertools.zip_longest(*rows, fillvalue=0)` pads short rows instead, and it is a good tool once you understand what padding means."
+        ]
+      },
+      {
+        "title": "Worked example: column widths for a text table",
+        "paragraphs": [
+          "To print a table with aligned columns, you need the longest text in each column. This is the same growing-list pattern with `max` instead of `+`. The first row sets widths 4 and 3. The second row widens column 0 to 5. The third row adds column 2 with width 2."
+        ],
+        "example": "def column_widths(rows):\n    widths = []\n    for row in rows:\n        for index, text in enumerate(row):\n            if index == len(widths):\n                widths.append(0)\n            widths[index] = max(widths[index], len(text))\n    return widths\n\ntable = [[\"name\", \"age\"], [\"Grace\", \"85\"], [\"Bo\", \"7\", \"UK\"]]\nprint(column_widths(table))\nprint(column_widths([]))\n\n# Expected output:\n# [5, 3, 2]\n# []"
+      },
+      {
+        "title": "A realistic case: a survey with optional questions",
+        "paragraphs": [
+          "A survey export has one row per respondent and one score per question. Later questions are optional, so rows are shorter when people stopped early. For an average you need both the total and the count per question, because a missing answer is not a zero score. `zip_longest` with `fillvalue=None` pads short rows so the code can tell the two apart.",
+          "Question 3 was answered by one person, so its average is 4.0, not 4 divided by 3. Keeping a count next to each total is the habit that prevents that mistake."
+        ],
+        "example": "from itertools import zip_longest\n\nresponses = [[5, 4, 4], [3, 5], [4]]\nfor number, column in enumerate(zip_longest(*responses, fillvalue=None), start=1):\n    answers = [score for score in column if score is not None]\n    print(f\"Q{number}: {sum(answers) / len(answers):.1f} from {len(answers)}\")\n\n# Expected output:\n# Q1: 4.0 from 3\n# Q2: 4.5 from 2\n# Q3: 4.0 from 1"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using `zip` and losing every column past the shortest row is the classic failure. Another is sizing the result from the first row only, which raises `IndexError` when a later row is wider. A third is removing a column whose total is 0, even though the column exists.",
+          "Test with rows of increasing length, rows of decreasing length, an empty row in the middle and no rows at all."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "When rows have different lengths, let the result grow on demand and give each new column the starting value that the problem's rule implies. Use `enumerate` to know each value's column. Avoid `zip` for ragged data, and use `zip_longest` when padding is what you mean."
+        ]
+      }
     ]
   },
   {
@@ -1629,6 +1719,51 @@
         "section": "Dictionaries and looping",
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Many problems describe a system that changes step by step: a game character, a bank balance, a queue at a till, a document cursor. The direct way to answer \"where does it end up?\" is to simulate it. You keep the current state in a few variables and apply each instruction in order.",
+          "Simulation sounds simple, and it is, as long as the rules are applied exactly. The difficult part is usually a rule about invalid steps, such as moves that would leave the board, and keeping that rule in one clear place."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "First name the state. Here it is a position, two numbers. Then write the transition: given the state and one instruction, what is the next state? A reliable shape is \"propose, check, commit\". Compute the candidate next state in new variables, test whether it is allowed, and only then assign it to the real state.",
+          "A lookup table often replaces a chain of `if` statements. A dictionary from instruction to change, such as `{\"R\": (1, 0)}`, turns every move into the same two additions. It also puts the direction convention in one line you can check. In screen coordinates rows grow downward, so \"down\" adds 1 to the row.",
+          "Simulations are easy to test, because you can trace a short input by hand and compare each step."
+        ]
+      },
+      {
+        "title": "Worked example: a lift between floors",
+        "paragraphs": [
+          "A lift serves floors 0 to 4. Each request is `+1` or `-1`, and a request that would go past the top or bottom floor is ignored. Starting at 0, the steps are 1, 2, 3, 4, then a fifth `+1` is ignored, then three `-1` moves reach 1. The function also returns how many requests were ignored, which is useful for testing the rule."
+        ],
+        "example": "def lift_floor(requests, top):\n    floor = 0\n    ignored = 0\n    for change in requests:\n        candidate = floor + change\n        if 0 <= candidate <= top:\n            floor = candidate\n        else:\n            ignored += 1\n    return floor, ignored\n\nprint(lift_floor([1, 1, 1, 1, 1, -1, -1, -1], 4))\nprint(lift_floor([-1], 4))\n\n# Expected output:\n# (1, 1)\n# (0, 1)"
+      },
+      {
+        "title": "A realistic case: a text cursor",
+        "paragraphs": [
+          "A text editor keeps the cursor between characters, so on a line of length n it can sit at positions 0 to n. Arrow keys move it, \"home\" and \"end\" jump to the ends. The keys arrive as a list of names. A dictionary maps each key to a function of the position, so even the jumps fit the same table.",
+          "On \"hello\" the cursor goes to the end (5), right again is clamped at 5, then left twice reaches 3, home reaches 0 and left stays at 0."
+        ],
+        "example": "def cursor_after(keys, line):\n    moves = {\n        \"left\": lambda p: p - 1,\n        \"right\": lambda p: p + 1,\n        \"home\": lambda p: 0,\n        \"end\": lambda p: len(line),\n    }\n    position = 0\n    for key in keys:\n        candidate = moves[key](position)\n        if 0 <= candidate <= len(line):\n            position = candidate\n    return position\n\nprint(cursor_after([\"end\", \"right\", \"left\", \"left\"], \"hello\"))\nprint(cursor_after([\"home\", \"left\"], \"hello\"))\n\n# Expected output:\n# 3\n# 0"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Updating the state before checking it, then trying to undo the change, is fragile and easy to get half right. Off-by-one boundaries are the next problem: valid columns are `0` to `width - 1`, so the check is `< width`, not `<= width`. Swapping the meaning of row and column, or of up and down, produces answers that look plausible but are mirrored.",
+          "Test moves that hit each wall, an empty instruction list and a grid of size 1."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A simulation keeps the state in a few variables and applies one instruction at a time. Propose the next state, check it against the rules, then commit it. Put direction conventions in a lookup table and test each boundary on purpose."
+        ]
       }
     ]
   },
@@ -1869,6 +2004,51 @@
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Grids appear in seating plans, spreadsheets, game boards, images and maps. Many grid questions ask about a cell's neighbours: how many are filled, whether any is higher, which can be reached next. The neighbour scan is the building block for flood fill, path finding on grids and cellular automata.",
+          "The scan itself is short. What makes it hard is the edges. A cell in a corner has three neighbours, not eight, and Python's negative indexes will quietly read the wrong cell instead of failing."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Describe neighbours as offsets from the current cell: a row offset `dr` and a column offset `dc`. The four orthogonal neighbours are `(-1, 0)`, `(1, 0)`, `(0, -1)` and `(0, 1)`. Adding the four diagonals gives eight. Loop over the offsets, compute the neighbour's row and column, and read it only if both are inside the grid.",
+          "The bounds check must reject negative values explicitly. `grid[-1]` is the last row, not an error, so a missing check produces wrong numbers rather than a crash. Write `0 <= nr < rows and 0 <= nc < cols` every time.",
+          "Read from the input and write into a new grid. If you overwrite cells while scanning, later cells see the new values rather than the original ones, and the answer depends on the scan order."
+        ]
+      },
+      {
+        "title": "Worked example: find the local peaks",
+        "paragraphs": [
+          "A height map is a grid of numbers. A cell is a peak when it is higher than each of its four orthogonal neighbours that exist. The 9 in the middle is higher than 2, 3, 4 and 1. The 5 in the top right corner has only two neighbours, 3 and 4, and beats both. The offset list and the bounds check handle the corner without any special case."
+        ],
+        "example": "def peaks(heights):\n    rows, cols = len(heights), len(heights[0])\n    found = []\n    for r in range(rows):\n        for c in range(cols):\n            higher = True\n            for dr, dc in ((-1, 0), (1, 0), (0, -1), (0, 1)):\n                nr, nc = r + dr, c + dc\n                if 0 <= nr < rows and 0 <= nc < cols and heights[nr][nc] >= heights[r][c]:\n                    higher = False\n            if higher:\n                found.append((r, c))\n    return found\n\nprint(peaks([[1, 2, 5], [3, 9, 4], [2, 1, 3]]))\n\n# Expected output:\n# [(0, 2), (1, 1)]"
+      },
+      {
+        "title": "A realistic case: seats with space either side",
+        "paragraphs": [
+          "A theatre booking page wants to suggest free seats with no occupied seat directly to the left or right, because those are the comfortable ones. Only same-row neighbours matter here, so the offsets are `(0, -1)` and `(0, 1)`. The seat at the end of a row has one neighbour and is checked the same way.",
+          "In the first row, the end seats 0 and 4 each have one neighbour, and it is free. Seats 1 and 3 sit next to the occupied seat 2. In the second row only seat 2 qualifies, because seats 1 and 3 each touch an occupied seat at the end of the row."
+        ],
+        "example": "seats = [[0, 0, 1, 0, 0], [1, 0, 0, 0, 1]]\n\ndef spacious(seats):\n    result = []\n    for r, row in enumerate(seats):\n        for c, taken in enumerate(row):\n            if taken:\n                continue\n            neighbours = [row[c + d] for d in (-1, 1) if 0 <= c + d < len(row)]\n            if not any(neighbours):\n                result.append((r, c))\n    return result\n\nprint(spacious(seats))\n\n# Expected output:\n# [(0, 0), (0, 4), (1, 2)]"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Counting the cell itself happens when the `(0, 0)` offset is not skipped. Negative indexes wrap around and add a value from the opposite edge. Writing results into the input grid changes the answers for cells scanned later. Finally, an empty grid has no first row, so code that reads `len(grid[0])` before checking will crash.",
+          "Test a single cell, a single row, a single column, corners and an empty grid."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "List neighbours as offsets, compute each neighbour's position and read it only after a bounds check that rejects negative indexes. Build the answer in a new grid. The same loop handles corners, edges and narrow grids without special cases."
+        ]
+      }
     ]
   },
   {
@@ -2018,6 +2198,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "A dictionary of totals throws the original records away. Often you need to keep them: all orders per customer, all files per folder, all errors per type. Grouping maps each key to a list of the records that share it. It is the step before nearly every per-group report or bulk action.",
+          "Grouping also teaches a subtle Python point. Each group needs its own list object. Sharing one list between keys is a real bug that produces output which looks right in small tests."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "For each record, compute its key. If the key is new, create an empty list for it. Then append the record to that key's list. Because records are appended during one pass in input order, each group keeps its records in their original order, and the dictionary keeps groups in the order each key first appeared.",
+          "There are three common ways to create the list. An explicit `if key not in groups: groups[key] = []`. The method `groups.setdefault(key, []).append(record)`, which does both in one call. Or `defaultdict(list)`, which creates the empty list automatically.",
+          "Do not write `dict.fromkeys(keys, [])`. It stores the same list object under every key, so appending to one group appends to all of them."
+        ]
+      },
+      {
+        "title": "Worked example: group words by length",
+        "paragraphs": [
+          "The key is `len(word)` and the record is the word. \"to\" starts group 2, \"be\" joins it, \"or\" joins it, and \"not\" starts group 3. The second call shows the shared list bug: every key in `bad` points to one list, so it ends up holding all three words."
+        ],
+        "example": "def by_length(words):\n    groups = {}\n    for word in words:\n        groups.setdefault(len(word), []).append(word)\n    return groups\n\nprint(by_length([\"to\", \"be\", \"or\", \"not\"]))\n\nbad = dict.fromkeys([2, 3], [])\nfor word in [\"to\", \"be\", \"not\"]:\n    bad[len(word)].append(word)\nprint(bad)\n\n# Expected output:\n# {2: ['to', 'be', 'or'], 3: ['not']}\n# {2: ['to', 'be', 'not'], 3: ['to', 'be', 'not']}"
+      },
+      {
+        "title": "A realistic case: orders per customer",
+        "paragraphs": [
+          "An order export has one row per order. Support wants each customer's order numbers so they can review them together. `defaultdict(list)` removes the \"is this key new?\" step. The records stay in the order they were placed, so each customer's list is already in time order if the export was.",
+          "Grouping first and then computing per group, here the count, keeps the two concerns separate. You can reuse the same groups for totals, latest order or anything else."
+        ],
+        "example": "from collections import defaultdict\n\norders = [(\"ana\", 101), (\"ben\", 102), (\"ana\", 103), (\"chen\", 104), (\"ana\", 105)]\nby_customer = defaultdict(list)\nfor customer, number in orders:\n    by_customer[customer].append(number)\nfor customer, numbers in by_customer.items():\n    print(customer, len(numbers), numbers)\n\n# Expected output:\n# ana 3 [101, 103, 105]\n# ben 1 [102]\n# chen 1 [104]"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Reading `name[0]` on an empty string raises `IndexError`, so decide what happens to records without a key before indexing. Sharing one list between keys merges every group. Sorting the records or the groups when the problem asked for input order is the third common mistake.",
+          "Test with a key that appears more than once, keys that are not adjacent in the input and an empty record."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Grouping maps each key to a list of the records that share it. Create a fresh list for each new key with an explicit check, `setdefault` or `defaultdict(list)`, then append in input order. Guard against records that have no valid key."
+        ]
+      }
     ]
   },
   {
@@ -2134,6 +2359,51 @@
         "section": "Mapping types, including dict.get, indexing and assignment",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Finding the most common item is one of the most frequent questions in data work: the most viewed page, the most frequent error, the best-selling product. The counting part is the dictionary accumulator you already know. The part that decides whether the answer is correct is the tie rule.",
+          "When two items share the top count, a program must still return one answer, and the answer must be the same every time. A rule such as \"the one that appeared first\" makes the result predictable and testable."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Split the work into two phases. First count everything, so every count is final. Then select the winner. Choosing during the counting pass is risky, because an item that leads early can be overtaken later, and tie order becomes hard to control.",
+          "For the selection, keep a `best` count and a `winner`. Visit candidates in the order that the tie rule cares about. Replace the winner only when a count is strictly greater than `best`. A strict comparison means an earlier candidate keeps the title when a later one only equals it. Changing `>` to `>=` flips the tie rule to \"last one wins\".",
+          "Start `winner` as `None` so that an empty input returns a clear \"no answer\". A sentinel such as an empty string would be confused with a real label."
+        ]
+      },
+      {
+        "title": "Worked example: the top customer by spend",
+        "paragraphs": [
+          "Here the counts are totals of money, and the tie rule is \"the customer whose first order came earliest\". The first pass builds totals of 30 for both ana and ben and 10 for chen. The selection scans the dictionary, whose keys are in first-appearance order. ana reaches 30 first, and ben only equals it, so ana wins."
+        ],
+        "example": "def top_customer(orders):\n    totals = {}\n    for customer, amount in orders:\n        totals[customer] = totals.get(customer, 0) + amount\n    winner, best = None, 0\n    for customer, total in totals.items():\n        if total > best:\n            winner, best = customer, total\n    return winner\n\nprint(top_customer([(\"ana\", 20), (\"ben\", 30), (\"chen\", 10), (\"ana\", 10)]))\nprint(top_customer([]))\n\n# Expected output:\n# ana\n# None"
+      },
+      {
+        "title": "A realistic case: the most common error",
+        "paragraphs": [
+          "An on-call engineer wants the most frequent error codes in a log. `Counter.most_common(n)` returns the top n as `(item, count)` pairs, and items with equal counts appear in the order they were first counted. That built-in tie behaviour matches \"first seen wins\", which is worth knowing because you can rely on it instead of writing the selection by hand.",
+          "E1 and E2 both occur twice, and E1 was seen first, so it is listed first."
+        ],
+        "example": "from collections import Counter\n\ncodes = [\"E1\", \"E2\", \"E3\", \"E2\", \"E1\"]\nprint(Counter(codes).most_common(2))\nprint(Counter([]).most_common(1))\n\n# Expected output:\n# [('E1', 2), ('E2', 2)]\n# []"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using `>=` makes the last tied item win. Picking a winner from partial counts gives answers that depend on where the counting was when the comparison ran. `max(counts, key=counts.get)` works and keeps the first maximum, but only if `counts` is in the right order, so know why it works before relying on it. Returning an empty string for no input confuses \"no labels\" with \"the empty label won\".",
+          "Test a clear winner, a tie, a single label, an empty label and no labels."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Count first, then select. Visit candidates in the order the tie rule needs and replace the winner only on a strictly greater count. Use `None` for \"no answer\". `Counter.most_common` already breaks ties by first appearance."
+        ]
       }
     ]
   },
@@ -2268,6 +2538,51 @@
         "section": "Sequence indexing and numeric comparisons",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Checking every pair of items takes about n² / 2 comparisons. For 10,000 items that is 50 million checks. When the input is sorted, a technique called two pointers answers many pair questions in a single pass of at most n steps.",
+          "The idea generalises. Two pointers merge sorted lists, remove duplicates in place, find a range with a given sum and compare two sequences. Learning why the pointers can safely move is more valuable than memorising any one problem."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Put one pointer at the smallest value and one at the largest. Look at their sum. If it is too small, the smallest value cannot be part of any answer: pairing it with the largest remaining value already falls short, so every other partner falls short too. Move the left pointer right. If the sum is too large, the symmetric argument removes the largest value, so move the right pointer left.",
+          "Each step discards one value for good, which is why the loop runs at most n times. Stop when the pointers meet. `left < right` keeps them on different positions, so a single item is never used twice. Two equal values at different positions are allowed.",
+          "The whole argument depends on sorted order. On unsorted input the pointers discard values that could have been part of an answer."
+        ]
+      },
+      {
+        "title": "Worked example: count pairs within a limit",
+        "paragraphs": [
+          "A related question: how many pairs of items have a sum of at most `limit`? With sorted values and a sum that fits, the left value fits with every value from `left + 1` to `right`, because those are no larger than the right value. That adds `right - left` pairs at once, then the left pointer moves. For `[1, 2, 3, 5]` and limit 5, value 1 pairs with 2 and 3 (and not 5, so right moves past it first). Then 2 pairs with 3. The total is 3."
+        ],
+        "example": "def pairs_within(values, limit):\n    left, right = 0, len(values) - 1\n    count = 0\n    while left < right:\n        if values[left] + values[right] <= limit:\n            count += right - left\n            left += 1\n        else:\n            right -= 1\n    return count\n\nprint(pairs_within([1, 2, 3, 5], 5))\nprint(pairs_within([4], 10))\n\n# Expected output:\n# 3\n# 0"
+      },
+      {
+        "title": "A realistic case: merge two sorted logs",
+        "paragraphs": [
+          "Two servers each write a log already sorted by time. To read them as one timeline, walk both lists with one pointer each. Take whichever current entry is earlier and advance that pointer. When one list runs out, the rest of the other is already in order. This is the merge step of merge sort and the core of joining sorted files.",
+          "Each entry is visited once, so merging logs of sizes m and n takes m + n steps rather than the cost of sorting them again."
+        ],
+        "example": "def merge_logs(a, b):\n    i = j = 0\n    merged = []\n    while i < len(a) and j < len(b):\n        if a[i][0] <= b[j][0]:\n            merged.append(a[i])\n            i += 1\n        else:\n            merged.append(b[j])\n            j += 1\n    return merged + a[i:] + b[j:]\n\nweb = [(1, \"web start\"), (4, \"web ready\")]\ndb = [(2, \"db start\"), (3, \"db ready\"), (9, \"db backup\")]\nfor time, event in merge_logs(web, db):\n    print(time, event)\n\n# Expected output:\n# 1 web start\n# 2 db start\n# 3 db ready\n# 4 web ready\n# 9 db backup"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Using two pointers on unsorted data gives wrong answers without any error. Allowing `left == right` pairs an item with itself. Moving the wrong pointer, for example moving right when the sum is too small, discards values that could still succeed. Forgetting that the input can be empty or have one item leads to index errors in code that reads both ends before the loop.",
+          "Test an empty list, one item, a pair that uses two equal values and a target that no pair reaches."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "On sorted input, two pointers at the ends can discard one value per step, which turns an n² pair search into n steps. The sum tells you which end cannot be part of an answer. Keep the pointers on different positions and never apply the method to unsorted data."
+        ]
       }
     ]
   },
