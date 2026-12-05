@@ -1918,27 +1918,66 @@
       "id": "context-managers",
       "stage": "intermediate",
       "title": "19. Resource lifetimes and cleanup",
-      "takeaway": "Context managers bound resource lifetimes and run cleanup even when the body fails.",
+      "takeaway": "A `with` block gives a resource a clear lifetime: set-up on entry and cleanup on exit, even when the body fails.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "with gives a resource a bounded lifetime and exits whether the body succeeds or raises. Files and temporary directories already implement this protocol.",
-            "`contextlib.contextmanager` puts acquisition before `yield` and cleanup in `finally`. Yield exactly once. An exception in the body arrives at `yield`, so take care not to suppress it by accident."
+            "Some objects hold something from outside the program: an open file, a network connection, a database transaction, a lock or a temporary folder. Each must be released when you are done. A file left open may not have its last writes saved. A lock never released blocks every other user. A transaction never finished leaves data half-changed.",
+            "Writing the cleanup at the end of the code is not enough, because an exception in the middle skips it. Context managers solve this once. The `with` statement guarantees that cleanup runs whether the body succeeds, fails or returns early. Knowing how they work lets you use them confidently and write your own for any resource you own."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "The trace records cleanup despite failure, then the outer handler sees the original exception. Prefer a native context manager when the resource already provides one."
+            "A context manager is any object with two special methods. `with manager as name:` first calls `manager.__enter__()` and binds its return value to `name`. Then it runs the body. When the body ends, for any reason, Python calls `manager.__exit__(exc_type, exc_value, traceback)`. If the body finished normally, all three arguments are `None`. If it raised, they describe the exception.",
+            "If `__exit__` returns a true value, the exception is suppressed and the program continues after the `with` block. If it returns `False` or `None`, which is the normal case, the exception continues to the caller. A context manager should almost never suppress exceptions. Cleanup is its job, not error handling.",
+            "Without `with`, the same guarantee needs `try` and `finally`: acquire, then `try:` the work, then `finally:` release. `with` writes that pattern for you and keeps the acquire and release in one object, so callers cannot forget half of it.",
+            "Many standard objects are context managers. Files close on exit. `TemporaryDirectory` deletes its folder. Locks from `threading` release. Database connections from `sqlite3` commit the transaction on success and roll it back on an exception. `decimal.localcontext` restores the previous precision. In every case, `with` makes the lifetime visible in the indentation.",
+            "The `contextlib.contextmanager` decorator turns a generator function into a context manager. Code before `yield` is the set-up. The yielded value is what `as` binds. Code after `yield`, placed in a `finally` block, is the cleanup. If the body raises, the exception is raised at the `yield` line inside your generator, so the `finally` runs and the exception continues. The generator must yield exactly once.",
+            "Several managers can share one `with`: `with open(a) as src, open(b, \"w\") as dst:`. They are entered left to right and exited in reverse order. When the number of resources is only known at run time, `contextlib.ExitStack` collects them and closes all of them on exit."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The trace list records each step. Entering the `with` block runs the code before `yield`, which appends \"open\", and binds \"handle\" to `handle`. The body appends the handle and then raises `ValueError`. The exception arrives at the `yield`, the `finally` appends \"close\", and because the generator does not catch the exception, it continues outward. The outer `except` appends \"caught\". The order proves that cleanup ran before the caller saw the error."
           ],
           "example": "from contextlib import contextmanager\ntrace = []\n@contextmanager\ndef resource():\n    trace.append(\"open\")\n    try:\n        yield \"handle\"\n    finally:\n        trace.append(\"close\")\ntry:\n    with resource() as handle:\n        trace.append(handle)\n        raise ValueError(\"failed\")\nexcept ValueError:\n    trace.append(\"caught\")\nprint(trace)\n\n# Expected output:\n# ['open', 'handle', 'close', 'caught']"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: a class-based manager for a timed operation",
           "paragraphs": [
-            "Catching an exception inside a context manager without reraising can suppress it. Logging alone is not a reason to hide a failure.",
-            "Cleanup itself can fail. Prefer existing tested managers and write custom ones when you own a real lifetime rule."
+            "A class-based manager is useful when the object has state you want to read afterwards. `Timer` records how long a block took. `__enter__` stores the start time and returns the timer itself, so the body can reach it. `__exit__` stores the elapsed time and returns `False`, so any exception continues. The `status` attribute records whether the block failed, which is the kind of fact worth logging.",
+            "The example uses `time.perf_counter`, the clock meant for measuring short durations. It cannot jump backwards when the system clock is adjusted, unlike `time.time`. Because real timings vary from run to run, the example prints whether the time was measured rather than the exact number."
+          ],
+          "example": "import time\n\nclass Timer:\n    def __init__(self, label):\n        self.label = label\n        self.elapsed = None\n        self.status = \"running\"\n\n    def __enter__(self):\n        self.start = time.perf_counter()\n        return self\n\n    def __exit__(self, exc_type, exc, tb):\n        self.elapsed = time.perf_counter() - self.start\n        self.status = \"failed\" if exc_type else \"ok\"\n        return False\n\nwith Timer(\"sum\") as t:\n    total = sum(range(100_000))\nprint(t.label, t.status, t.elapsed >= 0, total)\n\ntry:\n    with Timer(\"parse\") as t2:\n        int(\"abc\")\nexcept ValueError:\n    print(t2.label, t2.status, t2.elapsed is not None)\n\n# Expected output:\n# sum ok True 4999950000\n# parse failed True"
+        },
+        {
+          "title": "Transactions: all or nothing",
+          "paragraphs": [
+            "A transaction is the most important use of this pattern. Several changes must happen together or not at all. A `sqlite3` connection used in a `with` block commits when the body succeeds and rolls back every change when it raises. Trace the example. The first block inserts one row and commits. The second block inserts a row and then fails, so the rollback removes that row as well. The count stays at 1.",
+            "Note that the `sqlite3` connection's `with` manages the transaction, not the connection. The connection stays open afterwards and is closed separately. Reading a library's documentation for what its `__exit__` does is part of using a context manager correctly."
+          ],
+          "example": "import sqlite3\n\ndb = sqlite3.connect(\":memory:\")\ndb.execute(\"CREATE TABLE sessions (topic TEXT, minutes INTEGER)\")\nwith db:\n    db.execute(\"INSERT INTO sessions VALUES (?, ?)\", (\"SQL\", 30))\ntry:\n    with db:\n        db.execute(\"INSERT INTO sessions VALUES (?, ?)\", (\"Git\", 15))\n        raise ValueError(\"second step failed\")\nexcept ValueError as error:\n    print(error)\nprint(db.execute(\"SELECT COUNT(*) FROM sessions\").fetchone()[0])\ndb.close()\n\n# Expected output:\n# second step failed\n# 1"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A manager that catches an exception and does not re-raise it hides the failure. In a generator-based manager, an `except Exception:` around the `yield` without a `raise` swallows every error from the body. Logging the error is not a reason to hide it.",
+            "Returning a resource out of its `with` block hands the caller something already closed. If a function opens a file in `with` and returns the file object, the caller gets a closed file. Return the data, or let the caller own the `with`.",
+            "Yielding twice, or not at all, in a `contextmanager` generator raises `RuntimeError`. Every path must reach exactly one `yield`.",
+            "Cleanup can fail too, for example when closing a network connection that has already dropped. An exception raised in `__exit__` replaces the body's exception. Keep cleanup code simple, and prefer tested managers from the standard library to hand-written ones.",
+            "A `with` block does not make the resource safe after it. Code below the block that still uses the file gets \"I/O operation on closed file\"."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`with` calls `__enter__`, runs the body and always calls `__exit__`, even on an exception.",
+            "`__exit__` should let exceptions continue. Suppressing them hides failures.",
+            "`contextlib.contextmanager` builds a manager from a generator: set-up, one `yield`, then cleanup in `finally`.",
+            "Use managers for files, locks, temporary folders and transactions, and keep work with the resource inside the block."
           ]
         }
       ],
@@ -1978,41 +2017,67 @@
       "takeaway": "Use the standard library first: aware datetimes, re for patterns, collections and itertools for counting and grouping, csv for quoted files, and match for structured input.",
       "sections": [
         {
+          "title": "Why it matters",
+          "paragraphs": [
+            "Python ships with hundreds of modules, which is why it is often called \"batteries included\". Before writing your own date arithmetic, text parser or counting loop, check whether the standard library already solves it. The library versions are tested by millions of users and handle edge cases you have not thought of yet, such as clock changes, quoted commas and leap years.",
+            "This lesson covers the modules you will use most: `datetime` for time, `re` for text patterns, `collections` and `itertools` for counting and grouping, `csv` for spreadsheet files and the `match` statement for structured input. Each section explains the model behind the module and the mistake it most often prevents."
+          ]
+        },
+        {
           "title": "Dates and times",
           "paragraphs": [
-            "A `datetime` with `tzinfo` is aware and represents one instant. One without it is naive and means whatever the reader assumes. Store and compare aware UTC values, created with `datetime.now(timezone.utc)`. Convert to a local zone such as `ZoneInfo(\"Europe/London\")` only for display. `zoneinfo` needs the time zone database, which Windows gets through the `tzdata` package.",
-            "Subtracting datetimes gives a `timedelta`, and adding one moves an instant. Comparing an aware and a naive value raises `TypeError` instead of guessing. `isoformat()` and `fromisoformat()` round-trip text without a custom format. Use `strftime` only for display."
+            "Time is harder than it looks. A day can have 23 or 25 hours when clocks change. \"09:00\" means different instants in London and Tokyo. The `datetime` module handles this, provided you tell it which instant you mean.",
+            "A `datetime` with `tzinfo` set is aware: it names one exact instant. One without `tzinfo` is naive: it means whatever the reader assumes. The safe rule is to store and compare aware UTC values, created with `datetime.now(timezone.utc)`, and convert to a local zone such as `ZoneInfo(\"Europe/London\")` only for display. `zoneinfo` needs the time zone database, which Windows gets through the `tzdata` package.",
+            "Subtracting two datetimes gives a `timedelta`, a duration. Adding a `timedelta` moves an instant. Comparing an aware and a naive value raises `TypeError` instead of guessing, which is a deliberate safety check. For storage and exchange, `isoformat()` and `fromisoformat()` round-trip text without a custom format. Use `strftime` only for display, because its output depends on the format you chose.",
+            "Trace the example. `start` is 00:30 UTC. Adding one hour and 45 minutes gives 02:15. The difference in minutes is 105.0. Parsing the ISO text gives the same instant, so they compare equal. The comparison with a naive datetime fails on purpose."
           ],
           "example": "from datetime import datetime, timedelta, timezone\n\nstart = datetime(2026, 3, 29, 0, 30, tzinfo=timezone.utc)\nend = start + timedelta(hours=1, minutes=45)\nprint(end.isoformat())\nprint((end - start).total_seconds() / 60)\nparsed = datetime.fromisoformat(\"2026-03-29T02:15:00+00:00\")\nprint(parsed == end)\ntry:\n    print(end > datetime(2026, 3, 29))\nexcept TypeError:\n    print(\"cannot compare aware and naive\")\nprint(end.strftime(\"%d %b %Y\"))\n\n# Expected output:\n# 2026-03-29T02:15:00+00:00\n# 105.0\n# True\n# cannot compare aware and naive\n# 29 Mar 2026"
         },
         {
           "title": "Text patterns with re",
           "paragraphs": [
-            "Write patterns as raw strings, `r\"\\d+\"`, so that backslashes reach the regex engine. `re.fullmatch` checks the whole string, which is what validation needs. `re.search` finds a match anywhere, and `re.findall` returns every match. Named groups such as `(?P<minutes>\\d+)` make the extracted parts readable.",
-            "Compile a pattern you use repeatedly. Prefer string methods for simple tests such as `startswith`, and use a real parser for nested formats like JSON or HTML rather than a regular expression."
+            "A regular expression is a small language for describing text patterns. `\\d` matches a digit, `\\w` a letter, digit or underscore and `\\s` a space or tab. `+` means \"one or more\", `*` means \"zero or more\" and `?` means \"optional\". Square brackets list allowed characters, as in `[A-Za-z]`. Brackets with `?P<name>` capture a named part, such as `(?P<minutes>\\d+)`.",
+            "Write patterns as raw strings, `r\"\\d+\"`, so that backslashes reach the regex engine instead of being treated as Python escapes. `re.fullmatch` checks that the whole string fits the pattern, which is what validation needs. `re.search` finds the first match anywhere. `re.findall` returns every match, and `re.sub` replaces matches. Compile a pattern with `re.compile` when you use it many times.",
+            "`+` and `*` are greedy: they match as much as they can. `+?` and `*?` match as little as possible. In the example, `[A-Za-z ]+?` stops before the spaces around the colon. Without the `?` it would swallow trailing spaces into the topic.",
+            "Regular expressions are the right tool for short, flat formats such as \"topic: 45m\". They are the wrong tool for nested formats such as JSON, HTML or arithmetic. Use a real parser for those. And for simple checks, a string method such as `startswith` or `isdigit` is clearer."
           ],
           "example": "import re\n\nLINE = re.compile(r\"(?P<topic>[A-Za-z ]+?)\\s*:\\s*(?P<minutes>\\d+)m\")\nmatch = LINE.fullmatch(\"Data structures: 45m\")\nprint(match[\"topic\"], int(match[\"minutes\"]))\nprint(LINE.fullmatch(\"Python: 45m extra\"))\nprint(re.search(r\"\\d+\", \"Python: 45m extra\").group())\nprint(re.findall(r\"#(\\w+)\", \"Read #python then #sql\"))\nprint(re.sub(r\"\\s+\", \" \", \"too   many    spaces\"))\n\n# Expected output:\n# Data structures 45\n# None\n# 45\n# ['python', 'sql']\n# too many spaces"
         },
         {
           "title": "collections and itertools",
           "paragraphs": [
-            "`Counter` counts hashable items and reports `most_common`, and a missing key counts as 0. `defaultdict(list)` creates an empty list the first time a key is used, which makes grouping a one-line loop. `deque(maxlen=3)` keeps only the newest three items. It appends or pops at either end in constant time.",
-            "`itertools` composes iterators lazily. `groupby` groups consecutive equal keys only, so sort by the same key first. `islice` takes part of any iterator, `chain` joins several, and `pairwise` yields neighbouring pairs."
+            "Lesson 6 built totals with a dictionary and `get`. The `collections` module has purpose-built tools. `Counter` counts hashable items, treats a missing key as 0 and reports `most_common(n)`. `defaultdict(list)` creates an empty list the first time a key is used, which turns grouping into a one-line loop. `deque(maxlen=3)` keeps only the newest three items and appends or pops at either end in constant time, which suits a recent-history buffer.",
+            "`itertools` provides lazy building blocks that work on any iterator, as lesson 17 explained. `groupby` groups runs of consecutive equal keys only, so sort by the same key first or you get several groups for one key. `islice` takes part of any iterator, `chain` joins several, and `pairwise` yields neighbouring pairs, which is handy for differences between consecutive readings."
           ],
           "example": "from collections import Counter, defaultdict, deque\nfrom itertools import groupby, islice, pairwise\n\ntopics = [\"sql\", \"python\", \"sql\", \"git\", \"python\", \"sql\"]\nprint(Counter(topics).most_common(2))\n\nby_letter = defaultdict(list)\nfor topic in topics:\n    by_letter[topic[0]].append(topic)\nprint(dict(by_letter))\n\nrecent = deque(maxlen=3)\nfor minutes in [10, 20, 30, 40]:\n    recent.append(minutes)\nprint(list(recent))\n\nprint([(key, len(list(group))) for key, group in groupby(sorted(topics))])\nprint(list(islice(pairwise([1, 4, 9, 16]), 2)))\n\n# Expected output:\n# [('sql', 3), ('python', 2)]\n# {'s': ['sql', 'sql', 'sql'], 'p': ['python', 'python'], 'g': ['git']}\n# [20, 30, 40]\n# [('git', 1), ('python', 2), ('sql', 3)]\n# [(1, 4), (4, 9)]"
         },
         {
           "title": "CSV files and structural matching",
           "paragraphs": [
-            "The `csv` module handles quoted fields that contain commas or newlines, which `line.split(\",\")` gets wrong. Open files with `newline=\"\"` and an explicit encoding. Every value a reader returns is a string, so convert and validate numbers yourself.",
-            "A `match` statement compares the structure of a value against patterns, binds names from it and can add an `if` guard. `case _` handles everything else. A bare name in a pattern always captures, so `case DONE:` matches anything. Refer to constants with a dotted name such as `Status.DONE`."
+            "A CSV file looks simple, but a value can contain a comma or a line break if it is wrapped in quotes. `line.split(\",\")` cuts \"Data, structures\" in two. The `csv` module follows the quoting rules. `csv.DictReader` reads each row into a dictionary keyed by the header line. Open the file with `newline=\"\"` and an explicit encoding, as the module documentation requires. Every value a reader returns is a string, so convert and validate numbers yourself.",
+            "A `match` statement compares the shape of a value against patterns, binds names from it and can add an `if` guard. `case [\"add\", topic, minutes]` matches a three-item list starting with \"add\" and binds the other two items. `case [\"remove\", *topics]` collects any number of items. `case _` handles everything else.",
+            "One rule trips many people. A bare name in a pattern always captures, so `case DONE:` matches anything and binds it to a new name `DONE`. To compare with a constant, use a dotted name such as `Status.DONE` or a literal value."
           ],
           "example": "import csv\nimport io\n\ndata = io.StringIO('topic,minutes\\n\"Data, structures\",45\\nSQL,30\\n')\nrows = [{\"topic\": r[\"topic\"], \"minutes\": int(r[\"minutes\"])} for r in csv.DictReader(data)]\nprint(rows[0])\n\ndef handle(command):\n    match command.split():\n        case [\"add\", topic, minutes] if minutes.isdigit():\n            return f\"add {topic} for {int(minutes)} min\"\n        case [\"list\"]:\n            return \"list sessions\"\n        case [\"remove\", *topics] if topics:\n            return f\"remove {len(topics)} topic(s)\"\n        case _:\n            return \"unknown command\"\n\nfor text in [\"add sql 30\", \"list\", \"remove git sql\", \"add sql many\"]:\n    print(handle(text))\n\n# Expected output:\n# {'topic': 'Data, structures', 'minutes': 45}\n# add sql for 30 min\n# list sessions\n# remove 2 topic(s)\n# unknown command"
         },
         {
-          "title": "Pitfalls",
+          "title": "Where it breaks",
           "paragraphs": [
-            "`datetime.utcnow()` returns a naive value and is deprecated, so use `datetime.now(timezone.utc)`. `groupby` on unsorted input produces several groups for the same key. A greedy `.*` in a pattern can match more than you expect. Anchor with `fullmatch` and use specific character classes."
+            "`datetime.utcnow()` returns a naive value even though it means UTC, and it is deprecated. Use `datetime.now(timezone.utc)`.",
+            "Adding 24 hours to a local time is not the same as \"same time tomorrow\" across a clock change. Do arithmetic in UTC, then convert for display.",
+            "`groupby` on unsorted input produces several groups for the same key.",
+            "A greedy `.*` in a pattern can match far more than you expect. Anchor with `fullmatch` and use specific character classes.",
+            "A regular expression with nested repetition, such as `(a+)+`, can take exponential time on some inputs. Never run a pattern from an untrusted source.",
+            "Opening a CSV file without `newline=\"\"` can add blank rows on Windows when writing, and can break quoted fields that contain line breaks when reading."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Store aware UTC datetimes, convert for display, and round-trip text with ISO format.",
+            "Use `re.fullmatch` with raw strings and named groups to validate short formats. Use a parser for nested ones.",
+            "`Counter`, `defaultdict` and `deque` replace common hand-written loops. Sort before `groupby`.",
+            "Read CSV with the `csv` module and convert every value. In `match`, a bare name captures."
           ]
         }
       ],
@@ -2071,32 +2136,75 @@
       "id": "packaging-and-cli",
       "stage": "intermediate",
       "title": "21. Packages and command interfaces",
-      "takeaway": "Keep domain logic importable and argument parsing at a deliberate entry point.",
+      "takeaway": "Keep the logic importable, parse arguments at one entry point and make the tool installable so it runs the same everywhere.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "A package groups modules under an import name. A distribution is an installable artifact. `__init__.py` makes a regular package, and `__main__.py` supports `python -m package`. For distribution, `pyproject.toml` declares the metadata, Python requirements and a build backend. A src layout can prevent accidental imports from the working tree, but it needs installation or explicit test configuration."
+            "A script that only runs as `python my_script.py` from its own folder is hard to share. Someone else must find the right folder, the right interpreter and the right dependencies, and guess which arguments it takes. A packaged command-line tool fixes that. It installs with one command, runs from anywhere by name, prints help when asked and reports bad input clearly.",
+            "The structure that makes a tool installable also makes it testable. The logic lives in importable modules with no side effects, and a thin entry point turns command-line text into function calls. This lesson covers that structure, how `argparse` builds the interface and how a `pyproject.toml` file makes the package installable."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works: packages",
           "paragraphs": [
-            "`argparse` parses argument text and provides help and errors. A fixed argument list makes this example repeatable. The downloadable intermediate tool keeps the calculation functions separate from main. Publishing a wheel is optional later practice."
+            "A package is a folder of modules with an import name. A folder with an `__init__.py` file is a regular package. That file runs when the package is first imported, and it can be empty. A `__main__.py` file inside the package lets you run it with `python -m package_name`.",
+            "Two words are easy to confuse. A package is something you import. A distribution is something you install, usually a wheel file ending in `.whl`. One distribution can contain several packages.",
+            "The `pyproject.toml` file describes the distribution. Its `[project]` table gives the name, version, required Python version and dependencies. Its `[build-system]` table names the build backend, such as setuptools, which turns the source into a wheel. A `[project.scripts]` entry such as `study-log = \"study_log.cli:main\"` tells the installer to create a command called `study-log` that calls the `main` function in `study_log/cli.py`.",
+            "Many projects use a src layout: the package lives in `src/study_log/` rather than at the top level. This prevents a subtle problem. In a flat layout, running tests from the project folder imports the source files directly, so a test can pass even if the installed package is broken. With a src layout, the package must be installed, usually in editable mode with `pip install -e .`, so tests check what users will get."
+          ]
+        },
+        {
+          "title": "How it works: argparse",
+          "paragraphs": [
+            "`argparse` turns the list of command-line words into a structured object. You describe the arguments: positional ones, such as a list of minutes, and options, such as `--topic`. Each can have a `type` that converts the text, a `default`, `choices` and help text. `parse_args()` reads `sys.argv`, converts and checks everything, and returns an object with one attribute per argument.",
+            "When parsing fails, `argparse` prints a usage line and an error and exits with status 2. `-h` or `--help` prints generated help and exits with status 0. Exit statuses matter for tools. 0 means success, and any other number means failure, which lets scripts and CI systems react to the result.",
+            "Pass a list to `parse_args` to parse fixed arguments instead of the real command line. That makes the parser easy to test, and it is how the examples in this lesson run inside the page.",
+            "A `type` function can enforce domain rules. If it raises `argparse.ArgumentTypeError`, `argparse` reports the message as a normal usage error. That keeps validation at the boundary where text becomes data."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The parser accepts one or more minutes and an optional topic. `nonnegative` converts each minute and rejects negative values with a clear message. `main` takes an argument list so tests can call it, and returns an exit status. Trace the three calls. The first parses fine and prints the total. The second fails on \"-5\". By default `argparse` would print a usage message and stop the program with status 2. Here the parser is built with `exit_on_error=False`, so it raises `argparse.ArgumentError` instead, and `main` prints the message and returns 2 itself. That keeps the decision about exiting in one place, which is easier to test. The third shows that `--topic` takes its default."
           ],
-          "example": "import argparse\ndef parser():\n    result = argparse.ArgumentParser(description=\"Summarize study time\")\n    result.add_argument(\"minutes\", type=int, nargs=\"+\")\n    return result\nargs = parser().parse_args([\"10\", \"20\"])\nprint(sum(args.minutes))\n\n# Expected output:\n# 30"
+          "example": "import argparse\n\ndef nonnegative(text):\n    value = int(text)\n    if value < 0:\n        raise argparse.ArgumentTypeError(f\"minutes must be 0 or more, got {value}\")\n    return value\n\ndef build_parser():\n    parser = argparse.ArgumentParser(prog=\"study-log\", description=\"Summarize study time\", exit_on_error=False)\n    parser.add_argument(\"minutes\", type=nonnegative, nargs=\"+\")\n    parser.add_argument(\"--topic\", default=\"general\")\n    return parser\n\ndef main(argv):\n    try:\n        args = build_parser().parse_args(argv)\n    except argparse.ArgumentError as error:\n        print(\"error:\", error)\n        return 2\n    print(f\"{args.topic}: {sum(args.minutes)} minutes\")\n    return 0\n\nprint(main([\"10\", \"20\", \"--topic\", \"sql\"]))\nprint(\"exit status\", main([\"10\", \"-5\"]))\nmain([\"15\"])\n\n# Expected output:\n# sql: 30 minutes\n# 0\n# error: argument minutes: minutes must be 0 or more, got -5\n# exit status 2\n# general: 15 minutes"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: the layout of a small tool",
           "paragraphs": [
-            "`int` conversion alone accepts negatives. Apply domain rules after parsing or in a constrained converter. Expected errors should return a nonzero status.",
-            "Importing a module should not parse arguments or write files. Put the entry call beneath the `__main__` guard. Pass argument lists to `subprocess` without `shell=True` rather than constructing shell commands from input."
-          ]
+            "The layout below separates the three concerns. `core.py` holds the calculation and knows nothing about the command line. `cli.py` builds the parser and calls `core`. `__main__.py` lets `python -m study_log` work. The `[project.scripts]` entry installs a `study-log` command. Tests import `core` and call `cli.main` with argument lists.",
+            "Importing any of these modules must not parse arguments, read files or print. All start-up work sits behind `if __name__ == \"__main__\":` or inside `main`. That is what lets the test suite, another program or a future web interface import the same code safely.",
+            "When the tool needs to run another program, pass a list of arguments to `subprocess.run` and leave `shell=False`, the default. Building a shell command string from user input lets a crafted input run extra commands. Lesson 25 returns to this."
+          ],
+          "example": "study-log/\n  pyproject.toml\n  src/\n    study_log/\n      __init__.py\n      __main__.py      # from .cli import main; raise SystemExit(main())\n      cli.py           # build_parser() and main(argv=None)\n      core.py          # summarize(rows), no input or printing\n  tests/\n    test_core.py\n    test_cli.py\n\n# pyproject.toml\n[build-system]\nrequires = [\"setuptools>=82\"]\nbuild-backend = \"setuptools.build_meta\"\n\n[project]\nname = \"study-log\"\nversion = \"0.1.0\"\nrequires-python = \">=3.12\"\n\n[project.scripts]\nstudy-log = \"study_log.cli:main\"",
+          "exampleFormat": "text"
         },
         {
           "title": "Verify the installed artifact",
           "paragraphs": [
-            "Use `practice/python_package_starter.py` to generate the complete src-layout package, with pinned setuptools 82.0.1, a CLI entry point and a packaged resource. Follow `practice/installed-package-exercise.md` and run `test_installed_package.py`. It builds a wheel without network dependency resolution, installs it into a second clean environment and runs it outside the source checkout. The local checks passed with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27. If the exact build tooling is unavailable, the test reports a skip. Nothing is published. Record the module location, command exit statuses and packaged-data evidence, then extend the supplied implementation."
+            "Use `practice/python_package_starter.py` to generate the complete src-layout package, with pinned setuptools 82.0.1, a CLI entry point and a packaged resource. Follow `practice/installed-package-exercise.md` and run `test_installed_package.py`. It builds a wheel without network dependency resolution, installs it into a second clean environment and runs it outside the source checkout.",
+            "The local checks passed with Python 3.14, build 1.4.0 and setuptools 82.0.1 on 2026-09-27. If the exact build tooling is unavailable, the test reports a skip. Nothing is published. Record the module location, command exit statuses and packaged-data evidence, then extend the supplied implementation."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`type=int` accepts negative numbers. Apply domain rules in a custom type function or straight after parsing.",
+            "A tool that prints an error but exits with status 0 tells scripts and CI that it succeeded. Return a non-zero status for every failure.",
+            "Tests that pass in the source folder can hide a broken install, such as a data file missing from the wheel. Test the installed package, as the practice exercise does.",
+            "Forgetting a dependency in `pyproject.toml` works on your machine, where it is already installed, and fails for everyone else. Test in a fresh environment.",
+            "Reading a data file with a path relative to the working directory breaks once the package is installed elsewhere. Use `importlib.resources` to read files shipped inside a package.",
+            "Code at the top of `cli.py` that calls `parse_args()` runs on import, so importing the module in a test reads the test runner's own arguments and fails."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A package is imported and a distribution is installed. `pyproject.toml` describes the distribution and its command entry points.",
+            "`argparse` converts and checks arguments, prints help and exits with status 2 on bad input.",
+            "Keep logic in importable modules with no side effects, and a `main(argv)` entry point that returns an exit status.",
+            "Test the installed package in a clean environment, not just the source folder."
           ]
         }
       ],
@@ -2140,35 +2248,76 @@
       "id": "logging-and-test-design",
       "stage": "intermediate",
       "title": "22. Logging and test design",
-      "takeaway": "Test contracts and failure behavior, then log useful operational facts.",
+      "takeaway": "Tests check the contract, including how failures behave. Logs record what happened in a running program, without secrets.",
       "sections": [
         {
-          "title": "Design",
+          "title": "Why it matters",
           "paragraphs": [
-            "Use normal cases, boundaries and invariants, such as data surviving a save and load. Temporary fixtures keep tests away from personal files. `unittest` supports `assertRaises`, `assertLogs` and `subTest` for diagnosing failure cases. Logs explain operations. They do not replace return values or assertions."
+            "Lesson 12 introduced tests. As programs grow, a few happy-path tests are not enough. The bugs that hurt users are in boundaries, invalid input and failures halfway through an operation. A good test suite is designed to find those, and to fail loudly when someone breaks a promise the code makes.",
+            "Once a program runs without you watching, you need a record of what it did. `print` is the wrong tool: it cannot be turned down, filtered or sent to a file without changing code. The `logging` module can. This lesson covers how to design tests that matter and how to log facts that help when something goes wrong in the middle of the night"
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works: designing tests",
           "paragraphs": [
-            "A dedicated logger and a `StringIO` handler make this warning deterministic. Applications choose handlers and levels. Reusable modules should not configure logging globally. The project suite combines real temporary storage with one mock at the replacement boundary."
+            "Test the contract, not the implementation. A contract says what a function promises: given valid input, this result; given invalid input, this exception; and nothing else changes. Tests that check private helpers or copy the function's internal steps break whenever you refactor, even when behaviour is unchanged.",
+            "Choose inputs deliberately. For each function, cover a normal case, each boundary (zero, one, the maximum, the empty list), each kind of invalid input and any invariant, a property that must always hold. \"Saving then loading gives back the same records\" is an invariant test. It checks the round trip instead of a particular file format.",
+            "`unittest` has tools for this. `assertRaises` checks that a call raises a given exception. `subTest` runs one test body over many inputs and reports each failing input separately, instead of stopping at the first. `assertLogs` checks that code logged a given message. Temporary folders from `tempfile` keep tests away from real files.",
+            "A test proves something only if it can fail. A useful habit is to break the code on purpose, such as deleting a validation check, and confirm that a test goes red. If nothing fails, the test suite does not protect that rule."
+          ]
+        },
+        {
+          "title": "How it works: logging",
+          "paragraphs": [
+            "The `logging` module separates three jobs. Loggers are named sources of messages, created with `logging.getLogger(__name__)` so each module has its own. Levels rate importance: DEBUG, INFO, WARNING, ERROR and CRITICAL. Handlers decide where messages go, such as the terminal or a file, and formatters decide how each line looks.",
+            "A message is only emitted if its level is at or above the logger's threshold. Production might show WARNING and above, while debugging shows everything, with no code changes. Messages also travel up a hierarchy: a logger named `\"app.storage\"` passes its messages to \"app\" and then to the root logger, where the application's handlers usually live.",
+            "Reusable modules should create loggers and log, but never configure handlers or levels. Configuration belongs to the application, usually once at start-up with `logging.basicConfig(level=logging.INFO)`. A library that configures logging overrides the choices of every program that imports it.",
+            "Pass values as arguments rather than formatting them yourself: `logger.warning(\"rejected record %s\", number)`. The text is only built if the message will actually be emitted. `logger.exception(\"save failed\")` inside an `except` block logs an ERROR with the full traceback attached.",
+            "Logs are read by people and kept for a long time. Include safe identifiers, counts and outcomes that explain which operation failed. Never log passwords, tokens, full payment details or raw personal data."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "To make the output predictable, this example gives a dedicated logger its own handler that writes to an in-memory `StringIO` instead of the terminal. Setting `propagate = False` stops the message travelling to the root logger, so it appears only once. The `%s` placeholder is filled with 2 when the message is emitted. The DEBUG message is dropped because the logger's level is INFO. Removing and closing the handler afterwards keeps the example from affecting later code."
           ],
-          "example": "import logging\nfrom io import StringIO\nstream = StringIO()\nlogger = logging.getLogger(\"lesson.validation\")\nlogger.handlers.clear()\nlogger.propagate = False\nlogger.setLevel(logging.INFO)\nhandler = logging.StreamHandler(stream)\nhandler.setFormatter(logging.Formatter(\"%(levelname)s:%(message)s\"))\nlogger.addHandler(handler)\nlogger.warning(\"rejected record %s\", 2)\nprint(stream.getvalue().strip())\nlogger.removeHandler(handler)\nhandler.close()\n\n# Expected output:\n# WARNING:rejected record 2"
+          "example": "import logging\nfrom io import StringIO\n\nstream = StringIO()\nlogger = logging.getLogger(\"lesson.validation\")\nlogger.handlers.clear()\nlogger.propagate = False\nlogger.setLevel(logging.INFO)\nhandler = logging.StreamHandler(stream)\nhandler.setFormatter(logging.Formatter(\"%(levelname)s [%(name)s] %(message)s\"))\nlogger.addHandler(handler)\n\nlogger.debug(\"checking record %s\", 1)\nlogger.warning(\"rejected record %s\", 2)\nlogger.info(\"imported %d of %d records\", 9, 10)\nprint(stream.getvalue().strip())\nlogger.removeHandler(handler)\nhandler.close()\n\n# Expected output:\n# WARNING [lesson.validation] rejected record 2\n# INFO [lesson.validation] imported 9 of 10 records"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: a suite that checks failures",
           "paragraphs": [
-            "Avoid secrets and raw sensitive payloads in logs. Include safe identifiers/counts that explain which operation failed.",
-            "Tests that only print or mirror a private helper can miss a broken contract. Demonstrate a relevant deliberate defect fails. Patch dependencies where the consumer looks them up, and keep ordinary pure-function tests on real code."
-          ]
+            "The validator accepts whole minutes from 0 to 600. The test class checks each kind of input the contract mentions. `subTest` runs the invalid cases one by one, so a failure report names the exact input. `assertLogs` checks that the import function logs a warning for each rejected row and still returns the valid ones. The suite runs in code so the page can show the result. Normally you run it with `python -m unittest`.",
+            "Notice what the tests do not check: the order of checks inside the validator or the exact wording of internal variables. They check the promises. That lets you rewrite the validator freely as long as the promises hold."
+          ],
+          "example": "import logging\nimport unittest\n\nlog = logging.getLogger(\"study.import\")\n\ndef validate(minutes):\n    if type(minutes) is not int or not 0 <= minutes <= 600:\n        raise ValueError(f\"invalid minutes: {minutes!r}\")\n    return minutes\n\ndef import_rows(rows):\n    kept = []\n    for number, value in enumerate(rows, start=1):\n        try:\n            kept.append(validate(value))\n        except ValueError:\n            log.warning(\"rejected row %d\", number)\n    return kept\n\nclass ValidateTests(unittest.TestCase):\n    def test_boundaries(self):\n        self.assertEqual(validate(0), 0)\n        self.assertEqual(validate(600), 600)\n\n    def test_invalid(self):\n        for bad in [True, -1, 601, \"30\", 2.5]:\n            with self.subTest(bad=bad):\n                with self.assertRaises(ValueError):\n                    validate(bad)\n\n    def test_import_logs_rejections(self):\n        with self.assertLogs(\"study.import\", level=\"WARNING\") as logs:\n            kept = import_rows([30, -5, 45, \"x\"])\n        self.assertEqual(kept, [30, 45])\n        self.assertEqual(logs.output, [\"WARNING:study.import:rejected row 2\", \"WARNING:study.import:rejected row 4\"])\n\nresult = unittest.TestResult()\nunittest.defaultTestLoader.loadTestsFromTestCase(ValidateTests).run(result)\nprint(\"ran\", result.testsRun, \"ok\", result.wasSuccessful())\n\n# Expected output:\n# ran 3 ok True"
         },
         {
           "title": "Replace one dependency to force a failure",
           "paragraphs": [
-            "The storage exercise needs an error at an exact point, after the new data is prepared but before the old data is replaced. `unittest.mock.patch` replaces the looked-up function for a while. `side_effect` makes each call raise the supplied exception. Leaving `with` restores the real function.",
-            "Use this technique only at the dependency you want to fail. Keep validation and the function under test real. The small example below has no disk access. The later storage exercise applies the same pattern to `os.replace` and checks the old file contents."
+            "Some failures are hard to cause for real, such as a disk error at an exact moment. The storage exercise needs an error after the new data is prepared but before the old data is replaced. `unittest.mock.patch` replaces the looked-up function for a while. `side_effect` makes each call raise the supplied exception. Leaving the `with` block restores the real function.",
+            "Use this technique only at the dependency you want to fail. Keep validation and the function under test real. Patch the name where the code under test looks it up. Here `publish` calls `os.replace`, so the patch targets `\"os.replace\"`. The small example below has no disk access. The later storage exercise applies the same pattern to `os.replace` and checks the old file contents."
           ],
           "example": "from unittest.mock import patch\nimport os\n\ndef publish(source, target):\n    os.replace(source, target)\n\nwith patch(\"os.replace\", side_effect=OSError(\"injected\")) as replace:\n    try:\n        publish(\"prepared\", \"report\")\n    except OSError as error:\n        assert str(error) == \"injected\"\n    else:\n        raise AssertionError(\"failure was hidden\")\n    replace.assert_called_once_with(\"prepared\", \"report\")"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A test that only prints, or that compares a function with a copy of itself, cannot fail for the reason that matters. Check against values worked out independently.",
+            "Too much mocking tests the mocks. If every collaborator is replaced, the test passes while the real pieces do not fit together. Mock only the boundary you need to control, and keep a few tests that use real temporary files.",
+            "Patching the wrong name does nothing. If a module did `from os import replace`, the code calls its own `replace` name, so you must patch that module's name, not `os.replace`.",
+            "Calling `logging.basicConfig` in a library, or adding handlers on import, makes messages appear twice or not at all in the applications that use it.",
+            "Logging inside a tight loop can slow a program badly and fill disks. Log a summary, such as \"rejected 112 of 10,000 rows\", and the first few examples.",
+            "Logging a full record \"for context\" often leaks personal data or secrets. Log an identifier and the reason instead."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Test the contract: normal cases, boundaries, invalid input and invariants. Make sure each test can fail.",
+            "`subTest`, `assertRaises` and `assertLogs` make failure cases precise. Mock only the dependency you must control.",
+            "Use named loggers and levels. Libraries log, and applications configure handlers.",
+            "Log safe facts that explain what happened, never secrets or raw personal data."
+          ]
         }
       ],
       "exercise": {
