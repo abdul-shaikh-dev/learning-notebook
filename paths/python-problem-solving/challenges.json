@@ -116,6 +116,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "A large share of everyday code walks through a collection and builds one answer from it: the total of paid invoices, the number of failed logins, the largest order today. This shape is called an accumulator. It is the first pattern worth mastering, because most later patterns are an accumulator with a smarter piece of state.",
+          "This challenge adds one twist. Only some entries count. Deciding what qualifies, and getting the boundary exactly right, is where most real bugs in summaries come from. A report that uses \"greater than\" where the rule said \"at least\" is wrong by every value that sits exactly on the line."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "An accumulator has three parts. Start with a value that is correct for an empty input. Visit each element once. Update the value using only the element and the value so far. For a sum, the starting value is 0, because the total of no items is zero. For a count it is also 0, and for a \"largest so far\" it is usually the first element or `None`.",
+          "A filter is an `if` inside the loop that decides whether the element takes part. Write the condition exactly as the rule is stated. \"At least 15\" is `>= 15`. \"More than 15\" is `> 15`. Read your condition aloud against the rule before you run anything.",
+          "Python also offers a compact form, `sum(x for x in items if condition)`. It does the same work in one expression. The explicit loop is easier to debug while you are learning, and both are fine in finished code."
+        ]
+      },
+      {
+        "title": "Worked example: total spend in one category",
+        "paragraphs": [
+          "Here is a related problem. Given purchases as `(category, price)` pairs, return the total spent on one category. The accumulator starts at 0. The first purchase is a book at 12, so the total becomes 12. The food purchase is skipped. The second book adds 8, giving 20. The last line computes the same answer with a generator expression, and the empty list shows that the starting value handles no input at all."
+        ],
+        "example": "def category_total(purchases, wanted):\n    total = 0\n    for category, price in purchases:\n        if category == wanted:\n            total += price\n    return total\n\npurchases = [(\"book\", 12), (\"food\", 30), (\"book\", 8)]\nprint(category_total(purchases, \"book\"))\nprint(category_total([], \"book\"))\nprint(sum(price for category, price in purchases if category == \"food\"))\n\n# Expected output:\n# 20\n# 0\n# 30"
+      },
+      {
+        "title": "A realistic case: billable hours from a timesheet",
+        "paragraphs": [
+          "Real records are rarely bare numbers. A timesheet export is a list of dictionaries, and only approved entries of at least half an hour are billable. The filter now combines two conditions with `and`, and the accumulator reads one field from each record.",
+          "Both entries for Ana pass, adding 1.5 and 0.5. The draft entry is skipped despite its hours, and the 0.25 entry is below the minimum. Writing the filter as a small named function, `is_billable`, keeps the rule in one place and makes it easy to test on its own, which matters when the billing rule changes."
+        ],
+        "example": "entries = [\n    {\"person\": \"Ana\", \"hours\": 1.5, \"status\": \"approved\"},\n    {\"person\": \"Ben\", \"hours\": 3.0, \"status\": \"draft\"},\n    {\"person\": \"Ana\", \"hours\": 0.25, \"status\": \"approved\"},\n    {\"person\": \"Ana\", \"hours\": 0.5, \"status\": \"approved\"},\n]\n\ndef is_billable(entry, minimum_hours):\n    return entry[\"status\"] == \"approved\" and entry[\"hours\"] >= minimum_hours\n\nbillable = sum(entry[\"hours\"] for entry in entries if is_billable(entry, 0.5))\nprint(billable)\n\n# Expected output:\n# 2.0"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "The most common mistake is the boundary. Test a value equal to the threshold on purpose, because it is the case that separates `>=` from `>`. The second is counting instead of summing: adding 1 for each qualifying entry instead of the entry itself. The third is starting the total inside the loop, which resets it on every pass.",
+          "Also test an empty list and a list where nothing qualifies. Both should give 0 without any special code, which is a sign the starting value was chosen correctly."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "An accumulator starts with the answer for an empty input, visits each element once and updates one piece of state. A filter decides which elements take part, and its comparison must match the rule exactly, especially at the boundary. Test the boundary value, an empty input and an input where nothing qualifies."
+        ]
+      }
     ]
   },
   {
@@ -263,6 +308,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Many tasks transform every element of a list into a new value: converting units, cleaning text, applying a limit. The output has one entry per input entry, in the same order. This is often called a map. It sounds trivial, but two decisions make it correct: what each case produces, and whether you build a new list or change the one you were given.",
+          "Clamping, forcing a value into a range, appears everywhere: sensor readings, volume levels, percentages, scroll positions. Getting the boundaries and the \"already in range\" case right is the whole problem."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Create an empty result list. For each input element, work out its output and append it. Because you append exactly once per input, the result keeps the input order and its length. When the output depends on which range the value falls into, use `if`, `elif` and `else` so that every value lands in exactly one branch.",
+          "Do not assign into the input list. In Python, a list passed to a function is the same object the caller holds, not a copy. Changing `readings[i]` inside your function changes the caller's data too, which is a surprising side effect. Building a new list avoids it and is what the challenge requires.",
+          "Python's built-ins can express a clamp as `min(max(value, low), high)`. It is worth understanding why that works: `max` raises anything below `low` up to `low`, then `min` brings anything above `high` down to `high`."
+        ]
+      },
+      {
+        "title": "Worked example: label each temperature",
+        "paragraphs": [
+          "This related problem maps temperatures to labels instead of clamping them. Below 10 is \"cold\", above 25 is \"hot\" and everything else, including both boundaries, is \"mild\". Each input produces one label in the same position. The second part shows why you build a new list. The function that changes its argument also changes the caller's list, which the final `print` reveals."
+        ],
+        "example": "def temperature_labels(temperatures, low, high):\n    labels = []\n    for value in temperatures:\n        if value < low:\n            labels.append(\"cold\")\n        elif value > high:\n            labels.append(\"hot\")\n        else:\n            labels.append(\"mild\")\n    return labels\n\nprint(temperature_labels([4, 10, 18, 25, 31], 10, 25))\n\ndef double_in_place(values):\n    for index in range(len(values)):\n        values[index] *= 2\n    return values\n\noriginal = [1, 2, 3]\ndouble_in_place(original)\nprint(original)\n\n# Expected output:\n# ['cold', 'mild', 'mild', 'mild', 'hot']\n# [2, 4, 6]"
+      },
+      {
+        "title": "A realistic case: cap each refund at what was paid",
+        "paragraphs": [
+          "A support tool proposes refunds line by line. No refund may exceed what the customer paid for that line, and none may be negative. Each proposed amount is clamped between 0 and its own paid amount, so the upper limit differs per position. `zip` walks the two lists together, and `min(max(...))` expresses the clamp in one line.",
+          "The proposed lists are left untouched, so the tool can still show the agent what was asked for next to what will be paid. That is a practical reason to build a new list rather than overwrite the input."
+        ],
+        "example": "paid = [20.0, 15.0, 40.0]\nproposed = [25.0, -5.0, 10.0]\n\napproved = [min(max(amount, 0.0), limit) for amount, limit in zip(proposed, paid)]\nprint(approved)\nprint(proposed)\n\n# Expected output:\n# [20.0, 0.0, 10.0]\n# [25.0, -5.0, 10.0]"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Sorting the readings, or removing out-of-range ones, changes the order or the length. The output must line up position by position with the input. Using two separate `if` statements instead of `if` and `elif` can append twice for one value. Treating `low == high` as an error is also wrong here: it is allowed, and every output should then equal that value.",
+          "Check both boundaries explicitly. A value equal to `low` or `high` must stay unchanged."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A map builds a new list with one output per input, in order. Split the possible values into cases with `if`, `elif` and `else` so each value lands in exactly one. Never modify the caller's list unless the contract says so, because lists are passed by reference. Test values on each boundary and the case where the range is a single value."
+        ]
+      }
     ]
   },
   {
@@ -383,6 +473,52 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Searching for the first element that meets a condition is one of the most common questions code asks: the first free slot, the first failing check, the first customer over a limit. It differs from an accumulator because you can stop as soon as you know the answer, which saves work on long inputs.",
+          "It also raises a design question that comes up constantly. What should a search return when nothing matches? This challenge uses -1, a value that can never be a valid index. Other code uses `None` or raises an exception. Each choice has consequences for the caller."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Visit the elements in order and test each one. When an element passes, return immediately. Because you are moving from the front, every earlier element has already failed, so this one is the first. If the loop finishes without returning, nothing passed, and the line after the loop returns the \"not found\" value.",
+          "`enumerate(items)` gives you each index together with its element, so you do not have to manage a counter yourself. The pattern is `for index, item in enumerate(items):`.",
+          "Python also has `next((i for i, x in enumerate(items) if condition), -1)`, which returns the first match or the default. It is compact, but the loop form makes the early return and the fallback easy to see."
+        ]
+      },
+      {
+        "title": "Worked example: the first order over budget",
+        "paragraphs": [
+          "This related problem returns the first order that costs more than a budget, as the order's identifier, or `None` when every order fits. Trace the first call. Order A1 at 40 fits, A2 at 75 fits, A3 at 120 is over 100, so the function returns \"A3\" without looking at A4. The second call never finds an expensive order, so the loop finishes and the function returns `None`.",
+          "The last part shows a classic bug. Returning the fallback inside the loop gives up after the first element fails, so a later match is never found."
+        ],
+        "example": "def first_over_budget(orders, budget):\n    for order_id, cost in orders:\n        if cost > budget:\n            return order_id\n    return None\n\norders = [(\"A1\", 40), (\"A2\", 75), (\"A3\", 120), (\"A4\", 300)]\nprint(first_over_budget(orders, 100))\nprint(first_over_budget(orders, 500))\n\ndef broken_first_over_budget(orders, budget):\n    for order_id, cost in orders:\n        if cost > budget:\n            return order_id\n        else:\n            return None\n\nprint(broken_first_over_budget(orders, 100))\n\n# Expected output:\n# A3\n# None\n# None"
+      },
+      {
+        "title": "A realistic case: the first error in a log",
+        "paragraphs": [
+          "When a job fails, the first error in its log is usually the cause and later errors are consequences. This search returns the line number and text of the first line containing \"ERROR\". People count log lines from 1, so `enumerate(lines, start=1)` gives human line numbers without arithmetic.",
+          "Returning a pair, or `None` when there is no error, gives the caller everything needed to print a helpful message. The caller must check for `None` before unpacking the result, which is the cost of that choice of not-found value."
+        ],
+        "example": "log = [\n    \"INFO start\",\n    \"WARN slow disk\",\n    \"ERROR cannot open config\",\n    \"ERROR shutting down\",\n]\n\ndef first_error(lines):\n    for number, line in enumerate(lines, start=1):\n        if \"ERROR\" in line:\n            return number, line\n    return None\n\nfound = first_error(log)\nif found is not None:\n    number, line = found\n    print(f\"line {number}: {line}\")\nprint(first_error([\"INFO ok\"]))\n\n# Expected output:\n# line 3: ERROR cannot open config\n# None"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Returning the fallback inside the loop, as above, is the most common error. Returning the element instead of its index is the second. Make sure the comparison matches the rule. \"At least\" includes equality, so a label of exactly the minimum length qualifies.",
+          "Test the cases that separate a correct search from a lucky one: a match at index 0, a match only at the last position, no match at all and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A first-match search visits elements in order and returns as soon as one qualifies. The \"not found\" result belongs after the loop, never inside it. Use `enumerate` when you need the index. Choose a not-found value that cannot be confused with a real answer, and test matches at the first position, the last position and nowhere."
+        ]
+      }
     ]
   },
   {
@@ -501,6 +637,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Streaks appear in many places: consecutive days of practice, the longest run of successful deployments, the longest period without an incident. Answering \"how long was the longest streak?\" in one pass needs two pieces of state, and confusing them is the classic mistake.",
+          "The idea of keeping \"the best answer for something ending here\" alongside \"the best answer anywhere\" is the seed of many later techniques, including the maximum subarray problem and dynamic programming."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Keep `current`, the length of the streak that ends at the element you just read, and `best`, the longest streak seen anywhere so far. When the element continues the streak, add one to `current`. When it breaks the streak, reset `current` to 0 or to 1, depending on whether the breaking element can start a new streak. After updating `current`, set `best` to the larger of the two.",
+          "Update `best` on every step, not only when a streak ends. If you update only when a streak breaks, a streak that runs to the end of the list is never recorded, because nothing breaks it."
+        ]
+      },
+      {
+        "title": "Worked example: the longest rising stretch",
+        "paragraphs": [
+          "This related problem finds the longest stretch of strictly rising readings. The rule for continuing is different: a reading continues the stretch when it is larger than the previous one. Any reading can start a new stretch of length 1, so a break resets `current` to 1, not 0.",
+          "Trace [3, 4, 6, 2, 5, 7, 9]. The stretch 3, 4, 6 reaches 3. The 2 breaks it, and `current` restarts at 1. Then 5, 7 and 9 extend it to 4, and because `best` is updated on every step, the final stretch is recorded even though nothing breaks it. An empty list returns 0."
+        ],
+        "example": "def longest_rising(readings):\n    if not readings:\n        return 0\n    current = 1\n    best = 1\n    for index in range(1, len(readings)):\n        if readings[index] > readings[index - 1]:\n            current += 1\n        else:\n            current = 1\n        best = max(best, current)\n    return best\n\nprint(longest_rising([3, 4, 6, 2, 5, 7, 9]))\nprint(longest_rising([5, 5, 5]))\nprint(longest_rising([]))\n\n# Expected output:\n# 4\n# 1\n# 0"
+      },
+      {
+        "title": "A realistic case: the longest outage",
+        "paragraphs": [
+          "A monitor checks a service once a minute and records \"up\" or \"down\". The longest outage is the longest run of consecutive \"down\" checks, measured in minutes. This is the same two-variable pattern with a different test. A check that is \"up\" ends the outage, so `current` resets to 0.",
+          "The longest outage here is 3 minutes. The final outage is only 2 minutes, but it reaches the end of the list, so updating `best` on every step is what guarantees it would have been counted had it been longer."
+        ],
+        "example": "checks = [\"up\", \"down\", \"down\", \"up\", \"down\", \"down\", \"down\", \"up\", \"down\", \"down\"]\n\ndef longest_outage(checks):\n    current = 0\n    best = 0\n    for status in checks:\n        if status == \"down\":\n            current += 1\n        else:\n            current = 0\n        best = max(best, current)\n    return best\n\nprint(f\"{longest_outage(checks)} minutes\")\n\n# Expected output:\n# 3 minutes"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Resetting `best` instead of `current` when the streak breaks throws away the earlier record. Updating `best` only at a break misses a streak that reaches the end. Starting `current` at the wrong value is subtler: in this challenge a zero cannot be part of a streak, so a break resets to 0, while in the rising example any value starts a new stretch of length 1.",
+          "Test a list of all ones, a list of all zeros, the longest streak at the very end and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Track two values: the streak ending here and the best streak anywhere. Extend or reset the first on every element, then update the second on every element. Decide what a breaking element resets to. Always test a winning streak that runs to the end of the input."
+        ]
+      }
     ]
   },
   {
@@ -591,6 +772,51 @@
         "section": "String methods, including lower, split with an explicit separator, and join",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Text typed by people arrives with stray spaces, inconsistent capitals and doubled separators. Before you can compare, store or display it, you normalise it to one standard form. Search boxes, usernames, tags and imported spreadsheet columns all need this step.",
+          "The hard part is not the code. It is the contract: which characters count as separators, which changes are allowed and what an empty result means. This challenge states its contract precisely, and the lesson is to implement exactly that contract and nothing more."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Split, filter and join is the standard approach. `text.split(\" \")` cuts the string at every single space. Repeated spaces and spaces at the ends produce empty strings in the result, which you can drop. `\" \".join(words)` then puts the remaining words back together with exactly one space between them.",
+          "Python's `text.split()` with no argument is different. It splits on any run of whitespace, including tabs and newlines, and discards empty pieces automatically. That is convenient, but it is a different contract. This challenge says only the literal space is a separator, so a solution that also splits on tabs would pass the tests by accident and break the stated rule.",
+          "Building a string by joining a list once is efficient. Adding to a string in a loop creates a new string each time, which is slower for long input."
+        ]
+      },
+      {
+        "title": "Worked example: normalise a product code",
+        "paragraphs": [
+          "This related contract normalises product codes. Codes may contain hyphens and spaces in any number, and letters in any case. The normal form removes every hyphen and space and uses capital letters. Trace \" ab-12 c \": removing the separators leaves \"ab12c\", and `upper()` gives \"AB12C\". The second part contrasts the two kinds of `split`, so you can see the empty pieces that `split(\" \")` produces."
+        ],
+        "example": "def normal_code(raw):\n    kept = []\n    for character in raw:\n        if character not in \"- \":\n            kept.append(character)\n    return \"\".join(kept).upper()\n\nprint(normal_code(\" ab-12 c \"))\nprint(normal_code(\"--\"))\n\nprint(\"a  b \".split(\" \"))\nprint(\"a  b \".split())\n\n# Expected output:\n# AB12C\n# \n# ['a', '', 'b', '']\n# ['a', 'b']"
+      },
+      {
+        "title": "A realistic case: compare email addresses",
+        "paragraphs": [
+          "A sign-up form must detect that `\" Ana@Example.COM \"` and `\"ana@example.com\"` are the same address. Trimming the outer spaces and lowercasing gives a comparison key. The contract is deliberately narrow. It does not remove dots or the part after a plus sign, because some mail providers treat those as different mailboxes, and guessing would merge two real people.",
+          "Store the address as the user typed it and compare using the key. Normalising for comparison and changing what you display are separate decisions."
+        ],
+        "example": "def email_key(address):\n    return address.strip().lower()\n\nexisting = {email_key(\"ana@example.com\")}\nprint(email_key(\" Ana@Example.COM \") in existing)\nprint(email_key(\"ana.b@example.com\") in existing)\n\n# Expected output:\n# True\n# False"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Calling `replace(\"  \", \" \")` once does not fix runs of three or more spaces, because it does not re-examine what it produced. Forgetting the empty pieces from `split(\" \")` leaves doubled spaces in the result. Extending the contract on your own, such as removing punctuation or splitting on tabs, may look helpful but changes behaviour the caller relies on.",
+          "Test leading spaces, trailing spaces, a long run of internal spaces, a string of only spaces and an empty string."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Normalising text means implementing an exact contract: which characters separate, which change and what remains. Split, drop empty pieces and join once is a reliable way to collapse separators. Know the difference between `split(\" \")` and `split()`, and test strings made only of separators."
+        ]
       }
     ]
   },
@@ -719,6 +945,51 @@
         "section": "Common sequence operations, indexing and integer subtraction",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Many questions are about the step between neighbouring values rather than the values themselves: how much a price moved since yesterday, how long between two log entries, whether a sequence is sorted. Each of these compares an element with the one before it.",
+          "The pattern is simple, but it has a built-in off-by-one trap. A list of n readings has only n minus 1 gaps between neighbours, and the first reading has no predecessor at all. Handling that correctly is the lesson."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Loop over indexes starting at 1, so that `index - 1` always exists. At each step, compare or subtract `values[index]` and `values[index - 1]`. The loop naturally runs n minus 1 times, and a list with fewer than two elements runs it zero times.",
+          "Python offers two neater ways to get neighbouring pairs. `zip(values, values[1:])` pairs each element with the next. `itertools.pairwise(values)` does the same without making a copy. All three forms produce the same pairs, so choose the one you find clearest.",
+          "Order matters in a difference. \"Change from previous\" is `current - previous`, so a fall is negative. Swapping the order flips every sign."
+        ]
+      },
+      {
+        "title": "Worked example: count the rises",
+        "paragraphs": [
+          "This related problem counts how many times a value went up compared with the one before. For [5, 7, 7, 3, 8, 9], the pairs are (5, 7), (7, 7), (7, 3), (3, 8) and (8, 9). Three of them rise, so the answer is 3. The equal pair (7, 7) is not a rise. The second line lists the pairs from `pairwise`, which shows there are five of them for six values."
+        ],
+        "example": "from itertools import pairwise\n\ndef count_rises(values):\n    rises = 0\n    for index in range(1, len(values)):\n        if values[index] > values[index - 1]:\n            rises += 1\n    return rises\n\nvalues = [5, 7, 7, 3, 8, 9]\nprint(count_rises(values))\nprint(list(pairwise(values)))\nprint(count_rises([42]))\n\n# Expected output:\n# 3\n# [(5, 7), (7, 7), (7, 3), (3, 8), (8, 9)]\n# 0"
+      },
+      {
+        "title": "A realistic case: gaps between log events",
+        "paragraphs": [
+          "A batch job writes a timestamp for each step. A gap longer than ten minutes between two steps suggests the job stalled. Subtracting neighbouring `datetime` values gives a `timedelta`, and `total_seconds() / 60` converts it to minutes. `pairwise` provides each step with its predecessor.",
+          "The gaps are 4, 13 and 1 minutes, so one stall is reported, from 09:04 to 09:17. Keeping both timestamps in the result tells the reader where to look, which a bare list of differences would not."
+        ],
+        "example": "from datetime import datetime\nfrom itertools import pairwise\n\ntimes = [datetime(2026, 3, 1, 9, 0), datetime(2026, 3, 1, 9, 4),\n         datetime(2026, 3, 1, 9, 17), datetime(2026, 3, 1, 9, 18)]\n\nfor earlier, later in pairwise(times):\n    minutes = (later - earlier).total_seconds() / 60\n    if minutes > 10:\n        print(f\"stall {earlier:%H.%M} to {later:%H.%M}, {minutes:.0f} minutes\")\n\n# Expected output:\n# stall 09.04 to 09.17, 13 minutes"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Starting the loop at 0 makes `values[index - 1]` read `values[-1]`, the last element, because negative indexes count from the end in Python. That produces a wrong first entry instead of an error. Subtracting in the wrong order flips signs. Comparing every value with the first one instead of the previous one answers a different question.",
+          "Test a list with one value, two values, a falling pair and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Neighbour comparisons have n minus 1 results for n values. Start at index 1, or use `zip(values, values[1:])` or `pairwise`. Subtract as current minus previous so that a fall is negative. Remember that index -1 is valid in Python and silently reads the last element."
+        ]
       }
     ]
   },
@@ -849,6 +1120,51 @@
         "section": "Set types, membership and add, and mutable sequence append",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Removing duplicates while keeping the original order comes up whenever data is merged from several places: email recipients, tags from several notes, events from a log. Converting to a set removes duplicates but loses the order, so you need a technique that does both.",
+          "It also introduces the most useful data structure pairing in Python: a set to answer \"have I seen this?\" in constant time, and a list to keep the answer in order."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Keep a set called `seen` and a result list. For each element, check whether it is in `seen`. If not, add it to `seen` and append it to the result. If it is, skip it. Because you visit in order and only the first occurrence passes the test, the result keeps first-appearance order.",
+          "Checking membership in a set takes about the same time however large the set is, because sets use hashing. Checking membership in a list scans it, so `if label not in result` would make the whole function slow for large inputs, even though it gives the right answer.",
+          "Python dictionaries keep insertion order, so `list(dict.fromkeys(items))` also removes duplicates in first-occurrence order. It is a handy one-liner once you understand the explicit version."
+        ]
+      },
+      {
+        "title": "Worked example: find the first repeated item",
+        "paragraphs": [
+          "This related problem uses the same `seen` set for a different question: which item is the first to appear a second time? Trace [\"b\", \"a\", \"c\", \"a\", \"b\"]. After \"b\", \"a\" and \"c\", the set holds all three. The next \"a\" is already in the set, so it is the first repeat. The second call has no repeats and returns `None`. The last line shows the `dict.fromkeys` idiom on the same data."
+        ],
+        "example": "def first_repeat(items):\n    seen = set()\n    for item in items:\n        if item in seen:\n            return item\n        seen.add(item)\n    return None\n\nitems = [\"b\", \"a\", \"c\", \"a\", \"b\"]\nprint(first_repeat(items))\nprint(first_repeat([\"x\", \"y\"]))\nprint(list(dict.fromkeys(items)))\n\n# Expected output:\n# a\n# None\n# ['b', 'a', 'c']"
+      },
+      {
+        "title": "A realistic case: merge recipient lists",
+        "paragraphs": [
+          "A newsletter merges recipients from two sign-up forms. Email addresses should match regardless of case, but the first spelling seen is the one to keep. The `seen` set now stores a key derived from each item, while the result keeps the original item. This \"deduplicate by key\" form is the version you will use most in practice.",
+          "Ana appears twice with different capitals and is kept once, as first written. Ben's duplicate from the second list is dropped, and Chen, new in the second list, is added at the end."
+        ],
+        "example": "form_a = [\"Ana@Example.com\", \"ben@example.com\"]\nform_b = [\"ana@example.com\", \"chen@example.com\", \"BEN@example.com\"]\n\ndef unique_by_key(items, key):\n    seen = set()\n    result = []\n    for item in items:\n        k = key(item)\n        if k not in seen:\n            seen.add(k)\n            result.append(item)\n    return result\n\nprint(unique_by_key(form_a + form_b, str.lower))\n\n# Expected output:\n# ['Ana@Example.com', 'ben@example.com', 'chen@example.com']"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "`list(set(items))` removes duplicates but returns them in an arbitrary order. `sorted(set(items))` returns them alphabetically, which is still not first-appearance order. Lowercasing labels before comparing changes the matching rule: the challenge says matching is case-sensitive, so \"Red\" and \"red\" are different labels. An empty string is a valid label and must be kept once.",
+          "Test a list with no duplicates, a list where every item is the same, duplicates that differ only in case and an empty list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Pair a set for fast membership checks with a list for ordered output. Add an element to both the first time you see it and skip it afterwards. Avoid `set()` conversion and sorting when order matters, and keep the matching rule exactly as stated."
+        ]
       }
     ]
   },
