@@ -29,6 +29,8 @@ def build():
             dict(title='The problem',paragraphs=[c['statement'],f'Return a value from `{c["function"]}`. Do not read input or print the answer. Keep the supplied arguments unchanged.']),
             dict(title='Examples',paragraphs=['The calls below show the expected return values. Indexes, where used, start at zero.'],example='\n\n'.join(examples)),
             dict(title='Constraints and edge cases',paragraphs=c['constraints']),
+            # Teaching sections (#277): why the pattern matters, how it works, a worked related problem, failure modes, recap.
+            *c.get('teaching', []),
         ],exercise=dict(challenge=True,prompt=f'Complete `{c["function"]}` below and run the tests. You can also edit `solutions.py` in the downloadable practice ZIP and use the terminal command shown below.',starter=starter,checks=['Match the expected return values, including edge cases.','Do not modify the input arguments.','A passing finite test set is evidence for these cases, not a proof for every valid input.'],command=f'python check.py {c["id"]}',hints=c['hints'],solution=c['solution'],reasoning=c['approach'],complexity=c['complexity'],pitfalls=c['pitfalls'],transfer=c['transfer']),references=refs))
     files['practice/solutions.py']='\n\n'.join(starters)+'\n'
     files['practice/reference.py']='\n\n'.join(references)+'\n'
