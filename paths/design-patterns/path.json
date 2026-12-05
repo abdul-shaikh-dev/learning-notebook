@@ -167,6 +167,13 @@
       "takeaway": "A design pattern describes a recurring problem, the collaboration used to address it, and the consequences.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Most design trouble does not come from a missing class. It comes from a change that lands in the wrong place. A new export format forces edits in the permission check, a new reminder channel copies the whole reminder workflow, a test needs a real database because nothing else can stand in for it. Each of these is a recurring pressure, and other programmers have met it many times before you.",
+            "A pattern is the written record of one such pressure and a collaboration that relieves it, together with what that collaboration costs. Knowing the record saves you two things. You do not have to rediscover the shape of the solution, and you can name it in a review in one word instead of a paragraph. The cost side matters as much as the solution side, because every pattern adds a place to look when you read the code."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "A design pattern describes a recurring problem, the collaboration used to address it, and the consequences. Its name helps you discuss that design without requiring a class implementation.",
@@ -198,6 +205,34 @@
           "paragraphs": [
             "This catalogue, written for Python, covers all 23 GoF patterns. Some get depth, and some are brief where Python offers a simpler idiom. Gamma, Helm, Johnson and Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (1994, ISBN 9780201633610), supplies the standard catalogue of creational, structural and behavioural patterns. Dependency Injection, Repository, Unit of Work, MVC, CQRS, event sourcing and the resilience patterns are extra architectural material. They are not entries in the GoF catalogue.",
             "The course compares Chain of Responsibility and Mediator in `collaboration.py`. Study other patterns when a problem calls for them. Here, explain why your chosen objects and functions fit the requirement."
+          ]
+        },
+        {
+          "title": "Worked example: find the variation point before you abstract",
+          "paragraphs": [
+            "Start with the export function from the lesson and add a second format. The tempting move is a class hierarchy straight away. A better first step is to write down which lines change between the two formats and which stay the same. Here the selection of rows and the ordering stay the same; only the final rendering differs.",
+            "That observation tells you where the seam goes. The example below keeps one `export` function and passes the rendering in as a plain function. Two formats need two small functions and one dictionary. Nothing else in the workflow had to change, which is the evidence that the seam is in the right place."
+          ],
+          "example": "import json\n\ndef lines(titles):\n    return \"\\n\".join(titles)\n\ndef as_json(titles):\n    return json.dumps(titles)\n\nRENDERERS = {\"lines\": lines, \"json\": as_json}\n\ndef export(rows, fmt):\n    titles = sorted(row[\"title\"] for row in rows if row[\"done\"])\n    return RENDERERS[fmt](titles)\n\nrows = [{\"title\": \"SQL\", \"done\": True}, {\"title\": \"Git\", \"done\": False},\n        {\"title\": \"Python\", \"done\": True}]\nprint(export(rows, \"lines\"))\nprint(export(rows, \"json\"))\n\n# Expected output:\n# Python\n# SQL\n# [\"Python\", \"SQL\"]"
+        },
+        {
+          "title": "A realistic case: a review comment that names a pattern",
+          "paragraphs": [
+            "A colleague opens a pull request that adds CSV export by copying the whole export function and changing the last line. A reviewer could write three paragraphs about duplicated selection logic. With shared vocabulary the comment becomes: the format is a variation point, pass the renderer in as a strategy and keep one selection path. The author knows what shape to aim for, and both people can argue about the same thing.",
+            "The same vocabulary also helps you reject a change. If the pull request instead adds an abstract base class, a registry and a plugin loader for two formats, the reviewer can ask which pressure each piece relieves. When the honest answer is none yet, the smaller design wins. Naming the cost is part of using a pattern well."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Patterns break when they are chosen before the pressure exists. A team that adds Factory, Strategy and Observer to a feature on the first day pays for indirection on every read, while the variations those patterns were meant to absorb may never arrive. The code is then harder to change, not easier, because each change has to pass through layers that exist only for imagined cases.",
+            "They also break when the name replaces the reasoning. Calling a class a Repository does not make it one if it leaks SQL into its callers, and calling a function a Strategy does not help if each strategy writes to storage differently. Check the consequences the pattern promises, not the label."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A pattern records a recurring problem, the collaboration that addresses it and the consequences. Find the variation point first by comparing what changes and what stays the same. Use the shared vocabulary to make reviews short and precise, and use the cost side of each pattern to reject abstractions that relieve no real pressure."
           ]
         }
       ],
@@ -244,6 +279,13 @@
       "takeaway": "A contract includes accepted inputs, returned values, failures and side effects. Matching method names is only one part of being substitutable.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Every time one part of a program calls another, it relies on promises that are rarely written down. The caller assumes the result is sorted, that an empty list is allowed, that nothing is deleted as a side effect. When a replacement keeps the method names but breaks one of those assumptions, the program still runs and quietly produces wrong results. These are some of the hardest bugs to find, because no error points to them.",
+            "Writing the contract down turns those assumptions into something you can check. It also decides which patterns are safe to use. Strategy, Adapter, Decorator and Proxy all depend on swapping one object for another, and that swap is only safe if the replacement keeps the contract. This lesson is the foundation the rest of the course stands on."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "An invariant is a rule that stays true at a boundary. For example, study minutes are whole numbers that are not negative. A caller that expects a formatter to leave records unchanged cannot safely use one that deletes them instead. Python annotations describe expectations for tools and readers. They do not validate untrusted runtime inputs automatically."
@@ -260,6 +302,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Document the smallest useful contract. Promises that are too broad, such as any iterable or every number, create obligations you may not meet. A substitute must keep the guarantees that callers rely on. Quietly accepting invalid values can do as much harm as rejecting values that used to be valid."
+          ]
+        },
+        {
+          "title": "Worked example: a substitute that keeps the names and breaks the contract",
+          "paragraphs": [
+            "Two formatters both offer `format(titles)`. The first returns a new string and leaves its input alone. The second sorts the list in place before joining it, so the caller's list changes order. Both return the same text for the same input, so a test that checks only the return value passes for both.",
+            "The example records the list before and after each call. The first formatter keeps the invariant that the input is unchanged; the second breaks it. A caller that later uses the list expecting the original order, for example to match titles with their row IDs, now pairs titles with the wrong rows. The fix is to put the side-effect rule in the contract and to test it."
+          ],
+          "example": "class JoinFormatter:\n    def format(self, titles):\n        return \", \".join(sorted(titles))\n\nclass InPlaceFormatter:\n    def format(self, titles):\n        titles.sort()\n        return \", \".join(titles)\n\nfor formatter in [JoinFormatter(), InPlaceFormatter()]:\n    titles = [\"SQL\", \"Git\", \"Python\"]\n    text = formatter.format(titles)\n    print(type(formatter).__name__, text, titles)\n\n# Expected output:\n# JoinFormatter Git, Python, SQL ['SQL', 'Git', 'Python']\n# InPlaceFormatter Git, Python, SQL ['Git', 'Python', 'SQL']"
+        },
+        {
+          "title": "A realistic case: tightening validation after release",
+          "paragraphs": [
+            "A progress service accepted any integer for study minutes. A developer adds a check that rejects values above 600, reasoning that nobody studies ten hours in one sitting. The change looks safe, but an import job that loads a week of totals at once now fails every Monday. The new rule strengthened what the function requires from callers, and existing callers had no warning.",
+            "Liskov substitution states the rule in general form. A replacement may accept more than the original, and it may promise more in its result, but it must not demand more from callers or promise less. When a stricter rule is genuinely needed, treat it as a contract change: add it at the boundary that owns the data, announce it, and give old callers a way to migrate."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Contracts break at the edges people forget to write down: empty input, duplicates, ordering, rounding, which exceptions are raised and whether the input is modified. Python makes some of these easy to miss. `bool` is a subclass of `int`, so `True` passes an `isinstance(value, int)` check, and a list passed to a function can be changed by that function without any visible sign at the call site.",
+            "Annotations do not close these gaps. A type hint of `list[str]` tells a reader and a type checker what is expected, but nothing checks it when the program runs. Values that cross a trust boundary, such as form input or JSON from another service, need explicit runtime validation.",
+            "A practical habit closes most of these gaps. For each public function, write one test per promise: one for a normal input, one for the empty case, one that shows the input is unchanged, and one for each documented failure. When someone writes a replacement, run the same tests against it. A substitute that passes the shared tests keeps the contract as far as anyone has written it down, and a failing test tells you exactly which promise it broke."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A contract covers accepted inputs, returned values, raised failures and side effects. An invariant is a rule that holds at a boundary. A substitute is safe only if it keeps every promise callers depend on, so test side effects and edge cases as well as return values, and treat stricter rules as contract changes."
           ]
         }
       ],
@@ -299,6 +370,13 @@
       "takeaway": "Composition assembles behavior by giving one object or function another collaborator.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Inheritance looks like the natural way to add variation: subclass the reminder for email, subclass again for SMS, again for email with a weekly digest. Each new axis of change multiplies the number of classes. Two message formats and three delivery channels already need six subclasses, and a change to the base class reaches all of them at once.",
+            "Composition handles the same variation by passing collaborators in. Two formats and three channels need five small pieces that can be combined freely. Most of the patterns in this course, including Strategy, Decorator, Adapter and Bridge, are specific ways of composing objects, so understanding composition first makes the rest of the catalogue easier to read."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Composition assembles behavior by giving one object or function another collaborator. Inheritance models a substitutable relationship and shares implementation through a base type.",
@@ -326,6 +404,35 @@
           ],
           "example": "# Application entry point\n#       | supplies collaborators\n#       v\n#    remind ----> message formatter\n#       |             |\n#       | <---- formatted message\n#       v\n#    delivery ----> recorded message\n#\n# The arrows describe dependencies and call order, not inheritance.",
           "exampleFormat": "text"
+        },
+        {
+          "title": "Worked example: count the combinations",
+          "paragraphs": [
+            "The example builds every reminder combination from two formatters and three delivery functions. Each delivery function records what it would send instead of sending it. The `remind` workflow is written once and takes both collaborators as arguments.",
+            "Trace one combination. `remind(\"SQL\", short, sms)` calls `short(\"SQL\")`, which returns `Review SQL`, then calls `sms` with that text, which appends `sms: Review SQL` to the log. Six combinations come from five functions. With inheritance you would need six classes, and adding a fourth channel would add two more classes instead of one function."
+          ],
+          "example": "log = []\n\ndef short(title):\n    return f\"Review {title}\"\n\ndef detailed(title):\n    return f\"Review {title}: 20 minutes, then the quiz\"\n\ndef email(text):\n    log.append(f\"email: {text}\")\n\ndef sms(text):\n    log.append(f\"sms: {text}\")\n\ndef push(text):\n    log.append(f\"push: {text}\")\n\ndef remind(title, fmt, deliver):\n    deliver(fmt(title))\n\nfor fmt in [short, detailed]:\n    for deliver in [email, sms, push]:\n        remind(\"SQL\", fmt, deliver)\nprint(len(log))\nprint(log[1])\nprint(log[3])\n\n# Expected output:\n# 6\n# sms: Review SQL\n# email: Review SQL: 20 minutes, then the quiz"
+        },
+        {
+          "title": "A realistic case: testing without a mail server",
+          "paragraphs": [
+            "A reminder class that inherits from an `EmailSender` base cannot be tested without either a mail server or patching the base class. The composed version accepts any callable, so the test passes `sent.append` and then checks the list. The test is fast, needs no network, and fails for a reason you can read.",
+            "The same seam helps in production. When the team moves from one email provider to another, only the delivery function changes. The reminder workflow, its formatting and its tests stay as they are, because they never knew which provider was behind the callable.",
+            "The wiring still has to live somewhere. Keep it in one place near the program entry point, often called the composition root, where real collaborators are chosen and passed in. Everything below that point receives what it needs and never reaches out for a global. When a reader wants to know which email provider is used, there is one file to open, and when a test wants a different one, it simply builds the reminder with different arguments."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Composition breaks when it is taken too far. If a workflow takes eight collaborators, each one a single line, the reader has to jump between eight places to understand what happens, and the wiring code that builds the object becomes the hardest part to follow. Keep a collaborator only when it varies on its own or needs to be replaced in tests.",
+            "It also breaks when the composed parts share hidden state. Two delivery functions that both write to the same global counter are not independent, even though they are passed in separately. Inheritance still fits where a framework defines a stable base contract, such as a test case class or an exception hierarchy."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Composition builds behaviour by giving a workflow its collaborators instead of subclassing for every variation. Independent axes of change grow by addition rather than multiplication, and tests can pass recording functions in place of real services. Use it for parts that truly vary, and keep inheritance for stable framework contracts."
+          ]
         }
       ],
       "exercise": {
@@ -364,6 +471,13 @@
       "takeaway": "SOLID collects design heuristics: single responsibility, open/closed, Liskov substitution, interface segregation and dependency inversion.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "SOLID is often taught as five rules that good code obeys. Used that way, it produces interfaces for every class and abstractions nobody needs. The principles are more useful as questions you ask when a change is hard: why did this edit touch three unrelated features, why did this replacement break a caller, why does this test need a database.",
+            "Each principle points at a different kind of coupling. Single responsibility is about reasons to change. Open/closed is about where new variations plug in. Liskov substitution is about contracts. Interface segregation is about depending on less. Dependency inversion is about which side owns the boundary. When you can name the coupling, you can usually see the smallest fix."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "SOLID collects design heuristics: single responsibility, open/closed, Liskov substitution, interface segregation and dependency inversion. Use them to ask about change and contracts.",
@@ -381,6 +495,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "The protocol above supports structural static typing, so `MemorySource` needs no inheritance. Running it does not run a type checker. Do not build an interface for every class. A useful boundary reduces real coupling. Splitting every operation into its own type may make changes harder to follow instead."
+          ]
+        },
+        {
+          "title": "Worked example: one class, two reasons to change",
+          "paragraphs": [
+            "The `ProgressReport` class below both calculates totals and formats them as text. The calculation changes when the business rules change, for example if skipped lessons stop counting. The formatting changes when the display changes. Those are different people asking for different edits, which is what single responsibility means by two reasons to change.",
+            "The split version keeps `totals` as a plain function and formatting as another. Trace the data: `totals` returns a dictionary of counts, and `as_text` turns it into a line. Changing the label from `done` to `finished` now touches only `as_text`, and a test of the counting rule no longer depends on any wording."
+          ],
+          "example": "def totals(rows):\n    done = sum(1 for row in rows if row[\"done\"])\n    minutes = sum(row[\"minutes\"] for row in rows if row[\"done\"])\n    return {\"done\": done, \"total\": len(rows), \"minutes\": minutes}\n\ndef as_text(summary):\n    return f\"{summary['done']}/{summary['total']} done, {summary['minutes']} minutes\"\n\nrows = [{\"done\": True, \"minutes\": 20}, {\"done\": False, \"minutes\": 15},\n        {\"done\": True, \"minutes\": 30}]\nsummary = totals(rows)\nprint(summary)\nprint(as_text(summary))\n\n# Expected output:\n# {'done': 2, 'total': 3, 'minutes': 50}\n# 2/3 done, 50 minutes"
+        },
+        {
+          "title": "A realistic case: dependency inversion without a framework",
+          "paragraphs": [
+            "A weekly summary job reads progress rows from SQL Server. Written directly, the job imports the database driver, opens a connection and runs a query. Its tests then need a database. Dependency inversion says the summary policy should define what it needs, a source of rows, and the database code should supply it.",
+            "In Python that can be as small as a function parameter. The job accepts `load_rows`, production passes a function that queries the database, and the test passes a lambda that returns a fixed list. No container, no decorators and no configuration file are needed. The important change is which side owns the definition of the boundary."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "SOLID breaks when it is applied mechanically. Splitting every class until each has one method produces a design where every change touches many files, which is the opposite of what single responsibility was trying to achieve. Making every class open for extension adds hooks that no one ever uses.",
+            "The principles can also conflict. Interface segregation suggests many small interfaces, while keeping things simple suggests fewer types. Open/closed suggests adding new classes, while a plain `if` might be clearer for two cases that will never grow. When two principles pull in different directions, choose the one that addresses the change you actually expect.",
+            "A useful check after any refactoring driven by SOLID is to replay the change that caused the pain. If the label rename, the new rule or the replacement source would now touch fewer files and fewer tests, the split helped. If it touches the same number of places, or more, the principle was applied to the wrong boundary, and the change should be undone or moved."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Treat SOLID as five questions about coupling: reasons to change, extension points, substitutability, the size of a dependency and the owner of a boundary. Apply a principle when it explains a real difficulty, prefer the smallest change that removes it, and stop when a split makes the next change harder rather than easier."
           ]
         }
       ],
@@ -420,6 +563,13 @@
       "takeaway": "Strategy lets a workflow use an interchangeable policy with a shared contract. A callable is often enough in Python.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Many features differ only in one decision inside an otherwise identical workflow: how to order lessons, how to price a plan, which records count as overdue. Without a seam, each variant becomes another `if` branch inside the workflow, and the workflow grows every time someone asks for a new rule.",
+            "Strategy moves the decision behind a shared contract so the workflow stays the same while the policy changes. In Python the contract is often just a function signature, which is why `sorted` accepting a `key` is the most common Strategy you will ever use. Seeing it that way removes most of the ceremony people associate with the pattern."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "A notebook can order lessons alphabetically or by duration. Choosing the lessons stays the same, and the ranking policy varies. Keep the input and output conventions explicit, so changing a strategy does not change what the workflow means. The choice can stay a simple branch at the application boundary."
@@ -443,6 +593,35 @@
           "paragraphs": [
             "In the batch-export lab, format selection varies between lines and JSON. Ownership checks, duplicate-ID policy and commit ordering do not vary. Extract only a titles-to-text formatter. If each strategy also writes storage or decides permission, adding a third format can accidentally change the security and failure behavior.",
             "Start with a dictionary of two functions. A class hierarchy is justified only when a format needs a meaningful additional contract or state. Tests compare Unicode output and empty input across implementations, because quoting and an empty JSON list are observable behavior rather than internal style."
+          ]
+        },
+        {
+          "title": "Worked example: three ordering policies, one workflow",
+          "paragraphs": [
+            "The `arrange` function from the lesson accepts a key function. The example defines three strategies: alphabetical, shortest first, and shortest first with alphabetical tie-breaking. Each one is a function from a row to a sort key, so all three satisfy the same contract.",
+            "Trace the third strategy on the rows. Its key returns a tuple of minutes and title, so Git and SQL, both 30 minutes, are compared by title after their minutes tie. Python compares tuples item by item, which gives the tie-break for free. The workflow never changed; only the function passed in did."
+          ],
+          "example": "def arrange(rows, key):\n    return [row[\"title\"] for row in sorted(rows, key=key)]\n\ndef by_title(row):\n    return row[\"title\"]\n\ndef by_minutes(row):\n    return row[\"minutes\"]\n\ndef by_minutes_then_title(row):\n    return (row[\"minutes\"], row[\"title\"])\n\nrows = [{\"title\": \"SQL\", \"minutes\": 30}, {\"title\": \"Python\", \"minutes\": 10},\n        {\"title\": \"Git\", \"minutes\": 30}]\nfor strategy in [by_title, by_minutes, by_minutes_then_title]:\n    print(strategy.__name__, arrange(rows, strategy))\n\n# Expected output:\n# by_title ['Git', 'Python', 'SQL']\n# by_minutes ['Python', 'SQL', 'Git']\n# by_minutes_then_title ['Python', 'Git', 'SQL']"
+        },
+        {
+          "title": "A realistic case: pricing rules that marketing changes",
+          "paragraphs": [
+            "A subscription checkout applies a discount. Marketing runs a student rate in September, a team rate all year and a launch rate for two weeks. If each rule is an `if` inside `checkout`, every campaign edits the function that also handles tax and payment, and a typo in a campaign can break checkout for everyone.",
+            "With Strategy, each discount is a function that takes the base price and returns the discounted price, and `checkout` receives one. The contract states that the result is never negative and never above the base price, and one shared test checks every strategy against it. A new campaign is a new function and one line in the lookup table."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Strategy breaks when the strategies are not really doing the same job. If one ordering policy also filters out finished lessons and another does not, the caller can no longer trust that `arrange` returns every row. Keep each strategy to the one decision the contract names, and put other behaviour elsewhere.",
+            "It also adds cost when there is only one policy. A function parameter that always receives the same function is indirection without benefit. Wait for the second real policy before extracting the seam, unless tests already need to replace it.",
+            "Watch for strategies that need different inputs. If one discount needs the customer's country, another needs the basket total and a third needs the date, the shared signature grows until every strategy receives arguments it ignores. That is a sign the decision is really several decisions. Split it, or pass one small context object whose fields are documented, rather than letting the parameter list grow with every new rule."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Strategy keeps a workflow fixed and makes one decision replaceable behind a shared contract. In Python a function is usually enough, as `sorted` with `key` shows. Write the contract down, test every strategy against it, and keep each strategy limited to the decision it was extracted for."
           ]
         }
       ],
@@ -511,6 +690,13 @@
       "takeaway": "A factory separates choosing or constructing a collaborator from using it.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Code that both chooses an object and uses it tends to repeat the choice. The format name is checked in the export function, again in the preview function and again in the download handler. When a new format arrives, someone has to find every check, and the one they miss becomes a bug.",
+            "A factory puts the choice in one place. The rest of the program receives a ready collaborator and never looks at the format name again. The three named factory patterns differ in how the choice is made and how many related objects are produced, and this lesson is about telling them apart so you use the smallest one that fits."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "A factory separates choosing or constructing a collaborator from using it. Distinguish a simple selection function from the named Factory Method and Abstract Factory patterns.",
@@ -528,6 +714,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Keep the factory lookup explicit and limited. Never treat any string from a user as code to run. A factory for a family of products helps when a renderer and a theme must match, but you do not need it if there is only one product. Owning construction also means owning the cleanup of resources such as connections."
+          ]
+        },
+        {
+          "title": "Worked example: an Abstract Factory for a matching family",
+          "paragraphs": [
+            "A report can be rendered for the screen or for print. Each target needs a heading style and a row style that match: a screen heading with print rows would look broken. An Abstract Factory supplies both pieces from one family, so they cannot be mixed by accident.",
+            "Trace `render(PrintParts(), ...)`. The factory gives a heading function that upper-cases the title and a row function that pads the title to a fixed width. Both come from the same object, so the caller cannot ask for a screen heading with a print row. Adding a third target means adding one new family class."
+          ],
+          "example": "class ScreenParts:\n    def heading(self, text):\n        return f\"# {text}\"\n    def row(self, title, minutes):\n        return f\"- {title} ({minutes} min)\"\n\nclass PrintParts:\n    def heading(self, text):\n        return text.upper()\n    def row(self, title, minutes):\n        return f\"{title:<8}{minutes:>4}\"\n\ndef render(parts, title, rows):\n    lines = [parts.heading(title)]\n    lines += [parts.row(t, m) for t, m in rows]\n    return \"\\n\".join(lines)\n\nrows = [(\"SQL\", 30), (\"Python\", 10)]\nprint(render(ScreenParts(), \"Week 3\", rows))\nprint(render(PrintParts(), \"Week 3\", rows))\n\n# Expected output:\n# # Week 3\n# - SQL (30 min)\n# - Python (10 min)\n# WEEK 3\n# SQL       30\n# Python    10"
+        },
+        {
+          "title": "A realistic case: choosing a storage client from configuration",
+          "paragraphs": [
+            "A service stores uploaded files on local disk in development and in cloud object storage in production. The choice depends on configuration read at startup. A small factory function reads the setting once, builds the right client with its credentials, and returns it. Request handlers receive the client and never read the setting themselves.",
+            "The factory is also the right place to reject bad configuration. An unknown storage name should fail at startup with a clear message, not on the first upload hours later. And because the factory created the client, it is also responsible for knowing how that client is closed when the service shuts down.",
+            "Tests benefit too. A test can call the same factory with a setting that selects an in-memory store, or skip the factory entirely and pass a fake client to the handler. Because handlers receive a client instead of building one, neither approach requires patching module globals. The factory stays small: read the setting, build the client, return it, and raise a clear error for anything else."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Factories break when the lookup is built from untrusted input. Turning a user-supplied string into a class name with `getattr` or `eval` lets a caller construct objects you never meant to expose. Keep an explicit table of allowed names, and raise a clear error for anything else.",
+            "They also add weight when there is only one product. An Abstract Factory for a single renderer, or a Factory Method subclass that always builds the same class, is structure with no choice inside it. Start with a function that returns the object, and add a family or a creator hierarchy only when matching products or overridable construction actually appear."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A factory separates choosing or building a collaborator from using it, so the choice is made once. A simple factory selects one product, Factory Method lets a subclass override a construction step, and Abstract Factory supplies a matching family. Keep lookups explicit, fail early on unknown names and own the cleanup of what you create."
           ]
         }
       ],
@@ -574,6 +789,13 @@
       "takeaway": "Builder separates staged construction from the finished object.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Some objects are awkward to construct in one call. A report configuration might take a title, a list of fields, a sort order, a date range, a page size and an output format, and some combinations are invalid. A constructor with eleven parameters is hard to read at the call site, and it is easy to swap two arguments of the same type.",
+            "Builder collects the choices step by step and validates them all at once when the object is built. The result is an object that is valid from the moment it exists, which means the rest of the program never has to check whether a report has fields. Knowing when a builder helps, and when a validated constructor with keyword arguments is enough, is the real skill."
+          ]
+        },
+        {
           "title": "Intent",
           "paragraphs": [
             "Builder separates staged construction from the finished object. It is useful when construction has several choices or ordering rules, but a validated constructor is often enough.",
@@ -591,6 +813,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Mutable builders can accidentally carry options from one request to another. Do not share one across requests or threads. Fluent chaining does not make invalid combinations valid. For two required parameters, a constructor with validation may be clearer."
+          ]
+        },
+        {
+          "title": "Worked example: validate the combination, not each step",
+          "paragraphs": [
+            "Some rules are about combinations. In the example, a report may sort by any chosen field, but not by a field that was never added. A single `field()` or `sort_by()` call cannot check that rule on its own, because the other choice may come later. The builder checks it in `build`, when all the choices are known.",
+            "Trace the two calls. The first builder adds `title` and `minutes` and sorts by `minutes`, so `build` returns a frozen `Report`. The second sorts by `date`, which was never added, so `build` raises `ValueError` with a message that names the bad field. Any `Report` the program holds is therefore valid."
+          ],
+          "example": "from dataclasses import dataclass\n\n@dataclass(frozen=True)\nclass Report:\n    title: str\n    fields: tuple\n    sort: str\n\nclass ReportBuilder:\n    def __init__(self, title):\n        self.title, self.fields, self.sort = title, [], None\n    def field(self, name):\n        if name in self.fields:\n            raise ValueError(f\"duplicate field {name}\")\n        self.fields.append(name)\n        return self\n    def sort_by(self, name):\n        self.sort = name\n        return self\n    def build(self):\n        if not self.fields:\n            raise ValueError(\"at least one field\")\n        sort = self.sort or self.fields[0]\n        if sort not in self.fields:\n            raise ValueError(f\"cannot sort by {sort}\")\n        return Report(self.title, tuple(self.fields), sort)\n\nprint(ReportBuilder(\"Week\").field(\"title\").field(\"minutes\").sort_by(\"minutes\").build())\ntry:\n    ReportBuilder(\"Week\").field(\"title\").sort_by(\"date\").build()\nexcept ValueError as error:\n    print(error)\n\n# Expected output:\n# Report(title='Week', fields=('title', 'minutes'), sort='minutes')\n# cannot sort by date"
+        },
+        {
+          "title": "A realistic case: test data builders",
+          "paragraphs": [
+            "Builders are common in tests. A test about overdue lessons needs a learner with one overdue lesson; it does not care about the learner's name, timezone or other lessons. A test data builder starts from sensible defaults and lets each test change only the detail it is about, such as `a_learner().with_overdue_lesson(\"SQL\").build()`.",
+            "When the learner model gains a required field, only the builder's defaults change, not two hundred tests. Each test also reads as a statement of what matters for that case. The same idea applies in production code for request objects, query objects and configuration that is assembled across several steps."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Builders break when they are shared. A builder stores choices in mutable state, so reusing one across two requests or two threads carries the first request's fields into the second. Create a new builder for each object, or make `build` copy everything it hands over, as the example does with `tuple`.",
+            "They also add ceremony where it is not needed. Python has keyword arguments and default values, so `Report(title=\"Week\", fields=(\"title\",))` with validation in `__post_init__` is often clearer than a builder. Reach for a builder when construction has steps, ordering rules or combination rules that a single call cannot express well.",
+            "A third failure is a builder that validates too late. If `build` is called far from where the options were set, for example after a long chain of helper functions, the error message must name the bad choice clearly, or the reader has to reconstruct which call added it. Include the offending value in every error, as the example does with the sort field, and keep the chain short enough to read in one place."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Builder collects construction choices step by step and validates the whole combination in `build`, returning an immutable result. It suits objects with many options or combination rules, and test data with sensible defaults. Do not share a builder across requests, copy mutable choices into the result, and prefer a validated constructor when one call is enough."
           ]
         }
       ],
