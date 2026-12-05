@@ -72,7 +72,7 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  assert.equal(tools.lessonExample(lesson,local,5,course),'<pre class="example">print(1)</pre><p class="example-local">Runs locally: &lt;threads>.</p>','A local-only example stays highlighted Python and says why');
  // Data: the four Python-based courses run their examples, and every named module is a published course file.
  const paths=require(path.resolve('scripts/manifest.cjs')).readPaths();
- assert.deepEqual(paths.filter(p=>p.runExamples).map(p=>p.id).sort(),['data-structures-algorithms','design-patterns','practical-maths-statistics','python','system-design']);
+ assert.deepEqual(paths.filter(p=>p.runExamples).map(p=>p.id).sort(),['agent-harnesses','data-structures-algorithms','design-patterns','practical-maths-statistics','python','system-design']);
  for(const p of paths)for(const l of Array.isArray(p.lessons)?p.lessons:[])for(const s of l.sections||[])if(s.exampleRunLocally)assert.ok((p.runExamples||l.runExamples)&&s.example&&!s.exampleFormat&&/^Runs locally: .{20,}/.test(s.exampleRunLocally),p.id+'/'+l.id+': a local-only example gives its reason');
  for(const p of paths)for(const l of Array.isArray(p.lessons)?p.lessons:[])for(const s of l.sections||[])for(const file of s.exampleFiles||[]){assert.ok((p.runExamples||l.runExamples)&&p.publicFiles.includes(file),p.id+'/'+l.id+': '+file);assert.match(s.example,new RegExp('^(from|import) '+file.split('/').pop().replace('.py','')+'\\b','m'));}
  // Labs (#134): single lessons opt in where their course's other examples are not Python.
