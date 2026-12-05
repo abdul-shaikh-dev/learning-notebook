@@ -24,10 +24,10 @@ COURSE = ROOT / 'paths' / 'sql-server'
 
 # Answers that follow from the lesson text rather than engine behaviour.
 SOURCED = {
-    'indexes-and-plans/2': 'Concept, lesson 11',
-    'index-selectivity-statistics/2': 'Model, lesson 18',
-    'plan-regressions-query-store/2': 'Example, lesson 22',
-    'backup-restore-recovery/2': 'Model, lesson 27',
+    'indexes-and-plans/2': 'How it works: indexes, lesson 11',
+    'index-selectivity-statistics/2': 'How it works: sargability and key order, lesson 18',
+    'plan-regressions-query-store/2': 'Read Query Store in your training database, lesson 22',
+    'backup-restore-recovery/2': 'How it works: objectives and recovery models, lesson 27',
 }
 
 # key: (T-SQL that sets @a, {printed result: option text}). A table of None means the result is the option text.
