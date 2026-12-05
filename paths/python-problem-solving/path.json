@@ -1649,6 +1649,49 @@
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Both lists are nondecreasing integer lists with values from -10,000 to 10,000."
           ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Comparing two lists is a constant task: which customers are on both mailing lists, which order lines were delivered, which test results changed. A set intersection answers \"which values appear in both\", but it throws away repeats. When counts matter, such as two units ordered and one delivered, you need a method that matches occurrences one for one.",
+            "When both lists are sorted, two pointers do this in one pass with no extra memory. Sorted exports from databases and log files are common, so the method is practical as well as fast."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Keep one pointer in each list, both starting at 0. Compare the two current values. If they are equal, that is one match: record it and move both pointers, so each occurrence is used once. If they differ, the smaller value cannot match anything further on in the other list, because that list has already moved past it and only grows from here. Move the pointer at the smaller value.",
+            "Stop when either list runs out. Any remaining values on the other side have nothing left to match. Each step moves at least one pointer forward, so the total work is the sum of the two lengths.",
+            "This \"advance the smaller side\" rule is the same idea as merging sorted lists. The difference is what you do with each comparison: merge keeps everything, intersection keeps only the equal pairs."
+          ]
+        },
+        {
+          "title": "Worked example: sorted union without duplicates",
+          "paragraphs": [
+            "A related problem: combine two sorted lists into one sorted list with each value once. Walk both pointers, take the smaller current value, and append it only if it differs from the last value appended. On equality take the value once and move both pointers. The leftovers go through the same duplicate check."
+          ],
+          "example": "def sorted_union(a, b):\n    i = j = 0\n    result = []\n    def add(value):\n        if not result or result[-1] != value:\n            result.append(value)\n    while i < len(a) and j < len(b):\n        if a[i] < b[j]:\n            add(a[i]); i += 1\n        elif b[j] < a[i]:\n            add(b[j]); j += 1\n        else:\n            add(a[i]); i += 1; j += 1\n    for value in a[i:] + b[j:]:\n        add(value)\n    return result\n\nprint(sorted_union([1, 2, 2, 5], [2, 3, 5, 7]))\n\n# Expected output:\n# [1, 2, 3, 5, 7]"
+        },
+        {
+          "title": "A realistic case: ordered against delivered",
+          "paragraphs": [
+            "A warehouse compares the items ordered with the items scanned on delivery. The lists are not sorted, and repeated items matter. `Counter` turns each list into counts, and the `&` operator keeps the smaller count for each item, which is exactly \"matched one for one\". The `-` operator gives what was ordered but not delivered.",
+            "Two pens were ordered and one arrived, so one pen is matched and one is missing. This trades the two-pointer method's O(1) memory for not needing sorted input."
+          ],
+          "example": "from collections import Counter\n\nordered = [\"pen\", \"pad\", \"pen\", \"ink\"]\ndelivered = [\"pad\", \"pen\", \"tape\"]\nprint(sorted((Counter(ordered) & Counter(delivered)).elements()))\nprint(dict(Counter(ordered) - Counter(delivered)))\n\n# Expected output:\n# ['pad', 'pen']\n# {'pen': 1, 'ink': 1}"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Using `set(a) & set(b)` loses repeated matches. Moving both pointers when the values differ skips a value that might match later. Moving the larger side instead of the smaller one walks past matches. Assuming the lists are sorted when they are not gives wrong answers without an error.",
+            "Test values repeated on both sides with different counts, lists with no overlap and an empty list."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "On two sorted lists, compare the current values, record and advance both on a match, and otherwise advance only the smaller side. Each occurrence is matched at most once, so repeated values keep the smaller count. For unsorted data with counts, `Counter` and `&` do the same job with extra memory."
+          ]
         }
       ],
       "exercise": {
@@ -1713,6 +1756,49 @@
           "paragraphs": [
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "`width` is an integer from 1 to 1,001. Counts are integers from 0 to 10,000."
+          ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Questions about a fixed-length stretch of a sequence are common: the busiest hour of the day, the best seven-day sales run, a three-reading moving average. Summing every block from scratch costs `width` additions per block. For long inputs and wide blocks that adds up quickly.",
+            "A sliding window reuses the previous block's total. Each move costs one subtraction and one addition, whatever the width. This is the first of several window techniques, and it is the easiest to get right."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Neighbouring blocks overlap in all but one position at each end. Moving the block one step right drops the value that leaves on the left and adds the value that enters on the right. So compute the first block's total once, then for each new right end add `values[end]` and subtract `values[end - width]`.",
+            "Track the best total and where its block starts. With a block ending at `end`, the start is `end - width + 1`. Off-by-one errors live in that formula, so check it on a tiny example by hand.",
+            "Decide the tie rule before coding. \"Earliest start wins\" means updating only on a strictly larger total. Also decide what happens when the list is shorter than the block. No complete block exists, so the function needs a defined answer for that case."
+          ]
+        },
+        {
+          "title": "Worked example: a moving average",
+          "paragraphs": [
+            "A three-point moving average smooths noisy readings. The first window, 4 + 8 + 6, is 18, so the first average is 6.0. Sliding right drops 4 and adds 2, giving 16 and 5.3. Then 8 leaves and 10 enters, giving 18 and 6.0. Rounding is only for display. The running total stays exact."
+          ],
+          "example": "def moving_average(values, width):\n    if width > len(values):\n        return []\n    total = sum(values[:width])\n    averages = [total / width]\n    for end in range(width, len(values)):\n        total += values[end] - values[end - width]\n        averages.append(total / width)\n    return [round(a, 1) for a in averages]\n\nprint(moving_average([4, 8, 6, 2, 10], 3))\nprint(moving_average([1], 3))\n\n# Expected output:\n# [6.0, 5.3, 6.0]\n# []"
+        },
+        {
+          "title": "A realistic case: flood warnings from rainfall",
+          "paragraphs": [
+            "A flood model warns when any three consecutive days receive more than 100 mm of rain in total. Instead of the single best block, it needs every block over the threshold, reported by the date it starts. The window total is the same. Only what happens with each total changes.",
+            "Days 3 to 5 total 105 mm and days 4 to 6 total 115 mm. Reporting every start lets a planner see that the risk lasted two overlapping periods."
+          ],
+          "example": "rain = [10, 5, 30, 40, 35, 40, 0]\nwidth, limit = 3, 100\ntotal = sum(rain[:width])\nwarnings = [0] if total > limit else []\nfor end in range(width, len(rain)):\n    total += rain[end] - rain[end - width]\n    if total > limit:\n        warnings.append(end - width + 1)\nprint([f\"day {start + 1}\" for start in warnings])\n\n# Expected output:\n# ['day 3', 'day 4']"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Getting the start index wrong by one is the most frequent error, so trace the first and second blocks by hand. Using `>=` when the earliest block should win changes the tie rule. Building the first total with `sum(values[:width])` on a list shorter than the width quietly sums fewer values, so check the length first. Returning the end index instead of the start is easy to miss in tests that only use a single block.",
+            "Test a block that wins at the start, one at the end, a tie and a width equal to the list length."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A fixed-width sliding window keeps a running total and updates it with one value in and one value out per step. Compute the first block once, derive each start as `end - width + 1` and use a strict comparison for an earliest-wins tie rule. Handle lists shorter than the window before computing anything."
           ]
         }
       ],
@@ -1779,6 +1865,49 @@
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Costs and `budget` are nonnegative integers from 0 to 10,000. Negative costs are outside the contract."
           ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Some window questions do not fix the width. They ask for the longest stretch that obeys a rule, such as staying under a budget, or the shortest stretch that reaches a goal. Checking every start and every end is quadratic. A variable-size window solves these in linear time by growing on the right and shrinking on the left.",
+            "The method only works when the rule has a particular property, and knowing that property is the real lesson. Without it the window gives wrong answers, not slow ones."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Keep a window from `left` to `right` and its total. For each new `right`, add that value. While the window breaks the rule, remove values from the left. When the rule holds again, the window is the longest valid one ending at `right`, so compare its length, `right - left + 1`, with the best so far.",
+            "Why is it safe to drop a left value for good? With non-negative costs, extending a window to the right never lowers its total. If a window starting at `left` is already over budget, every longer window starting there is also over budget. That property is called monotonic, and the method needs it.",
+            "Each index enters the window once and leaves at most once, so the inner `while` loop does not make the method quadratic. The total work is about 2n steps."
+          ]
+        },
+        {
+          "title": "Worked example: longest run without a repeat",
+          "paragraphs": [
+            "Here the rule is \"no character appears twice in the window\". A set records the window's characters. When the new character is already present, remove characters from the left until it is not. On \"abcabd\" the window grows to \"abc\", then each repeat pushes the left edge forward. The longest valid window has length 4, \"cabd\"."
+          ],
+          "example": "def longest_unique(text):\n    seen = set()\n    left = 0\n    best = 0\n    for right, char in enumerate(text):\n        while char in seen:\n            seen.remove(text[left])\n            left += 1\n        seen.add(char)\n        best = max(best, right - left + 1)\n    return best\n\nprint(longest_unique(\"abcabd\"))\nprint(longest_unique(\"\"))\n\n# Expected output:\n# 4\n# 0"
+        },
+        {
+          "title": "A realistic case: fewest days to reach a target",
+          "paragraphs": [
+            "A sales team wants the shortest run of consecutive days whose sales reach a target. This is the \"shortest window\" form. Grow the window until the total reaches the target, then shrink from the left while it still does, recording each length. With non-negative daily sales the same monotonic argument applies.",
+            "Days with 5 and 6 reach 11 in two days, and no single day reaches 10, so the answer is 2. If the target can never be reached, the function returns 0 as its \"not possible\" value."
+          ],
+          "example": "def fewest_days(sales, target):\n    left = 0\n    total = 0\n    best = None\n    for right, amount in enumerate(sales):\n        total += amount\n        while total >= target:\n            length = right - left + 1\n            best = length if best is None else min(best, length)\n            total -= sales[left]\n            left += 1\n    return best or 0\n\nprint(fewest_days([2, 3, 1, 5, 6, 1], 10))\nprint(fewest_days([1, 1], 5))\n\n# Expected output:\n# 2\n# 0"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Applying the window to negative values breaks the monotonic argument: a later negative value could bring an over-budget window back under. Updating the best length before the window is valid records an illegal stretch. Using `if` instead of `while` for shrinking removes only one value when several must go.",
+            "Test a budget of zero with zero-cost entries, a single entry larger than the budget and a list where everything fits."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A variable-size window grows on the right and shrinks on the left until the rule holds, then records the result. It is linear because each index enters and leaves once. It is correct only when the rule is monotonic, which for sums means non-negative values."
+          ]
         }
       ],
       "exercise": {
@@ -1843,6 +1972,49 @@
           "paragraphs": [
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Values are integers from -10,000 to 10,000. Every query has `0 <= start <= stop <= len(values)`. At most 1,000 queries."
+          ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Dashboards ask the same data many questions: sales from day 3 to day 10, from day 5 to day 20, and so on. Summing a slice for each question costs up to n additions per query. With thousands of queries over long lists, that repeated work dominates.",
+            "A prefix sum table pays the cost once. After one pass, any range total takes a single subtraction. The idea of precomputing cumulative values also appears in running balances, cumulative counts and two-dimensional image sums."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Build a list `prefix` where `prefix[k]` is the sum of the first k values. It starts with `prefix[0] = 0`, the sum of no values, and has one more entry than `values`. Each next entry is the previous entry plus the next value.",
+            "The sum from `start` up to but not including `stop` is `prefix[stop] - prefix[start]`. The first term covers everything before `stop`, and subtracting the second removes everything before `start`. The leading zero makes ranges that begin at index 0 use the same formula, with no special case.",
+            "Half-open ranges, start included and stop excluded, match Python slices. An empty range has `start == stop`, and the formula gives 0 automatically. `itertools.accumulate(values, initial=0)` builds the same table in one call."
+          ]
+        },
+        {
+          "title": "Worked example: count rainy days in a range",
+          "paragraphs": [
+            "A prefix table works for counts as well as sums. Turn each day into 1 if it rained and 0 if not, then build the prefix table. For indexes 1 up to but not including 4, the answer is `prefix[4] - prefix[1]`, which is 3 - 1, so two rainy days."
+          ],
+          "example": "rain_mm = [3, 0, 5, 2, 0, 0, 7]\nprefix = [0]\nfor mm in rain_mm:\n    prefix.append(prefix[-1] + (1 if mm > 0 else 0))\nprint(prefix)\nprint(prefix[4] - prefix[1])\nprint(prefix[5] - prefix[5])\n\n# Expected output:\n# [0, 1, 1, 2, 3, 3, 3, 4]\n# 2\n# 0"
+        },
+        {
+          "title": "A realistic case: sales between two dates",
+          "paragraphs": [
+            "A report holds daily sales for a month and answers \"sales from date A to date B, inclusive\" many times. People think in inclusive dates, while the prefix formula uses half-open indexes. Converting at one boundary, `stop = last_day + 1`, keeps the formula clean and puts the off-by-one fix in one place.",
+            "Days 2 to 4 inclusive are indexes 1 to 3, so the total is 15 + 20 + 5."
+          ],
+          "example": "from itertools import accumulate\n\ndaily = [10, 15, 20, 5, 30]\nprefix = list(accumulate(daily, initial=0))\n\ndef sales_between(first_day, last_day):\n    start, stop = first_day - 1, last_day\n    return prefix[stop] - prefix[start]\n\nprint(sales_between(2, 4))\nprint(sales_between(1, 5))\n\n# Expected output:\n# 40\n# 80"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Leaving out the leading zero shifts every answer by one position. Treating `stop` as inclusive adds one extra value. Building the prefix table inside the query loop throws away the whole benefit. Mixing human day numbers, which start at 1, with indexes, which start at 0, produces answers that are off by one day.",
+            "Test a range starting at 0, a range ending at the last value, an empty range and a list with negative values."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A prefix sum table starts with 0 and stores the running total. Any half-open range total is `prefix[stop] - prefix[start]`. Build the table once, then answer each query with one subtraction, and convert inclusive human ranges at a single boundary."
           ]
         }
       ],
@@ -1909,6 +2081,49 @@
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Integer values from -10,000 to 10,000. Negative values are allowed."
           ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Some questions compare what comes before a position with what comes after it: where to split a route so both halves are equally long, where a running balance first passes half the total, which point divides the work evenly. Recomputing both sides for every position is quadratic.",
+            "The fix is a small piece of algebra. If you know the whole total and the total so far, you know the total that remains. One running variable gives you both sides of every split."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Compute the total once. Scan left to right, keeping `left`, the sum of the values strictly before the current index. The sum strictly after the index is `total - left - value`. Compare the two, then add the current value to `left` and move on.",
+            "The order of those two steps matters. Comparing before adding keeps the current value out of both sides. Adding first would count it on the left. Write the definition of \"left\" in a comment and check the code against it.",
+            "Negative values do not break this method, because it never assumes the sums move in one direction. It only compares two numbers at each index. That makes it more general than the sliding window from earlier lessons."
+          ]
+        },
+        {
+          "title": "Worked example: the halfway point of a route",
+          "paragraphs": [
+            "A route has legs of given lengths. The halfway leg is the first one during which the distance travelled passes half the total. Keep the distance before each leg. The leg is found when that distance plus the leg reaches at least half the total. For legs 4, 3, 6 and 2, the total is 15 and half is 7.5. After the second leg the distance is 7, and the third leg takes it to 13, so the halfway point is in leg index 2."
+          ],
+          "example": "def halfway_leg(legs):\n    total = sum(legs)\n    before = 0\n    for index, length in enumerate(legs):\n        if (before + length) * 2 >= total:\n            return index\n        before += length\n    return -1\n\nprint(halfway_leg([4, 3, 6, 2]))\nprint(halfway_leg([]))\n\n# Expected output:\n# 2\n# -1"
+        },
+        {
+          "title": "A realistic case: split a playlist in two",
+          "paragraphs": [
+            "A DJ wants to split a playlist into two consecutive halves for two sets, as close to equal duration as possible. For each split point, the first set is the songs before it and the second is the rest. A running total gives both durations at every split, so the best split is found in one pass.",
+            "Splitting after the second song gives 9 and 8 minutes, a difference of 1, which beats every other split. Multiplying by 2 in the halfway example and comparing differences here both avoid floating point division."
+          ],
+          "example": "songs = [4, 5, 3, 3, 2]\ntotal = sum(songs)\nbefore = 0\nbest_split, best_gap = 0, total\nfor split in range(1, len(songs)):\n    before += songs[split - 1]\n    gap = abs(before - (total - before))\n    if gap < best_gap:\n        best_split, best_gap = split, gap\nprint(songs[:best_split], songs[best_split:], best_gap)\n\n# Expected output:\n# [4, 5] [3, 3, 2] 1"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Including the current value in one side is the usual mistake, caused by updating `left` before comparing. Recomputing `sum(values[:i])` and `sum(values[i + 1:])` at each index gives correct answers but takes quadratic time. Stopping early because the left sum \"passed\" the right sum assumes values are positive, which this problem does not promise.",
+            "Test a single value, which balances because both sides are empty, a list with negative values and a list with no balance point."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Compute the total once and keep a running sum of what lies before the current position. What lies after is the total minus that sum minus the current value. Compare before updating, and do not rely on the sums moving in one direction."
+          ]
         }
       ],
       "exercise": {
@@ -1973,6 +2188,49 @@
           "paragraphs": [
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Capacities and `required` are integers from 0 to 10,000."
+          ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Searching a sorted list one item at a time ignores the most useful fact about it. Binary search halves the remaining range with each comparison, so a million items need about 20 comparisons instead of up to a million. It is how databases find rows in an index and how version control finds the commit that introduced a bug.",
+            "The standard search for \"is x present?\" is less useful in practice than the boundary search taught here: \"where is the first item that is at least x?\". That one search also answers insertion points, counts in a range and \"smallest value that works\"."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "Think of the sorted list as a row of answers to a yes or no question, \"is this value at least `required`?\". Because the list is sorted, all the \"no\" answers come first and all the \"yes\" answers follow. The task is to find the boundary, which may be at `len(values)` if every answer is \"no\".",
+            "Keep a half-open interval `[low, high)` that always contains the boundary. Start with `low = 0` and `high = len(values)`. Look at the middle. If it is a \"no\", the boundary is after it, so `low = middle + 1`. If it is a \"yes\", the boundary is at the middle or before it, so `high = middle`. Stop when `low == high`.",
+            "The interval shrinks every step, so the loop always ends. Python's `bisect.bisect_left` implements exactly this search, and `bisect_right` finds the first value strictly greater."
+          ]
+        },
+        {
+          "title": "Worked example: an integer square root",
+          "paragraphs": [
+            "Binary search also works on answers instead of list positions. To find the largest whole number whose square is at most n, ask \"is k * k greater than n?\" for candidates from 0 to n + 1. The answers are no, no, ..., yes, yes, so the boundary search finds the first k that is too big. The root is one less. For 30, the first k with k * k > 30 is 6, so the root is 5."
+          ],
+          "example": "def integer_root(n):\n    low, high = 0, n + 1\n    while low < high:\n        middle = (low + high) // 2\n        if middle * middle > n:\n            high = middle\n        else:\n            low = middle + 1\n    return low - 1\n\nprint(integer_root(30), integer_root(36), integer_root(0))\n\n# Expected output:\n# 5 6 0"
+        },
+        {
+          "title": "A realistic case: tax bands",
+          "paragraphs": [
+            "A payroll system assigns each salary to a band using a sorted list of thresholds. `bisect_right` returns how many thresholds are at or below the salary, which is the band number. A salary exactly on a threshold moves into the higher band, because `bisect_right` places equal values to the left of the insertion point.",
+            "Choosing `bisect_left` instead would keep a salary of exactly 12,570 in band 0. Which one is right comes from the tax rule, not from the code."
+          ],
+          "example": "from bisect import bisect_right\n\nthresholds = [12_570, 50_270, 125_140]\nbands = [\"personal allowance\", \"basic\", \"higher\", \"additional\"]\nfor salary in [9_000, 12_570, 60_000, 200_000]:\n    print(salary, bands[bisect_right(thresholds, salary)])\n\n# Expected output:\n# 9000 personal allowance\n# 12570 basic\n# 60000 higher\n# 200000 additional"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Mixing interval styles is the classic failure, for example a closed interval `[low, high]` with the update `high = middle`. That can loop forever or skip the answer. Returning as soon as the middle equals `required` gives some matching index, not the first one, when there are duplicates. Forgetting that \"nothing qualifies\" is a valid result, `len(values)`, leads to index errors.",
+            "Test an empty list, a target below every value, above every value, equal to a repeated value and between two values."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Binary search finds the boundary between \"no\" and \"yes\" in a sorted sequence of answers. Keep a half-open interval, move `low` past a \"no\" and move `high` onto a \"yes\". The result can be the length of the list. `bisect_left` and `bisect_right` are the standard library versions."
           ]
         }
       ],
@@ -2045,6 +2303,49 @@
           "paragraphs": [
             "Use Python 3.14 or newer. Do not change the input. Integer inputs never include `bool` values. Unless stated otherwise, a list has at most 1,000 elements and a string has at most 1,000 characters.",
             "Only ASCII letters, spaces and the characters `()[]{}` appear."
+          ]
+        },
+        {
+          "title": "Why this pattern matters",
+          "paragraphs": [
+            "Nested structure is everywhere: brackets in code, tags in HTML, indentation levels, function calls that call other functions. Each opening must be closed, and the most recent opening must close first. Counting is not enough. `([)]` has the right number of each bracket and is still wrong.",
+            "A stack is the data structure for \"most recent first\". Once you see that a problem is about nesting, a stack nearly always appears in the solution."
+          ]
+        },
+        {
+          "title": "How the pattern works",
+          "paragraphs": [
+            "A stack supports two operations: push an item on top and pop the item from the top. A Python list does both at the end in constant time with `append` and `pop`. The last item pushed is the first one popped.",
+            "Scan the text. Push each opening bracket. On a closing bracket, the stack must not be empty, and the popped opener must be the matching type. A dictionary from closer to opener makes that check one lookup. Skip every other character.",
+            "At the end the stack must be empty, otherwise some groups were opened and never closed. There are three ways to fail, and all three need a test: a wrong closer, a closer with nothing open and leftover openers."
+          ]
+        },
+        {
+          "title": "Worked example: simplify a file path",
+          "paragraphs": [
+            "A path such as `docs/drafts/../final/./notes.txt` describes nested folders. A stack of folder names simplifies it. A normal name is pushed. `..` pops the latest folder, if there is one. `.` and empty parts change nothing. Joining the stack gives the simplified path."
+          ],
+          "example": "def simplify(path):\n    stack = []\n    for part in path.split(\"/\"):\n        if part == \"..\":\n            if stack:\n                stack.pop()\n        elif part and part != \".\":\n            stack.append(part)\n    return \"/\".join(stack)\n\nprint(simplify(\"docs/drafts/../final/./notes.txt\"))\nprint(simplify(\"../a/../b\"))\n\n# Expected output:\n# docs/final/notes.txt\n# b"
+        },
+        {
+          "title": "A realistic case: check simple markup tags",
+          "paragraphs": [
+            "A comment system allows a few formatting tags and must reject input where they are crossed or left open. The tokens have been split out already. Opening tags are pushed by name. A closing tag must match the top of the stack. The error message reports what went wrong, which a plain true or false would not.",
+            "The second input closes `b` while `i` is still open, which is the crossed nesting that counting would miss."
+          ],
+          "example": "def check_tags(tokens):\n    stack = []\n    for token in tokens:\n        if token.startswith(\"</\"):\n            name = token[2:-1]\n            if not stack:\n                return f\"unexpected </{name}>\"\n            if stack[-1] != name:\n                return f\"expected </{stack[-1]}>, found </{name}>\"\n            stack.pop()\n        elif token.startswith(\"<\"):\n            stack.append(token[1:-1])\n    return \"ok\" if not stack else f\"<{stack[-1]}> not closed\"\n\nprint(check_tags([\"<b>\", \"bold\", \"<i>\", \"both\", \"</i>\", \"</b>\"]))\nprint(check_tags([\"<b>\", \"<i>\", \"</b>\", \"</i>\"]))\nprint(check_tags([\"<b>\", \"text\"]))\n\n# Expected output:\n# ok\n# expected </i>, found </b>\n# <b> not closed"
+        },
+        {
+          "title": "Where solutions usually break",
+          "paragraphs": [
+            "Counting brackets accepts crossed nesting. Popping from an empty list raises `IndexError`, so check before popping. Returning true at the end of the loop without checking that the stack is empty accepts `((`. Treating ordinary characters as errors breaks the \"ignore everything else\" rule.",
+            "Test empty text, text with no brackets, a lone closer, leftover openers and crossed pairs."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Nested structure closes in the reverse order it opens, and a stack stores exactly that order. Push openers, check each closer against the popped top and require an empty stack at the end. A Python list with `append` and `pop` is the stack."
           ]
         }
       ],
