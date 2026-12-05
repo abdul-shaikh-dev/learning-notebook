@@ -1315,34 +1315,72 @@
       "takeaway": "A schema is a business contract. Precision, identity and time are part of correctness.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "A surrogate key identifies a database row. A business key identifies the event or entity outside the database. A payment identity column does not stop the same source payment from being imported twice. Keep a stable key for the source system and event, and enforce its uniqueness in a permanent target. Before you choose that key, decide whether a correction replaces an event or creates a new revision.",
-            "Separate an order header from its lines. Customer and order date belong to the order. Product, quantity and unit price belong to a line. Storing a customer address in every order row can be right as a historical shipping snapshot. It is wrong if it is meant to be a current customer lookup. Normalisation and historical snapshots meet different needs.",
-            "`decimal(p,s)` has `p` total digits and `s` digits after the point. Arithmetic can widen the intermediate precision and scale, and SQL Server's rules and maximum precision limit the result. Choose the posting scale explicitly, and test overflow and half-cent cases. A `CHECK` on the amount alone does not reject `NULL`. Combine `NOT NULL` with the check when an amount is required."
-          ],
-          "example": ""
+            "The second stage of the course moves from reading data to designing the tables that hold it. Design mistakes are expensive because every later query inherits them. A payment table that cannot tell a retry from a new payment double-counts money. An amount column with the wrong scale rounds invoices differently from the contract. A timestamp without its zone puts a sale on the wrong day.",
+            "A schema is a business contract written in a form the database can enforce. This lesson covers the three parts that most often go wrong: identity, precision and time. Each is a decision someone has to make on purpose, and the database is the best place to record and enforce it."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: identity and structure",
           "paragraphs": [
-            "Three units at 12.35 total 37.05. The timestamp is a different problem. A local January 1 observation falls on December 31 in UTC. So a date bucket needs a stated reporting zone. Dropping the offset is not enough.",
-            "`datetimeoffset` preserves an offset, not a named time-zone rule set. Store an event's observed instant and, when required, its source zone/offset and ingestion time separately. Daylight-saving conversion needs an explicit policy for ambiguous local times."
-          ],
-          "example": "DECLARE @Price decimal(12,2)=12.35, @Quantity int=3;\nSELECT @Price*@Quantity AS Gross, CAST(@Price*@Quantity AS decimal(12,2)) AS Posted;\nDECLARE @Observed datetimeoffset(0)='2026-01-01T00:30:00+05:30';\nSELECT @Observed AS SourceTime, SWITCHOFFSET(@Observed,'+00:00') AS UtcTime;\n--37.05; UTC is 2025-12-31 19:00:00 +00:00"
+            "A surrogate key, such as an `IDENTITY` column, identifies a database row. A business key identifies the event or entity outside the database, such as a payment provider's reference. A payment identity column does not stop the same source payment from being imported twice, because each import gets a new number. Keep a stable key for the source system and event, and enforce its uniqueness with a `UNIQUE` constraint in the permanent target. Before you choose that key, decide whether a correction replaces an event or creates a new revision.",
+            "Separate an order header from its lines. Customer and order date belong to the order. Product, quantity and unit price belong to a line. Putting them in one table repeats the header on every line, and the copies can disagree. Storing a customer address in every order row can be right as a historical shipping snapshot. It is wrong if it is meant to be a current customer lookup. Normalisation and historical snapshots meet different needs."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: decimal precision",
           "paragraphs": [
-            "Keep a rate at enough precision until the point where the rules say to round. Rounding each line and rounding an invoice total can give different results. Test both, and choose the business rule explicitly. Do not turn malformed input into zero without saying so.",
-            "Our temporary fixtures cannot enforce foreign keys. Describe the permanent foreign-key design, then validate parent references with queries in this lab. A migration to permanent tables needs a real constraint test in SQL Server before deployment."
+            "`decimal(p,s)` has `p` total digits and `s` digits after the point. Arithmetic widens the result type. Multiplying two decimals adds their scales, so `decimal(12,2)` times `decimal(12,3)` has five decimal places. Division can produce many more, and when the result would pass 38 digits, SQL Server reduces the scale to fit. Assigning or casting to a narrower scale rounds half away from zero, so 1.005 becomes 1.01.",
+            "Choose the posting scale explicitly, and test overflow and half-cent cases. Keep a rate or unit price at full precision until the point where the rules say to round. Rounding each line and rounding an invoice total can give different results, and the contract must say which one applies. A `CHECK` on the amount alone does not reject `NULL`. Combine `NOT NULL` with the check when an amount is required."
+          ]
+        },
+        {
+          "title": "How it works: time",
+          "paragraphs": [
+            "`date` holds a calendar day and `datetime2` a date and time with no zone. `datetimeoffset` adds a fixed offset from UTC, such as +05:30. An offset is not a named time zone. A zone such as London changes its offset for daylight saving, and an offset alone cannot tell you which rule applied.",
+            "`AT TIME ZONE` converts using a named zone and its rules. Applied to a `datetime2`, it attaches the zone's offset for that date. Applied to a `datetimeoffset`, it converts to the target zone. Store an event's observed instant, usually in UTC, and when required its source zone and ingestion time separately. A daily report also needs a stated reporting zone, because one instant falls on different dates in different places."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Three units at 12.35 total 37.05. The `int` quantity is treated as `decimal(10,0)`, so the product keeps two decimal places and the cast to the posting type changes nothing here. The timestamp is a different problem. Half past midnight on 1 January at +05:30 is 19:00 on 31 December in UTC. A date bucket taken from the UTC value puts the sale in the previous year, so the report must say which zone defines a day. Dropping the offset is not enough."
           ],
-          "example": ""
+          "example": "DECLARE @Price decimal(12,2) = 12.35, @Quantity int = 3;\nSELECT @Price * @Quantity AS Gross, CAST(@Price * @Quantity AS decimal(12,2)) AS Posted;\n\nDECLARE @Observed datetimeoffset(0) = '2026-01-01T00:30:00+05:30';\nSELECT @Observed AS SourceTime, SWITCHOFFSET(@Observed, '+00:00') AS UtcTime;\n\n-- Expected output:\n-- Gross | Posted\n-- 37.05 | 37.05\n-- SourceTime | UtcTime\n-- 2026-01-01 00:30:00 +05:30 | 2025-12-31 19:00:00 +00:00"
+        },
+        {
+          "title": "A realistic case: a business key blocks a double import",
+          "paragraphs": [
+            "A payment file is loaded twice by mistake. The identity column happily numbers the second copy, so on its own it protects nothing. The `UNIQUE` constraint on the source system and its payment reference is what recognises the repeat. The second insert fails with error 2627, which the import can log and skip.",
+            "The table also shows the other contract rules together: `NOT NULL` with `CHECK (Amount > 0)` for a required positive amount, and a `datetime2` column with a UTC default for when the row arrived. Each rule is one line, and each one removes a whole class of bad data from every query that reads the table."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #IncomingPayments (\n  PaymentRowId int IDENTITY PRIMARY KEY,\n  SourceSystem varchar(10) NOT NULL,\n  SourceRef varchar(20) NOT NULL,\n  Amount decimal(12,2) NOT NULL CHECK (Amount > 0),\n  LoadedAtUtc datetime2(0) NOT NULL DEFAULT SYSUTCDATETIME(),\n  CONSTRAINT UQ_IncomingPayments_Source UNIQUE (SourceSystem, SourceRef));\n\nINSERT #IncomingPayments (SourceSystem, SourceRef, Amount) VALUES ('CARD', 'TX-1001', 60.00);\nBEGIN TRY\n  INSERT #IncomingPayments (SourceSystem, SourceRef, Amount) VALUES ('CARD', 'TX-1001', 60.00);\nEND TRY\nBEGIN CATCH PRINT CONCAT(N'replay refused: error ', ERROR_NUMBER()); END CATCH;\nINSERT #IncomingPayments (SourceSystem, SourceRef, Amount) VALUES ('BANK', 'TX-1001', 40.00);\nSELECT SourceSystem, SourceRef, Amount FROM #IncomingPayments ORDER BY PaymentRowId;\nDROP TABLE #IncomingPayments;\n\n-- Expected output:\n-- replay refused: error 2627\n-- SourceSystem | SourceRef | Amount\n-- CARD | TX-1001 | 60.00\n-- BANK | TX-1001 | 40.00"
+        },
+        {
+          "title": "Named zones and daylight saving",
+          "paragraphs": [
+            "The same local clock time in London is a different UTC instant in winter and summer. The inner `AT TIME ZONE` attaches the London offset that applied on each date, +00:00 in January and +01:00 in July. The outer one converts the result to UTC. SQL Server uses Windows zone names, which you can list from `sys.time_zone_info`. A stored offset would have needed you to know the daylight-saving rule yourself."
+          ],
+          "example": "SELECT CONVERT(datetime2(0), CAST('2026-01-15T12:00:00' AS datetime2(0))\n         AT TIME ZONE 'GMT Standard Time' AT TIME ZONE 'UTC') AS WinterNoonUtc,\n       CONVERT(datetime2(0), CAST('2026-07-15T12:00:00' AS datetime2(0))\n         AT TIME ZONE 'GMT Standard Time' AT TIME ZONE 'UTC') AS SummerNoonUtc;\n\n-- Expected output:\n-- WinterNoonUtc | SummerNoonUtc\n-- 2026-01-15 12:00:00 | 2026-07-15 11:00:00"
         },
         {
           "title": "Visible decimal normalization",
           "paragraphs": [
             "Run `rounding-lab.sql`. Raw 1.004 becomes 1.00 as `decimal(12,2)`, and raw 1.005 becomes 1.01. Under this loader policy, both are accepted scale conversions. Malformed, blank and negative amounts are rejected. The loader result shows `AmountText` and `ParsedAmount` side by side. Rejecting values with too many decimal places needs a separate policy."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Do not turn malformed input into zero without saying so. `TRY_CONVERT` returns `NULL` for text it cannot convert, and a later `COALESCE(..., 0)` would hide the problem. Reject the row or record it as an exception instead.",
+            "Our temporary fixtures cannot enforce foreign keys. Describe the permanent foreign-key design, then validate parent references with queries in this lab. A migration to permanent tables needs a real constraint test in SQL Server before deployment. Local times stored without their zone cannot be converted reliably later, and the hour that repeats when clocks go back is ambiguous unless you also stored the offset."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Enforce business keys with `UNIQUE` constraints, because identity columns only number rows. Split headers from lines unless a column is a deliberate snapshot. Pick decimal precision and the rounding point on purpose and test half-cent cases. Store instants in UTC with the source zone when needed, convert with `AT TIME ZONE` and name the reporting zone for every date bucket."
           ]
         }
       ],
@@ -1382,28 +1420,67 @@
       "takeaway": "Set comparison, existence and per-row selection express different questions.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "`UNION ALL` joins the input rows end to end and keeps duplicates. `UNION` removes duplicates across all selected columns. `EXCEPT` returns distinct rows on the left that are missing on the right. `INTERSECT` returns distinct rows found on both sides. These compare the selected values, not a hidden record identity. Matching keys alone can miss changed amounts.",
+            "Many questions compare whole sets. Which orders have no payment? Which rows changed between yesterday's snapshot and today's? Which customers appear in both systems? Writing these as joins works but buries the intent under join conditions and `NULL` tests. Set operators state the question directly.",
+            "Other questions need a small query per row: each customer's most recent order, or each order's two largest payments. `APPLY` expresses that \"for each row, run this\" pattern without the ranking-and-filtering steps of a window function. Knowing which tool matches which question makes queries shorter and less error-prone."
+          ]
+        },
+        {
+          "title": "How it works: set operators",
+          "paragraphs": [
+            "`UNION ALL` joins the input rows end to end and keeps duplicates. `UNION` removes duplicates across all selected columns. `EXCEPT` returns distinct rows on the left that are missing on the right. `INTERSECT` returns distinct rows found on both sides. These compare the selected values, not a hidden record identity, so matching keys alone can miss changed amounts.",
+            "Both inputs must have the same number of columns with compatible types, and the output takes its column names from the first query. `ORDER BY` goes once, at the very end. Set operators treat two `NULL` values as equal when checking for duplicates. That differs from ordinary equality predicates and matters when checking snapshots containing nullable columns. Prefer `UNION ALL` when you know there are no duplicates or want to keep them, because `UNION` must sort or hash every row to remove them."
+          ]
+        },
+        {
+          "title": "How it works: EXISTS, scalar subqueries and APPLY",
+          "paragraphs": [
             "`EXISTS` suits \"does this customer have any order?\" because it does not expand the outer population. A scalar subquery must return at most one value for each outer row, and a many-row result raises an error. Do not hide the uncertainty with an arbitrary `TOP` that has no deterministic order.",
-            "`APPLY` evaluates a table expression on the right for each row on the left. `CROSS APPLY` keeps the rows that have a result on the right. `OUTER APPLY` also keeps the left rows without one. This is useful for the latest order per customer. It does not guarantee a particular physical execution strategy."
-          ],
-          "example": ""
+            "`APPLY` evaluates a table expression on the right for each row on the left, and the expression can refer to that row's columns. `CROSS APPLY` keeps the left rows that have at least one result on the right, like an inner join. `OUTER APPLY` also keeps the left rows without one and fills the right columns with `NULL`, like a left join. Unlike a join, the right side can use `TOP` and `ORDER BY` per row. This describes the meaning, not the physical execution strategy."
+          ]
         },
         {
-          "title": "Example",
+          "title": "Worked example",
           "paragraphs": [
-            "`OUTER APPLY` returns four customer rows including Dia. Changing it to `CROSS APPLY` removes Dia. The `OrderId` tie-breaker makes the `TOP` selection deliberate.",
-            "Set comparison treats NULLs as equal for distinctness in these operators. That differs from ordinary equality predicates and matters when checking snapshots containing nullable columns. The comparable columns also need compatible types and intended collation."
+            "For each customer, the applied query picks the single latest order. Ada's latest is 102 on 2 January. Ben's is 104, and Chen's is 105. `OUTER APPLY` keeps Dia with `NULL` values because her subquery returned nothing. Changing it to `CROSS APPLY` removes her. The `OrderId` tie-breaker makes the `TOP` selection deliberate if two orders share a date."
           ],
-          "example": "SELECT c.CustomerId, recent.OrderId, recent.Amount\nFROM #LNCustomers c\nOUTER APPLY (\n SELECT TOP(1) o.OrderId,o.Amount FROM #LNOrders o\n WHERE o.CustomerId=c.CustomerId ORDER BY o.OrderDate DESC,o.OrderId DESC\n) recent ORDER BY c.CustomerId;\n--1/102/50,2/104/120,3/105/40,4/NULL/NULL"
+          "example": "SELECT c.CustomerId, recent.OrderId, recent.Amount\nFROM #LNCustomers AS c\nOUTER APPLY (\n  SELECT TOP (1) o.OrderId, o.Amount\n  FROM #LNOrders AS o\n  WHERE o.CustomerId = c.CustomerId\n  ORDER BY o.OrderDate DESC, o.OrderId DESC\n) AS recent\nORDER BY c.CustomerId;\n\n-- Expected output:\n-- CustomerId | OrderId | Amount\n-- 1 | 102 | 50.00\n-- 2 | 104 | 120.00\n-- 3 | 105 | 40.00\n-- 4 | NULL | NULL"
         },
         {
-          "title": "Tradeoffs",
+          "title": "The four operators on one question",
           "paragraphs": [
-            "`EXCEPT` is very good for finding differences, but it does not report how many duplicate copies existed. Check uniqueness separately. In the same way, `UNION` can hide a replayed payment if the selected values happen to match. Replays are handled with business keys, not with chance row equality."
+            "Compare customers who ordered with all known customers. `UNION ALL` stacks five order rows and four customer rows. `UNION` keeps the four distinct identifiers. `INTERSECT` finds customers 1, 2 and 3, who appear on both sides. `EXCEPT` finds customer 4, who is known but never ordered."
           ],
-          "example": ""
+          "example": "SELECT (SELECT COUNT(*) FROM (SELECT CustomerId FROM #LNOrders\n        UNION ALL SELECT CustomerId FROM #LNCustomers) AS u) AS UnionAllRows,\n       (SELECT COUNT(*) FROM (SELECT CustomerId FROM #LNOrders\n        UNION SELECT CustomerId FROM #LNCustomers) AS u) AS UnionRows;\n\nSELECT CustomerId AS OrderedAndKnown FROM #LNOrders\nINTERSECT\nSELECT CustomerId FROM #LNCustomers\nORDER BY OrderedAndKnown;\n\nSELECT CustomerId AS KnownNeverOrdered FROM #LNCustomers\nEXCEPT\nSELECT CustomerId FROM #LNOrders;\n\n-- Expected output:\n-- UnionAllRows | UnionRows\n-- 9 | 4\n-- OrderedAndKnown\n-- 1\n-- 2\n-- 3\n-- KnownNeverOrdered\n-- 4"
+        },
+        {
+          "title": "A realistic case: compare two snapshots",
+          "paragraphs": [
+            "A nightly job compares yesterday's copy of a table with today's. Running `EXCEPT` in both directions gives the complete difference. Today minus yesterday holds new rows and the new version of changed rows. Yesterday minus today holds removed rows and the old version of changed rows. Order 102 appears in both lists because its amount changed. Order 103 was removed and 104 was added.",
+            "Order 101 has a `NULL` note on both days. `EXCEPT` treats the two `NULL` values as equal, so 101 correctly shows no change. A join written as `y.Note = t.Note` would report 101 as different, because `NULL = NULL` is unknown."
+          ],
+          "example": "DECLARE @Yesterday TABLE (OrderId int, Amount decimal(12,2), Note nvarchar(20) NULL);\nDECLARE @Today     TABLE (OrderId int, Amount decimal(12,2), Note nvarchar(20) NULL);\nINSERT @Yesterday VALUES (101, 100.00, NULL), (102, 50.00, N'gift'), (103, 80.00, NULL);\nINSERT @Today     VALUES (101, 100.00, NULL), (102, 55.00, N'gift'), (104, 120.00, NULL);\n\nSELECT N'today' AS Side, OrderId, Amount, Note\nFROM (SELECT * FROM @Today EXCEPT SELECT * FROM @Yesterday) AS added\nUNION ALL\nSELECT N'yesterday', OrderId, Amount, Note\nFROM (SELECT * FROM @Yesterday EXCEPT SELECT * FROM @Today) AS removed\nORDER BY OrderId, Side;\n\n-- Expected output:\n-- Side | OrderId | Amount | Note\n-- today | 102 | 55.00 | gift\n-- yesterday | 102 | 50.00 | gift\n-- yesterday | 103 | 80.00 | NULL\n-- today | 104 | 120.00 | NULL"
+        },
+        {
+          "title": "Top rows per group with CROSS APPLY",
+          "paragraphs": [
+            "For each order, return its two largest payments. The applied query sorts that order's payments and takes two, using `PaymentId` to break ties. `CROSS APPLY` drops order 104, which has no payments, and the orphan payment never appears because the query starts from orders. Order 101 returns both of its payments, largest first."
+          ],
+          "example": "SELECT o.OrderId, top2.PaymentId, top2.Amount\nFROM #LNOrders AS o\nCROSS APPLY (\n  SELECT TOP (2) p.PaymentId, p.Amount\n  FROM #LNPayments AS p\n  WHERE p.OrderId = o.OrderId\n  ORDER BY p.Amount DESC, p.PaymentId\n) AS top2\nORDER BY o.OrderId, top2.Amount DESC;\n\n-- Expected output:\n-- OrderId | PaymentId | Amount\n-- 101 | 201 | 60.00\n-- 101 | 202 | 40.00\n-- 102 | 203 | 50.00\n-- 103 | 204 | 70.00\n-- 105 | 205 | 45.00"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`EXCEPT` is very good for finding differences, but it does not report how many duplicate copies existed, because it returns distinct rows. Check uniqueness separately. In the same way, `UNION` can hide a replayed payment if the selected values happen to match. Replays are handled with business keys, not with chance row equality.",
+            "The compared columns need compatible types and the intended collation. A case-insensitive collation treats \"Ada\" and \"ADA\" as equal, which may or may not be what a snapshot comparison should do. `SELECT *` inside a set operator breaks silently when a column is added to one side, so list the columns in production code."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`UNION ALL` stacks rows, `UNION` removes duplicates, `INTERSECT` keeps common rows and `EXCEPT` keeps rows missing from the right. All four compare whole rows and treat `NULL` values as equal. Run `EXCEPT` both ways to compare snapshots. `CROSS APPLY` and `OUTER APPLY` run a query per left row, which suits latest-row and top-N-per-group questions."
+          ]
         }
       ],
       "exercise": {
@@ -1443,31 +1520,63 @@
       "takeaway": "Views and inline functions give a query a name. Triggers run inside every matching statement, so keep them set-based and small.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
+          "paragraphs": [
+            "Once a query is right, other people want to reuse it. Copying the text into ten reports means ten places to fix when the rule changes. SQL Server lets you store a query under a name as a view or function, so every consumer gets the same logic and you can grant access to the result without granting access to the tables beneath it.",
+            "Triggers are different. They attach code to a table so it runs on every change, whoever makes it. That makes them powerful for audit trails and dangerous for anything else, because the code is invisible to the person running the `UPDATE`. Knowing how each object behaves tells you when to use it and when to stay away."
+          ]
+        },
+        {
+          "title": "How it works: views and functions",
           "paragraphs": [
             "A view is a stored `SELECT` with a name. It does not store rows, unless it is an indexed view. Each query that uses it is expanded and optimised together with the view's text. Use views to give a join or aggregation a stable, documented shape. You can then grant read access to that shape instead of the base tables.",
             "An inline table-valued function is a parameterised view: `RETURNS TABLE AS RETURN SELECT ...`. The optimiser expands it like a view, so a filter on its result can still use indexes. Multi-statement table-valued functions fill a table variable step by step and are optimised as a black box with fixed row estimates, so prefer the inline form.",
-            "A scalar function returns one value per call. Before SQL Server 2019 every scalar user-defined function ran row by row and blocked parallel plans. From SQL Server 2019 (compatibility level 150) many scalar functions are inlined automatically, but only when they meet the documented requirements. Check `is_inlineable` in `sys.sql_modules` instead of assuming.",
-            "A DML trigger runs inside the same transaction as the `INSERT`, `UPDATE` or `DELETE` that fired it. It fires once per statement, not once per row. The pseudo-tables `inserted` and `deleted` hold every affected row, with the new values and the old values. An error in the trigger rolls back the user's statement too."
-          ],
-          "example": ""
+            "A scalar function returns one value per call. Before SQL Server 2019 every scalar user-defined function ran row by row and blocked parallel plans. From SQL Server 2019 (compatibility level 150) many scalar functions are inlined automatically, but only when they meet the documented requirements. Check `is_inlineable` in `sys.sql_modules` instead of assuming."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: triggers",
+          "paragraphs": [
+            "A DML trigger runs inside the same transaction as the `INSERT`, `UPDATE` or `DELETE` that fired it. It fires once per statement, not once per row. The pseudo-tables `inserted` and `deleted` hold every affected row, with the new values and the old values. An update has rows in both, an insert only in `inserted` and a delete only in `deleted`.",
+            "An `AFTER` trigger runs once the statement has changed the rows and its constraints have passed. An `INSTEAD OF` trigger replaces the statement entirely, which is mainly used to make a view updatable. An error in a trigger rolls back the user's statement too, and a slow trigger makes every write slow."
+          ]
+        },
+        {
+          "title": "Worked example",
           "paragraphs": [
             "The script creates a demonstration table, view and inline function inside a transaction, queries them and rolls back. DDL is transactional in SQL Server, so no object remains, and the final `OBJECT_ID` is `NULL`. `CREATE VIEW` must be the only statement in its batch, which is why it runs through `EXEC`.",
-            "The second script adds an `AFTER UPDATE` trigger that records changed amounts. One `UPDATE` touches two orders, the trigger fires once, and the join between `deleted` and `inserted` writes both audit rows. A trigger written as `SELECT @OrderId = OrderId FROM inserted` would silently record only one of them."
+            "The view groups the five orders by customer and returns the familiar totals. The function returns the orders of at least the given amount, so 80 keeps 101, 103 and 104. Both are reusable shapes with one definition each."
           ],
-          "example": "BEGIN TRAN;\nCREATE TABLE dbo.LNDemoOrders(OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(12,2) NOT NULL);\nINSERT dbo.LNDemoOrders(OrderId,CustomerId,Amount) SELECT OrderId,CustomerId,Amount FROM #LNOrders;\nEXEC(N'CREATE VIEW dbo.LNCustomerTotals AS\n SELECT CustomerId, SUM(Amount) AS Total, COUNT_BIG(*) AS Orders FROM dbo.LNDemoOrders GROUP BY CustomerId;');\nEXEC(N'CREATE FUNCTION dbo.LNOrdersAtLeast(@Min decimal(12,2)) RETURNS TABLE AS RETURN\n SELECT OrderId, CustomerId, Amount FROM dbo.LNDemoOrders WHERE Amount >= @Min;');\nSELECT CustomerId, Total, Orders FROM dbo.LNCustomerTotals ORDER BY CustomerId;\n--1/150.00/2, 2/200.00/2, 3/40.00/1\nSELECT OrderId FROM dbo.LNOrdersAtLeast(80) ORDER BY OrderId;\n--101, 103, 104\nROLLBACK;\nSELECT OBJECT_ID(N'dbo.LNCustomerTotals') AS ViewAfterRollback;\n--NULL\n\nBEGIN TRAN;\nCREATE TABLE dbo.LNDemoOrders(OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(12,2) NOT NULL);\nCREATE TABLE dbo.LNAmountAudit(OrderId int NOT NULL, OldAmount decimal(12,2) NOT NULL, NewAmount decimal(12,2) NOT NULL);\nINSERT dbo.LNDemoOrders(OrderId,CustomerId,Amount) SELECT OrderId,CustomerId,Amount FROM #LNOrders;\nEXEC(N'CREATE TRIGGER dbo.LNDemoOrders_AuditAmount ON dbo.LNDemoOrders AFTER UPDATE AS\nBEGIN\n SET NOCOUNT ON;\n INSERT dbo.LNAmountAudit(OrderId,OldAmount,NewAmount)\n SELECT d.OrderId,d.Amount,i.Amount\n FROM deleted d JOIN inserted i ON i.OrderId=d.OrderId\n WHERE i.Amount<>d.Amount;\nEND');\nUPDATE dbo.LNDemoOrders SET Amount=Amount+5 WHERE CustomerId=1;\nSELECT OrderId, OldAmount, NewAmount FROM dbo.LNAmountAudit ORDER BY OrderId;\n--101/100.00/105.00, 102/50.00/55.00\nROLLBACK;"
+          "example": "BEGIN TRAN;\nCREATE TABLE dbo.LNDemoOrders (OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(12,2) NOT NULL);\nINSERT dbo.LNDemoOrders (OrderId, CustomerId, Amount) SELECT OrderId, CustomerId, Amount FROM #LNOrders;\nEXEC (N'CREATE VIEW dbo.LNCustomerTotals AS\n  SELECT CustomerId, SUM(Amount) AS Total, COUNT_BIG(*) AS Orders\n  FROM dbo.LNDemoOrders GROUP BY CustomerId;');\nEXEC (N'CREATE FUNCTION dbo.LNOrdersAtLeast (@Min decimal(12,2)) RETURNS TABLE AS RETURN\n  SELECT OrderId, CustomerId, Amount FROM dbo.LNDemoOrders WHERE Amount >= @Min;');\nSELECT CustomerId, Total, Orders FROM dbo.LNCustomerTotals ORDER BY CustomerId;\nSELECT OrderId FROM dbo.LNOrdersAtLeast(80) ORDER BY OrderId;\nROLLBACK;\nSELECT OBJECT_ID(N'dbo.LNCustomerTotals') AS ViewAfterRollback;\n\n-- Expected output:\n-- CustomerId | Total | Orders\n-- 1 | 150.00 | 2\n-- 2 | 200.00 | 2\n-- 3 | 40.00 | 1\n-- OrderId\n-- 101\n-- 103\n-- 104\n-- ViewAfterRollback\n-- NULL"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: an audit trigger written for many rows",
+          "paragraphs": [
+            "An audit trail must record every change, no matter which program made it. That is a good use of a trigger. This `AFTER UPDATE` trigger joins `deleted` to `inserted` on the key and writes one audit row per order whose amount actually changed. One `UPDATE` touches both of Ada's orders, the trigger fires once, and both audit rows appear.",
+            "The `WHERE i.Amount <> d.Amount` filter skips rows that were updated to the same value, so the trail records real changes only. Everything runs inside the user's transaction, so if the update rolls back, its audit rows roll back with it."
+          ],
+          "example": "BEGIN TRAN;\nCREATE TABLE dbo.LNDemoOrders (OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(12,2) NOT NULL);\nCREATE TABLE dbo.LNAmountAudit (OrderId int NOT NULL, OldAmount decimal(12,2) NOT NULL, NewAmount decimal(12,2) NOT NULL);\nINSERT dbo.LNDemoOrders (OrderId, CustomerId, Amount) SELECT OrderId, CustomerId, Amount FROM #LNOrders;\nEXEC (N'CREATE TRIGGER dbo.LNDemoOrders_AuditAmount ON dbo.LNDemoOrders AFTER UPDATE AS\nBEGIN\n  SET NOCOUNT ON;\n  INSERT dbo.LNAmountAudit (OrderId, OldAmount, NewAmount)\n  SELECT d.OrderId, d.Amount, i.Amount\n  FROM deleted AS d JOIN inserted AS i ON i.OrderId = d.OrderId\n  WHERE i.Amount <> d.Amount;\nEND');\nUPDATE dbo.LNDemoOrders SET Amount = Amount + 5 WHERE CustomerId = 1;\nSELECT OrderId, OldAmount, NewAmount FROM dbo.LNAmountAudit ORDER BY OrderId;\nROLLBACK;\n\n-- Expected output:\n-- OrderId | OldAmount | NewAmount\n-- 101 | 100.00 | 105.00\n-- 102 | 50.00 | 55.00"
+        },
+        {
+          "title": "The single-row trigger bug",
+          "paragraphs": [
+            "A common mistake is to write a trigger as if it fired once per row, reading `inserted` into a variable. When one statement changes two rows, the variable receives only one of them, and the other change is silently lost from the audit. No error is raised. The same update as above produces one audit row instead of two."
+          ],
+          "example": "BEGIN TRAN;\nCREATE TABLE dbo.LNDemoOrders (OrderId int PRIMARY KEY, CustomerId int NOT NULL, Amount decimal(12,2) NOT NULL);\nCREATE TABLE dbo.LNAmountAudit (OrderId int NOT NULL);\nINSERT dbo.LNDemoOrders (OrderId, CustomerId, Amount) SELECT OrderId, CustomerId, Amount FROM #LNOrders;\nEXEC (N'CREATE TRIGGER dbo.LNDemoOrders_OneRow ON dbo.LNDemoOrders AFTER UPDATE AS\nBEGIN\n  SET NOCOUNT ON;\n  DECLARE @OrderId int;\n  SELECT @OrderId = OrderId FROM inserted;\n  INSERT dbo.LNAmountAudit (OrderId) VALUES (@OrderId);\nEND');\nUPDATE dbo.LNDemoOrders SET Amount = Amount + 5 WHERE CustomerId = 1;\nSELECT COUNT(*) AS AuditRows FROM dbo.LNAmountAudit;\nROLLBACK;\n\n-- Expected output:\n-- AuditRows\n-- 1"
+        },
+        {
+          "title": "Where it breaks",
           "paragraphs": [
             "Views nested inside views hide how much work a query does. The optimiser sees the expanded text, but a reader does not, and a filter applied outside an aggregating view may not reduce the work as much as expected. Keep views shallow and name the grain they return.",
             "Triggers are invisible at the call site. They suit rules that must hold no matter which application writes the table, such as an audit trail. They are a poor home for business workflow, calls to other systems or long work, because they lengthen every writing transaction. Many teams prefer constraints, procedures or temporal tables when those can express the rule.",
             "`SCHEMABINDING` on a view or function stops the referenced tables from being changed underneath it, and it is required for an indexed view. It also means a migration must drop and recreate the bound object before altering those columns."
-          ],
-          "example": ""
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Views and inline table-valued functions name a query and are expanded into the caller's plan, so they cost nothing extra when kept simple. Prefer inline functions to multi-statement ones and check whether scalar functions are inlined. Triggers fire once per statement inside its transaction, so always handle `inserted` and `deleted` as sets, and keep them small and limited to rules that must hold for every writer."
+          ]
         }
       ],
       "exercise": {
@@ -1529,28 +1638,61 @@
       "takeaway": "A moving window is defined by rows or values. It is not automatically a time interval.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "`LAG` reads an earlier row in a stated order, and `LEAD` reads a later row. The first `LAG` result is `NULL` unless you supply a default. Replacing it with zero changes the meaning from \"no previous observation\" to a numerical baseline, so choose on purpose.",
-            "`ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` means at most two rows, even if they are minutes or months apart. A seven-row mean is not a seven-day mean when dates are missing or several observations share a date. For calendar windows, define a calendar or explicit time-range join.",
-            "With an `ORDER BY`, an aggregate window's implicit frame can include peers under `RANGE` semantics. Explicit `ROWS` plus a stable tie-breaker is the clearer running-row contract. Ranking ties, peer totals and running sequence are separate requirements."
-          ],
-          "example": ""
+            "Time-ordered data raises questions about neighbours. How much did this reading change from the previous one? What is the three-day moving average? How long was each unbroken streak of activity? Window functions answer them, but only if the window is the one you meant. A \"seven-day average\" over seven rows is wrong whenever a day is missing, and a running total with the default frame can jump when two rows share a timestamp.",
+            "This lesson extends lesson 7 with the details that decide correctness: how `LAG` and `LEAD` reach other rows, exactly which rows a frame includes, and how to find gaps and islands in a sequence."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: LAG and LEAD",
           "paragraphs": [
-            "The sample has five rows ordered by date, then by identifier. Its two-row sums are 100, 150, 130, 200 and 160. These are amounts of neighbouring orders across all customers. Adding `PARTITION BY CustomerId` changes the question.",
-            "A gaps-and-islands problem first defines adjacency, such as consecutive calendar days or consecutive event sequence numbers. Deduplicate to the intended grain before labelling islands. Otherwise repeated dates can create misleading sequence differences."
-          ],
-          "example": "SELECT OrderId,OrderDate,Amount,\n LAG(Amount) OVER(ORDER BY OrderDate,OrderId) AS PreviousAmount,\n SUM(Amount) OVER(ORDER BY OrderDate,OrderId ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS TwoRows\nFROM #LNOrders ORDER BY OrderDate,OrderId;\n--TwoRows: 100, 150, 130, 200, 160"
+            "`LAG(Amount)` reads the value from the previous row in the window's order, and `LEAD(Amount)` from the next one. Both take an optional offset, as in `LAG(Amount, 2)` for two rows back, and an optional default for when there is no such row. The first `LAG` result is `NULL` unless you supply a default. Replacing it with zero changes the meaning from \"no previous observation\" to a numerical baseline, so choose on purpose.",
+            "Add `PARTITION BY` to restart the sequence for each customer or device. Without it, the previous row may belong to someone else, which is rarely what a comparison means."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: frames",
           "paragraphs": [
-            "Window functions do not repair an ambiguous event order. If ingestion time differs from business time, include the chosen time and tie-breaker in the output so reviewers can reconstruct the sequence. Late arrivals may legitimately change historical running values."
+            "A frame chooses which rows of the window an aggregate uses for the current row. `ROWS BETWEEN 1 PRECEDING AND CURRENT ROW` means at most two physical rows, even if they are minutes or months apart. A seven-row mean is not a seven-day mean when dates are missing or several observations share a date. For calendar windows, join to a calendar table or use an explicit time-range condition.",
+            "If an aggregate window has `ORDER BY` but no frame, SQL Server uses `RANGE BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. `RANGE` treats rows with equal sort values, called peers, as one step, so all peers get the same total, including each other. Explicit `ROWS` plus a stable tie-breaker is the clearer running-row contract. Ranking ties, peer totals and running sequence are separate requirements.",
+            "`FIRST_VALUE` and `LAST_VALUE` use the same default frame. `LAST_VALUE` therefore returns the current row's value, not the partition's last, unless you extend the frame to `UNBOUNDED FOLLOWING`."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The five orders are ordered by date, then by identifier. `PreviousAmount` is `NULL` for the first row and then the amount of the row before. The two-row sums are 100, 150, 130, 200 and 160, each being the current amount plus the previous one. These are amounts of neighbouring orders across all customers. Adding `PARTITION BY CustomerId` would change the question to each customer's own neighbours."
           ],
-          "example": ""
+          "example": "SELECT OrderId, OrderDate, Amount,\n       LAG(Amount) OVER (ORDER BY OrderDate, OrderId) AS PreviousAmount,\n       SUM(Amount) OVER (ORDER BY OrderDate, OrderId\n                         ROWS BETWEEN 1 PRECEDING AND CURRENT ROW) AS TwoRows\nFROM #LNOrders\nORDER BY OrderDate, OrderId;\n\n-- Expected output:\n-- OrderId | OrderDate | Amount | PreviousAmount | TwoRows\n-- 101 | 2026-01-01 | 100.00 | NULL | 100.00\n-- 102 | 2026-01-02 | 50.00 | 100.00 | 150.00\n-- 103 | 2026-01-02 | 80.00 | 50.00 | 130.00\n-- 104 | 2026-01-03 | 120.00 | 80.00 | 200.00\n-- 105 | 2026-01-03 | 40.00 | 120.00 | 160.00"
+        },
+        {
+          "title": "ROWS compared with the default RANGE frame",
+          "paragraphs": [
+            "Both columns are running totals ordered by date only. `ROWS` adds one row at a time: 100, 150, 230, 350, 390. The default `RANGE` frame treats the two orders on 2 January as peers and gives both 230, then gives both orders on 3 January 390. Neither is wrong, but they answer different questions. The `RANGE` version is \"total up to the end of this date\". The `ROWS` version is \"total up to this row\", and it needs a tie-breaker to be repeatable."
+          ],
+          "example": "SELECT OrderId, OrderDate,\n       SUM(Amount) OVER (ORDER BY OrderDate, OrderId\n                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RowsTotal,\n       SUM(Amount) OVER (ORDER BY OrderDate) AS DefaultRangeTotal\nFROM #LNOrders\nORDER BY OrderDate, OrderId;\n\n-- Expected output:\n-- OrderId | OrderDate | RowsTotal | DefaultRangeTotal\n-- 101 | 2026-01-01 | 100.00 | 100.00\n-- 102 | 2026-01-02 | 150.00 | 230.00\n-- 103 | 2026-01-02 | 230.00 | 230.00\n-- 104 | 2026-01-03 | 350.00 | 390.00\n-- 105 | 2026-01-03 | 390.00 | 390.00"
+        },
+        {
+          "title": "A realistic case: find streaks with gaps and islands",
+          "paragraphs": [
+            "A learning app records the days a user studied and wants their streaks. A gaps-and-islands problem first defines adjacency, here consecutive calendar days. Deduplicate to the intended grain before labelling islands, because the user studied twice on 2 January and a repeated date would break the arithmetic. `SELECT DISTINCT` reduces the data to one row per day.",
+            "The trick is the group key. Number the days in order with `ROW_NUMBER`, then subtract that many days from each date. Within an unbroken run, the date and the row number both rise by one, so the result stays the same. After a gap, the date jumps further than the row number, and the key changes. Grouping by the key gives each streak's first day, last day and length."
+          ],
+          "example": "DECLARE @Studied TABLE (StudyDate date);\nINSERT @Studied VALUES ('20260101'), ('20260102'), ('20260102'), ('20260103'),\n                       ('20260105'), ('20260106'), ('20260109');\n\n;WITH Days AS (\n  SELECT DISTINCT StudyDate FROM @Studied\n), Keyed AS (\n  SELECT StudyDate,\n         DATEADD(day, -ROW_NUMBER() OVER (ORDER BY StudyDate), StudyDate) AS StreakKey\n  FROM Days\n)\nSELECT MIN(StudyDate) AS FirstDay, MAX(StudyDate) AS LastDay, COUNT(*) AS Days\nFROM Keyed\nGROUP BY StreakKey\nORDER BY FirstDay;\n\n-- Expected output:\n-- FirstDay | LastDay | Days\n-- 2026-01-01 | 2026-01-03 | 3\n-- 2026-01-05 | 2026-01-06 | 2\n-- 2026-01-09 | 2026-01-09 | 1"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Window functions do not repair an ambiguous event order. If ingestion time differs from business time, include the chosen time and tie-breaker in the output so reviewers can reconstruct the sequence. Late arrivals may legitimately change historical running values.",
+            "A moving average over `ROWS` silently stretches across gaps, so a week with two missing days averages five days of data. A `LAG` without `PARTITION BY` compares one customer's order with another's. Forgetting to deduplicate before a gaps-and-islands query splits one streak into several."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`LAG` and `LEAD` read neighbouring rows in a stated order and return `NULL` at the edges unless you give a default. Frames choose the rows an aggregate uses: `ROWS` counts physical rows, the default `RANGE` groups peers and neither knows about calendar time. Write frames explicitly with a tie-breaker. For streaks, deduplicate, subtract a row number from the date and group by the result."
+          ]
         }
       ],
       "exercise": {
