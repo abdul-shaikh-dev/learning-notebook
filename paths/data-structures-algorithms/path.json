@@ -1325,7 +1325,7 @@
           "paragraphs": [
             "Merge sort is the clearest example of divide and conquer: split the problem in half, solve each half and combine the results. It guarantees O(n log n) time on every input, keeps equal items in order and works on data too large for memory, because merging only reads each sorted run from front to back.",
             "The correctness argument is short. A list of zero or one item is sorted. If both halves come back sorted, the merge keeps an invariant: the output built so far is sorted, and every item in it is no larger than any item still waiting in either half. Taking the smaller front item keeps that true, so when both halves are empty the output is the whole input in sorted order. Induction on the length then proves the full algorithm.",
-            "Its merge step is also a pattern of its own. Combining two sorted streams appears in database joins, log processing and the external sorts that handle files larger than RAM. Learning merge sort is learning that pattern."
+            "Its merge step is also a pattern of its own. Combining two sorted streams appears in database joins, log processing and the external sorts that handle files larger than RAM. Learning merge sort is learning that pattern well."
           ]
         },
         {
@@ -1502,6 +1502,14 @@
       "takeaway": "Monotonic structure lets you discard candidates without checking every pair.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Checking every pair of n items costs about n²/2 comparisons. For a sorted list of 100,000 prices that is five billion checks. Two pointers answer many pair and range questions on ordered data in a single pass, because each comparison proves that one candidate can never be part of an answer and can be discarded for good.",
+            "The technique shows up in merging sorted lists, removing duplicates in place, comparing two sequences, partitioning around a value and checking palindromes. What these share is a monotonic structure: moving a pointer in one direction changes some quantity in only one direction.",
+            "The hard part is never the loop. It is the argument for why a move is safe. If you cannot say which candidates a move rules out and why, the method is probably being applied to the wrong problem."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Given sorted numbers and a target sum, put pointers at opposite ends. If the sum is too small, increasing the left value is the only useful move, because decreasing the right would make it smaller. The same argument in reverse applies when the sum is too large."
@@ -1518,6 +1526,36 @@
           "title": "Correctness and cost",
           "paragraphs": [
             "The sorted-input precondition is essential. Each move shortens the interval, so time is O(n) and extra space O(1). Sorting first costs O(n log n) and changes index meanings unless original indices are carried alongside values."
+          ]
+        },
+        {
+          "title": "Worked example: trace the eliminations",
+          "paragraphs": [
+            "Find two values summing to 13 in `[1, 3, 4, 6, 9, 11]`. Start with left at 1 and right at 11. The sum is 12, too small. Every partner of 1 is at most 11, so 1 can never reach 13, and left moves to 3. Now 3 + 11 = 14, too large. Every partner of 11 is at least 3, so 11 is ruled out, and right moves to 9. Then 3 + 9 = 12 is too small, so left moves to 4, and 4 + 9 = 13 is found.",
+            "Notice what was never checked. Pairs such as 1 + 9 or 6 + 11 were ruled out without being computed, because the eliminations already covered them. Each step discarded one value with a proof, so at most n - 1 steps are needed. The trace prints the pointer positions and the decision at each step."
+          ],
+          "example": "def traced_pair(values, target):\n    left, right = 0, len(values) - 1\n    while left < right:\n        total = values[left] + values[right]\n        if total == target:\n            print(f\"{values[left]} + {values[right]} = {total}, found\")\n            return values[left], values[right]\n        move = \"left\" if total < target else \"right\"\n        print(f\"{values[left]} + {values[right]} = {total}, move {move}\")\n        if total < target:\n            left += 1\n        else:\n            right -= 1\n    return None\n\ntraced_pair([1, 3, 4, 6, 9, 11], 13)\n\n# Expected output:\n# 1 + 11 = 12, move left\n# 3 + 11 = 14, move right\n# 3 + 9 = 12, move left\n# 4 + 9 = 13, found"
+        },
+        {
+          "title": "A realistic case: remove duplicates in place",
+          "paragraphs": [
+            "A sorted export of customer IDs contains repeats, and a memory-constrained job must deduplicate it without building a second list. A slow pointer marks the end of the unique prefix and a fast pointer scans ahead. When the fast pointer finds a value different from the last unique one, it is copied forward. The pointers move in the same direction, which is the other common form of the technique.",
+            "After one pass the first four slots hold the unique IDs, and the list is truncated to that length. The work is O(n) with O(1) extra space."
+          ],
+          "example": "def dedupe_sorted(ids):\n    if not ids:\n        return 0\n    slow = 0\n    for fast in range(1, len(ids)):\n        if ids[fast] != ids[slow]:\n            slow += 1\n            ids[slow] = ids[fast]\n    return slow + 1\n\nids = [101, 101, 104, 104, 104, 107, 110, 110]\nlength = dedupe_sorted(ids)\ndel ids[length:]\nprint(ids)\n\n# Expected output:\n# [101, 104, 107, 110]"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Applying opposite-end pointers to unsorted data gives wrong answers with no error, because the elimination argument depends on order. Allowing the pointers to meet lets one item pair with itself. Moving the wrong pointer, such as moving right when the sum is too small, throws away values that could still succeed.",
+            "Sorting first to enable the method changes the indexes, so carry original positions along if the answer must refer to them. When the input is unsorted and you only need one pass, the hash map method from lesson 3 is often simpler."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Before writing two-pointer code, test the idea by hand on a list of five values and say aloud why each move is safe. Then compare the result with a brute-force pair search on a few hundred random sorted lists, including lists with repeated values, a single value and no values at all. If the two ever disagree, the elimination argument has a gap.",
+            "Two pointers use order to discard candidates with proof, turning many pair and range searches into O(n) passes with O(1) extra space. Opposite-end pointers suit sums on sorted data, and same-direction pointers suit in-place filtering. State the monotonic property before trusting a move."
           ]
         }
       ],
@@ -1556,6 +1594,13 @@
       "takeaway": "A prefix array answers any range sum with one subtraction. An integer's bits can store a small set and combine sets in one operation.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Dashboards, analytics queries and games ask the same data many range questions: total sales from day 10 to day 40, how many errors in this time window, how much damage across this area. Summing each range from scratch costs up to n additions per question. A prefix array pays O(n) once and then answers every range in O(1).",
+            "Bit manipulation solves a different problem with the same spirit of precomputed cheap answers. When items come from a small fixed set, such as days of the week or permissions, one integer can store a whole set, and union or intersection becomes one machine operation. Permission flags, feature toggles and subset search all use it."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "A prefix array stores running totals with a leading zero, so `prefix[i]` is the sum of the first `i` values. The sum of `values[i:j]` is then `prefix[j] - prefix[i]`. That is an O(1) answer after an O(n) build. The leading zero removes the special case for ranges that start at 0.",
@@ -1576,6 +1621,27 @@
           "paragraphs": [
             "Most prefix-sum bugs are off by one. Keep the rule that `prefix` has `n + 1` entries and that ranges are half-open, `[i, j)`. Test empty ranges and ranges that touch either end. A prefix array is fixed once it is built. If values change between queries, a Fenwick tree or segment tree supports updates and range sums in O(log n) each.",
             "Python integers have no fixed width, so shifts never overflow and `~x` is `-x - 1`. In C#, Java or SQL, shifting past the type's width does something else. Use a `set` unless the universe is small and fixed, or you need many fast set operations, as in dynamic programming over subsets with its O(2^n) states."
+          ]
+        },
+        {
+          "title": "A realistic case: permission flags",
+          "paragraphs": [
+            "A file system stores each user permission as one bit: read is 1, write is 2 and execute is 4. A role is the OR of its bits, so an editor with read and write is 3. Checking a permission is an AND, and removing one is AND with the complement. Python `enum.Flag` gives the same bits readable names.",
+            "The editor has write, so `editor & WRITE` is nonzero. Removing write leaves only read. Combining two roles with `|` gives the union of their permissions in one step."
+          ],
+          "example": "from enum import Flag\n\nclass Perm(Flag):\n    READ = 1\n    WRITE = 2\n    EXECUTE = 4\n\neditor = Perm.READ | Perm.WRITE\nrunner = Perm.READ | Perm.EXECUTE\nprint(editor.value, bool(editor & Perm.WRITE), bool(runner & Perm.WRITE))\nprint((editor & ~Perm.WRITE) == Perm.READ)\nprint((editor | runner).value)\n\n# Expected output:\n# 3 True False\n# True\n# 7"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Prefix sums go wrong at the boundaries: a missing leading zero, an inclusive stop or human day numbers that start at 1 against indexes that start at 0. A prefix array also goes stale when a value changes, and rebuilding it after every update loses the benefit. Floating point prefix sums can accumulate rounding error over long lists.",
+            "Bit tricks depend on the universe being small and fixed. Adding an eighth day or a new permission means renumbering safely. Operator precedence is another trap. In Python `&` binds tighter than `==`, so `n & 1 == 1` means `(n & 1) == 1`. In C, C# and JavaScript it means `n & (1 == 1)`, so add parentheses whenever code may be ported."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A prefix array with a leading zero answers any half-open range total with one subtraction, and a counter of earlier prefixes counts subarrays with a target sum even with negative values. An integer can hold a set from a small universe, with OR, AND and XOR as union, intersection and symmetric difference. Test boundaries and keep the universe fixed."
           ]
         }
       ],
@@ -1622,6 +1688,15 @@
       "takeaway": "Maintain the property of a contiguous interval instead of rebuilding every interval.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Many questions are about contiguous stretches: the busiest hour, the longest run without a repeat, the shortest stretch of readings over a threshold. Checking every start and end is quadratic. A sliding window keeps a summary of the current stretch and updates it as the edges move, so each item enters and leaves at most once.",
+            "There are two forms. A fixed window keeps its width and slides one step at a time. A variable window grows on the right and shrinks on the left to keep a condition true. Both depend on being able to update the summary cheaply when one item enters or leaves.",
+            "The summary is whatever the question needs: a running sum, a count per character, the position where each character was last seen. Choosing a summary that updates in constant time when one item enters or leaves is the design step. If updating it means rescanning the window, the method loses its advantage. A dictionary of counts, a running total and a deque of candidate positions are the three summaries you will use most often.",
+            "The variable form needs one more property: once a window breaks the rule, every larger window with the same left edge must break it too. Without that, shrinking from the left is not safe."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Find the longest substring with no repeated characters. Keep the last position of each character and the left edge of the current valid window. On repetition, move left past the prior occurrence only if that occurrence is within the current window."
@@ -1645,6 +1720,27 @@
           "paragraphs": [
             "For abba, `right=0` gives a and `left=0`. At `right=1`, ab has length 2. At `right=2`, the prior b at index 1 moves left to 2. At `right=3`, the prior a at 0 lies outside the current window, so left remains 2. Moving left back to 1 would incorrectly accept bba.",
             "The exercise uses `itertools.product(\"ab\", repeat=size)` to generate every tuple of a/b choices of that length. For size 2 those tuples spell aa, ab, ba, bb. Join a tuple into text, then let the slower oracle examine every nonempty substring. The oracle is deliberately easier to check than the optimized window."
+          ]
+        },
+        {
+          "title": "A realistic case: smallest window holding every item",
+          "paragraphs": [
+            "A shopper wants the shortest run of consecutive shop stalls on a market street that together sell every item on a list. This is the variable window in its \"shortest\" form. Grow the right edge until the window covers everything, then shrink from the left while it still does, recording the length each time. A counter tracks how many of each needed item the window holds, and `missing` counts items still uncovered.",
+            "Here stalls 2 to 4 sell bread, eggs and milk, so the answer is a window of length 3 starting at index 2."
+          ],
+          "example": "from collections import Counter\n\ndef smallest_cover(stalls, needed):\n    want = Counter(needed)\n    have = Counter()\n    missing = len(want)\n    best = None\n    left = 0\n    for right, item in enumerate(stalls):\n        have[item] += 1\n        if item in want and have[item] == want[item]:\n            missing -= 1\n        while missing == 0:\n            if best is None or right - left + 1 < best[1]:\n                best = (left, right - left + 1)\n            gone = stalls[left]\n            have[gone] -= 1\n            if gone in want and have[gone] < want[gone]:\n                missing += 1\n            left += 1\n    return best\n\nstreet = [\"milk\", \"fish\", \"bread\", \"eggs\", \"milk\", \"fish\", \"bread\"]\nprint(smallest_cover(street, [\"bread\", \"eggs\", \"milk\"]))\nprint(smallest_cover(street, [\"cheese\"]))\n\n# Expected output:\n# (2, 3)\n# None"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Shrinking a window over negative numbers breaks the monotonic argument, because adding a later negative value can bring an over-limit window back under. Use prefix sums for that case instead. Recording the best result before the window is valid again counts an illegal stretch. Using `if` instead of `while` to shrink removes only one item when several must go.",
+            "For windows defined by character positions, remember that Python strings index code points. An emoji with a skin tone modifier is several code points, so a window of \"three characters\" may split what a person sees as one."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A sliding window maintains a summary of a contiguous stretch and updates it as the edges move, making many stretch questions O(n). Fixed windows add one item and remove one per step. Variable windows grow right and shrink left, which is only correct when the condition is monotonic. Never let the left edge move backwards."
           ]
         }
       ],
@@ -1746,6 +1842,13 @@
       "takeaway": "A trie shares common prefixes, so a prefix lookup costs the length of the prefix. A rolling hash slides a fingerprint across the text and checks each candidate.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Search boxes suggest completions as you type, spell checkers test millions of words, and routers match network addresses by their longest prefix. All of these ask questions about prefixes, which a hash map cannot answer without scanning every key. A trie stores strings so that every prefix is a path, making prefix questions cost the length of the prefix rather than the number of stored words.",
+            "Finding a pattern inside a long text is the related problem. A naive scan compares the pattern at every position. Rolling hashes and prefix tables let algorithms skip most of that work, and they underpin plagiarism detection, DNA search and the `grep` family of tools."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "A trie stores words as paths from the root, one character per edge, with a marker where a word ends. Words with a common prefix share its nodes. Inserting or finding a word of length L takes L steps, however many words are stored. The node at the end of a prefix leads to every word that starts with it, which is what autocomplete needs."
@@ -1765,6 +1868,35 @@
           "paragraphs": [
             "A trie trades memory for fast prefix lookups, because every node is a dictionary. For a fixed word list, a sorted list with `bisect` finds the block of words with a prefix in O(log n + k), with far less memory. Normalise text before inserting it, for example with `casefold()`. Otherwise \"Sort\" and \"sort\" become different paths.",
             "Rabin-Karp's expected time is O(n + m). Many hash collisions push it towards O(n·m). The final comparison keeps it correct, but slow. Decide whether matches may overlap. \"aa\" occurs at 0, 1 and 2 in \"aaaa\", but `str.count` reports 2 matches that do not overlap."
+          ]
+        },
+        {
+          "title": "Worked example: trace inserts and shared nodes",
+          "paragraphs": [
+            "Insert \"car\", \"cat\" and \"cart\" into an empty trie and count new nodes. \"car\" creates three nodes, c, a and r, and marks the end. \"cat\" reuses c and a and creates only t. \"cart\" reuses c, a and r and creates t under r. Seven letters of input beyond the first word created only two more nodes, because shared prefixes are stored once.",
+            "Looking up \"ca\" follows two edges and lands on a node with three words below it. Looking up \"cab\" fails at the third step without examining any stored word."
+          ],
+          "example": "def insert(root, word):\n    node, created = root, 0\n    for ch in word:\n        if ch not in node:\n            node[ch] = {}\n            created += 1\n        node = node[ch]\n    node[\"$\"] = True\n    return created\n\nroot = {}\nfor word in [\"car\", \"cat\", \"cart\"]:\n    print(word, \"new nodes:\", insert(root, word))\n\ndef has_prefix(root, prefix):\n    node = root\n    for ch in prefix:\n        if ch not in node:\n            return False\n        node = node[ch]\n    return True\n\nprint(has_prefix(root, \"ca\"), has_prefix(root, \"cab\"))\n\n# Expected output:\n# car new nodes: 3\n# cat new nodes: 1\n# cart new nodes: 1\n# True False"
+        },
+        {
+          "title": "A realistic case: autocomplete with bisect",
+          "paragraphs": [
+            "For a fixed list of product names, a sorted list can replace a trie. All names starting with a prefix form one contiguous block in sorted order. `bisect_left` finds where the block starts, and the block ends before the first name that is greater than every string with that prefix, which you can get by appending the highest code point. This uses far less memory than a dictionary per node.",
+            "Names are normalised with `casefold` before sorting and searching, so \"Cable\" and \"cable\" are treated alike."
+          ],
+          "example": "from bisect import bisect_left\n\nnames = sorted(n.casefold() for n in [\"Cable\", \"camera\", \"Card reader\", \"case\", \"charger\", \"Cart\"])\n\ndef complete(prefix):\n    prefix = prefix.casefold()\n    start = bisect_left(names, prefix)\n    end = bisect_left(names, prefix + chr(0x10FFFF))\n    return names[start:end]\n\nprint(complete(\"ca\"))\nprint(complete(\"car\"), complete(\"x\"))\n\n# Expected output:\n# ['cable', 'camera', 'card reader', 'cart', 'case']\n# ['card reader', 'cart'] []"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A trie of dictionaries uses a lot of memory, often far more than the words themselves, so it suits dynamic word sets and prefix-heavy workloads rather than static lists. Forgetting the end marker makes \"car\" look stored after inserting only \"cart\". Skipping normalisation stores case and accent variants as different paths.",
+            "Rolling hashes can collide, so a match must always be verified by comparing the characters. Choosing a small modulus makes collisions frequent and the search slow, though still correct if verification is kept."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A trie stores each string as a path, so insert, lookup and prefix checks cost the string length. A sorted list with `bisect` answers prefix ranges for fixed word lists with less memory. Rabin-Karp slides a hash across the text and verifies candidates, and Python built-in string search is usually the practical choice."
           ]
         }
       ],
@@ -1811,6 +1943,13 @@
       "takeaway": "A dependency order exists only when the directed graph has no cycle.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Build tools compile modules after the modules they import, spreadsheets recalculate a cell after the cells it references, and course planners schedule a class after its prerequisites. Each needs an order in which every item comes after everything it depends on. That is a topological order of a directed graph.",
+            "Such an order exists exactly when the graph has no directed cycle. So the same algorithm answers two questions: what order should we run things in, and is the configuration impossible? Reporting the cycle clearly is often the most valuable output, because it tells a person what to fix."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "An edge from A to B means A must come before B. Kahn's algorithm counts incoming edges and starts with the nodes that have no remaining prerequisites. It then removes their outgoing dependencies. Include nodes that appear only as neighbours in the vertex set."
@@ -1838,6 +1977,36 @@
           "example": "from trees_graphs import directed_dfs\nassert directed_dfs({'A':['B'],'B':['A']})[1] == ['A','B','A']\nassert directed_dfs({'A':['B','C'],'C':['B']})[1] == []",
           "exampleFiles": [
             "practice/trees_graphs.py"
+          ]
+        },
+        {
+          "title": "Worked example: trace Kahn in rounds",
+          "paragraphs": [
+            "Take the edges shop to cook, cook to eat, wash to eat and wash to dry. Count prerequisites: shop 0, wash 0, cook 1, eat 2, dry 1. The queue starts with shop and wash. Taking shop lowers cook to 0, so cook joins the queue. Taking wash lowers eat to 1 and dry to 0, so dry joins. Taking cook lowers eat to 0. Then dry and eat come out.",
+            "All five vertices came out, so there is no cycle. If eat also had an edge back to shop, shop would never reach 0, nothing could start that chain and fewer vertices would come out than exist."
+          ],
+          "example": "from collections import deque\n\nedges = [(\"shop\", \"cook\"), (\"cook\", \"eat\"), (\"wash\", \"eat\"), (\"wash\", \"dry\")]\nvertices = [\"shop\", \"cook\", \"eat\", \"wash\", \"dry\"]\n\ndef kahn(vertices, edges):\n    after = {v: [] for v in vertices}\n    waiting = {v: 0 for v in vertices}\n    for a, b in edges:\n        after[a].append(b)\n        waiting[b] += 1\n    queue = deque(v for v in vertices if waiting[v] == 0)\n    order = []\n    while queue:\n        v = queue.popleft()\n        order.append(v)\n        for w in after[v]:\n            waiting[w] -= 1\n            if waiting[w] == 0:\n                queue.append(w)\n    return order if len(order) == len(vertices) else None\n\nprint(kahn(vertices, edges))\nprint(kahn(vertices, edges + [(\"eat\", \"shop\")]))\n\n# Expected output:\n# ['shop', 'wash', 'cook', 'dry', 'eat']\n# None"
+        },
+        {
+          "title": "A realistic case: graphlib for build steps",
+          "paragraphs": [
+            "Python includes `graphlib.TopologicalSorter`, which takes each node with the set of nodes it depends on. `static_order()` returns a valid order, and a cycle raises `CycleError` whose second argument lists the nodes on the cycle. For parallel builds, `get_ready()` and `done()` hand out every task whose prerequisites are finished, so independent tasks can run at once.",
+            "In the first round both `lint` and `compile` are ready. `test` becomes ready only after `compile` is marked done."
+          ],
+          "example": "from graphlib import TopologicalSorter, CycleError\n\nsteps = {\"test\": {\"compile\"}, \"package\": {\"test\", \"lint\"}, \"compile\": set(), \"lint\": set()}\nsorter = TopologicalSorter(steps)\nsorter.prepare()\nwhile sorter.is_active():\n    ready = sorted(sorter.get_ready())\n    print(\"run together:\", ready)\n    sorter.done(*ready)\n\ntry:\n    TopologicalSorter({\"a\": {\"b\"}, \"b\": {\"a\"}}).prepare()\nexcept CycleError as error:\n    print(\"cycle:\", error.args[1])\n\n# Expected output:\n# run together: ['compile', 'lint']\n# run together: ['test']\n# run together: ['package']\n# cycle: ['a', 'b', 'a']"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Edge direction is the most common error. \"A depends on B\" and \"A comes before B\" point opposite ways, so write the convention down. Forgetting vertices that appear only as targets drops them from the order or raises `KeyError`. Returning a partial order when a cycle exists hides the problem from the person who must fix it.",
+            "A topological order is rarely unique. Tests should check that every edge goes forwards in the result rather than comparing with one expected list, unless the problem fixes a tie rule."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Kahn and DFS both run in O(V + E). Kahn makes the ready set explicit, which suits schedulers and parallel builds, while DFS naturally produces a cycle witness, which suits validation and error messages. Either way, a valid result can be checked independently by confirming that every edge points forwards.",
+            "A topological order places every vertex after its prerequisites and exists only for directed acyclic graphs. Kahn counts incoming edges and repeatedly removes vertices with none left, while DFS finds cycles through edges to vertices still on the active path. Fix the edge direction, include every vertex and report cycles clearly."
           ]
         }
       ],
@@ -1876,6 +2045,14 @@
       "takeaway": "A shortest-hop path may not be the minimum-cost path.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Real routes have costs: minutes of driving, milliseconds of network latency, euros of shipping. The route with the fewest edges is often not the cheapest. Dijkstra finds the lowest total cost from one start to every reachable vertex, provided no edge has a negative cost. Navigation apps, network routing protocols and game path finding are built on it or on its descendants such as A*.",
+            "The idea is like a wave spreading out from the start that reaches nearer vertices first. A min-heap holds the frontier of the wave, ordered by the best cost found so far. Relaxing an edge means asking whether going through the current vertex is cheaper than the best known way to its neighbour, and recording the improvement if it is. A vertex can be improved several times while it waits in the heap, but once it is popped at its recorded cost, it is final.",
+            "It is also a good example of a greedy algorithm with a proof. It always settles the closest unsettled vertex next, and the non-negative weights guarantee that no later discovery can make that vertex closer."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Keep the best known cost to each vertex. Pop the cheapest candidate from a min-heap, and skip it if it is stale. Relax the outgoing edges by proposing a cheaper cost. Because the weights are not negative, a later detour cannot improve a smallest distance that is already settled."
@@ -1898,6 +2075,35 @@
           "title": "Preconditions versus boundary validation",
           "paragraphs": [
             "Finite nonnegative numeric edge weights and hashable vertices in a finite graph are caller preconditions. The teaching implementation checks negative weights, but does not comprehensively validate NaN, infinity, malformed edges or numeric types. Validate these other cases before calling the function with external data."
+          ]
+        },
+        {
+          "title": "Worked example: trace the heap",
+          "paragraphs": [
+            "Edges: A to B costs 4, A to C costs 1, C to B costs 2, B to D costs 1 and C to D costs 6. Start with A at 0. Popping A proposes B at 4 and C at 1. Popping C, the cheapest, improves B to 3 and proposes D at 7. Popping B at 3 improves D to 4. The heap still holds the stale entries B at 4 and D at 7, which are skipped when they come out because better costs are already recorded.",
+            "The printout shows every pop, including the stale ones. Each vertex is settled once, at its final cost, in increasing order of cost: A 0, C 1, B 3, D 4."
+          ],
+          "example": "import heapq\n\ngraph = {\"A\": [(\"B\", 4), (\"C\", 1)], \"C\": [(\"B\", 2), (\"D\", 6)], \"B\": [(\"D\", 1)]}\ndistance = {\"A\": 0}\nheap = [(0, \"A\")]\nwhile heap:\n    cost, node = heapq.heappop(heap)\n    if cost > distance[node]:\n        print(\"skip stale\", node, cost)\n        continue\n    print(\"settle\", node, cost)\n    for neighbor, weight in graph.get(node, []):\n        if cost + weight < distance.get(neighbor, float(\"inf\")):\n            distance[neighbor] = cost + weight\n            heapq.heappush(heap, (cost + weight, neighbor))\n\n# Expected output:\n# settle A 0\n# settle C 1\n# settle B 3\n# skip stale B 4\n# settle D 4\n# skip stale D 7"
+        },
+        {
+          "title": "A realistic case: the route, not just the cost",
+          "paragraphs": [
+            "A delivery planner needs the actual stops. Record a `previous` map whenever a distance improves, then walk it back from the destination. The same improvement step that updates the cost updates the predecessor, so the two always agree.",
+            "From the depot, going straight to the customer costs 10, while going through the hub and the station costs 2 + 3 + 1 = 6. The rebuilt route lists those stops in order."
+          ],
+          "example": "import heapq\n\nroads = {\"depot\": [(\"customer\", 10), (\"hub\", 2)], \"hub\": [(\"station\", 3)], \"station\": [(\"customer\", 1)]}\n\ndef cheapest_route(graph, start, goal):\n    distance, previous = {start: 0}, {}\n    heap = [(0, start)]\n    while heap:\n        cost, node = heapq.heappop(heap)\n        if cost > distance[node]:\n            continue\n        for neighbor, weight in graph.get(node, []):\n            if cost + weight < distance.get(neighbor, float(\"inf\")):\n                distance[neighbor] = cost + weight\n                previous[neighbor] = node\n                heapq.heappush(heap, (cost + weight, neighbor))\n    if goal not in distance:\n        return None\n    route = [goal]\n    while route[-1] != start:\n        route.append(previous[route[-1]])\n    return distance[goal], route[::-1]\n\nprint(cheapest_route(roads, \"depot\", \"customer\"))\n\n# Expected output:\n# (6, ['depot', 'hub', 'station', 'customer'])"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A negative edge breaks the proof: a vertex already settled could later become cheaper through it, and the algorithm never revisits it. Bellman-Ford handles negative edges in O(VE) and detects negative cycles. Forgetting to skip stale heap entries gives correct distances but wasted work, while comparing vertex objects on a cost tie can raise `TypeError` without a sequence number.",
+            "Unreachable vertices should stay absent from the result. Reporting them with distance 0 confuses them with the start, and reporting infinity is fine only if callers expect it."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Dijkstra settles vertices in increasing order of total cost using a min-heap, relaxing each edge once a vertex is settled. It requires non-negative weights, runs in O((V + E) log V) with a binary heap and skips stale heap entries. Record predecessors to rebuild routes, and use BFS when every edge costs the same."
           ]
         }
       ],
