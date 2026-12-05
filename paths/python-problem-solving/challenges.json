@@ -5684,6 +5684,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Money and other exact quantities usually arrive as text: a form field, a CSV column, an API response. Converting them with `float` is quick and wrong in two ways. It accepts far more than the format allows, such as `\"1e3\"`, `\" 12 \"` and `\"nan\"`. And binary floating point cannot store most decimal fractions exactly, so `0.1 + 0.2` is not `0.3`.",
+          "Reliable systems validate the exact grammar first and then convert into a type that keeps the meaning, such as whole cents as an integer or a `Decimal`."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Write the grammar as a short list of rules: which characters, how many, in what order, what is optional. Then check every rule before converting anything. Returning early on the first failed rule keeps the code flat and readable.",
+          "Check characters against an explicit set such as `\"0123456789\"`. `str.isdigit` accepts other Unicode digits, like superscripts, that `int` may reject or that your format did not intend. Check lengths separately, because \"one to six digits\" is a rule about size, not about characters.",
+          "Convert only once the text is known to be valid. For prices, split into whole units and cents, convert each with `int` and combine them as `whole * 100 + cents`. The result is exact. Keep the failure value distinct from every valid result, for example `None` rather than 0, because zero is a real price."
+        ]
+      },
+      {
+        "title": "Worked example: parse a 24-hour time",
+        "paragraphs": [
+          "A related parser accepts times like `09:30` and returns minutes after midnight, or `None`. The grammar is exactly two digits, a colon and two digits, with hours below 24 and minutes below 60. Each rule is one check. `\"9:30\"` fails the length rule and `\"24:00\"` fails the range rule."
+        ],
+        "example": "def minutes_after_midnight(text):\n    if len(text) != 5 or text[2] != \":\":\n        return None\n    hours, minutes = text[:2], text[3:]\n    if any(c not in \"0123456789\" for c in hours + minutes):\n        return None\n    if int(hours) > 23 or int(minutes) > 59:\n        return None\n    return int(hours) * 60 + int(minutes)\n\nprint([minutes_after_midnight(t) for t in [\"09:30\", \"00:00\", \"9:30\", \"24:00\", \"ab:cd\"]])\n\n# Expected output:\n# [570, 0, None, None, None]"
+      },
+      {
+        "title": "A realistic case: tax on an exact price",
+        "paragraphs": [
+          "A checkout adds 5% tax and rounds half up to the nearest cent. For a price of 0.70 the exact result is 0.735, which should round up to 0.74. The float product is stored slightly below 0.735, so `round` gives 0.73. `Decimal` built from a string keeps the exact decimal value, and `quantize` rounds with a stated rule.",
+          "One cent looks small, but it repeats on every order and makes totals disagree with receipts. Creating the `Decimal` from the string, not from a float, is essential, because `Decimal(0.7)` copies the float's inexact value."
+        ],
+        "example": "from decimal import Decimal, ROUND_HALF_UP\n\nprint(round(0.70 * 1.05, 2))\nprice = Decimal(\"0.70\")\ntotal = (price * Decimal(\"1.05\")).quantize(Decimal(\"0.01\"), rounding=ROUND_HALF_UP)\nprint(total)\nprint(Decimal(0.7) == Decimal(\"0.7\"))\n\n# Expected output:\n# 0.73\n# 0.74\n# False"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Calling `float` or `int` first and catching the error accepts spaces, signs and underscores, because `int(\"1_000\")` is valid Python. Using `isdigit` accepts characters outside ASCII. Forgetting a length rule accepts `\"12.5\"` or `\"1234567\"`. Returning 0 for invalid input makes a free item look the same as a broken one.",
+          "Test each rule with one string that breaks only that rule, plus the smallest and largest valid values."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Validate text against the exact grammar before converting it, one rule at a time. Check characters against an explicit set and lengths separately. Convert money into whole cents or a `Decimal` made from a string, and use a failure value that no valid input can produce."
+        ]
+      }
     ]
   },
   {
@@ -5789,6 +5834,51 @@
         "section": "String split, integer conversion and numeric comparisons",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Comparing structured labels is a frequent source of quiet bugs. Version numbers, dates written as text and file names with numbers all look ordered, but string comparison works character by character. As text, `\"10\"` comes before `\"2\"` because `\"1\"` is smaller than `\"2\"`.",
+          "The fix is to compare the parts that carry meaning, converted to the right type, from the most significant part to the least."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Split the label into components and convert each to a number. Then compare position by position. The first position where the values differ decides the result, and later positions do not matter. This is called lexicographic order, the same rule a dictionary uses for words.",
+          "Python already compares lists and tuples this way: `[1, 10] > [1, 2]` is true. A shorter sequence that matches the start of a longer one counts as smaller, so `[1] < [1, 0]`. If the rule says missing trailing parts are zero, pad the shorter list before comparing, or treat missing positions as 0 in a loop.",
+          "For sorting, give `sorted` a key function that turns each label into a tuple of comparable parts. Python then compares the tuples for you."
+        ]
+      },
+      {
+        "title": "Worked example: sort dates written day first",
+        "paragraphs": [
+          "Dates written as `D/M/YYYY` sort wrongly as text. A key function splits each date and returns `(year, month, day)` as integers, so the most significant part comes first. The sorted result is in true date order, and the original strings are kept unchanged."
+        ],
+        "example": "def date_key(text):\n    day, month, year = (int(part) for part in text.split(\"/\"))\n    return (year, month, day)\n\ndates = [\"3/12/2025\", \"15/1/2026\", \"2/12/2025\"]\nprint(sorted(dates))\nprint(sorted(dates, key=date_key))\n\n# Expected output:\n# ['15/1/2026', '2/12/2025', '3/12/2025']\n# ['2/12/2025', '3/12/2025', '15/1/2026']"
+      },
+      {
+        "title": "A realistic case: natural sort for file names",
+        "paragraphs": [
+          "File managers show `page2` before `page10`, which plain sorting does not. A natural sort key splits a name into runs of digits and runs of other characters, converting the digit runs to integers. `re.split(r\"(\\d+)\", name)` keeps the digit runs because of the capturing group.",
+          "Each key is a list such as `[\"page\", 10, \".txt\"]`. Because every name here starts with text, strings are compared with strings and numbers with numbers at each position."
+        ],
+        "example": "import re\n\ndef natural_key(name):\n    return [int(part) if part.isdigit() else part.lower() for part in re.split(r\"(\\d+)\", name)]\n\nfiles = [\"page10.txt\", \"page2.txt\", \"Page1.txt\"]\nprint(sorted(files))\nprint(sorted(files, key=natural_key))\n\n# Expected output:\n# ['Page1.txt', 'page10.txt', 'page2.txt']\n# ['Page1.txt', 'page2.txt', 'page10.txt']"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Comparing the components as strings puts 10 before 2. Assuming that more components means a later release makes `1.0.0` greater than `1`. Comparing the whole label as one number, by removing the dots, makes `1.10` equal to `11.0`. Using this simple scheme for real Python packages ignores pre-release rules, which the `packaging` library handles.",
+          "Test components of different digit lengths, labels of different lengths that are equal, leading zeros and identical labels."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Compare structured labels by their meaningful parts, converted to numbers, from most to least significant. The first difference decides. Python compares lists and tuples this way already, and a key function that returns a tuple is the easiest way to sort by such parts."
+        ]
       }
     ]
   },
@@ -5964,6 +6054,51 @@
         "section": "Set types, subset comparison and add, and mapping indexing",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Build systems, course prerequisites, spreadsheet formulas and package installers all need an order in which every item comes after the things it depends on. That order is called a topological order. It exists only if there is no cycle, such as A needs B and B needs A, so finding the order and detecting a cycle are the same job.",
+          "Dependencies form a directed graph: each task is a node and each \"needs\" relation is an arrow. This lesson is the first one that treats data explicitly as a graph."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "A task is ready when everything it needs is already done. Repeatedly pick a ready task, mark it done and add it to the order. Finishing a task can make others ready. If unfinished tasks remain but none is ready, each of them is waiting on another unfinished task, which means there is a cycle.",
+          "Store each task's prerequisites as a set. Repeated requirement rows then collapse into one, and the readiness test is a subset check: `needed[task] <= done` is true when every prerequisite is in `done`. For sets, `<=` means \"is a subset of\", not \"is smaller than\".",
+          "When several tasks are ready, the problem may require a tie rule, such as alphabetical order. Recheck the whole ready set after each step, because a task that becomes ready later might come first alphabetically."
+        ]
+      },
+      {
+        "title": "Worked example: which tasks can run in parallel?",
+        "paragraphs": [
+          "A related question groups tasks into rounds. Round 1 holds every task with no prerequisites. Each later round holds the tasks whose prerequisites all finished in earlier rounds. With several workers, each round can run at the same time. Here, `wash` and `buy` have no prerequisites, `dry` waits for `wash`, and `pack` waits for both `dry` and `buy`."
+        ],
+        "example": "def rounds(needs):\n    done = set()\n    result = []\n    while len(done) < len(needs):\n        ready = sorted(t for t, pre in needs.items() if t not in done and pre <= done)\n        if not ready:\n            return None\n        result.append(ready)\n        done.update(ready)\n    return result\n\nprint(rounds({\"wash\": set(), \"buy\": set(), \"dry\": {\"wash\"}, \"pack\": {\"dry\", \"buy\"}}))\nprint(rounds({\"a\": {\"b\"}, \"b\": {\"a\"}}))\n\n# Expected output:\n# [['buy', 'wash'], ['dry'], ['pack']]\n# None"
+      },
+      {
+        "title": "A realistic case: graphlib in the standard library",
+        "paragraphs": [
+          "Python ships `graphlib.TopologicalSorter`. You give it each node and its prerequisites, and `static_order()` returns a valid order. A cycle raises `CycleError`, and the error's arguments include the nodes involved, which makes a useful message for whoever wrote the broken configuration.",
+          "The library promises a valid order, not a particular one among several valid orders. When the problem requires a specific tie rule, such as alphabetical, you still need your own selection step."
+        ],
+        "example": "from graphlib import TopologicalSorter, CycleError\n\nsteps = {\"deploy\": {\"test\"}, \"test\": {\"build\"}, \"build\": set()}\nprint(list(TopologicalSorter(steps).static_order()))\n\ntry:\n    list(TopologicalSorter({\"a\": {\"b\"}, \"b\": {\"a\"}}).static_order())\nexcept CycleError:\n    print(\"cycle found\")\n\n# Expected output:\n# ['build', 'test', 'deploy']\n# cycle found"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Sorting only the tasks that are ready at the start ignores tasks that become ready later and should come first by name. Returning a partial order when a cycle exists hides the error. A self-dependency, where a task needs itself, is a cycle of length one and must also be rejected. Reversing the direction of a requirement row puts every task before its prerequisites.",
+          "Test a chain, a task with two prerequisites, duplicate rows, a self-dependency, a longer cycle and an empty task list."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A topological order puts every task after its prerequisites, and exists only when there is no cycle. Repeatedly choose a ready task, using sets and subset checks for readiness. If nothing is ready while work remains, report the cycle. `graphlib` provides a standard implementation when no specific tie rule is required."
+        ]
       }
     ]
   },
@@ -6152,6 +6287,51 @@
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
       }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Many functions need working state that changes as they go: stock that decreases, balances that move, a board that fills. If that state is the caller's own object, the function changes data the caller did not expect to change. Such bugs appear far from their cause and are hard to trace.",
+          "Two habits prevent them. Work on a private copy, and make each step all or nothing, so a rejected step leaves no partial change behind."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Assignment in Python does not copy. `remaining = stock` gives a second name for the same dictionary, so changing `remaining` changes `stock`. `stock.copy()` or `dict(stock)` makes a new dictionary with the same keys and values. That shallow copy is enough when the values are immutable, such as integers. If the values are lists or dictionaries, use `copy.deepcopy` or copy the inner values too.",
+          "For each request, first check whether the whole request can be met. Only then apply the change. Checking and changing in that order means a failed request cannot leave the state half updated.",
+          "Requests are processed in order because each accepted one changes what later ones can use. The result records the decision for each request."
+        ]
+      },
+      {
+        "title": "Worked example: shallow and deep copies",
+        "paragraphs": [
+          "A team dictionary maps names to lists of skills. A shallow copy has its own keys but shares the inner lists. Adding a skill through the copy changes the original. A deep copy duplicates the inner lists too, so the original stays unchanged."
+        ],
+        "example": "import copy\n\nteam = {\"ana\": [\"sql\"], \"ben\": [\"python\"]}\nshallow = team.copy()\nshallow[\"ana\"].append(\"excel\")\nprint(team[\"ana\"])\n\ndeep = copy.deepcopy(team)\ndeep[\"ben\"].append(\"go\")\nprint(team[\"ben\"], deep[\"ben\"])\n\n# Expected output:\n# ['sql', 'excel']\n# ['python'] ['python', 'go']"
+      },
+      {
+        "title": "A realistic case: bank transfers",
+        "paragraphs": [
+          "A batch of transfers runs against account balances. A transfer moves money only if the sender can cover the full amount, and then both balances change together. The function works on a copy and returns the new balances and the results, so the caller can decide whether to keep them.",
+          "Ana starts with 50. The first transfer leaves her with 20 and gives Ben 40. The second transfer of 30 from Ben succeeds. The third asks Ana for 25 when she has 20, so neither balance changes."
+        ],
+        "example": "def run_transfers(balances, transfers):\n    working = dict(balances)\n    results = []\n    for sender, receiver, amount in transfers:\n        if working.get(sender, 0) >= amount:\n            working[sender] -= amount\n            working[receiver] = working.get(receiver, 0) + amount\n            results.append(True)\n        else:\n            results.append(False)\n    return working, results\n\nstart = {\"ana\": 50, \"ben\": 10}\nprint(run_transfers(start, [(\"ana\", \"ben\", 30), (\"ben\", \"cy\", 30), (\"ana\", \"ben\", 25)]))\nprint(start)\n\n# Expected output:\n# ({'ana': 20, 'ben': 10, 'cy': 30}, [True, True, False])\n# {'ana': 50, 'ben': 10}"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Writing `remaining = stock` and believing it is a copy is the most common mistake. Deducting first and checking afterwards leaves negative stock or needs fragile undo code. Accepting part of an order when the rule says the whole order must fit changes later decisions. Using `remaining[item]` for an unknown item raises `KeyError` instead of treating it as zero stock.",
+          "Test that the input is unchanged after the call, an order for exactly the remaining amount, an unknown item and a rejected order followed by a smaller one that fits."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Work on a private copy so callers keep their data. A shallow copy is enough for immutable values, and nested mutable values need a deep copy. Check that a whole request fits before changing anything, then apply it, and process requests in order."
+        ]
+      }
     ]
   },
   {
@@ -6279,6 +6459,51 @@
         "section": "deque objects",
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Fewest moves through a maze, fewest train changes, degrees of separation in a social network: these are shortest path questions where every step costs the same. Breadth-first search, BFS for short, answers all of them. It is one of the most useful algorithms to know by heart.",
+          "BFS also teaches the idea of treating data as a graph. A grid becomes a graph once you see each open cell as a node and each legal move as an edge."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "BFS explores outward in layers. It visits the start, then everything one step away, then everything two steps away, and so on. A queue enforces that order: nodes are taken from the front and their unvisited neighbours added to the back. Because a node at distance d is always taken before any node at distance d + 1, the first time BFS reaches the target, it has used the fewest steps.",
+          "Use `collections.deque` for the queue. `popleft()` is constant time, while `list.pop(0)` shifts every element.",
+          "Keep a `seen` set and add a node to it when you add it to the queue, not when you take it out. Otherwise the same node can be queued many times from different neighbours before it is processed. Store the distance with each queued node, or in a dictionary."
+        ]
+      },
+      {
+        "title": "Worked example: degrees of separation",
+        "paragraphs": [
+          "A friendship network is stored as a dictionary from each person to their friends. BFS from Ana finds how many links separate her from everyone she can reach. Ben and Cy are one link away, Dee is two, and Eve is three. Fay is not connected and does not appear."
+        ],
+        "example": "from collections import deque\n\nfriends = {\"ana\": [\"ben\", \"cy\"], \"ben\": [\"ana\", \"dee\"], \"cy\": [\"ana\", \"dee\"],\n           \"dee\": [\"ben\", \"cy\", \"eve\"], \"eve\": [\"dee\"], \"fay\": []}\n\ndef separation(start):\n    distance = {start: 0}\n    queue = deque([start])\n    while queue:\n        person = queue.popleft()\n        for friend in friends[person]:\n            if friend not in distance:\n                distance[friend] = distance[person] + 1\n                queue.append(friend)\n    return distance\n\nprint(separation(\"ana\"))\n\n# Expected output:\n# {'ana': 0, 'ben': 1, 'cy': 1, 'dee': 2, 'eve': 3}"
+      },
+      {
+        "title": "A realistic case: count separate rooms",
+        "paragraphs": [
+          "A floor plan uses `#` for walls and `.` for floor. Facilities wants to know how many separate rooms there are, where a room is a group of floor cells connected by moves up, down, left or right. Scan every cell. Each time you find floor that no search has visited, start a BFS that marks its whole room and add 1 to the count.",
+          "The wall row splits the plan, and the vertical walls split each half again, so there are two rooms above and two below. This is called counting connected components, and it uses the same BFS with no target."
+        ],
+        "example": "from collections import deque\n\nplan = [\"..#..\",\n        \"..#..\",\n        \"#####\",\n        \"...#.\"]\n\ndef count_rooms(plan):\n    rows, cols = len(plan), len(plan[0])\n    seen = set()\n    rooms = 0\n    for r in range(rows):\n        for c in range(cols):\n            if plan[r][c] != \".\" or (r, c) in seen:\n                continue\n            rooms += 1\n            seen.add((r, c))\n            queue = deque([(r, c)])\n            while queue:\n                cr, cc = queue.popleft()\n                for nr, nc in ((cr + 1, cc), (cr - 1, cc), (cr, cc + 1), (cr, cc - 1)):\n                    if 0 <= nr < rows and 0 <= nc < cols and plan[nr][nc] == \".\" and (nr, nc) not in seen:\n                        seen.add((nr, nc))\n                        queue.append((nr, nc))\n    return rooms\n\nprint(count_rooms(plan))\n\n# Expected output:\n# 4"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Depth-first search finds a route, but not necessarily the shortest one. Marking cells as seen only when they are taken from the queue lets one cell be queued many times. Using a list with `pop(0)` makes large searches slow. Forgetting the bounds check or the wall check walks through walls or off the grid.",
+          "Test a start next to the exit, an exit that cannot be reached, a single row and an open grid with many equally short routes."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Breadth-first search finds the fewest steps when every step costs the same. Use a `deque` as the queue, mark nodes as seen when you enqueue them and store the distance with each node. The same search without a target counts connected regions."
+        ]
       }
     ]
   },
@@ -6414,6 +6639,51 @@
         "section": "More on lists",
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Some problems ask for the best way to build something from smaller choices: the fewest coins, the cheapest set of tickets, the longest common part of two texts. Trying every combination grows exponentially. Many such problems have a useful property: the best answer for a large case is built from the best answers for smaller cases.",
+          "Dynamic programming uses that property. It solves each smaller case once, stores the answer and builds up to the full problem. It turns many exponential searches into simple loops over a table."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "First define the subproblem in words, precisely. For example, \"`best[a]` is the fewest coins that make exactly amount `a`\". Then find the recurrence, a rule that computes one answer from smaller ones. Think about the last choice: the last coin used is one of the coin values, so `best[a]` is one more than the smallest `best[a - coin]` over the coins that fit.",
+          "Set the base case, here `best[0] = 0`, and fill the table in an order that makes each smaller answer ready before it is needed. For amounts, that is from 0 upwards. Mark impossible cases with a sentinel larger than any real answer, and convert it at the end.",
+          "The alternative is recursion with memoisation: write the recurrence as a recursive function and cache its results with `functools.cache`. Both approaches compute each subproblem once."
+        ]
+      },
+      {
+        "title": "Worked example: ways to climb stairs",
+        "paragraphs": [
+          "You can climb a staircase one or two steps at a time. How many different ways reach step n? The last move was either one step from n - 1 or two steps from n - 2, so `ways(n) = ways(n - 1) + ways(n - 2)`, with one way to stand at step 0 and one way to reach step 1. Without the cache, the recursive version would recompute the same steps an exponential number of times."
+        ],
+        "example": "from functools import cache\n\n@cache\ndef ways(n):\n    if n <= 1:\n        return 1\n    return ways(n - 1) + ways(n - 2)\n\nprint([ways(n) for n in range(6)])\nprint(ways(50))\n\n# Expected output:\n# [1, 1, 2, 3, 5, 8]\n# 20365011074"
+      },
+      {
+        "title": "A realistic case: the cheapest travel passes",
+        "paragraphs": [
+          "A commuter travels on certain days of a month. A day pass costs 2 and a seven-day pass costs 7. What is the cheapest way to cover every travel day? Let `cost[d]` be the cheapest cover for all travel up to day d. On a day without travel, `cost[d] = cost[d - 1]`. On a travel day, the last pass bought was either a day pass or a seven-day pass that covers this day.",
+          "Travelling on days 1, 4, 6, 7, 8 and 20, the cheapest plan buys a seven-day pass for days 1 to 7, then day passes for 8 and 20, for a total of 11."
+        ],
+        "example": "def cheapest_passes(travel_days, last_day, day_price=2, week_price=7):\n    travel = set(travel_days)\n    cost = [0] * (last_day + 1)\n    for d in range(1, last_day + 1):\n        if d not in travel:\n            cost[d] = cost[d - 1]\n        else:\n            cost[d] = min(cost[d - 1] + day_price, cost[max(0, d - 7)] + week_price)\n    return cost[last_day]\n\nprint(cheapest_passes([1, 4, 6, 7, 8, 20], 30))\n\n# Expected output:\n# 11"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Choosing the largest option first, a greedy choice, is fast but wrong for many inputs. Defining the subproblem loosely, for example \"coins up to a\" instead of \"exactly a\", leads to a wrong recurrence. Filling the table in the wrong order reads entries that are not computed yet. Returning the sentinel instead of the problem's \"impossible\" value leaks an internal detail.",
+          "Test an amount of 0, an impossible amount, a case where greedy fails and an amount that a single coin makes."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Dynamic programming defines a precise subproblem, writes a recurrence from the last choice and fills a table from the base case upwards, so each answer is computed once. Use a sentinel for impossible cases and convert it at the end. `functools.cache` gives the same benefit to a recursive version."
+        ]
       }
     ]
   },
@@ -6586,6 +6856,51 @@
         "section": "Set types",
         "reviewed": "2026-11-08",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "Some problems have no shortcut and need a search through possibilities: puzzles, timetables, assignments with constraints. Generating every arrangement and filtering afterwards wastes time on arrangements that were doomed from their first few choices.",
+          "Backtracking builds a solution one choice at a time and abandons a partial solution as soon as it breaks a rule. Whole families of bad arrangements are never generated. It is the standard approach for constraint puzzles and small exhaustive searches."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Write a recursive function that extends a partial solution by one choice. If the solution is complete, record or count it. Otherwise, try each allowed next choice: apply it, recurse, then undo it. The undo step returns the shared state to exactly how it was, so the next choice starts from a clean position.",
+          "Check rules as early as possible, and check only what the newest choice could break. When placing the next guest, only the pair it forms with the previous seat is new. Earlier pairs were checked already.",
+          "Represent unordered pairs with `frozenset`, so `{\"Ana\", \"Ben\"}` and `{\"Ben\", \"Ana\"}` are the same key in a set. The number of arrangements grows factorially, so backtracking suits small inputs or inputs with strong constraints."
+        ]
+      },
+      {
+        "title": "Worked example: subsets that hit a total",
+        "paragraphs": [
+          "Which groups of items have a total of exactly 10? The search decides item by item whether to include it. It stops a branch early when the running total exceeds the target, because adding more positive values cannot help. Each inclusion is undone with `pop` after its branch is explored."
+        ],
+        "example": "def subsets_with_total(values, target):\n    found = []\n    chosen = []\n    def explore(index, total):\n        if total == target:\n            found.append(list(chosen))\n            return\n        if total > target or index == len(values):\n            return\n        chosen.append(values[index])\n        explore(index + 1, total + values[index])\n        chosen.pop()\n        explore(index + 1, total)\n    explore(0, 0)\n    return found\n\nprint(subsets_with_total([2, 3, 5, 7, 8], 10))\n\n# Expected output:\n# [[2, 3, 5], [2, 8], [3, 7]]"
+      },
+      {
+        "title": "A realistic case: assign people to tasks",
+        "paragraphs": [
+          "Three tasks need one person each, and each person can do only some tasks. How many complete assignments are possible? The search fills tasks in order. For each task it tries every free person who has the skill, recurses, then frees that person again.",
+          "Only Ana can review. That leaves Ben and Cy for the other two tasks, and only Cy can deploy, so there is exactly one assignment. Without the early skill check, the search would build all six orderings of three people."
+        ],
+        "example": "skills = {\"ana\": {\"review\", \"test\"}, \"ben\": {\"test\"}, \"cy\": {\"test\", \"deploy\"}}\ntasks = [\"review\", \"test\", \"deploy\"]\n\ndef count_assignments(index=0, busy=set()):\n    if index == len(tasks):\n        return 1\n    total = 0\n    for person, can_do in skills.items():\n        if person not in busy and tasks[index] in can_do:\n            busy.add(person)\n            total += count_assignments(index + 1, busy)\n            busy.remove(person)\n    return total\n\nprint(count_assignments())\n\n# Expected output:\n# 1"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Forgetting to undo a choice lets it leak into sibling branches, which produces too few or wrong results. Recording the shared list itself instead of a copy, `list(chosen)`, stores a list that later changes. Checking every pair again at each step works but repeats effort. Checking a rivalry in one direction only misses the pair written the other way round.",
+          "Test no guests, one guest, rivals who must be apart in every order and a repeated rivalry row."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "Backtracking extends a partial solution one choice at a time, recurses and then undoes the choice. Check constraints as soon as a choice is made, and only the parts that choice affects. Copy a solution when you record it, and use `frozenset` for unordered pairs."
+        ]
       }
     ]
   },
@@ -6774,6 +7089,51 @@
         "section": "Sequence indexing and numeric comparisons",
         "reviewed": "2026-10-02",
         "scope": "API behaviour for original Python 3.14 or later solutions. The algorithm reasoning and the challenge scenarios are original. This page does not prove every complexity claim."
+      }
+    ],
+    "teaching": [
+      {
+        "title": "Why this pattern matters",
+        "paragraphs": [
+          "A greedy algorithm makes the choice that looks best right now and never revisits it. When it works, it is the simplest and fastest method available. When it does not, it gives answers that look reasonable and are wrong, as the coin problem showed.",
+          "The skill is knowing when greedy is safe. That requires an argument, usually an exchange argument: show that any optimal solution can be changed to include the greedy choice without getting worse."
+        ]
+      },
+      {
+        "title": "How the pattern works",
+        "paragraphs": [
+          "Pick the rule for the greedy choice and test it against small counterexamples first. For choosing the most non-overlapping sessions, \"earliest start\" fails when an early session is very long, and \"shortest\" fails too in some layouts. \"Earliest finish\" is the rule that survives.",
+          "The exchange argument goes like this. Take any best schedule and look at its first session. Replace it with the session that finishes earliest overall. That session ends no later, so it cannot clash with anything else in the schedule, and the count stays the same. Repeat the argument for the remaining time.",
+          "Sorting by the greedy key and making one pass is the usual implementation. The argument depends on what is being optimised. If sessions had different values, earliest finish would no longer be safe."
+        ]
+      },
+      {
+        "title": "Worked example: hand out snacks",
+        "paragraphs": [
+          "Each child needs a snack of at least a certain size, and each snack can go to one child. How many children can be satisfied? Sort both lists. Give each snack, smallest first, to the least demanding unsatisfied child it can satisfy. A small snack is never wasted on a child who could have taken it later, because larger snacks remain for larger needs."
+        ],
+        "example": "def satisfied_children(needs, snacks):\n    needs, snacks = sorted(needs), sorted(snacks)\n    child = 0\n    for snack in snacks:\n        if child < len(needs) and snack >= needs[child]:\n            child += 1\n    return child\n\nprint(satisfied_children([1, 2, 3], [1, 1]))\nprint(satisfied_children([2, 3], [1, 2, 3]))\n\n# Expected output:\n# 1\n# 2"
+      },
+      {
+        "title": "A realistic case: order jobs by deadline",
+        "paragraphs": [
+          "A support team handles jobs one after another. Each job has a duration and a deadline, and the manager wants to keep the worst lateness as small as possible. The greedy rule is earliest deadline first. An exchange argument shows it is safe: swapping two neighbouring jobs that are out of deadline order never makes the worst lateness smaller.",
+          "In deadline order the jobs finish at 2, 3 and 6, each by its deadline, so the worst lateness is 0. Taking the jobs in the order given instead finishes the deadline 2 job at 6, which is 4 late."
+        ],
+        "example": "def worst_lateness(jobs):\n    time = 0\n    worst = 0\n    for duration, deadline in jobs:\n        time += duration\n        worst = max(worst, time - deadline)\n    return worst\n\njobs = [(3, 6), (1, 5), (2, 2)]\nprint(worst_lateness(jobs))\nprint(worst_lateness(sorted(jobs, key=lambda job: job[1])))\n\n# Expected output:\n# 4\n# 0"
+      },
+      {
+        "title": "Where solutions usually break",
+        "paragraphs": [
+          "Picking the earliest start or the shortest session seems sensible and fails on small counterexamples. Using `>` instead of `>=` when a session starts exactly as the last one ends rejects valid back-to-back sessions. Applying the same greedy rule when sessions have different rewards misses better totals, which needs dynamic programming instead.",
+          "Test a long early session that overlaps several short ones, back-to-back sessions, identical sessions and unsorted input."
+        ]
+      },
+      {
+        "title": "Recap",
+        "paragraphs": [
+          "A greedy algorithm commits to the locally best choice. It is correct only when an exchange argument shows that some optimal solution includes that choice. For the most non-overlapping intervals the safe rule is earliest finish, and changing the objective can make the same rule wrong."
+        ]
       }
     ]
   }
