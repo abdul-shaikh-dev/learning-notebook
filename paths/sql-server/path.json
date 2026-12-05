@@ -547,27 +547,55 @@
       "takeaway": "GROUP BY collapses rows. WHERE and HAVING filter at different stages.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "Grouping by `CustomerId` returns one row for each customer that appears in the orders. `SUM` adds amounts, `COUNT(*)` counts rows, and `AVG` calculates the mean of non-`NULL` values. Aggregates generally ignore `NULL` values, while `COUNT(*)` counts rows whatever their column values. A missing group is different from a group whose known amounts add up to zero.",
-            "`WHERE` limits the input rows before grouping. `HAVING` limits groups after the aggregate values exist. To count a customer's orders after a `LEFT JOIN`, `COUNT(o.OrderId)` counts the matched non-`NULL` identifiers. `COUNT(*)` would count the placeholder row for a customer with no order.",
-            "Always label the denominator. Average order value is the total amount divided by the order count, not by the customer count. A mean of customer means is not the overall order mean unless the weights happen to match."
-          ],
-          "example": ""
+            "Most reports are summaries: sales per customer, payments per day, errors per hour. `GROUP BY` produces them by collapsing many detail rows into one row per group. It is simple to write and easy to get subtly wrong. A filter at the wrong stage, a count of the wrong thing or an average over the wrong denominator gives a number that looks fine and means something else.",
+            "A summary is only trustworthy if it reconciles: its parts add back up to the whole, and you can say which rows went into each group and which did not. This lesson treats every aggregate as a claim at a stated grain and shows how to check it."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: groups and aggregates",
           "paragraphs": [
-            "Customer 1 has 150 across two orders, customer 2 has 200 across two, and customer 3 has 40 across one. The totals reconcile to 390 and five orders. A `HAVING` threshold of 150 includes 1 and 2."
-          ],
-          "example": "SELECT CustomerId, COUNT(*) AS OrderCount, SUM(Amount) AS Total\nFROM #LNOrders\nGROUP BY CustomerId\nHAVING SUM(Amount) >= 150\nORDER BY CustomerId;\n-- 1,2,150.00; 2,2,200.00"
+            "`GROUP BY CustomerId` forms one group for each distinct `CustomerId` in the input and returns one row per group. Every column in `SELECT` must either be listed in `GROUP BY` or be inside an aggregate, because a group has many detail values and the engine cannot pick one for you. The output grain is the list of grouping columns.",
+            "`SUM` adds values, `COUNT(*)` counts rows, `COUNT(column)` counts non-`NULL` values, `COUNT(DISTINCT column)` counts different values, and `MIN`, `MAX` and `AVG` do what their names say. Aggregates other than `COUNT(*)` ignore `NULL`. A missing group is different from a group whose known amounts add up to zero. Grouping only creates groups for values that appear in the input.",
+            "Logically, `WHERE` runs before grouping and limits the input rows. `HAVING` runs after grouping and limits the groups, so it can test aggregate values such as `SUM(Amount) >= 150`. Put row conditions in `WHERE`, where they also reduce the work, and only group conditions in `HAVING`."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "A report that excludes customers with no orders may be fine for sales totals but wrong for customer coverage. Start from the customer table when that population must be preserved, and make the no-order policy explicit."
+            "Customer 1 has 150.00 across two orders, customer 2 has 200.00 across two and customer 3 has 40.00 across one. Those three totals reconcile to 390.00 and five orders. `HAVING SUM(Amount) >= 150` then keeps customers 1 and 2. Customer 3 was grouped but filtered out afterwards. Customer 4 never formed a group, because Dia has no order rows to group."
           ],
-          "example": ""
+          "example": "SELECT CustomerId, COUNT(*) AS OrderCount, SUM(Amount) AS Total\nFROM #LNOrders\nGROUP BY CustomerId\nHAVING SUM(Amount) >= 150\nORDER BY CustomerId;\n\n-- Expected output:\n-- CustomerId | OrderCount | Total\n-- 1 | 2 | 150.00\n-- 2 | 2 | 200.00"
+        },
+        {
+          "title": "A realistic case: a daily summary that reconciles",
+          "paragraphs": [
+            "A daily report should prove its own total. `GROUP BY ROLLUP(OrderDate)` returns one row per date and then one extra row for all dates together. In the extra row the grouping column is `NULL`, and `GROUPING(OrderDate)` returns 1 to show it is a total rather than a missing date. Ordering by `GROUPING` first puts the total last.",
+            "The three daily rows add up to the total row: 100.00 plus 130.00 plus 160.00 is 390.00, and 1 plus 2 plus 2 is 5. `SUM(CASE ...)` counts only some rows within each group, here the orders of 100 or more. This pattern, called conditional aggregation, puts several related counts side by side in one pass."
+          ],
+          "example": "SELECT CASE WHEN GROUPING(OrderDate) = 1 THEN N'All dates'\n            ELSE CONVERT(nvarchar(10), OrderDate, 23) END AS Day,\n       COUNT(*) AS Orders, SUM(Amount) AS Total,\n       SUM(CASE WHEN Amount >= 100 THEN 1 ELSE 0 END) AS LargeOrders\nFROM #LNOrders\nGROUP BY ROLLUP(OrderDate)\nORDER BY GROUPING(OrderDate), OrderDate;\n\n-- Expected output:\n-- Day | Orders | Total | LargeOrders\n-- 2026-01-01 | 1 | 100.00 | 1\n-- 2026-01-02 | 2 | 130.00 | 0\n-- 2026-01-03 | 2 | 160.00 | 1\n-- All dates | 5 | 390.00 | 2"
+        },
+        {
+          "title": "Label the denominator",
+          "paragraphs": [
+            "Average order value is the total amount divided by the order count: 390.00 over 5 orders is 78.00. The mean of each customer's mean is a different number. Customers 1, 2 and 3 average 75.00, 100.00 and 40.00, and the mean of those is about 71.67. It weights a one-order customer the same as a two-order customer. Neither is wrong in general, but only one answers \"what is our average order?\".",
+            "Counting after a `LEFT JOIN` needs the same care. `COUNT(o.OrderId)` counts the matched non-`NULL` identifiers. `COUNT(*)` would also count the placeholder row for a customer with no order, giving Dia one order she never placed."
+          ],
+          "example": "SELECT AVG(Amount) AS OrderMean FROM #LNOrders;\n\nSELECT AVG(CustomerMean) AS MeanOfCustomerMeans\nFROM (SELECT AVG(Amount) AS CustomerMean\n      FROM #LNOrders GROUP BY CustomerId) AS m;\n\nSELECT c.CustomerId, COUNT(*) AS RowsAfterJoin, COUNT(o.OrderId) AS Orders\nFROM #LNCustomers AS c\nLEFT JOIN #LNOrders AS o ON o.CustomerId = c.CustomerId\nWHERE c.CustomerId IN (3, 4)\nGROUP BY c.CustomerId\nORDER BY c.CustomerId;\n\n-- Expected output:\n-- OrderMean\n-- 78.000000\n-- MeanOfCustomerMeans\n-- 71.666666\n-- CustomerId | RowsAfterJoin | Orders\n-- 3 | 1 | 1\n-- 4 | 1 | 0"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A report that excludes customers with no orders may be fine for sales totals but wrong for customer coverage. Start from the customer table when that population must be preserved, and make the no-order policy explicit.",
+            "Grouping after a join that fanned out sums repeated amounts, so aggregate each side at its own grain first. Putting a row condition in `HAVING` gives the right answer more slowly, but putting an aggregate condition in `WHERE` is an error. `AVG` over an integer column returns an integer, so `AVG(Quantity)` of 1 and 2 is 1. Cast to `decimal` first when the fraction matters."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`GROUP BY` returns one row per distinct key, and every selected column must be grouped or aggregated. `WHERE` filters rows before grouping and `HAVING` filters groups after. `COUNT(*)` counts rows, `COUNT(column)` counts known values and other aggregates skip `NULL`. Reconcile parts to the whole with `ROLLUP` or a separate total, and always state the denominator of an average."
+          ]
         }
       ],
       "exercise": {
@@ -606,33 +634,66 @@
       "takeaway": "A named query step makes a long query easier to follow. It does not store the result.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A subquery is a query inside another statement. `EXISTS` asks whether at least one matching row exists without multiplying the outer row. A common table expression (CTE) names a result within the next statement, so a long transformation can be read in stages.",
-            "A CTE is scoped to that one following statement. It is not a permanent table or a guaranteed performance cache. Prefix WITH with a semicolon when a preceding statement might lack its terminator. Multiple CTEs in one WITH are separated by commas.",
-            "For this report, first reduce payments to one row per `OrderId`, then attach that total to the orders. This changes the grain before the join so a two-payment order no longer duplicates its amount."
-          ],
-          "example": ""
+            "Real questions need several steps. \"Which orders are underpaid?\" means: total the payments per order, attach the totals to the orders, then compare. Written as one flat query, those steps blur together and the grain changes are hard to see. Subqueries and common table expressions let you name each step and build the answer in stages a reader can check.",
+            "They also solve the join problem from lesson 4. If you reduce payments to one row per order first, joining them to orders can no longer repeat an order amount. Naming that step makes the grain change visible in the code."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: subqueries",
           "paragraphs": [
-            "Order 104 has no payment total, so it is `NULL` after the join. `COALESCE` turns that absence into zero for this one amount calculation only. Keep a separate missing-payment flag when the workflow needs it."
-          ],
-          "example": ";WITH Paid AS (\n SELECT OrderId, SUM(Amount) AS PaidAmount FROM #LNPayments GROUP BY OrderId\n)\nSELECT o.OrderId, o.Amount, COALESCE(p.PaidAmount,0) AS PaidAmount\nFROM #LNOrders o LEFT JOIN Paid p ON p.OrderId=o.OrderId\nORDER BY o.OrderId;\n-- 101:100;102:50;103:70;104:0;105:45 paid"
+            "A subquery is a query inside another statement. A scalar subquery returns one value and can stand anywhere a value can, such as `(SELECT SUM(Amount) FROM #LNOrders)`. A derived table is a subquery in `FROM` with an alias, and the outer query treats it as a table. A correlated subquery refers to the outer row, so it is evaluated, logically, once per outer row.",
+            "`EXISTS (subquery)` is true when the subquery returns at least one row. It never multiplies the outer row, however many matches there are, which makes it the right tool for \"has at least one\" and, with `NOT EXISTS`, for \"has none\". `IN (subquery)` works for \"has at least one\" too, but `NOT IN` has a trap with `NULL`, shown below."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: common table expressions",
           "paragraphs": [
-            "`NOT IN` against a list containing `NULL` can unexpectedly reject rows because of UNKNOWN comparisons. `NOT EXISTS` with an explicit equality is usually a clearer expression for unmatched keys. Never discard unknown keys before recording their exception count."
+            "A common table expression (CTE) names a result within the next statement: `WITH Paid AS (...) SELECT ... FROM Paid`. Several CTEs in one `WITH` are separated by commas, and a later one can read an earlier one. This lets a long transformation read top to bottom, one named idea per step.",
+            "A CTE is scoped to that one following statement. It is not a permanent table, and it is not a cache. If the statement refers to a CTE twice, the engine may compute it twice. When you need a result stored for several statements, use a temporary table, which lesson 9 covers. Start `WITH` with a semicolon, as in `;WITH`, when the previous statement might lack its terminator, because `WITH` also has other meanings in T-SQL."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The `Paid` CTE reduces six payments to one row per `OrderId`: 101 has 100.00, 102 has 50.00, 103 has 70.00, 105 has 45.00 and the unknown order 999 has 20.00. The outer query starts from the five orders and left-joins those totals, so each order appears once. Order 104 has no payment total, so its value is `NULL` after the join. `COALESCE` turns that absence into zero for this one calculation. Payment 999 never matches an order and drops out, which is correct here but must be reported elsewhere."
           ],
-          "example": ""
+          "example": ";WITH Paid AS (\n  SELECT OrderId, SUM(Amount) AS PaidAmount\n  FROM #LNPayments\n  GROUP BY OrderId\n)\nSELECT o.OrderId, o.Amount, COALESCE(p.PaidAmount, 0) AS PaidAmount\nFROM #LNOrders AS o\nLEFT JOIN Paid AS p ON p.OrderId = o.OrderId\nORDER BY o.OrderId;\n\n-- Expected output:\n-- OrderId | Amount | PaidAmount\n-- 101 | 100.00 | 100.00\n-- 102 | 50.00 | 50.00\n-- 103 | 80.00 | 70.00\n-- 104 | 120.00 | 0.00\n-- 105 | 40.00 | 45.00"
+        },
+        {
+          "title": "A realistic case: classify every order in stages",
+          "paragraphs": [
+            "A finance team wants each order labelled as paid, part paid, unpaid or overpaid. Two CTEs keep the steps apart. `Paid` changes the payment grain to one row per order. `Compared` attaches it and keeps both the amount due and the amount paid, with `NULL` still meaning \"no payment at all\". The final `SELECT` only classifies.",
+            "Keeping the classification separate from the arithmetic makes each part easy to check. The `CASE` tests `NULL` first, so an order with no payment is \"unpaid\" rather than falling into a comparison that is unknown. Order 105 shows that overpayment is real data and needs its own label."
+          ],
+          "example": ";WITH Paid AS (\n  SELECT OrderId, SUM(Amount) AS PaidAmount\n  FROM #LNPayments GROUP BY OrderId\n), Compared AS (\n  SELECT o.OrderId, o.Amount AS Due, p.PaidAmount\n  FROM #LNOrders AS o\n  LEFT JOIN Paid AS p ON p.OrderId = o.OrderId\n)\nSELECT OrderId,\n       CASE WHEN PaidAmount IS NULL THEN N'unpaid'\n            WHEN PaidAmount < Due THEN N'part paid'\n            WHEN PaidAmount = Due THEN N'paid'\n            ELSE N'overpaid' END AS Status\nFROM Compared\nORDER BY OrderId;\n\n-- Expected output:\n-- OrderId | Status\n-- 101 | paid\n-- 102 | paid\n-- 103 | part paid\n-- 104 | unpaid\n-- 105 | overpaid"
+        },
+        {
+          "title": "NOT IN and NULL",
+          "paragraphs": [
+            "Suppose a list of order numbers to exclude contains a `NULL`, perhaps from a payment row with a missing order number. `OrderId NOT IN (list)` means \"not equal to every value in the list\". Comparing with `NULL` is unknown, so the whole condition is never true, and the query returns no rows at all. `NOT EXISTS` compares each pair separately, ignores the `NULL` row and correctly finds order 104."
+          ],
+          "example": "DECLARE @Paid TABLE (OrderId int NULL);\nINSERT @Paid VALUES (101), (102), (103), (105), (NULL);\n\nSELECT COUNT(*) AS NotInResult FROM #LNOrders\nWHERE OrderId NOT IN (SELECT OrderId FROM @Paid);\n\nSELECT o.OrderId AS NotExistsResult FROM #LNOrders AS o\nWHERE NOT EXISTS (SELECT 1 FROM @Paid AS p WHERE p.OrderId = o.OrderId);\n\n-- Expected output:\n-- NotInResult\n-- 0\n-- NotExistsResult\n-- 104"
         },
         {
           "title": "Trace the payment grain before combining queries",
           "paragraphs": [
             "Order 101 has payments 60 and 40. A direct join produces two rows carrying the same order amount of 100. Grouping payments first produces one row, `OrderId` 101 with `PaidAmount` 100, so the later join keeps one row for that order.",
-            "Before the capstone, optionally adapt the example to return `OrderId`, `Due`, `Paid` and `Outstanding` for all five orders. Outstanding is Due minus Paid. Keep unpaid orders and report unmatched incoming payments separately using this lesson's exercise. Check five order rows, Due 390, matched Paid 265 and Outstanding 125. The orphan payment of 20 belongs in the exception output and must not reduce those balances."
+            "Before the capstone, optionally adapt the worked example to return `OrderId`, `Due`, `Paid` and `Outstanding` for all five orders. Outstanding is Due minus Paid. Keep unpaid orders and report unmatched incoming payments separately using this lesson's exercise. Check five order rows, Due 390, matched Paid 265 and Outstanding 125. The orphan payment of 20 belongs in the exception output and must not reduce those balances."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A scalar subquery that returns more than one row raises an error at run time, so make sure it is keyed or aggregated. A CTE referenced several times may be evaluated several times, which can be slow or, with non-deterministic functions, inconsistent. A CTE does not change the meaning of the query: if the logic double-counts, naming it does not fix it.",
+            "Never discard unknown keys silently. The worked example drops payment 999 because it starts from orders, so record unmatched payments in a separate exception query. Prefer `NOT EXISTS` to `NOT IN` whenever the inner column can be `NULL`."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Subqueries compute a value, a derived table or a yes-or-no test inside another query. `EXISTS` and `NOT EXISTS` test for matches without multiplying rows and behave correctly with `NULL`. A CTE names a step for the next statement only, which makes grain changes visible and long queries readable. Change the grain before you join, and report what the join leaves out."
           ]
         }
       ],
@@ -672,27 +733,56 @@
       "takeaway": "A window calculation retains detail rows while looking across related rows.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "`GROUP BY` collapses a group to fewer rows. A window function uses `OVER` to calculate across a related set while keeping each original row. `PARTITION BY` starts a separate window for each customer, and `ORDER BY` sets the sequence within it.",
-            "`ROW_NUMBER` assigns sequential numbers. To select the latest order reliably, order by `OrderDate` descending and then `OrderId` descending. The identifier resolves same-date ties. `RANK` and `DENSE_RANK` treat ties differently, so select a function to match the business question rather than because its name sounds right.",
-            "For a running sum, explicitly use `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`. That means every preceding row plus this one in the specified order. The outer query still needs `ORDER BY` to control display order."
-          ],
-          "example": ""
+            "Many questions compare a row with the rows around it. What is each customer's latest order? What is the running balance after each payment? What share of the day's sales does this order represent? `GROUP BY` cannot answer them directly, because it collapses the detail rows you want to keep.",
+            "Window functions compute across a set of related rows while keeping every row. They replace self-joins and correlated subqueries that were slow and hard to read, and they are standard in reporting, deduplication and time-series work."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: OVER, PARTITION BY and ORDER BY",
           "paragraphs": [
-            "Ben's two orders are on January 2 and 3, so his running total is 80, then 200. Ada's is 100, then 150. Chen's is 40. The result still has five order rows."
-          ],
-          "example": "SELECT CustomerId, OrderId, Amount,\n SUM(Amount) OVER (PARTITION BY CustomerId ORDER BY OrderDate,OrderId\n ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningTotal\nFROM #LNOrders ORDER BY CustomerId,OrderDate,OrderId;"
+            "A window function is followed by `OVER (...)`, which defines the window of rows it looks at. `PARTITION BY CustomerId` starts a separate window for each customer, like a group that does not collapse. `ORDER BY` inside `OVER` sets the sequence within each window. The outer query still needs its own `ORDER BY` to control the display order.",
+            "Ranking functions number rows in window order. `ROW_NUMBER` gives 1, 2, 3 and so on with no ties. `RANK` gives tied rows the same number and then skips, as in 1, 2, 2, 4. `DENSE_RANK` gives ties the same number without gaps: 1, 2, 2, 3. Choose the function that matches the business question, and add a unique tie-breaker such as `OrderId` when you need `ROW_NUMBER` to be repeatable.",
+            "Aggregates such as `SUM` and `COUNT` also accept `OVER`. Without `ORDER BY`, `SUM(Amount) OVER (PARTITION BY CustomerId)` is the customer's total, repeated on each of their rows. With `ORDER BY`, it becomes a running total. For a running sum, explicitly write `ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW`: every preceding row plus this one, in the stated order. Lesson 16 explains why the explicit frame matters.",
+            "Window functions are evaluated after `WHERE`, `GROUP BY` and `HAVING`, at the `SELECT` stage. That is why a window result cannot be filtered in the same query's `WHERE`. Compute it in a CTE, then filter outside."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "`ROW_NUMBER` is not a stored primary key, and it can change when the input changes. To select the latest row, rank in a CTE and filter `rn=1` outside it. `WHERE` in the same `SELECT` cannot filter on the alias."
+            "The window restarts for each customer. Ada's orders are 100.00 then 50.00, so her running total is 100.00, then 150.00. Ben's orders are on 2 and 3 January, so his is 80.00, then 200.00. Chen has one order of 40.00. All five order rows remain, each with its own running total."
           ],
-          "example": ""
+          "example": "SELECT CustomerId, OrderId, Amount,\n       SUM(Amount) OVER (PARTITION BY CustomerId\n                         ORDER BY OrderDate, OrderId\n                         ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS RunningTotal\nFROM #LNOrders\nORDER BY CustomerId, OrderDate, OrderId;\n\n-- Expected output:\n-- CustomerId | OrderId | Amount | RunningTotal\n-- 1 | 101 | 100.00 | 100.00\n-- 1 | 102 | 50.00 | 150.00\n-- 2 | 103 | 80.00 | 80.00\n-- 2 | 104 | 120.00 | 200.00\n-- 3 | 105 | 40.00 | 40.00"
+        },
+        {
+          "title": "Ranking ties",
+          "paragraphs": [
+            "Ordering the orders by date gives two ties: 102 and 103 on 2 January, 104 and 105 on 3 January. `ROW_NUMBER` breaks them with `OrderId`. `RANK` gives tied rows the same rank and skips the next numbers. `DENSE_RANK` gives the same rank without skipping. \"Orders on the second-earliest date\" means `DENSE_RANK = 2`, not `ROW_NUMBER = 2`."
+          ],
+          "example": "SELECT OrderId, OrderDate,\n       ROW_NUMBER() OVER (ORDER BY OrderDate, OrderId) AS RowNum,\n       RANK()       OVER (ORDER BY OrderDate) AS RankNum,\n       DENSE_RANK() OVER (ORDER BY OrderDate) AS DenseNum\nFROM #LNOrders\nORDER BY OrderDate, OrderId;\n\n-- Expected output:\n-- OrderId | OrderDate | RowNum | RankNum | DenseNum\n-- 101 | 2026-01-01 | 1 | 1 | 1\n-- 102 | 2026-01-02 | 2 | 2 | 2\n-- 103 | 2026-01-02 | 3 | 2 | 2\n-- 104 | 2026-01-03 | 4 | 4 | 3\n-- 105 | 2026-01-03 | 5 | 4 | 3"
+        },
+        {
+          "title": "A realistic case: share of a total, kept beside the detail",
+          "paragraphs": [
+            "A customer statement shows each order beside the customer's total and its share of it. With `GROUP BY` you would need a second query and a join. With windows, `SUM(Amount) OVER (PARTITION BY CustomerId)` puts the total on every row, and the share is a simple division on the same row.",
+            "Multiplying by `100.0` before dividing makes the arithmetic decimal, and the `CAST` rounds the display to one decimal place. Each customer's shares add up to 100, which is a quick check that the partition is right.",
+            "The same idea removes duplicates. When a staging table holds several copies of one business key, `ROW_NUMBER() OVER (PARTITION BY BusinessKey ORDER BY LoadedAt DESC)` numbers the copies newest first. Keeping the rows numbered 1 keeps exactly one copy per key, and the rows numbered 2 or more are the duplicates to report. Because every row stays visible until you filter, you can count and inspect the duplicates before deciding what to drop."
+          ],
+          "example": "SELECT CustomerId, OrderId, Amount,\n       SUM(Amount) OVER (PARTITION BY CustomerId) AS CustomerTotal,\n       CAST(100.0 * Amount / SUM(Amount) OVER (PARTITION BY CustomerId)\n            AS decimal(5,1)) AS PercentOfCustomer\nFROM #LNOrders\nORDER BY CustomerId, OrderId;\n\n-- Expected output:\n-- CustomerId | OrderId | Amount | CustomerTotal | PercentOfCustomer\n-- 1 | 101 | 100.00 | 150.00 | 66.7\n-- 1 | 102 | 50.00 | 150.00 | 33.3\n-- 2 | 103 | 80.00 | 200.00 | 40.0\n-- 2 | 104 | 120.00 | 200.00 | 60.0\n-- 3 | 105 | 40.00 | 40.00 | 100.0"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`ROW_NUMBER` is not a stored primary key, and it can change when the input changes. Without a unique tie-breaker it can even differ between two runs on the same data. To select the latest row, rank in a CTE and filter `rn = 1` outside it. `WHERE` in the same `SELECT` cannot filter on the alias.",
+            "An aggregate window with `ORDER BY` but no explicit frame uses `RANGE`, which treats tied rows as one step and can give the same running total to several rows. Large partitions with an `ORDER BY` need sorting, which costs memory and time, so an index that matches `PARTITION BY` and `ORDER BY` can help."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A window function looks across related rows and keeps every row. `PARTITION BY` sets the groups, `ORDER BY` inside `OVER` sets the sequence and an explicit `ROWS` frame defines a running calculation. `ROW_NUMBER`, `RANK` and `DENSE_RANK` differ only in how they treat ties. Filter on a window result in an outer query, and add a unique tie-breaker whenever the order must be repeatable."
+          ]
         }
       ],
       "exercise": {
@@ -731,34 +821,68 @@
       "takeaway": "Pass data as typed parameters. Keep the SQL text separate from the values.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A parameter is a named input with a declared SQL type. Parameters make the value contract explicit, and they avoid building SQL by joining user text into it. Applications should bind parameters through their database driver. Parameters help prevent SQL injection through values. They do not replace access control or input validation.",
-            "A stored procedure is a named database program invoked with `EXEC`. It can contain queries and control flow. `SET NOCOUNT ON` suppresses row-count messages, not the query result. The lesson example creates a local temporary procedure, so it disappears when this SQL session ends and changes no permanent application code.",
-            "In SSMS, `CREATE PROCEDURE` belongs in its own batch, so the `GO` separators below matter. For this lesson only, the procedure relies on the caller's temporary fixture. A deployed procedure normally uses fully qualified permanent tables with a designed permission model."
-          ],
-          "example": ""
+            "Applications rarely run fixed queries. They ask for one customer's orders, payments above a threshold or a report for a chosen date. The tempting shortcut is to paste the value into the SQL text. That shortcut is the cause of SQL injection, one of the most damaging and common security flaws, and it also makes the database compile a new plan for every value.",
+            "Parameters keep the SQL text fixed and pass values separately, with declared types. Stored procedures go further and give a database operation a name, a typed interface and its own permissions. Together they are how production code talks to SQL Server safely."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: variables and parameters",
           "paragraphs": [
-            "Requesting `CustomerId` 2 produces orders 103 and 104. Calling the same procedure for 4 gives an empty result because Dia has no orders. That is a legitimate result, not a SQL exception."
-          ],
-          "example": "IF OBJECT_ID('tempdb..#LNOrdersForCustomer') IS NOT NULL DROP PROCEDURE #LNOrdersForCustomer;\nGO\nCREATE PROCEDURE #LNOrdersForCustomer @CustomerId int\nAS\nBEGIN\n SET NOCOUNT ON;\n SELECT OrderId,Amount FROM #LNOrders WHERE CustomerId=@CustomerId ORDER BY OrderId;\nEND;\nGO\nEXEC #LNOrdersForCustomer @CustomerId=2;"
+            "Inside a batch, `DECLARE @Minimum decimal(12,2) = 90;` creates a local variable with a type and an initial value. A parameter is the same idea at an interface: a named input with a declared SQL type, supplied by the caller. The type is part of the contract. A caller who passes text where an `int` is expected gets a conversion error instead of a silently different query.",
+            "Applications should bind parameters through their database driver, for example with placeholders in Python's `pyodbc` or `SqlParameter` objects in .NET. The driver sends the SQL text and the values separately, so a value can never become part of the SQL syntax. Parameters protect against injection through values. They do not replace access control or input validation."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: stored procedures",
           "paragraphs": [
-            "Identifiers such as table names cannot be passed as ordinary value parameters. If identifiers must vary, use a controlled allowlist and proper quoting. Do not join them in from arbitrary input. Different parameter values can also match very different numbers of rows, so reusing a plan does not guarantee good performance."
+            "A stored procedure is a named database program invoked with `EXEC`. It declares its parameters, can contain several statements and control flow, and can return result sets, output parameters and an integer return code. Permission to execute a procedure can be granted without granting access to its tables, which lets the procedure be the only way in.",
+            "`SET NOCOUNT ON` at the start suppresses row-count messages, not the query result, which avoids confusing some client libraries. A parameter can have a default, as in `@MinAmount decimal(12,2) = 0`, so callers may leave it out. An `OUTPUT` parameter passes a value back to the caller.",
+            "In SSMS, `CREATE PROCEDURE` must be the only statement in its batch, so the `GO` separators below matter. The lesson examples create local temporary procedures, whose names start with `#`. They disappear when this session ends and change no permanent code. For this lesson only, they rely on the caller's temporary fixture. A deployed procedure normally uses permanent tables with a designed permission model."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The procedure takes one typed parameter and returns that customer's orders. Requesting customer 2 returns orders 103 and 104. Calling the same procedure for customer 4 returns an empty result with the same columns, because Dia has no orders. An empty result is a legitimate answer, not an error, and the caller should handle it."
           ],
-          "example": ""
+          "example": "CREATE PROCEDURE #LNOrdersForCustomer @CustomerId int\nAS\nBEGIN\n  SET NOCOUNT ON;\n  SELECT OrderId, Amount\n  FROM #LNOrders\n  WHERE CustomerId = @CustomerId\n  ORDER BY OrderId;\nEND;\nGO\nEXEC #LNOrdersForCustomer @CustomerId = 2;\nEXEC #LNOrdersForCustomer @CustomerId = 4;\n\n-- Expected output:\n-- OrderId | Amount\n-- 103 | 80.00\n-- 104 | 120.00\n-- OrderId | Amount"
+        },
+        {
+          "title": "A realistic case: defaults, validation and output parameters",
+          "paragraphs": [
+            "A summary procedure validates its input, applies an optional threshold and hands two values back through `OUTPUT` parameters. `THROW` stops with a clear error when the required customer is missing, rather than quietly returning nothing. The caller declares variables to receive the outputs and marks them `OUTPUT` in the call too.",
+            "The first call leaves `@MinAmount` at its default of 0, so it counts both of Ben's orders. The second passes 100, so only order 104 counts. The third passes `NULL` and is caught, which shows the validation working."
+          ],
+          "example": "CREATE PROCEDURE #LNCustomerSummary\n  @CustomerId int,\n  @MinAmount decimal(12,2) = 0,\n  @OrderCount int OUTPUT,\n  @Total decimal(12,2) OUTPUT\nAS\nBEGIN\n  SET NOCOUNT ON;\n  IF @CustomerId IS NULL THROW 50001, N'CustomerId is required.', 1;\n  SELECT @OrderCount = COUNT(*), @Total = COALESCE(SUM(Amount), 0)\n  FROM #LNOrders\n  WHERE CustomerId = @CustomerId AND Amount >= @MinAmount;\nEND;\nGO\nDECLARE @n int, @t decimal(12,2);\nEXEC #LNCustomerSummary @CustomerId = 2, @OrderCount = @n OUTPUT, @Total = @t OUTPUT;\nPRINT CONCAT(N'all: ', @n, N' orders, ', @t);\nEXEC #LNCustomerSummary 2, 100, @n OUTPUT, @t OUTPUT;\nPRINT CONCAT(N'100 or more: ', @n, N' order, ', @t);\nBEGIN TRY\n  EXEC #LNCustomerSummary NULL, 0, @n OUTPUT, @t OUTPUT;\nEND TRY\nBEGIN CATCH PRINT CONCAT(N'rejected: ', ERROR_MESSAGE()); END CATCH;\n\n-- Expected output:\n-- all: 2 orders, 200.00\n-- 100 or more: 1 order, 120.00\n-- rejected: CustomerId is required."
         },
         {
           "title": "Bind a value to dynamic SQL",
           "paragraphs": [
-            "`sys.sp_executesql` takes the SQL text, a declaration of its parameters, and then their values. The `N` prefix marks a Unicode string. The parameter name inside the SQL text must match the declaration. In this example, `@Customer` is an `int`, and changing its value does not change the SQL text. Adapt the pattern to a decimal amount for the exercise."
+            "`sys.sp_executesql` takes the SQL text, a declaration of its parameters, and then their values. The `N` prefix marks a Unicode string. The parameter name inside the SQL text must match the declaration. In this example, `@Customer` is an `int`, and changing its value does not change the SQL text, so SQL Server can reuse one plan. Adapt the pattern to a decimal amount for the exercise."
           ],
-          "example": "EXEC sys.sp_executesql\n N'SELECT OrderId FROM #LNOrders WHERE CustomerId=@Customer ORDER BY OrderId;',\n N'@Customer int', @Customer=2;\n-- 103, 104"
+          "example": "EXEC sys.sp_executesql\n  N'SELECT OrderId FROM #LNOrders WHERE CustomerId = @Customer ORDER BY OrderId;',\n  N'@Customer int', @Customer = 2;\n\n-- Expected output:\n-- OrderId\n-- 103\n-- 104"
+        },
+        {
+          "title": "Injection: pasted text compared with a parameter",
+          "paragraphs": [
+            "The input below is an attack, not a name. Pasted into the SQL text, its quote closes the string, `OR 1=1` makes the condition always true, and `--` comments out the rest. The query returns all four customers. Passed as a parameter, the same text is compared as one whole value. No customer has that name, so the count is 0."
+          ],
+          "example": "DECLARE @input nvarchar(50) = N''' OR 1=1 --';\nDECLARE @pasted nvarchar(400) =\n  N'SELECT COUNT(*) AS PastedCount FROM #LNCustomers WHERE CustomerName = N''' + @input + N''';';\nEXEC (@pasted);\nEXEC sys.sp_executesql\n  N'SELECT COUNT(*) AS BoundCount FROM #LNCustomers WHERE CustomerName = @Name;',\n  N'@Name nvarchar(50)', @Name = @input;\n\n-- Expected output:\n-- PastedCount\n-- 4\n-- BoundCount\n-- 0"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Identifiers such as table and column names cannot be passed as ordinary value parameters. If identifiers must vary, check them against a controlled allowlist and wrap them with `QUOTENAME`. Never paste them in from arbitrary input. Lesson 25 covers this in depth.",
+            "SQL Server compiles a plan using the parameter values of the first call and reuses it. If different values match very different numbers of rows, the reused plan can be slow for some of them. This is called parameter sensitivity, and lesson 22 shows how to find it. A procedure that returns different result shapes depending on its input is hard for callers to consume, so keep one shape per procedure."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Pass values as typed parameters and keep the SQL text fixed. Drivers bind parameters, and `sys.sp_executesql` does the same inside T-SQL. A stored procedure gives an operation a name, typed inputs with defaults, `OUTPUT` values and its own permissions. Validate required inputs and fail clearly with `THROW`. Parameters protect values, not identifiers, so identifiers need an allowlist."
+          ]
         }
       ],
       "exercise": {
