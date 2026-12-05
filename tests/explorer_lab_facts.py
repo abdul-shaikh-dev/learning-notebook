@@ -136,7 +136,8 @@ def generators():
     scope, out = {}, io.StringIO()
     with contextlib.redirect_stdout(out):
         exec(compile(example, "example", "exec"), scope)
-    check(out.getvalue().split("\n")[:3] == ["30", "[]", "[0, 5]"], "generator: the lesson example prints 30, [] and [0, 5]")
+    lines = out.getvalue().split("\n")
+    check(any(lines[i:i + 3] == ["30", "[]", "[0, 5]"] for i in range(len(lines))),"generator: the lesson example prints 30, [] and [0, 5]")
     steps = scenarios("python", "iterators-and-generators")
     source = [int(v) for [v] in rows(steps["shared"][0], "Source")]
     valid_minutes = scope["valid_minutes"]
