@@ -1554,7 +1554,7 @@
         {
           "title": "Recap",
           "paragraphs": [
-            "Before writing two-pointer code, test the idea by hand on a list of five values and say aloud why each move is safe. Then compare the result with a brute-force pair search on a few hundred random sorted lists, including lists with repeated values, a single value and no values at all. If the two ever disagree, the elimination argument has a gap.",
+            "Before writing two-pointer code, test the idea by hand on a list of five values and say aloud why each move is safe. Then compare the result with a brute-force pair search on a few hundred random sorted lists, including lists with repeated values, negative values, a single value and no values at all, plus targets that no pair reaches. If the two ever disagree, the elimination argument has a gap.",
             "Two pointers use order to discard candidates with proof, turning many pair and range searches into O(n) passes with O(1) extra space. Opposite-end pointers suit sums on sorted data, and same-direction pointers suit in-place filtering. State the monotonic property before trusting a move."
           ]
         }
@@ -1692,7 +1692,7 @@
           "paragraphs": [
             "Many questions are about contiguous stretches: the busiest hour, the longest run without a repeat, the shortest stretch of readings over a threshold. Checking every start and end is quadratic. A sliding window keeps a summary of the current stretch and updates it as the edges move, so each item enters and leaves at most once.",
             "There are two forms. A fixed window keeps its width and slides one step at a time. A variable window grows on the right and shrinks on the left to keep a condition true. Both depend on being able to update the summary cheaply when one item enters or leaves.",
-            "The summary is whatever the question needs: a running sum, a count per character, the position where each character was last seen. Choosing a summary that updates in constant time when one item enters or leaves is the design step. If updating it means rescanning the window, the method loses its advantage. A dictionary of counts, a running total and a deque of candidate positions are the three summaries you will use most often.",
+            "The summary is whatever the question needs: a running sum, a count per character, the position where each character was last seen. Choosing a summary that updates in constant time when one item enters or leaves is the design step. If updating it means rescanning the window, the method loses its advantage. A dictionary of counts, a running total and a deque of candidate positions are the three summaries you will use most often in window problems of every kind, from rate limits to text search.",
             "The variable form needs one more property: once a window breaks the rule, every larger window with the same left edge must break it too. Without that, shrinking from the left is not safe."
           ]
         },
@@ -2048,7 +2048,7 @@
           "title": "Why this matters",
           "paragraphs": [
             "Real routes have costs: minutes of driving, milliseconds of network latency, euros of shipping. The route with the fewest edges is often not the cheapest. Dijkstra finds the lowest total cost from one start to every reachable vertex, provided no edge has a negative cost. Navigation apps, network routing protocols and game path finding are built on it or on its descendants such as A*.",
-            "The idea is like a wave spreading out from the start that reaches nearer vertices first. A min-heap holds the frontier of the wave, ordered by the best cost found so far. Relaxing an edge means asking whether going through the current vertex is cheaper than the best known way to its neighbour, and recording the improvement if it is. A vertex can be improved several times while it waits in the heap, but once it is popped at its recorded cost, it is final.",
+            "The idea is like a wave spreading out from the start that reaches nearer vertices first. A min-heap holds the frontier of the wave, ordered by the best cost found so far. Relaxing an edge means asking whether going through the current vertex is cheaper than the best known way to its neighbour, and recording the improvement if it is. A vertex can be improved several times while it waits in the heap, but once it is popped at its recorded cost, it is final and never changes again.",
             "It is also a good example of a greedy algorithm with a proof. It always settles the closest unsettled vertex next, and the non-negative weights guarantee that no later discovery can make that vertex closer."
           ]
         },
@@ -2206,6 +2206,13 @@
       "takeaway": "Union-find answers whether two items are already connected in near-constant time, which lets Kruskal's algorithm build a minimum spanning tree from the cheapest edges.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Some questions are only about connection: are these two computers on the same network, are these two accounts the same person after merging duplicates, does adding this road create a loop? Running a graph search for every question repeats work. Union-find keeps groups up to date as connections are added and answers \"same group?\" in nearly constant time.",
+            "Minimum spanning trees answer a design question: what is the cheapest set of links that connects everything? Laying cable, planning pipelines and clustering similar items all reduce to it, and Kruskal builds one by combining sorting with union-find."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "A disjoint-set structure, also called union-find, keeps items in groups. Each item points towards a parent, and the root names the group. `find` follows parents to the root. `union` links one root under the other. Two items are connected exactly when they have the same root.",
@@ -2226,6 +2233,35 @@
           "paragraphs": [
             "Kruskal is correct because of the cut property. Split the nodes into two sides in any way, and the cheapest edge crossing between them belongs to some minimum spanning tree. Each edge Kruskal accepts is the cheapest one joining its two current groups. Sorting takes the most time, so the cost is O(E log E).",
             "A minimum spanning tree minimises the total weight of the network, not the distance between any particular pair. For that, use Dijkstra from lesson 20. Equal weights can give several valid trees with the same total. So tests should compare totals and the edge count, not one exact edge list. Negative weights are fine here, unlike with Dijkstra."
+          ]
+        },
+        {
+          "title": "Worked example: trace parents through unions",
+          "paragraphs": [
+            "Start with five items, each its own root. Union A with B makes B point at A, because the sizes tie and the first root is kept. Union C with D makes D point at C. Union A with C joins two groups of size 2, so C points at A. Now D reaches A through C. A later `find(\"D\")` walks D to C to A, and path halving makes D point at A directly, so the next walk is one step shorter.",
+            "The printed parent maps show each change. E never joins anything and stays its own group."
+          ],
+          "example": "parent = {x: x for x in \"ABCDE\"}\nsize = {x: 1 for x in \"ABCDE\"}\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\ndef union(a, b):\n    ra, rb = find(a), find(b)\n    if ra == rb:\n        return\n    if size[ra] < size[rb]:\n        ra, rb = rb, ra\n    parent[rb] = ra\n    size[ra] += size[rb]\n\nfor a, b in [(\"A\", \"B\"), (\"C\", \"D\"), (\"A\", \"C\")]:\n    union(a, b)\n    print(a, b, parent)\nprint(find(\"D\"), parent[\"D\"])\n\n# Expected output:\n# A B {'A': 'A', 'B': 'A', 'C': 'C', 'D': 'D', 'E': 'E'}\n# C D {'A': 'A', 'B': 'A', 'C': 'C', 'D': 'C', 'E': 'E'}\n# A C {'A': 'A', 'B': 'A', 'C': 'A', 'D': 'C', 'E': 'E'}\n# A A"
+        },
+        {
+          "title": "A realistic case: merge duplicate customer records",
+          "paragraphs": [
+            "A company finds that customer records share email addresses or phone numbers. Any two records that share a contact detail belong to the same person, and the link is transitive: if record 1 shares an email with record 2, and record 2 shares a phone with record 3, all three are one customer. Union records that share a detail, then group them by root.",
+            "Records 1, 2 and 3 merge through a shared email and a shared phone. Record 4 has nothing in common with them and stays alone."
+          ],
+          "example": "records = {1: {\"ana@example.com\"}, 2: {\"ana@example.com\", \"555-0101\"}, 3: {\"555-0101\"}, 4: {\"ben@example.com\"}}\nparent = {r: r for r in records}\n\ndef find(x):\n    while parent[x] != x:\n        parent[x] = parent[parent[x]]\n        x = parent[x]\n    return x\n\nowner = {}\nfor record, details in records.items():\n    for detail in details:\n        if detail in owner:\n            parent[find(record)] = find(owner[detail])\n        else:\n            owner[detail] = record\n\ngroups = {}\nfor record in records:\n    groups.setdefault(find(record), []).append(record)\nprint(sorted(groups.values()))\n\n# Expected output:\n# [[1, 2, 3], [4]]"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Union-find cannot split groups. If connections can be removed, it gives stale answers, and you need a different approach such as recomputing components. Linking roots without union by size, or without path compression, can build long chains and make `find` linear.",
+            "Kruskal needs an undirected graph and fails on a disconnected one unless you accept a minimum spanning forest. A minimum spanning tree also does not give shortest paths between two vertices, which is a common confusion."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Union-find keeps disjoint groups with a parent per item, answering \"same group?\" in near-constant amortised time thanks to union by size and path halving. Kruskal sorts edges and adds each one that joins two different groups, producing a minimum spanning tree in O(E log E). Use Dijkstra for shortest paths and recompute when links can be removed."
           ]
         }
       ],
@@ -2334,6 +2370,13 @@
       "takeaway": "A locally attractive choice needs a proof, not intuition.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A greedy algorithm builds an answer one choice at a time and never reconsiders. When it is correct, it is usually the simplest and fastest solution available: sort once, scan once. Huffman coding in file compression, Kruskal and Dijkstra, and many scheduling rules are greedy.",
+            "The danger is that greedy rules feel right even when they are wrong. A rule can pass every example you think of and still fail on one you did not. This lesson is about the discipline of proving a greedy rule, or breaking it with a small counterexample, before trusting it."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "For unweighted interval scheduling, choose the interval finishing earliest among compatible intervals. Its end leaves at least as much remaining room as another first choice. An exchange argument can replace an optimal solution's first interval with this one without reducing the count."
@@ -2357,6 +2400,35 @@
           "paragraphs": [
             "Taking the largest coin seems reasonable for 1, 5 and 10, but that observation is not a proof for every set of denominations. For 1, 3, 4 with target 6, greedy takes 4+1+1, while 3+3 is better. One counterexample is enough to reject the general rule. Thousands of successful random examples would not prove it.",
             "The method-selection tests keep the failing greedy case for comparison. It is not a failing regression. The production answer in that lab is the DP result. Carry the habit over to interval scheduling. A rule based on shortest duration or earliest start needs its own argument. The proof for earliest finish does not cover it."
+          ]
+        },
+        {
+          "title": "Worked example: an exchange argument in action",
+          "paragraphs": [
+            "The exchange argument for earliest finish says: take any best schedule, swap its first interval for the interval that finishes earliest overall, and nothing breaks. The code checks this claim on small random inputs by brute force. For each input it finds the true maximum by trying every subset, then compares it with the greedy count.",
+            "Testing is not a proof, but a brute-force oracle on hundreds of small cases is the fastest way to find a counterexample if one exists. Here every case agrees. The same harness, pointed at \"shortest interval first\", finds a failure within a few tries."
+          ],
+          "example": "import random\nfrom itertools import combinations\n\ndef compatible(chosen):\n    chosen = sorted(chosen)\n    return all(a[1] <= b[0] for a, b in zip(chosen, chosen[1:]))\n\ndef best_count(intervals):\n    for k in range(len(intervals), 0, -1):\n        if any(compatible(c) for c in combinations(intervals, k)):\n            return k\n    return 0\n\ndef greedy(intervals, key):\n    count, end = 0, float(\"-inf\")\n    for start, finish in sorted(intervals, key=key):\n        if start >= end:\n            count, end = count + 1, finish\n    return count\n\nrng = random.Random(5)\nearliest_ok, shortest_fail = True, None\nfor _ in range(300):\n    intervals = [(s, s + rng.randint(1, 4)) for s in (rng.randint(0, 8) for _ in range(5))]\n    truth = best_count(intervals)\n    earliest_ok &= greedy(intervals, lambda x: x[1]) == truth\n    if shortest_fail is None and greedy(intervals, lambda x: x[1] - x[0]) != truth:\n        shortest_fail = intervals\nprint(\"earliest finish always optimal:\", earliest_ok)\nprint(\"shortest first fails somewhere:\", shortest_fail is not None)\n\n# Expected output:\n# earliest finish always optimal: True\n# shortest first fails somewhere: True"
+        },
+        {
+          "title": "A realistic case: minimum platforms at a station",
+          "paragraphs": [
+            "A station planner needs the fewest platforms so no train waits. Sort arrival and departure times separately and sweep through them in time order. Each arrival needs a platform and each departure frees one, and the peak number in use is the answer. The greedy step, always handling the next event in time, is safe because events are processed in the order they happen.",
+            "At 9:10 three trains are present, so three platforms are needed. A departure at the same minute as an arrival is processed first here, which encodes the rule that a platform freed at 9:00 can take a train arriving at 9:00."
+          ],
+          "example": "def platforms(trains):\n    events = sorted([(arrive, 1) for arrive, _ in trains] + [(leave, -1) for _, leave in trains],\n                    key=lambda e: (e[0], e[1]))\n    in_use = peak = 0\n    for _, change in events:\n        in_use += change\n        peak = max(peak, in_use)\n    return peak\n\nprint(platforms([(900, 910), (905, 1000), (910, 920), (915, 930), (1000, 1010)]))\n\n# Expected output:\n# 3"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Sorting by the wrong key, such as start instead of finish, is the usual implementation error, and the code looks almost identical to the correct version. Greedy rules fail silently: they return an answer that looks reasonable. Changing the objective breaks proofs, for example from counting intervals to maximising their total value. Tie handling also matters, as in the platform example, where processing arrivals before departures at the same time gives a different answer.",
+            "A proof covers exactly the rule it was written for. \"Earliest finish\" being optimal says nothing about \"earliest start\" or \"shortest\", so each rule needs its own argument or counterexample."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A greedy algorithm commits to the locally best choice and never backtracks. Trust it only with a proof, usually an exchange argument, and attack it with small counterexamples and brute-force oracles. Restate the objective and tie rules before reusing a greedy rule, because a small change can make it wrong."
           ]
         }
       ],
@@ -2396,6 +2468,15 @@
       "takeaway": "Explore a search tree while restoring state after each choice.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Sudoku, crossword filling, timetabling with constraints and choosing a team under a budget are search problems. There is no clever formula, so a program must explore choices. Exploring every complete arrangement can be astronomically slow, but most arrangements fail early, after a few choices. Backtracking explores choices one at a time and abandons a branch the moment it breaks a rule.",
+            "Think of the search as a tree. The root is the empty solution, each level makes one more choice and each leaf is a complete arrangement. Backtracking walks this tree depth first. Pruning cuts off a whole subtree as soon as its root breaks a rule, so the work depends on how early rules can be checked, not only on the size of the tree.",
+            "The cost of backtracking is still exponential in the worst case, so it suits small inputs or problems with strong constraints. Knowing when the search space is too large, and when pruning makes it manageable, is part of using it well.",
+            "The shape is the same every time: choose, explore, undo. Getting the undo right is what lets one shared list or set serve the whole search without copying state at every step."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Generate subsets by deciding whether each input position is included. The recursion state consists of an index and the currently selected values. When returning from the include branch, remove the appended value before exploring another branch."
@@ -2412,6 +2493,36 @@
           "title": "Correctness and cost",
           "paragraphs": [
             "There are 2^n subsets, and copying each output costs up to n. Building the output therefore costs O(n·2^n), with O(n) recursion state not counting the output. Pruning helps only when a valid condition rules out a whole branch. Duplicate input values may give duplicate subsets of values."
+          ]
+        },
+        {
+          "title": "Worked example: trace a search with pruning",
+          "paragraphs": [
+            "Place 4 queens on a 4 × 4 board so that none attack each other. Place one queen per row, choosing a column. Before placing, check that no earlier queen shares the column or a diagonal. The trace prints every placement and every backtrack. The first queen at column 0 leads to dead ends, so the search undoes it and tries column 1, which succeeds with columns 1, 3, 0, 2.",
+            "Without pruning there are 4⁴ = 256 ways to put one queen in each row. The search tried only a small fraction, because a conflict in row 2 cuts off every arrangement of rows 3 and 4 below it."
+          ],
+          "example": "def solve(n):\n    cols = []\n    def safe(col):\n        row = len(cols)\n        return all(c != col and abs(c - col) != row - r for r, c in enumerate(cols))\n    def place():\n        if len(cols) == n:\n            return True\n        for col in range(n):\n            if safe(col):\n                cols.append(col)\n                print(\"  \" * (len(cols) - 1) + f\"place row {len(cols) - 1} col {col}\")\n                if place():\n                    return True\n                cols.pop()\n        return False\n    place()\n    return cols\n\nprint(solve(4))\n\n# Expected output:\n# place row 0 col 0\n#   place row 1 col 2\n#   place row 1 col 3\n#     place row 2 col 1\n# place row 0 col 1\n#   place row 1 col 3\n#     place row 2 col 0\n#       place row 3 col 2\n# [1, 3, 0, 2]"
+        },
+        {
+          "title": "A realistic case: fill a shift rota",
+          "paragraphs": [
+            "A small clinic needs one person on each of four shifts. Each person has shifts they cannot work, and nobody may work two shifts in a row. Backtracking fills shifts in order, trying each available person, checking both rules as soon as a person is placed and undoing the choice if the rest cannot be filled.",
+            "Trace it. Shift 0 tries ana, who is free. Shift 1 skips ana, who is unavailable, and takes ben. Shift 2 tries ana again, which is allowed because ben worked shift 1. Shift 3 skips ana, who just worked, and skips ben, who is unavailable, so it takes cy. No backtracking was needed here, but changing the rules so that ana cannot work shift 2 would force the search to undo and retry earlier choices.",
+            "The search returns the first valid rota it finds. Counting all valid rotas would use the same code with a counter instead of an early return."
+          ],
+          "example": "unavailable = {\"ana\": {1}, \"ben\": {0, 3}, \"cy\": set()}\nshifts = 4\n\ndef rota():\n    chosen = []\n    def fill(shift):\n        if shift == shifts:\n            return True\n        for person in unavailable:\n            if shift in unavailable[person]:\n                continue\n            if chosen and chosen[-1] == person:\n                continue\n            chosen.append(person)\n            if fill(shift + 1):\n                return True\n            chosen.pop()\n        return False\n    return chosen if fill(0) else None\n\nprint(rota())\n\n# Expected output:\n# ['ana', 'ben', 'ana', 'cy']"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Forgetting the undo step leaks a choice into sibling branches. Recording the shared working list instead of a copy stores a list that later changes. Checking rules only when a solution is complete gives correct answers but explores every arrangement, which removes the whole benefit.",
+            "Some searches are simply too big. Forty yes-or-no choices make about a trillion combinations, so backtracking without strong pruning will not finish. Look for dynamic programming, a greedy proof or an approximation instead."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Backtracking builds a solution choice by choice, checks constraints as soon as a choice is made and undoes the choice before trying the next. Pruning early is what makes it practical. Copy completed solutions, undo every change and estimate the search size before relying on it for real inputs."
           ]
         }
       ],
@@ -2513,6 +2624,14 @@
       "takeaway": "Iteration order can determine whether an item is used once or repeatedly.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Budget planning, cargo loading, choosing which features fit in a release and picking investments under a limit all share one shape: items with a cost and a value, and a capacity you cannot exceed. Trying every subset of n items costs 2ⁿ. The 0/1 knapsack dynamic programme solves it in time proportional to the number of items times the capacity.",
+            "The state is the key design step: `dp[c]` is the best value achievable with the items processed so far and a capacity of exactly c units or less. Each item then offers two choices for every capacity, skip it or take it, and the table keeps the better one.",
+            "It is the standard example for designing a DP state carefully. A small change, such as whether each item can be used once or many times, changes only the direction of a loop, and getting that direction wrong silently answers the other problem."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "Choose a subset of items to maximize total value under an integer capacity. Each item is available once. dp[c] is the best value achievable using processed items at capacity c. Processing capacities downward keeps the current item from using an already-updated state from the same pass."
@@ -2536,6 +2655,35 @@
           "paragraphs": [
             "Capacity must be a nonnegative integer, and every weight must be a positive integer. Values must be finite numbers, as the optimisation contract states. These are the caller's preconditions. The function rejects a negative capacity and weights that are not positive. Before you use external data, also reject fractional capacity or weights, malformed pairs and values that are not finite.",
             "Use `advanced-reasoning.md` and `test_advanced_oracles.py` for the extension. Explain the invariant and the recurrence, run the bounded independent oracles, and test an implementation that is wrong on purpose."
+          ]
+        },
+        {
+          "title": "Worked example: why the loop runs downwards",
+          "paragraphs": [
+            "Take one item of weight 2 and value 3 and capacity 4, and print the table after updating it in each direction. Going downwards, capacity 4 reads `dp[2]`, which is still 0 from before this item, so the item is counted once and the best value is 3. Going upwards, capacity 2 is updated to 3 first, and then capacity 4 reads that new 3 and adds the same item again, giving 6.",
+            "The upward loop answers the unbounded problem, where every item can be reused. Neither loop is wrong in general. The direction must match the problem statement."
+          ],
+          "example": "def one_item(weight, value, capacity, downwards):\n    dp = [0] * (capacity + 1)\n    order = range(capacity, weight - 1, -1) if downwards else range(weight, capacity + 1)\n    for c in order:\n        dp[c] = max(dp[c], dp[c - weight] + value)\n    return dp\n\nprint(\"downwards\", one_item(2, 3, 4, True))\nprint(\"upwards  \", one_item(2, 3, 4, False))\n\n# Expected output:\n# downwards [0, 0, 3, 3, 3]\n# upwards   [0, 0, 3, 3, 6]"
+        },
+        {
+          "title": "A realistic case: pick features for a release",
+          "paragraphs": [
+            "A team has 10 developer-days for a release and five candidate features, each with an estimated cost in days and a value score. The 0/1 knapsack picks the most valuable set that fits. To report which features were chosen, keep the full table, one row per item, and walk backwards: if the best value changed when an item was added, that item was taken.",
+            "The best plan uses all 10 days on search, export and dark mode for a value of 17. Each feature left out either does not fit in the remaining days or would replace more value than it adds."
+          ],
+          "example": "features = [(\"search\", 5, 9), (\"export\", 3, 5), (\"dark mode\", 2, 3), (\"sso\", 6, 8), (\"audit\", 4, 4)]\ncapacity = 10\n\nn = len(features)\ntable = [[0] * (capacity + 1) for _ in range(n + 1)]\nfor i, (_, days, value) in enumerate(features, start=1):\n    for c in range(capacity + 1):\n        table[i][c] = table[i - 1][c]\n        if days <= c:\n            table[i][c] = max(table[i][c], table[i - 1][c - days] + value)\n\nchosen, c = [], capacity\nfor i in range(n, 0, -1):\n    if table[i][c] != table[i - 1][c]:\n        name, days, _ = features[i - 1]\n        chosen.append(name)\n        c -= days\nprint(table[n][capacity], chosen[::-1])\n\n# Expected output:\n# 17 ['search', 'export', 'dark mode']"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Looping capacities upwards in the one-dimensional version silently solves the unbounded problem. Using fractional or huge weights breaks the table method: the table needs one cell per unit of capacity, so a capacity of a billion is impractical even with few items. For those cases, branch and bound or approximation methods are used.",
+            "Greedy by value per unit of weight is optimal only when items can be split, as with liquids or bulk goods. For whole items it can be far from optimal."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "The 0/1 knapsack keeps the best value for every capacity and updates it item by item. Looping capacities downwards uses each item once, and upwards allows reuse. It costs O(nW) time, which depends on the numeric capacity. Keep the full table when you need the chosen items, and never trust value per weight for whole items."
           ]
         }
       ],
@@ -2637,6 +2785,14 @@
       "takeaway": "A result, a correctness argument and a complexity claim need separate evidence.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Writing an algorithm is half the work. The other half is convincing yourself and others that it is correct, that its cost is what you claim and that it behaves sensibly on the inputs it will really see. Code reviews, interviews and production incidents all test that second half.",
+            "Each kind of evidence answers a different question. A contract says what the function promises and what callers must guarantee. An invariant explains why each step keeps the partial result correct. A termination argument shows the loop or recursion ends. A complexity argument counts the work. Tests then look for places where the code does not match those arguments.",
+            "This lesson collects the habits from the whole course into a review method: state the contract, argue correctness with an invariant, justify the complexity, then test against an independent oracle and adversarial inputs. Each kind of evidence catches mistakes the others miss."
+          ]
+        },
+        {
           "title": "Model",
           "paragraphs": [
             "For a scheduling or routing project, define the graph/interval model and preconditions first. Implement a simple reference calculation for small inputs, then compare the optimized algorithm with it across generated cases. This finds edge cases without assuming that random success proves correctness."
@@ -2661,6 +2817,35 @@
           "paragraphs": [
             "Try a route problem with one optional half-price edge. A location alone is no longer enough state. Arriving at B with the discount unused leaves different choices from arriving there after spending it. Model (location, `used_discount`), and choose transitions that respect the resource limit before you pick a shortest-path method.",
             "`method_selection.py` does not implement this extension. A useful concrete case has A to B costing 8, A to C costing 3 and C to B costing 3. The ordinary cheapest cost is 6, but one half-price edge allows the direct route for 4. Test an unreachable destination and an edge with zero cost too. Passing the coin lab does not show that you can handle this richer state model."
+          ]
+        },
+        {
+          "title": "Worked example: a randomised oracle test",
+          "paragraphs": [
+            "Here is a review of a fast function that counts pairs with a sum at most k, using sorting and two pointers. The oracle checks every pair directly, which is slow but obviously correct. The harness generates hundreds of small random lists, including negative numbers, duplicates and empty lists, and stops at the first disagreement with a minimal reproducing input.",
+            "Small inputs are the point. Bugs at boundaries show up on lists of length 0 to 6, and a failing case that small is easy to trace by hand. The harness also plants a known bug, `<` instead of `<=`, to prove that it can catch one."
+          ],
+          "example": "import random\nfrom itertools import combinations\n\ndef fast(values, k, strict=False):\n    values = sorted(values)\n    left, right, count = 0, len(values) - 1, 0\n    while left < right:\n        total = values[left] + values[right]\n        if total < k or (total == k and not strict):\n            count += right - left\n            left += 1\n        else:\n            right -= 1\n    return count\n\ndef oracle(values, k):\n    return sum(1 for a, b in combinations(values, 2) if a + b <= k)\n\ndef first_failure(candidate):\n    rng = random.Random(11)\n    for _ in range(500):\n        values = [rng.randint(-5, 5) for _ in range(rng.randint(0, 6))]\n        k = rng.randint(-6, 6)\n        if candidate(values, k) != oracle(values, k):\n            return values, k\n    return None\n\nprint(\"correct version:\", first_failure(fast))\nprint(\"planted bug found:\", first_failure(lambda v, k: fast(v, k, strict=True)) is not None)\n\n# Expected output:\n# correct version: None\n# planted bug found: True"
+        },
+        {
+          "title": "A realistic case: check a complexity claim by doubling",
+          "paragraphs": [
+            "A reviewer is told that a deduplication function is linear. Wall-clock timings vary between runs, so count the basic operations instead and double the input size several times. If the count roughly doubles, the growth is linear. If it roughly quadruples, it is quadratic. The list-based version below quadruples, which contradicts the claim, and the set-based version doubles.",
+            "Doubling ratios are a cheap, honest check on a complexity claim. They also expose hidden costs, such as a membership test on a list inside a loop, that are easy to miss when reading code."
+          ],
+          "example": "def list_dedupe_steps(n):\n    seen, steps = [], 0\n    for value in range(n):\n        steps += len(seen)      # `value in seen` scans the list\n        seen.append(value)\n    return steps\n\ndef set_dedupe_steps(n):\n    return n                     # one hash lookup per value\n\nfor n in [1000, 2000, 4000]:\n    list_ratio = list_dedupe_steps(2 * n) / list_dedupe_steps(n)\n    set_ratio = set_dedupe_steps(2 * n) / set_dedupe_steps(n)\n    print(n, f\"{list_ratio:.2f}\", f\"{set_ratio:.2f}\")\n\n# Expected output:\n# 1000 4.00 2.00\n# 2000 4.00 2.00\n# 4000 4.00 2.00"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Random tests that only use large or well-behaved inputs miss the boundaries where bugs live. An oracle that shares code with the function under test shares its bugs too, so build it a different way. Timing a function once on one machine says little about its growth. Measure several sizes and look at the ratio as the input doubles.",
+            "Passing tests is evidence, not proof. For a central algorithm, write the invariant down and check that each step preserves it, because a short argument covers cases no test suite will reach."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Review an algorithm in layers: contract and preconditions, an invariant that proves correctness, a complexity argument, and tests against an independent oracle on many small and adversarial inputs. Plant a bug to check that your tests can fail. Keep each kind of evidence separate, because each catches different mistakes."
           ]
         }
       ],
