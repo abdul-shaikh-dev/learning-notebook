@@ -22,6 +22,7 @@
     { "name": "Catalog, course chunks, search and README in sync", "group": "build", "run": "node scripts/sync-catalog.cjs --check" },
     { "name": "Lessons, pages, offline worker and calculations", "group": "build", "run": "node verify.cjs" },
     { "name": "Writing rules in cleaned courses", "group": "build", "run": "node tests/prose-style.cjs" },
+    { "name": "JavaScript and TypeScript lesson examples", "group": "build", "run": "node tests/react-lesson-examples.cjs" },
     { "name": "Browser Python runtime and lesson examples", "group": "build", "run": "node tests/browser-python.cjs", "slow": true },
     { "name": "Contrast, target size and keyboard focus in Chrome", "group": "build", "run": "node tests/ui-audit.cjs", "slow": true },
     { "name": "Kubernetes context guard without a cluster", "group": "build", "run": "pwsh -NoProfile -File ./paths/kubernetes/practice/test_lab_guard.ps1", "needs": ["pwsh"] },
