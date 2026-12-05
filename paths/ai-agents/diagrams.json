@@ -133,7 +133,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "workflow": {
@@ -270,7 +270,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "instructions": {
@@ -363,7 +363,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "retrieval": {
@@ -475,7 +475,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "planning": {
@@ -568,7 +568,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "approval": {
@@ -661,7 +661,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "judges": {
@@ -870,7 +870,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   }
 }
