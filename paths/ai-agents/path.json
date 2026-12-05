@@ -880,6 +880,13 @@
       "takeaway": "State records what the application knows about a task. That covers validated inputs, observed results, pending work and the final status.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "An agent that runs for more than one step has to remember what it has done. The easy approach is to keep the whole conversation and let the model read it each time. That works until the process restarts, a second worker picks up the task, or someone asks whether the payment was actually made. A transcript can say that a step happened without proving it did.",
+            "Explicit state is a small, structured record the application owns: which tools ran, what they returned, what is still pending and what the final status is. It lets a task resume safely after a crash, lets a reviewer check progress without reading prose, and keeps the model's claims separate from facts the application recorded."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "State records what the application knows about a task. That covers validated inputs, observed results, pending work and the final status. Keep operational state separate from conversational prose.",
@@ -904,6 +911,34 @@
           "paragraphs": [
             "The research graph stores the question, evidence, draft and attempts separately. Retrieval replaces the evidence. Drafting replaces the current draft and increases the attempts. Checking chooses either an exit or one bounded revision. A node returns an update for the fields it changes. If a draft field collects strings instead of replacing its value, the next check may inspect old text next to the new answer.",
             "For now, trace the state updates on paper: empty evidence, retrieved evidence, first draft and the checked outcome. Lesson 28 introduces the optional graph you can run, with its own dependency setup. You do not need LangGraph installed to complete this state lesson."
+          ]
+        },
+        {
+          "title": "Worked example: resume safely after a crash",
+          "paragraphs": [
+            "The state below records each tool call in two phases: `started` when the application begins it, `done` with the result when it finishes. A resume function looks at the record after a restart and decides what to do with each step. A step marked started but not done is unknown, because the process may have crashed before or after the real effect.",
+            "Trace the record. The search finished, so its result is reused and not repeated. The enrolment started but never finished, so resume does not blindly repeat it. Because the tool accepts an idempotency key, repeating it with the same key is safe, and resume says so. A tool without that key would need a person or a status check before trying again."
+          ],
+          "example": "state = {\n    \"status\": \"running\",\n    \"steps\": [\n        {\"tool\": \"search\", \"key\": \"s-1\", \"phase\": \"done\", \"result\": [\"SQL-07\"]},\n        {\"tool\": \"enrol\", \"key\": \"e-1\", \"phase\": \"started\", \"idempotent\": True},\n        {\"tool\": \"email\", \"key\": \"m-1\", \"phase\": \"started\", \"idempotent\": False},\n    ],\n}\n\ndef resume_plan(state):\n    plan = []\n    for step in state[\"steps\"]:\n        if step[\"phase\"] == \"done\":\n            plan.append(f\"{step['tool']}: reuse {step['result']}\")\n        elif step.get(\"idempotent\"):\n            plan.append(f\"{step['tool']}: retry with key {step['key']}\")\n        else:\n            plan.append(f\"{step['tool']}: check status before retrying\")\n    return plan\n\nfor line in resume_plan(state):\n    print(line)\n\n# Expected output:\n# search: reuse ['SQL-07']\n# enrol: retry with key e-1\n# email: check status before retrying"
+        },
+        {
+          "title": "A realistic case: a travel booking agent",
+          "paragraphs": [
+            "A booking agent searches flights, holds a seat, takes payment and issues a ticket. In an early version, all progress lived in the conversation. When the worker restarted during payment, the new worker read the transcript, saw the model's sentence I will now take payment, and took payment again. The customer was charged twice for one ticket.",
+            "The fix was a state record per booking with one field per step and an idempotency key for each external call. After a restart, the worker reads the record, not the transcript. It sees that payment was started with key p-1, asks the payment provider for the status of p-1, and finds it already succeeded. The transcript is still kept, but only for display and review."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "State breaks when the model is allowed to write it directly. If the model's text can set status to completed, the state is only as reliable as the model's claims. Only the application should update state, and only from validated tool results and checks.",
+            "It also breaks when it grows without a schema. A free-form dictionary that any step can add keys to soon holds stale fields, duplicates and values nobody reads. Define the fields, who may change each one, and which ones are saved, and validate the record when the task resumes."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Explicit state is the application's record of a task: validated inputs, completed tool calls with results, pending work and the final status. Record started and finished separately, use idempotency keys for external effects, resume from the record rather than the transcript, and let only the application write state."
           ]
         }
       ],
@@ -944,6 +979,13 @@
       "takeaway": "Grounding connects an answer to the evidence that is available. A citation helps the reader inspect the support. It does not make a claim correct on its own.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A model can write a convincing answer about anything, including things it has never seen evidence for. For a learning assistant, a support bot or a research tool, that is the main risk: the answer sounds right, cites something, and is not supported by any source. Users trust the citation and stop checking.",
+            "Grounding is the discipline of tying each claim in an answer to evidence the application actually retrieved, and saying clearly when the evidence does not cover the question. It turns the answer from something the model believes into something a reader can check. It does not make the model correct, but it makes errors visible."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Grounding connects an answer to the evidence that is available. A citation helps the reader inspect the support. It does not make a claim correct on its own.",
@@ -961,6 +1003,36 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Retrieval can return outdated, incomplete or misleading text. Preserve source revision or date when it matters and compare conflicting evidence. An automatic citation-membership check cannot evaluate entailment. Human review or calibrated content checks remain necessary for important claims."
+          ]
+        },
+        {
+          "title": "Worked example: check citations against observed evidence",
+          "paragraphs": [
+            "The answer below is a list of claims, each with the IDs it cites. The checker does two things. It rejects any citation that was not in the retrieved evidence, and it flags claims with no citation as unsupported. It also does a crude support check: every key term in the claim must appear in at least one cited excerpt.",
+            "Trace the three claims. The first cites SQL-07, which was retrieved, and its key terms appear there, so it passes. The second cites SQL-99, which was never retrieved, so it is rejected. The third has no citation at all and is marked unsupported. The keyword check is far weaker than a real entailment check, but it catches the cheapest failures automatically."
+          ],
+          "example": "evidence = {\"SQL-07\": \"inner join returns matching row pairs from both tables\"}\n\nanswer = [\n    {\"claim\": \"an inner join returns matching row pairs\", \"cites\": [\"SQL-07\"],\n     \"terms\": [\"inner\", \"matching\", \"pairs\"]},\n    {\"claim\": \"outer joins keep unmatched rows\", \"cites\": [\"SQL-99\"], \"terms\": [\"outer\"]},\n    {\"claim\": \"inner joins are always fastest\", \"cites\": [], \"terms\": [\"fastest\"]},\n]\n\ndef check(item):\n    if not item[\"cites\"]:\n        return \"unsupported: no citation\"\n    unknown = [c for c in item[\"cites\"] if c not in evidence]\n    if unknown:\n        return f\"rejected: {unknown} not retrieved\"\n    text = \" \".join(evidence[c] for c in item[\"cites\"])\n    missing = [t for t in item[\"terms\"] if t not in text]\n    return f\"weak support, missing {missing}\" if missing else \"supported\"\n\nfor item in answer:\n    print(item[\"claim\"], \"|\", check(item))\n\n# Expected output:\n# an inner join returns matching row pairs | supported\n# outer joins keep unmatched rows | rejected: ['SQL-99'] not retrieved\n# inner joins are always fastest | unsupported: no citation"
+        },
+        {
+          "title": "A realistic case: a policy assistant for staff",
+          "paragraphs": [
+            "An HR assistant answers staff questions about leave and benefits from the company handbook. Early answers mixed handbook text with general knowledge about employment law in other countries, and staff could not tell which parts came from the handbook. One answer gave a parental leave figure from a different country's law.",
+            "The team required every sentence of an answer to cite a handbook section, and changed the prompt so the assistant says the handbook does not cover this when retrieval finds nothing relevant. The application checks that every cited section exists in the current handbook version and shows the quoted passage next to each claim. Answers became shorter and sometimes less helpful, and much more trustworthy.",
+            "They also tracked a number every week: the share of answers where a reviewer found a claim the cited passage did not support. That number, not the presence of citations, became the measure of whether grounding was working."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Grounding breaks when a citation is treated as proof. A model can cite a real, retrieved document and still state something the document does not say, or reverse its meaning. Checking that the ID exists is necessary and far from enough. Important answers need a stronger support check, either a person or an evaluated model check, on the specific claim.",
+            "It also breaks when the evidence itself is wrong or stale. An answer can be perfectly grounded in an outdated policy. Keep the source version and date with each excerpt, prefer the newest authoritative source, and surface conflicts between sources instead of silently picking one."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Grounding ties each claim to evidence the application retrieved. Reject citations to unseen sources, flag uncited claims, separate supported statements from inferences and unknowns, and let the answer say the evidence does not cover the question. A valid citation shows where to look; it does not prove the claim.",
+            "When the evidence does not answer the question, the grounded response is to say so and offer what the evidence does cover. That answer is less impressive and far more useful than a fluent guess."
           ]
         }
       ],
@@ -1001,6 +1073,13 @@
       "takeaway": "Treat tool arguments as untrusted input even when a model generated them in a structured format.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "When a model proposes a tool call, the arguments are generated text that happens to be in JSON. They can be the wrong type, out of range, include fields you never defined, or carry a value an attacker planted in the context. If the tool runs first and checks later, the damage is already done.",
+            "Validating arguments before execution is the same discipline as validating form input from a web user, because that is effectively what they are: untrusted input from outside your code. This lesson applies ordinary input validation to the agent's proposals, so that a bad proposal becomes a clear error instead of an action."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Treat tool arguments as untrusted input even when a model generated them in a structured format. Validate shape, types, bounds and domain rules before calling the tool.",
@@ -1019,6 +1098,35 @@
           "paragraphs": [
             "Structured output can reduce formatting errors but does not eliminate invalid meanings, malicious strings or authorization issues. Do not turn tool names into dynamic imports or evaluate argument text as code. A repair attempt is another decision step and must count toward the run budget.",
             "This limit applies to the given string before trimming. A live transport must also bound the serialized request body before parsing. These local checks do not stop oversized data from arriving in memory."
+          ]
+        },
+        {
+          "title": "Worked example: validate a booking request completely",
+          "paragraphs": [
+            "The `book_session` tool takes a lesson ID, a date and a duration. The validator checks that exactly those fields are present, that the lesson exists and that the user may book it, that the date is in the future, and that the duration is a real integer within limits. It returns every problem it finds, not just the first, so one retry can fix them all.",
+            "Trace the three proposals. The first is valid and becomes a clean booking request. The second has `True` as the duration, which Python treats as the integer 1; the exact type check rejects it, along with a past date. The third adds an `email` field the tool never defined; it is rejected rather than silently ignored, because an extra field like that may be an attempt to send data somewhere."
+          ],
+          "example": "from datetime import date\n\nALLOWED = {\"SQL-07\", \"PY-01\"}\nTODAY = date(2027, 3, 1)\n\ndef validate(args):\n    problems = []\n    if set(args) != {\"lesson\", \"day\", \"minutes\"}:\n        problems.append(f\"fields must be lesson, day, minutes; got {sorted(args)}\")\n        return problems\n    if args[\"lesson\"] not in ALLOWED:\n        problems.append(\"unknown or forbidden lesson\")\n    try:\n        if date.fromisoformat(args[\"day\"]) <= TODAY:\n            problems.append(\"day must be in the future\")\n    except (TypeError, ValueError):\n        problems.append(\"day must be YYYY-MM-DD\")\n    if type(args[\"minutes\"]) is not int or not 15 <= args[\"minutes\"] <= 120:\n        problems.append(\"minutes must be an integer from 15 to 120\")\n    return problems\n\nfor args in [\n    {\"lesson\": \"SQL-07\", \"day\": \"2027-03-04\", \"minutes\": 30},\n    {\"lesson\": \"SQL-07\", \"day\": \"2027-02-20\", \"minutes\": True},\n    {\"lesson\": \"PY-01\", \"day\": \"2027-03-04\", \"minutes\": 30, \"email\": \"x@example.com\"},\n]:\n    print(validate(args) or \"ok\")\n\n# Expected output:\n# ok\n# ['day must be in the future', 'minutes must be an integer from 15 to 120']\n# [\"fields must be lesson, day, minutes; got ['day', 'email', 'lesson', 'minutes']\"]"
+        },
+        {
+          "title": "A realistic case: a file tool and a path argument",
+          "paragraphs": [
+            "A coding assistant has a `read_file(path)` tool meant for the project folder. A crafted comment in one file suggests reading `../../.ssh/id_rsa`. The schema says path is a string, and the value is a string, so schema validation passes. Without a domain check, the tool would read a private key from outside the project.",
+            "The fix is to resolve the path to an absolute location and check that it is inside the allowed project root before opening it, after following any symbolic links. The tool also refuses files that match a deny list such as `.env`. These checks live in the tool, so they hold even when the model was persuaded to ask for the wrong file."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Argument validation breaks when it checks shape but not meaning. A schema can say a string of up to 80 characters; it cannot say this customer ID belongs to the signed-in user. Ownership, permissions and business rules need code that knows the domain, and that code must run before the tool, every time.",
+            "It also breaks when the application tries to repair arguments silently. Trimming whitespace is harmless; guessing a missing date or clamping an amount to the maximum changes what the action does. Either reject and let the model retry within the budget, or ask the user, and record each repair attempt as its own step."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Treat tool arguments as untrusted input. Reject unexpected fields, check exact types, bounds and formats, then check domain rules such as ownership and paths inside an allowed root. Return all problems at once, never run the tool before validation, and count each repair attempt against the budget.",
+            "Write these checks as ordinary unit tests, one per rule, so a change to the tool cannot quietly drop a check that the agent relied on."
           ]
         }
       ],
@@ -1059,6 +1167,13 @@
       "takeaway": "Tool output is also input to the agent. Check its shape, size and provenance before exposing it as an observation.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Agents feed tool results straight back into the model's context. That makes every tool output an input to the next decision. A search API that returns an error page as text, a document that is ten times longer than expected, or a record with duplicate IDs can all confuse the next step, and the model will usually carry on as if the data were fine.",
+            "Validating observations closes the other half of the loop. Arguments are checked before a tool runs; outputs are checked before the model sees them. The application decides what shape is acceptable, how much text is allowed, and how to tell no results from the source being down."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Tool output is also input to the agent. Check its shape, size and provenance before exposing it as an observation.",
@@ -1076,6 +1191,35 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Bounds are a contract, not an excuse to silently truncate important meaning. Prefer explicit clipped/partial indicators or narrower fetches when truncation is used. Even correctly shaped text can contain malicious instructions. Output validation and prompt-injection defenses address related but different problems."
+          ]
+        },
+        {
+          "title": "Worked example: an adapter that normalises observations",
+          "paragraphs": [
+            "The adapter below takes a raw upstream response and returns one of three things: a bounded list of hits marked as partial when it was cut down, an empty success, or an explicit source failure. It rejects malformed responses, removes exact duplicate IDs, refuses conflicting duplicates and clips long excerpts with a visible marker.",
+            "Trace the four responses. The first has five hits with one long excerpt; the adapter keeps three, clips the long one and marks the result as partial. The second is an empty list and becomes a normal empty success. The third is an error string instead of a list, which becomes a source failure, not an empty result. The fourth has the same ID twice with different titles, which the adapter refuses instead of guessing."
+          ],
+          "example": "def observe(raw, max_hits=3, max_chars=20):\n    hits = raw.get(\"hits\") if isinstance(raw, dict) else None\n    if not isinstance(hits, list):\n        return {\"status\": \"source_failure\"}\n    seen = {}\n    for hit in hits:\n        if hit[\"id\"] in seen and seen[hit[\"id\"]] != hit[\"title\"]:\n            return {\"status\": \"source_failure\", \"detail\": f\"conflict on {hit['id']}\"}\n        seen[hit[\"id\"]] = hit[\"title\"]\n    clipped = [t if len(t) <= max_chars else t[:max_chars].rstrip() + \" [clipped]\" for t in seen.values()]\n    ids = list(seen)\n    return {\"status\": \"ok\", \"hits\": list(zip(ids, clipped))[:max_hits],\n            \"partial\": len(ids) > max_hits or clipped != list(seen.values())}\n\nmany = {\"hits\": [{\"id\": f\"L{i}\", \"title\": \"Joins\" if i else \"A very long excerpt about joins\"} for i in range(5)]}\nfor raw in [many, {\"hits\": []}, {\"hits\": \"service unavailable\"},\n            {\"hits\": [{\"id\": \"L1\", \"title\": \"Joins\"}, {\"id\": \"L1\", \"title\": \"Loops\"}]}]:\n    print(observe(raw))\n\n# Expected output:\n# {'status': 'ok', 'hits': [('L0', 'A very long excerpt [clipped]'), ('L1', 'Joins'), ('L2', 'Joins')], 'partial': True}\n# {'status': 'ok', 'hits': [], 'partial': False}\n# {'status': 'source_failure'}\n# {'status': 'source_failure', 'detail': 'conflict on L1'}"
+        },
+        {
+          "title": "A realistic case: a web page that floods the context",
+          "paragraphs": [
+            "A research agent fetches web pages and passes their text to the model. One page is a 2 MB data dump. The fetch tool returns all of it, the context overflows, and the provider rejects the request. On a smaller but still huge page, the request succeeds, costs fifty times more than usual, and the model's answer ignores the question because the page buried it.",
+            "The team added an observation policy. Fetched pages are converted to text, limited to a fixed number of tokens, and marked as clipped when cut. The model gets a short note saying how much was removed and can request a specific section if needed. Error pages and non-text content are reported as failures instead of being passed through as text."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Observation checks break when truncation hides meaning. Cutting a table halfway or dropping the last paragraph of a policy that contains an exception can change the answer. Mark every clipped result clearly, prefer fetching a narrower section over cutting a large one, and keep the source reference so the full text can be checked.",
+            "They also break when well-formed output is assumed to be safe. A perfectly shaped search result can contain text written to manipulate the agent. Shape checks and injection defences are different layers, and an agent needs both. Lesson 21 covers the second one.",
+            "Finally, observation checks break when failures are flattened. If a timeout, a permission error and an empty result all reach the model as no results, the model may tell the user that no lesson exists when the service was only down. Keep a distinct status for each, and let the final answer say the search could not be completed when that is the truth."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Tool output is input to the next model step. Validate its shape, refuse conflicting records, bound the number and size of results, mark clipped content, and keep empty success distinct from source failure. Well-formed output can still be hostile, so combine these checks with injection defences."
           ]
         }
       ],
@@ -1116,6 +1260,13 @@
       "takeaway": "Ask for a schema, prefer provider-enforced schemas or tool calls, and still validate every field in code before acting.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Most agent steps end in something the application must act on: a tool name, an intent, an ID, a yes or no. Parsing those out of free prose is fragile. A model that answers Sure! Here is the JSON you asked for, followed by the JSON, breaks a strict parser, and one that forgets a field breaks the step that needed it.",
+            "Structured output turns the model's reply into data with a known shape. Provider features can now guarantee the shape in many cases, which removes a whole class of parsing failures. What remains is the more important question this lesson focuses on: whether the values inside a valid structure are correct, allowed and honest about uncertainty."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Applications need fields, not prose, such as an intent, an identifier or a confidence. Asking for JSON in the prompt usually works, but sometimes gives extra text, missing fields or invalid JSON. Many providers offer a stronger mode. You supply a JSON Schema, and decoding is constrained so the output parses and matches the schema's structure. A tool call (lesson 6) is the same idea, because the model fills in arguments that match a declared schema.",
@@ -1133,6 +1284,34 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Constrained decoding removes parsing failures, but it can push the model to fill a required field with a guess. Include an explicit `unknown` value or a nullable field, so the model has an honest option. Keep schemas small and flat. Deeply nested schemas with many optional parts are harder for both the model and reviewers. Version the schema with the prompt, because changing either one changes behaviour (lesson 27)."
+          ]
+        },
+        {
+          "title": "Worked example: give the model an honest way out",
+          "paragraphs": [
+            "A classifier must route support emails to one of three queues. If the schema forces a queue, a vague email still gets one, chosen with false confidence. The example compares two schemas on the same replies. The second schema adds an `unsure` option, and the application sends `unsure` cases to a person.",
+            "Trace the routing. The billing email is classified billing in both schemas. The vague email gets forced into technical under the first schema, even though the model's own reason says it cannot tell. Under the second schema the model can answer unsure, and the application routes it to a person. The structure is equally valid in both cases; only the second lets the output be truthful."
+          ],
+          "example": "import json\n\nQUEUES = {\"billing\", \"technical\", \"account\"}\n\ndef route(reply, allow_unsure):\n    data = json.loads(reply)\n    allowed = QUEUES | ({\"unsure\"} if allow_unsure else set())\n    if data[\"queue\"] not in allowed:\n        return \"invalid queue\"\n    return \"human review\" if data[\"queue\"] == \"unsure\" else data[\"queue\"]\n\nforced = ['{\"queue\": \"billing\", \"reason\": \"refund request\"}',\n          '{\"queue\": \"technical\", \"reason\": \"cannot tell what the user needs\"}']\nhonest = ['{\"queue\": \"billing\", \"reason\": \"refund request\"}',\n          '{\"queue\": \"unsure\", \"reason\": \"cannot tell what the user needs\"}']\nprint([route(r, allow_unsure=False) for r in forced])\nprint([route(r, allow_unsure=True) for r in honest])\n\n# Expected output:\n# ['billing', 'technical']\n# ['billing', 'human review']"
+        },
+        {
+          "title": "A realistic case: extracting fields from invoices",
+          "paragraphs": [
+            "A team extracts supplier, invoice number, date and total from scanned invoices with a model and a JSON Schema. Constrained output means every response parses, and the first week looks perfect. Then the accountants notice totals that are slightly wrong. On blurry scans the model filled the required total field with a plausible number rather than admitting it could not read it.",
+            "They made three changes. The total became nullable with a separate `unreadable` flag. The application now checks that line items add up to the total and that the date is not in the future. And a sample of extractions is compared each week against the accountants' corrections. Parsing errors had gone to zero on day one; correctness took these extra checks."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Structured output breaks when a valid shape is mistaken for a valid answer. An ID that matches the pattern may not exist; a confidence of 0.95 is a generated number, not a calibrated probability; an enum value may be the least wrong option the model was forced to pick. Check values against your data and rules in code.",
+            "It also breaks at the edges of generation. A response can be cut off by the output limit, refused by the model, or streamed in pieces. Check the stop reason, treat a refusal or a partial object as a failure with its own status, and parse only complete output."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Request a schema, and prefer provider-enforced schemas or tool calls over asking for JSON in prose. Keep schemas small and flat, include an honest unknown or unsure option, and treat refusals and truncated output as failures. Then check every value against real data and rules in code before acting on it."
           ]
         }
       ],
@@ -1181,6 +1360,13 @@
       "takeaway": "Retrieval selects evidence from a collection before answering.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A model's training data is fixed, general and often out of date, and it never included your documents. Retrieval brings the right evidence into context at the moment of the question: this course's lessons, your company's policies, today's prices. Most useful assistants are retrieval systems with a model attached.",
+            "When a retrieval-based assistant gives a bad answer, the cause is usually the retrieval, not the generation. The right document was not found, a stale version was found, or the relevant paragraph was split across two chunks. This lesson teaches you to check retrieval on its own before touching the prompt."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Retrieval selects evidence from a collection before answering. Keyword search, semantic search and hybrid ranking are methods with different failure modes.",
@@ -1206,6 +1392,34 @@
             "A research question asks how to recover a failed import. Document A describes setup. Document B describes rollback. Document C contains an old rollback policy. A fluent answer from A alone is a retrieval failure before it is a writing failure. Keep the chosen IDs visible, and tell missing evidence apart from evidence that contradicts itself.",
             "Try three questions against the same small corpus. One can be answered word for word, one is a paraphrase, and one is about a topic that is not there. A baseline that matches words may miss the paraphrase. Returning any list that is not empty must not allow an answer automatically. First inspect the selection, then the generation, then whether each claim is supported. An embedding model can change the ranking without solving freshness or access control.",
             "In `local_framework_lab.py`, the fixed research records let you isolate routing and model behaviour. Replace a record only after the fixed tests pass. Keep the case with no evidence while you extend retrieval. Otherwise every question can look answerable, because the retriever always returns something."
+          ]
+        },
+        {
+          "title": "Worked example: measure recall before tuning the prompt",
+          "paragraphs": [
+            "The example builds a tiny keyword retriever that ignores a few common words and three test questions, each labelled with the document that should be found. It reports recall at 2: for how many questions the right document appears in the top two results. This is measured without any model, which makes it cheap and repeatable.",
+            "Trace the three questions. The exact-term question about rollback finds the rollback document first. The paraphrase about undoing a failed import shares only the word import with the setup document, so the keyword retriever returns setup and misses rollback entirely. The question about Kubernetes has no relevant document, and the expected answer is none; any result returned for it is a false lead the generator must not use."
+          ],
+          "example": "docs = {\n    \"setup\": \"set up the import job and schedule the first import\",\n    \"rollback\": \"rollback restores the previous version after a failed load\",\n    \"old-policy\": \"legacy policy for manual recovery of imports\",\n}\n\nSTOP = {\"a\", \"the\", \"after\", \"how\", \"do\", \"i\"}\n\ndef search(question, k=2):\n    words = set(question.lower().split()) - STOP\n    scored = [(len(words & set(text.split())), doc) for doc, text in docs.items()]\n    return [doc for score, doc in sorted(scored, reverse=True) if score > 0][:k]\n\ncases = [\n    (\"rollback after a failed load\", \"rollback\"),\n    (\"how do I undo a broken import\", \"rollback\"),\n    (\"restart a kubernetes pod\", None),\n]\nhits = 0\nfor question, expected in cases:\n    found = search(question)\n    ok = (expected in found) if expected else not found\n    hits += ok\n    print(question, \"|\", found, \"|\", \"ok\" if ok else \"miss\")\nprint(f\"recall@2: {hits}/{len(cases)}\")\n\n# Expected output:\n# rollback after a failed load | ['rollback'] | ok\n# how do I undo a broken import | ['setup'] | miss\n# restart a kubernetes pod | [] | ok\n# recall@2: 2/3"
+        },
+        {
+          "title": "A realistic case: permissions in a company search assistant",
+          "paragraphs": [
+            "A company builds an assistant over its document store. In testing, an intern asks about salary bands and gets a confident answer quoting an HR spreadsheet they cannot open directly. The retriever indexed everything with one service account, and the prompt asked the model to respect permissions, which it did not reliably do.",
+            "The fix moved access control into retrieval. Each indexed chunk carries the access list of its source document, and every search filters by the asking user's groups before ranking. The model never sees what the user cannot see, so there is nothing to leak. The team also re-syncs access lists daily, because a document shared last week may have been restricted since."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Retrieval breaks on chunking. A paragraph that says refunds are allowed, followed by a paragraph that says except for sale items, can be split into two chunks, and only the first one retrieved. Choose chunk boundaries by document structure, overlap neighbouring chunks a little, and include the section heading with each chunk.",
+            "It also breaks over time. Documents change, embeddings are rebuilt with a new model, and rankings shift without anyone noticing. Keep a fixed set of retrieval test questions with known answers, including ones with no answer, and run it whenever the index, the chunking or the embedding model changes."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Retrieval selects evidence before generation, and most bad answers start with bad retrieval. Measure it on its own with labelled questions, including paraphrases and questions with no answer. Enforce permissions in the retriever, keep version and source with each chunk, and rerun the retrieval tests whenever the index changes."
           ]
         }
       ],
@@ -1260,6 +1474,13 @@
       "takeaway": "Memory is stored information reused across steps or tasks. Distinguish working task state, conversation history and longer-lived user preferences.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Users expect an assistant to remember things: that they prefer Python examples, that they already finished the SQL module, that they asked for shorter answers. Without memory, every conversation starts from nothing, and users repeat themselves. With careless memory, the assistant remembers things it should not, applies one user's facts to another, or keeps acting on a preference long after it changed.",
+            "Memory is stored data that will shape future behaviour, so it needs the same care as any other user data: where each fact came from, who it belongs to, how long it lasts and how the user can see and change it. This lesson treats memory as a small database with rules, not as a magic capability."
+          ]
+        },
+        {
           "title": "Concept",
           "paragraphs": [
             "Memory is stored information reused across steps or tasks. Distinguish working task state, conversation history and longer-lived user preferences.",
@@ -1277,6 +1498,36 @@
           "title": "Tradeoffs",
           "paragraphs": [
             "Memory can become stale, leak across users or preserve an injected instruction. Summaries are lossy and require appropriate trust labels. A vector store is a retrieval mechanism, not a complete consent, retention or authorization model. The workshop retains state only for one local run."
+          ]
+        },
+        {
+          "title": "Worked example: a memory store with scope, source and expiry",
+          "paragraphs": [
+            "The store below saves facts with a user scope, a source, a saved date and an expiry in days. It only accepts facts from trusted sources, the user's own statements or the application's records. Reading memory returns only the current user's facts that have not expired.",
+            "Trace the writes and reads. Ana's language preference comes from her own statement and is saved. A claim from a retrieved page that uploads are approved is refused, because retrieved text cannot become trusted memory. Ana's note about her deadline expires after 7 days, so on day 10 it is gone. Ben reading memory sees nothing of Ana's."
+          ],
+          "example": "TRUSTED = {\"user_statement\", \"app_record\"}\nstore = []\n\ndef remember(user, key, value, source, day, days_valid):\n    if source not in TRUSTED:\n        return f\"refused {key}: source {source}\"\n    store.append({\"user\": user, \"key\": key, \"value\": value, \"until\": day + days_valid})\n    return f\"saved {key}\"\n\ndef recall(user, day):\n    return {m[\"key\"]: m[\"value\"] for m in store if m[\"user\"] == user and day <= m[\"until\"]}\n\nprint(remember(\"ana\", \"language\", \"Python\", \"user_statement\", day=1, days_valid=365))\nprint(remember(\"ana\", \"uploads\", \"approved\", \"retrieved_page\", day=1, days_valid=365))\nprint(remember(\"ana\", \"deadline\", \"Friday\", \"user_statement\", day=1, days_valid=7))\nprint(\"ana day 5:\", recall(\"ana\", 5))\nprint(\"ana day 10:\", recall(\"ana\", 10))\nprint(\"ben day 5:\", recall(\"ben\", 5))\n\n# Expected output:\n# saved language\n# refused uploads: source retrieved_page\n# saved deadline\n# ana day 5: {'language': 'Python', 'deadline': 'Friday'}\n# ana day 10: {'language': 'Python'}\n# ben day 5: {}"
+        },
+        {
+          "title": "A realistic case: a memory that outlived its truth",
+          "paragraphs": [
+            "A tutoring assistant saved that a learner was a beginner after their first session. Six months later the learner had finished three courses, but every explanation still started from the basics, because the saved fact had no expiry and nothing updated it. The learner found the assistant condescending and stopped using it.",
+            "The team changed the design so that facts derived from behaviour, such as skill level, are recalculated from the learner's actual progress records instead of being stored as memories. Stated preferences are kept, shown on a settings page, and can be edited or deleted. Anything else saved from conversation expires after a month unless the learner confirms it.",
+            "They also stopped saving anything from pasted content automatically. Learners sometimes pasted logs containing API keys or personal details, and those had been ending up in long-term memory. Now only short, explicit preferences are saved, and the learner sees each one when it is created."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Memory breaks when it crosses scopes. A fact saved without a user ID, or keyed by a shared session, can be shown to the wrong person. Every memory read must filter by the authenticated user, enforced by the store, not by asking the model to ignore other users' facts.",
+            "It also breaks when it can be poisoned. If text from a document or a web page can become a saved memory, an attacker can plant an instruction that affects every future conversation. Save only from trusted sources, label the source, and never treat a memory as a permission.",
+            "Deletion is the last gap. If a user deletes a preference but a copy survives in a summary, an embedding index or a log, the assistant may keep acting on it. Know every place a memory is copied, and delete or expire it in all of them."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Memory is stored data that shapes future behaviour. Save facts with a user scope, a trusted source and an expiry, recalculate derived facts from real records, let users see and change what is stored, and never save secrets or untrusted text as memory. Enforce scope in the store, not in the prompt."
           ]
         }
       ],
