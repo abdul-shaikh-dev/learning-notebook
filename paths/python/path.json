@@ -516,26 +516,68 @@
     {
       "id": "collections",
       "title": "5. Store related values",
-      "takeaway": "Choose a collection by how you need to access and change data.",
+      "takeaway": "Pick a list, tuple, dictionary or set by how you need to find and change the data.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A list stores an ordered sequence, and you can change it with append or item assignment. A tuple is an ordered sequence whose item references cannot be reassigned. A dictionary maps unique keys to values. Use meaningful keys for records, such as a task title and status.",
-            "A set stores unique values. It is useful for membership checks and for removing duplicates. Set iteration order is not guaranteed for display, so sort a set before you produce predictable output. Dictionary indexing raises `KeyError` for a missing key, and get supplies an optional fallback."
+            "Real data comes in groups: the tasks in a plan, the scores of a class, the settings of a program. Storing each value in its own variable stops working after three or four values. Collections hold many values under one name.",
+            "Python offers four everyday collections, and each one answers a different question quickly. A list answers \"what is in position 3?\". A dictionary answers \"what is the value for this key?\". A set answers \"have I seen this before?\". A tuple keeps a fixed group of values together. Choosing the wrong one makes code slow or awkward. Choosing the right one often makes the solution obvious."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "The list keeps task order, while the dictionary connects task names to durations. A set removes repeated tags. The copy operation matters when you want an independent list instead of another name for the same one."
-          ],
-          "example": "tasks = [\"read\", \"code\"]\ntasks.append(\"review\")\nminutes = {\"read\": 15, \"code\": 30}\nprint(tasks[1])\nprint(minutes.get(\"review\", 0))\nprint(sorted(set([\"python\", \"study\", \"python\"])))\n\n# Expected output:\n# code\n# 0\n# ['python', 'study']"
+            "A list is an ordered sequence written in square brackets: `tasks = [\"read\", \"code\"]`. Items keep their order and can repeat. Index them like strings, from 0. Unlike strings, lists are mutable: you can change them in place. `append(x)` adds to the end, `insert(i, x)` adds at a position, `tasks[0] = \"plan\"` replaces an item, `pop()` removes and returns the last item and `remove(x)` deletes the first item equal to `x`.",
+            "A tuple is an ordered sequence in parentheses: `point = (3, 4)`. It cannot be changed after creation. Use a tuple for a fixed group whose positions have meaning, such as a coordinate or a (topic, minutes) pair. A tuple with one item needs a trailing comma, `(5,)`, because `(5)` is just the number 5 in brackets.",
+            "A dictionary maps keys to values: `minutes = {\"read\": 15, \"code\": 30}`. `minutes[\"read\"]` looks up a value by its key, and `minutes[\"review\"] = 10` adds or replaces one. Keys are unique. Assigning an existing key replaces its value. Dictionaries keep the order in which keys were first inserted. Reading a missing key with brackets raises `KeyError`. `minutes.get(\"review\", 0)` returns a fallback instead. `keys()`, `values()` and `items()` give views of the keys, the values and the (key, value) pairs.",
+            "A set holds unique values with no order: `tags = {\"python\", \"loops\"}`. Adding a value that is already present does nothing. Sets are built for membership tests. `x in tags` is fast even when the set holds a million items, while `x in some_list` has to compare against every item. Sets also support maths-style operations: `a | b` (union), `a & b` (items in both) and `a - b` (items in `a` only). `{}` makes an empty dictionary, so an empty set is written `set()`.",
+            "How do sets and dictionaries find things quickly? Each key is passed through a hash function that turns it into a number, and that number points to where the key is stored. Python can jump straight to that spot instead of searching. This is why keys and set items must be hashable: their value must never change. Strings, numbers and tuples of those are hashable. Lists and dictionaries are not, so they cannot be dictionary keys or set items."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "Worked example",
           "paragraphs": [
-            "Assigning `second = first` shares the same list, so editing either name edits that list. Use `first.copy()` for a shallow copy, and remember that nested objects are still shared. `{}` makes an empty dictionary, and `set()` makes an empty set. List indices start at zero."
+            "Trace the example. `tasks` starts with two items, and `append` adds a third at index 2. `tasks[1]` is \"code\". `minutes` is a dictionary, and `minutes[\"read\"] += 5` reads 15, adds 5 and stores 20 under the same key. `minutes.get(\"review\", 0)` returns 0 because the key is missing, and it does not add the key.",
+            "The set line removes the duplicate \"python\". A set has no reliable display order, so `sorted` turns it into a sorted list before printing. Always sort a set before showing it if the output must be predictable."
+          ],
+          "example": "tasks = [\"read\", \"code\"]\ntasks.append(\"review\")\nprint(tasks, tasks[1], len(tasks))\n\nminutes = {\"read\": 15, \"code\": 30}\nminutes[\"read\"] += 5\nprint(minutes)\nprint(minutes.get(\"review\", 0), \"review\" in minutes)\n\ntags = set([\"python\", \"study\", \"python\"])\nprint(sorted(tags))\nprint(sorted(tags & {\"python\", \"sql\"}))\n\n# Expected output:\n# ['read', 'code', 'review'] code 3\n# {'read': 20, 'code': 30}\n# 0 False\n# ['python', 'study']\n# ['python']"
+        },
+        {
+          "title": "Shared lists and copies",
+          "paragraphs": [
+            "Lesson 2 said a variable is a label on a value. With lists, that model matters. `second = first` does not copy the list. It attaches a second label to the same list. Appending through either name changes the one list both names see. `is` checks whether two names refer to the same object, while `==` checks whether two values are equal.",
+            "`first.copy()`, `list(first)` and `first[:]` make a shallow copy: a new outer list whose items are the same objects as before. That is enough for a list of numbers or strings, which cannot change. For a list of lists or a list of dictionaries, the inner objects are still shared. Changing an inner dictionary through the copy changes it in the original too. `copy.deepcopy` copies every level, at a cost in time and memory.",
+            "Trace the example. After `alias = scores`, both names refer to one list, so appending 70 through `alias` shows up in `scores`. `snapshot = scores.copy()` is a separate list, so the later append does not reach it. In the nested case, `shallow` is a new list, but `shallow[0]` is the same dictionary as `rows[0]`. Changing its \"done\" value is visible through both."
+          ],
+          "example": "scores = [90, 80]\nalias = scores\nsnapshot = scores.copy()\nalias.append(70)\nprint(scores, snapshot, alias is scores, snapshot == scores)\n\nrows = [{\"task\": \"read\", \"done\": False}]\nshallow = rows.copy()\nshallow[0][\"done\"] = True\nprint(rows[0][\"done\"], shallow is rows, shallow[0] is rows[0])\n\n# Expected output:\n# [90, 80, 70] [90, 80] True False\n# True False True"
+        },
+        {
+          "title": "A realistic case: choosing the structure for a study log",
+          "paragraphs": [
+            "You record study sessions and need to answer three questions. What did I do, in order? How many minutes per topic? Which topics have I touched at least once? One structure per question gives clear code.",
+            "The sessions stay in a list of tuples, because order matters and two identical sessions on different days are both real. Totals per topic go in a dictionary, because you look them up by topic. The topics seen go in a set, because you only need membership and uniqueness. Lesson 6 covers the loop. Here the point is that each question picks its structure."
+          ],
+          "example": "sessions = [(\"Python\", 20), (\"SQL\", 30), (\"Python\", 10)]\n\ntotals = {}\nfor topic, mins in sessions:\n    totals[topic] = totals.get(topic, 0) + mins\n\ntopics = {topic for topic, _ in sessions}\nprint(len(sessions), \"sessions\")\nprint(totals)\nprint(sorted(topics), \"Git\" in topics)\n\n# Expected output:\n# 3 sessions\n# {'Python': 30, 'SQL': 30}\n# ['Python', 'SQL'] False"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Using a list where you need lookup gets slow quietly. Checking `if name in names_list` inside a loop over 10,000 items does about 50 million comparisons. Converting `names_list` to a set first makes each check almost instant.",
+            "Using a set where duplicates are real loses data. Two 30-minute Python sessions are two sessions. Putting them in a set keeps one.",
+            "`KeyError` usually means a missing key, but check the spelling and the type too. `{1: \"a\"}[\"1\"]` fails, because the string \"1\" and the integer 1 are different keys.",
+            "Changing a dictionary's keys while looping over it raises `RuntimeError: dictionary changed size during iteration`. Loop over `list(d)` instead, or build a new dictionary.",
+            "Lists are not hashable, so `{[\"a\", \"b\"]: 1}` raises `TypeError: unhashable type`. Use a tuple, `(\"a\", \"b\")`, as the key.",
+            "`list.sort()` sorts the list in place and returns `None`. `sorted(items)` returns a new sorted list and leaves the original alone. Writing `items = items.sort()` replaces your list with `None`."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Lists keep order and allow changes and duplicates. Tuples are fixed groups. Dictionaries look up values by key. Sets keep unique items and answer membership quickly.",
+            "Dictionary keys and set items must be hashable, so use strings, numbers or tuples.",
+            "Assignment shares a list. `copy()` makes a shallow copy, and nested objects stay shared.",
+            "Pick the structure from the question you need to answer."
           ]
         }
       ],
@@ -573,42 +615,70 @@
     {
       "id": "loops",
       "title": "6. Repeat work with loops",
-      "takeaway": "Loops process each item and accumulate results.",
+      "takeaway": "A loop repeats one body for each item, and an accumulator carries the result from one pass to the next.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A `for` loop goes through the items in a sequence or other iterable. `range(3)` produces 0, 1 and 2, and its stop value is excluded. An accumulator starts at a neutral value such as 0, and each iteration updates it.",
-            "A while loop repeats while a condition stays true. It is useful when you do not know the number of repetitions. To end normally, the loop must at some point make the condition false or reach break. return or an exception can also leave the loop. break exits a loop, and continue skips the rest of the current iteration."
+            "Collections hold many values. Loops are how you do something with each of them: add them up, filter them, transform them or search them. Without loops you would write the same line once per item, and the program would break the moment the data grew.",
+            "Most loop bugs come from a few causes: the result is reset inside the loop, the loop runs one time too many or too few, or the data changes while the loop walks over it. This lesson explains how Python runs a loop so you can trace each pass and find those bugs quickly."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "This loop includes only study sessions that last at least 20 minutes. The list comprehension expresses the same filtering when a new list is useful. Keep an ordinary loop when there are several actions or complex logic."
+            "A `for` loop takes an iterable, which is anything that can hand out its items one at a time: a list, a string, a dictionary, a range or a file. On each pass, Python gets the next item, binds the loop variable to it and runs the indented body. When there are no items left, the loop ends and Python continues after it.",
+            "`range(stop)` produces the whole numbers 0, 1 and so on up to but not including `stop`. `range(start, stop, step)` sets the start and the step. `range(5, 0, -1)` counts down from 5 to 1. A range does not build a list. It produces each number when the loop asks for it, so `range(1_000_000)` costs almost no memory.",
+            "The accumulator pattern builds a result across passes. Before the loop, create the result with a neutral value: 0 for a sum, an empty list for a collection, an empty dictionary for groups. Inside the loop, update it with the current item. After the loop, use it. The result must be created before the loop, or each pass starts from scratch.",
+            "Looping over a dictionary gives its keys. Use `for key, value in d.items():` to get both. Looping over a list of pairs can unpack each pair into two names: `for topic, minutes in sessions:`. `enumerate(items)` pairs each item with its index, and `zip(a, b)` walks two sequences side by side and stops at the shorter one.",
+            "A `while` loop repeats as long as its condition is true. Use it when you do not know in advance how many passes you need, such as retrying until something succeeds or halving a number until it is small. Something inside the body must eventually make the condition false. Otherwise the loop never ends.",
+            "`break` leaves the loop at once. `continue` skips the rest of the current pass and starts the next one. A loop can also have an `else` block, which runs only when the loop finished without `break`. It is a neat way to say \"searched everything and did not find it\"."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The example totals the sessions that last at least 20 minutes. Trace it pass by pass. Before the loop, `total` is 0. Pass 1: `minutes` is 10, the condition is false and `total` stays 0. Pass 2: `minutes` is 25, the condition is true and `total` becomes 25. Pass 3: `minutes` is 30 and `total` becomes 55. The loop ends and prints 55.",
+            "The last line builds the same filtered values with a list comprehension. It reads like the loop written backwards: \"`m` for each `m` in sessions, if `m` is at least 20\". Use a comprehension when building a new list is the whole job. Keep a plain loop when the body does several things."
           ],
           "example": "sessions = [10, 25, 30]\ntotal = 0\nfor minutes in sessions:\n    if minutes >= 20:\n        total += minutes\nprint(total)\nprint([m for m in sessions if m >= 20])\n\n# Expected output:\n# 55\n# [25, 30]"
         },
         {
-          "title": "Pitfalls",
+          "title": "Grouping, positions and pairs",
           "paragraphs": [
-            "Resetting total inside the loop throws away earlier work. Do not remove list items while you loop over that same list. Build a new filtered list instead. Watch for infinite while loops whose counters never change."
+            "Grouping is the accumulator pattern with a dictionary. Suppose the sessions are Python 20, SQL 30 and Python 10. Start with an empty dictionary. Pass 1 adds 20 under Python. Pass 2 adds 30 under SQL. Pass 3 reads Python's 20 and stores 30. `totals.get(topic, 0)` gives 0 for a topic that has not appeared yet, so the first session for each topic needs no special case.",
+            "`enumerate` is the right tool when you need the position as well as the item, for example to report which line of a file is wrong. Pass `start=1` when people will read the numbers. `zip` pairs related lists, such as names and scores, without index arithmetic."
+          ],
+          "example": "totals = {}\nfor topic, minutes in [(\"Python\", 20), (\"SQL\", 30), (\"Python\", 10)]:\n    totals[topic] = totals.get(topic, 0) + minutes\nprint(totals)\n\nfor line_no, label in enumerate([\"read\", \"\", \"code\"], start=1):\n    if not label:\n        print(\"line\", line_no, \"is empty\")\n\nfor name, score in zip([\"Ada\", \"Lin\"], [91, 78]):\n    print(name, score)\n\n# Expected output:\n# {'Python': 30, 'SQL': 30}\n# line 2 is empty\n# Ada 91\n# Lin 78"
+        },
+        {
+          "title": "A realistic case: searching and retrying",
+          "paragraphs": [
+            "Two common jobs need loops that stop early. The first is a search: find the first session over an hour, and say clearly when there is none. `break` stops at the first match, and the loop's `else` runs only if no `break` happened. That avoids a separate \"found\" flag.",
+            "The second is a loop whose length you cannot know in advance. The `while` loop below halves a batch size until it fits a limit. Trace it: 1000 is above 300, so it becomes 500. 500 is still above, so it becomes 250. 250 fits, the condition is false and the loop stops after two passes. The `attempts` counter guards against a loop that never ends, which is a good habit for any `while` loop that depends on outside data."
+          ],
+          "example": "sessions = [25, 40, 55]\nfor minutes in sessions:\n    if minutes > 60:\n        print(\"long session:\", minutes)\n        break\nelse:\n    print(\"no session over an hour\")\n\nbatch, limit, attempts = 1000, 300, 0\nwhile batch > limit and attempts < 10:\n    batch //= 2\n    attempts += 1\nprint(batch, \"after\", attempts, \"halvings\")\n\n# Expected output:\n# no session over an hour\n# 250 after 2 halvings"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Creating the accumulator inside the loop resets it on every pass. `for m in sessions: total = 0; total += m` ends with only the last value. Move `total = 0` above the loop.",
+            "Removing items from a list while looping over it skips items. The loop keeps an internal position. When an item is removed, the next item slides into the current position and the loop moves past it. Build a new list with the items you want to keep instead.",
+            "Off-by-one errors come from `range`. `range(1, 10)` stops at 9. If you need 10, write `range(1, 11)`. Prefer looping over the items directly, which avoids index arithmetic altogether.",
+            "A `while` loop whose condition never becomes false runs forever. Check that something in the body moves toward the end, and press Ctrl+C in the terminal to stop a runaway program.",
+            "`zip` stops at the shorter input without warning, so a missing score silently drops a name. In Python 3.10 and later, `zip(names, scores, strict=True)` raises an error when the lengths differ.",
+            "A loop variable keeps its last value after the loop. Code below the loop that uses it by accident gets the final item, which is rarely what you meant."
           ]
         },
         {
-          "title": "Work through a grouping operation",
+          "title": "Recap",
           "paragraphs": [
-            "Suppose the input topics are Python 20, SQL 30 and Python 10. A list keeps each session. A dictionary answers a different question, the total time per topic. Start with an empty dictionary, add 20 under Python, add 30 under SQL, then update Python to 30. The question you need to answer decides the structure.",
-            "Each item is a tuple of two values. The loop assigns its first value to `topic` and its second to `minutes`. `totals.get(topic, 0)` starts a missing topic at zero. Adding minutes updates that topic without erasing earlier sessions. Two sessions with the same topic and duration can both be valid, so do not remove them with a set."
-          ],
-          "example": "totals = {}\nfor topic, minutes in [(\"Python\", 20), (\"SQL\", 30), (\"Python\", 10)]:\n    totals[topic] = totals.get(topic, 0) + minutes\nprint(totals)\n\n# Expected output:\n# {'Python': 30, 'SQL': 30}"
-        },
-        {
-          "title": "Keep the index when you need it",
-          "paragraphs": [
-            "`enumerate` pairs each item with its zero-based index. In for index, label, Python assigns those two values to separate names. Use the index when a problem asks where a match occurs, and the value when it asks what matched."
-          ],
-          "example": "labels = [\"read\", \"code\"]\nfor index, label in enumerate(labels):\n    print(index, label)\n\n# Expected output:\n# 0 read\n# 1 code"
+            "`for` walks an iterable one item at a time. `range` stops before its stop value.",
+            "Create an accumulator before the loop, update it inside and use it after.",
+            "`enumerate` gives positions, `zip` pairs sequences and `items()` gives dictionary pairs.",
+            "`break`, `continue` and the loop `else` control early exits. Every `while` loop needs a way to end.",
+            "Never remove items from the list you are looping over. Build a new one."
+          ]
         }
       ],
       "exercise": {
@@ -645,43 +715,69 @@
     {
       "id": "functions",
       "title": "7. Write reusable functions",
-      "takeaway": "A function turns inputs into an explicit result.",
+      "takeaway": "A function turns its inputs into a returned result. Keep the calculation separate from printing and input.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "`def` defines a function with parameters, which are names for its inputs. Calling the function supplies arguments. return sends a result to the caller and ends that call. A function that reaches the end without `return` produces `None`.",
-            "Variables created inside a function are usually local to that call. Prefer passing data in and returning data out instead of changing global variables. This makes the function easier to reuse and test. A short docstring can explain its contract."
+            "As programs grow, the same steps appear in several places: total some minutes, check a booking, clean a name. Copying the steps means copying their bugs, and a fix in one copy leaves the others broken. A function gives those steps one name and one home.",
+            "Functions also make code testable. A function that takes inputs and returns a value can be checked with a single line: call it with known inputs and compare the result. Code that mixes calculation, input and printing cannot be checked that way. Learning to write small, pure functions is the single habit that most improves beginner code."
           ]
         },
         {
-          "title": "Example",
+          "title": "How it works",
           "paragraphs": [
-            "The function computes minutes from a number of sessions, and a default argument supplies a usual session length. Printing remains outside the calculation, so another caller could save or compare the returned number."
+            "`def name(parameters):` defines a function. The indented body is not run when Python reads the definition. It only creates a function object and binds the name to it. The body runs each time the function is called.",
+            "A call such as `study_minutes(3)` does four things. Python evaluates the arguments. It creates a new local scope, a fresh set of names for this call only. It binds each parameter name to its argument. Then it runs the body. When the body reaches `return value`, the call ends at once and the value goes back to the caller. If the body ends without `return`, the call returns `None`.",
+            "Local names disappear when the call ends. A variable created inside a function cannot be seen outside it, and two calls never share their local names. This isolation is what makes functions safe to reuse. A function can read a global name defined outside it, but relying on that makes the function harder to understand and test. Pass the data in as a parameter instead.",
+            "Arguments can be passed by position or by name. `study_minutes(2, length=15)` passes 2 by position and 15 by name. A default value, as in `length=25`, makes a parameter optional. Defaults are evaluated once, when the function is defined, not on each call. That detail causes one of Python's best-known bugs, covered below.",
+            "Arguments are passed by assignment. The parameter becomes another name for the same object the caller passed. If the function changes a mutable object, such as appending to a list, the caller sees the change. If the function rebinds the parameter to a new value, the caller does not. Functions that change their inputs surprise people, so prefer returning a new value.",
+            "A docstring is a string written as the first line of the body. It describes what the function does, what it expects and what it returns. `help(function_name)` shows it. Type hints such as `def area(width: float, height: float) -> float:` document the expected types. Python does not check them at runtime, but editors and tools such as mypy do."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Trace the two calls. `study_minutes(3)` binds `sessions` to 3, and `length` takes its default of 25. The body returns 75, and `print` shows it. `study_minutes(2, length=15)` overrides the default and returns 30.",
+            "The third part shows the difference between returning and printing. `shout` prints its result and returns nothing, so `result` is `None`. `shout_value` returns its result, so the caller can store it, compare it or print it. A function that returns is useful in more places."
           ],
-          "example": "def study_minutes(sessions, length=25):\n    \"\"\"Return total minutes for equally long sessions.\"\"\"\n    return sessions * length\n\nprint(study_minutes(3))\nprint(study_minutes(2, length=15))\n\n# Expected output:\n# 75\n# 30"
+          "example": "def study_minutes(sessions, length=25):\n    \"\"\"Return total minutes for equally long sessions.\"\"\"\n    return sessions * length\n\nprint(study_minutes(3))\nprint(study_minutes(2, length=15))\n\ndef shout(text):\n    print(text.upper())\n\ndef shout_value(text):\n    return text.upper()\n\nresult = shout(\"hi\")\nprint(result)\nprint(shout_value(\"hi\") == \"HI\")\n\n# Expected output:\n# 75\n# 30\n# HI\n# None\n# True"
         },
         {
-          "title": "Pitfalls",
+          "title": "A realistic case: separating calculation from interaction",
           "paragraphs": [
-            "Printing a number does not return it. Avoid mutable defaults such as items=[], because the same list can be reused across calls. Use `None`, and create a list inside the function. Name parameters consistently. Keep a function definition and a function call apart in your mind."
-          ]
-        },
-        {
-          "title": "Separate computation from interaction",
-          "paragraphs": [
-            "A function that asks for input, updates a global dictionary and prints results has three reasons to fail. Move the calculation into `summarize(rows)`, returning a value. The terminal wrapper can collect input and render the returned rows. Now the same computation can serve a CLI, a file importer or a future web route.",
-            "An empty input is a normal case and returns an empty list. Invalid minutes are a different case and raise `ValueError`. Avoid returning an empty list for both, because callers could report a broken import as a successful empty summary."
-          ]
-        },
-        {
-          "title": "Move from an example to a checked function",
-          "paragraphs": [
-            "The Python Problem Solving path starts with these same building blocks. Its test runner calls your function with supplied arguments and compares the returned value. You do not need `input()` or `print()` inside the function. A starter that raises `NotImplementedError` is unfinished on purpose. Replace that line with your calculation.",
-            "In a signature such as `total(values: list[int]) -> int`, `list[int]` describes the expected input and `-> int` describes the return type. These annotations do not validate values at runtime. The problem constraints tell you which inputs the tests supply.",
-            "An assert checks a claim while you develop. It does nothing if the comparison is true, and it raises `AssertionError` if it is false. Change an expected value below to see a failure, then put it back. These checks are for development. They do not validate untrusted input."
+            "A first version of a study summary often asks for input, updates a global dictionary and prints, all in one function. It has three reasons to fail and cannot be tested without typing. Split it. `summarize(rows)` takes data and returns a result. A thin wrapper collects input and prints. The same `summarize` can then serve a command-line tool, a file importer or a web page.",
+            "Decide what the function does with unusual input and make each case distinct. An empty list is a normal case, so it returns an empty dictionary. A negative number of minutes is invalid data, so the function raises `ValueError`. Returning an empty result for both would let a caller report a broken import as a successful empty summary. Lesson 9 covers raising and handling errors in depth.",
+            "The `assert` lines check the function while you develop. Each one does nothing when its claim is true and raises `AssertionError` when it is false. Change an expected value to see a failure, then put it back. Asserts are for development checks. They are not a way to validate untrusted input, because Python can be run with them turned off."
           ],
-          "example": "def doubled(value: int) -> int:\n    return value * 2\n\nassert doubled(3) == 6\nassert doubled(0) == 0\nassert doubled(-2) == -4\n# All three checks pass without output."
+          "example": "def summarize(rows):\n    \"\"\"Return total minutes per topic. Raise ValueError for negative minutes.\"\"\"\n    totals = {}\n    for topic, minutes in rows:\n        if minutes < 0:\n            raise ValueError(f\"negative minutes for {topic}\")\n        totals[topic] = totals.get(topic, 0) + minutes\n    return totals\n\nassert summarize([]) == {}\nassert summarize([(\"SQL\", 30), (\"SQL\", 15)]) == {\"SQL\": 45}\nprint(summarize([(\"Python\", 20), (\"SQL\", 30), (\"Python\", 10)]))\ntry:\n    summarize([(\"Git\", -5)])\nexcept ValueError as error:\n    print(\"rejected:\", error)\n\n# Expected output:\n# {'Python': 30, 'SQL': 30}\n# rejected: negative minutes for Git"
+        },
+        {
+          "title": "Moving to checked functions",
+          "paragraphs": [
+            "The Python Problem Solving path uses these same building blocks. Its test runner calls your function with supplied arguments and compares the returned value. You do not need `input()` or `print()` inside the function. A starter that raises `NotImplementedError` is unfinished on purpose. Replace that line with your calculation.",
+            "In a signature such as `total(values: list[int]) -> int`, `list[int]` describes the expected input and `-> int` describes the return type. These annotations do not validate values at runtime. The problem constraints tell you which inputs the tests supply."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A mutable default is shared by every call. `def add(item, items=[]):` creates the list once, when the function is defined. Each call that relies on the default appends to that same list, so results pile up across calls. Use `items=None` and create the list inside: `if items is None: items = []`.",
+            "Forgetting `return` makes the function return `None`. The bug often shows up far away, as `TypeError: unsupported operand type(s) for +: 'NoneType' and 'int'` when the caller tries to use the result.",
+            "Printing inside a calculation function makes it hard to reuse. Return the value and let the caller decide what to do with it.",
+            "Changing an argument inside the function changes the caller's data. If `clean(rows)` sorts `rows` in place, every caller's list is now sorted. Either document that clearly or work on a copy.",
+            "Assigning to a global name inside a function creates a new local name instead. Python decides a name is local if the function assigns to it anywhere, so even reading it earlier in the same function raises `UnboundLocalError`. Pass values in and return results rather than reaching for `global`.",
+            "Calling a function with the wrong number of arguments raises `TypeError` that names the missing or extra argument. Read it closely. It usually points at a call written for an older version of the function."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A definition creates a function. Each call gets its own local names, runs the body and returns a value, or `None` without `return`.",
+            "Arguments are passed by assignment, so changes to a mutable argument are visible to the caller.",
+            "Defaults are evaluated once. Use `None` as the default for lists and dictionaries.",
+            "Keep calculation in functions that return values. Keep input and printing in a thin outer layer."
+          ]
         }
       ],
       "exercise": {
@@ -722,27 +818,74 @@
       "takeaway": "Slices, unpacking and comprehensions build new values in one readable step. Argument markers decide how a caller must pass values.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A slice `values[start:stop:step]` builds a new sequence from `start` up to, but not including, `stop`. A missing bound means the beginning or the end. Negative positions count from the end, and a step of 2 takes every second item. Slicing never raises for out-of-range bounds. It returns fewer items.",
-            "Unpacking assigns several names at once: `first, last = pair`. A starred name collects the rest into a list, so `head, *tail = values` works for any length of at least one. Swapping is `a, b = b, a`.",
-            "A comprehension builds a list, set or dictionary from a loop and an optional condition, for example `[m for m in minutes if m >= 30]`. Use one when the result is the point. Use an ordinary loop when the body has side effects or needs several statements. A generator expression such as `sum(m for m in minutes)` produces values one at a time without building a list."
+            "By now you can solve problems with indexes, loops and plain functions. Experienced Python code is often shorter, because the language has direct forms for the most common jobs: take part of a sequence, split a value into names, build a list from a loop and accept a flexible set of arguments.",
+            "These forms are not tricks. They remove whole categories of bugs, such as off-by-one index arithmetic and accumulators reset in the wrong place. They also appear in almost every library you will read, so you need to recognise them even when you choose not to write them."
+          ]
+        },
+        {
+          "title": "How it works: slices and unpacking",
+          "paragraphs": [
+            "A slice `values[start:stop:step]` builds a new sequence from `start` up to, but not including, `stop`, moving `step` positions each time. A missing `start` means the beginning, a missing `stop` means the end and a missing `step` means 1. Negative positions count from the end, so `values[-2:]` is the last two items. A negative step walks backwards, so `values[::-1]` is a reversed copy. Slicing never raises an error for positions past the end. It returns fewer items.",
+            "The rule \"up to but not including\" has a useful property: `values[:k]` and `values[k:]` split a sequence into two parts with nothing lost and nothing repeated, for any `k`. The length of `values[a:b]` is `b - a` when both are in range.",
+            "Assigning to a slice replaces that part of a list. `items[1:3] = [\"x\"]` swaps two items for one and shortens the list. `del items[:2]` removes the first two.",
+            "Unpacking assigns several names at once from any iterable: `first, last = pair`. The number of names must match the number of items, or Python raises `ValueError`. A starred name collects whatever is left into a list, so `head, *tail = values` works for any length of at least one, and `first, *middle, last = values` needs at least two. Swapping two values is `a, b = b, a`: Python builds the tuple on the right first, then unpacks it."
+          ]
+        },
+        {
+          "title": "How it works: comprehensions and generators",
+          "paragraphs": [
+            "A comprehension is a compact loop that builds a collection. `[m for m in minutes if m >= 30]` reads as \"the value `m`, for each `m` in `minutes`, if `m` is at least 30\". The expression before `for` decides what goes in. The `if` at the end filters. Square brackets build a list, braces with `key: value` build a dictionary and braces with one value build a set.",
+            "A conditional expression can choose the value: `[\"long\" if m >= 30 else \"short\" for m in minutes]`. Note the position. An `if` after the `for` filters items out. An `if ... else` before the `for` keeps every item and chooses what to put in.",
+            "A comprehension can have two `for` clauses. They run in the same order as nested loops written out: `[(t, d) for t in topics for d in days]` loops over `topics` on the outside and `days` on the inside.",
+            "Round brackets make a generator expression: `sum(m for m in minutes)`. It does not build a list. It produces one value at a time as `sum` asks for it, so it works on a million items without holding them all in memory. Lesson 17 explains generators fully."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Trace each line against `minutes = [25, 40, 15, 50, 30]`. `minutes[1:3]` takes positions 1 and 2, giving 40 and 15. `minutes[-2:]` gives the last two. `minutes[::2]` takes positions 0, 2 and 4. The unpacking line binds `first` to 25 and `last` to 30, and the starred `middle` collects the three items between.",
+            "The list comprehension keeps the values of at least 30. The dictionary comprehension labels the first three values. The generator expression adds the values under 30 without building a list: 25 plus 15 is 40."
           ],
-          "example": "minutes = [25, 40, 15, 50, 30]\nprint(minutes[1:3])\nprint(minutes[-2:])\nprint(minutes[::2])\nfirst, *middle, last = minutes\nprint(first, middle, last)\nlong_sessions = [m for m in minutes if m >= 30]\nprint(long_sessions)\nlabels = {m: \"long\" if m >= 30 else \"short\" for m in minutes[:3]}\nprint(labels)\nprint(sum(m for m in minutes if m < 30))\n\n# Expected output:\n# [40, 15]\n# [50, 30]\n# [25, 15, 30]\n# 25 [40, 15, 50] 30\n# [40, 50, 30]\n# {25: 'short', 40: 'long', 15: 'short'}\n# 40"
+          "example": "minutes = [25, 40, 15, 50, 30]\nprint(minutes[1:3])\nprint(minutes[-2:])\nprint(minutes[::2], minutes[::-1])\nfirst, *middle, last = minutes\nprint(first, middle, last)\nlong_sessions = [m for m in minutes if m >= 30]\nprint(long_sessions)\nlabels = {m: \"long\" if m >= 30 else \"short\" for m in minutes[:3]}\nprint(labels)\nprint(sum(m for m in minutes if m < 30))\n\n# Expected output:\n# [40, 15]\n# [50, 30]\n# [25, 15, 30] [30, 50, 15, 40, 25]\n# 25 [40, 15, 50] 30\n# [40, 50, 30]\n# {25: 'short', 40: 'long', 15: 'short'}\n# 40"
         },
         {
           "title": "Flexible arguments",
           "paragraphs": [
-            "`*args` collects extra positional arguments into a tuple. `**kwargs` collects extra named arguments into a dictionary. The names are conventions. The stars do the work.",
-            "Every parameter after `*` or `*args` is keyword-only, so callers must write its name. Use this for options such as `unit=\"hours\"`, so that a later positional value cannot be taken for one. At the call site, `*items` spreads a sequence into positional arguments, and `**options` spreads a dictionary into named ones."
+            "`*args` in a definition collects any extra positional arguments into a tuple. `**kwargs` collects any extra named arguments into a dictionary. The names are conventions. The stars do the work.",
+            "Every parameter after `*` or `*args` is keyword-only, so callers must write its name. Use this for options such as `unit=\"hours\"`, so that a later positional value cannot be taken for one by mistake. A `/` in a definition does the opposite: parameters before it are positional-only, which lets you rename them later without breaking callers.",
+            "At the call site the stars work in reverse. `*items` spreads a sequence into separate positional arguments, and `**options` spreads a dictionary into named arguments.",
+            "Trace the example. `total(25, 15, 10)` collects three values into `minutes` and sums them. `total(*week)` spreads the list into two arguments. `describe(\"SQL\", room=\"B\", mode=\"review\")` gives `topic` its value, leaves `unit` at its default and collects the other two names into `tags`. The last call passes \"hours\" by position, but `unit` is keyword-only, so Python raises `TypeError`."
           ],
           "example": "def total(*minutes):\n    return sum(minutes)\n\ndef describe(topic, *, unit=\"min\", **tags):\n    extra = \", \".join(f\"{key}={value}\" for key, value in sorted(tags.items()))\n    return f\"{topic} ({unit}) {extra}\".rstrip()\n\nprint(total(25, 15, 10))\nweek = [30, 45]\nprint(total(*week))\nprint(describe(\"SQL\", room=\"B\", mode=\"review\"))\nsettings = {\"unit\": \"hours\", \"mode\": \"exam\"}\nprint(describe(\"Python\", **settings))\ntry:\n    describe(\"Git\", \"hours\")\nexcept TypeError:\n    print(\"unit must be passed by name\")\n\n# Expected output:\n# 50\n# 75\n# SQL (min) mode=review, room=B\n# Python (hours) mode=exam\n# unit must be passed by name"
         },
         {
-          "title": "Pitfalls",
+          "title": "A realistic case: tidying a report",
           "paragraphs": [
-            "A slice copy is shallow. `rows[:]` is a new list, but the dictionaries inside it are the same objects. A nested comprehension with two `for` clauses reads left to right, like nested loops. If you have to stop and decode one, use a loop.",
-            "Do not use a comprehension only for its side effects, such as `[print(x) for x in rows]`. It builds a throwaway list of `None`. A starred target does not protect against an empty input. `first, *rest = []` still raises `ValueError`, because `first` has nothing to bind."
+            "A report needs the three most recent sessions, the topics of long sessions without repeats and a header that names the first and last dates. The idioms in this lesson express each of those in one line, and each line says what it produces rather than how to count indexes.",
+            "Trace it. `log[-3:]` is the last three rows. The set comprehension collects topics from rows of at least 30 minutes, and `sorted` makes the output stable. Unpacking the first and last rows picks out their dates, and `_` is the usual name for a value you do not need."
+          ],
+          "example": "log = [(\"Mon\", \"Python\", 25), (\"Tue\", \"SQL\", 40), (\"Wed\", \"Python\", 35), (\"Thu\", \"Git\", 10), (\"Fri\", \"SQL\", 20)]\nrecent = log[-3:]\nlong_topics = sorted({topic for _, topic, mins in log if mins >= 30})\n(first_day, _, _), *_, (last_day, _, _) = log\nprint(recent)\nprint(long_topics)\nprint(f\"{first_day} to {last_day}: {sum(mins for *_, mins in log)} minutes\")\n\n# Expected output:\n# [('Wed', 'Python', 35), ('Thu', 'Git', 10), ('Fri', 'SQL', 20)]\n# ['Python', 'SQL']\n# Mon to Fri: 130 minutes"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A slice copy is shallow. `rows[:]` is a new list, but the dictionaries inside it are the same objects, exactly as lesson 5 showed for `copy()`.",
+            "A comprehension that needs to be decoded is the wrong tool. Two `for` clauses with two conditions and a conditional expression is legal, but a plain loop is easier to read and to debug. Readability beats brevity.",
+            "Do not use a comprehension only for its side effects, such as `[print(x) for x in rows]`. It builds a throwaway list of `None` values. Write a loop.",
+            "A starred target does not protect against empty input. `first, *rest = []` still raises `ValueError`, because `first` has nothing to bind. Check for empty data first.",
+            "A generator expression can only be used once. After `sum(gen)` consumes it, a second `sum(gen)` returns 0. Build a list if you need the values twice.",
+            "`**kwargs` accepts any name, including misspelled ones. `describe(\"SQL\", unti=\"hours\")` does not fail. It quietly stores a tag called \"unti\". Keyword-only parameters with real names catch those typos."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Slices take `start` up to but not including `stop`, never fail on out-of-range bounds and return copies.",
+            "Unpacking binds several names at once. A starred name collects the rest.",
+            "Comprehensions build lists, sets and dictionaries from a loop. A filter `if` goes after the `for`, and a value choice goes before it.",
+            "`*args` and `**kwargs` collect extra arguments. Names after `*` must be passed by keyword."
           ]
         }
       ],
