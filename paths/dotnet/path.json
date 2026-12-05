@@ -2111,6 +2111,13 @@
       "takeaway": "Propagate cancellation through the whole operation and stop starting work when it is no longer useful.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "A web request that the user has abandoned should stop using the database. A report that has run past its deadline should not keep three external calls in flight. Without cancellation, work continues after nobody wants the result, holding connections and threads that other requests need, and a slow dependency turns into a full outage.",
+            "Cancellation in .NET is cooperative: a token carries the request to stop, and every layer must pass it along and check it. Budgets add a second source of cancellation, the operation's own time limit. Async streams let a consumer process results as they arrive and stop early. This lesson connects the three."
+          ]
+        },
+        {
           "title": "Link the caller and operation budget",
           "paragraphs": [
             "A request can be cancelled because the caller disconnected or because an operation exceeded its own budget. A linked token lets either source stop the work. Dispose token sources after all work using them has completed.",
@@ -2139,6 +2146,35 @@
           "paragraphs": [
             "One scripted 503 produces one attempt and a propagated error. The adapter does not hide a retry loop. Retrying a read can be reasonable with a bounded deadline and a policy for transient failures. A write also needs an operation identity and a reconciliation contract. The same helper should not quietly retry every `HttpRequestException`.",
             "As an extension, add a bounded read retry that makes at most two attempts. A 503 then a 200 succeeds after two attempts. Two 503 responses fail after two attempts. A 404 stays missing after one attempt. Cancellation must prevent another attempt. The current reference has no retry, delay or total deadline policy, so passing it does not prove those behaviours."
+          ]
+        },
+        {
+          "title": "Worked example: a budget that stops a slow dependency",
+          "paragraphs": [
+            "The example gives an operation a 150-millisecond budget with `CancelAfter`, linked to a caller token that is never cancelled. It then calls a fast step and a slow step, passing the linked token to both. The catch filter checks which source fired, so the program can report a timeout rather than a caller cancellation.",
+            "Trace it. The fast step takes 20 milliseconds and completes. The slow step would take 1,000 milliseconds, but the budget fires at 150, `Task.Delay` observes the token and throws `OperationCanceledException`. The caller token is not cancelled, so the filter identifies the cause as the budget. The slow step's later line is never printed, because the method stopped at the point where it was waiting."
+          ],
+          "example": "using var caller = new CancellationTokenSource();\nusing var budget = CancellationTokenSource.CreateLinkedTokenSource(caller.Token);\nbudget.CancelAfter(TimeSpan.FromMilliseconds(150));\ntry\n{\n    await Step(\"fast\", 20, budget.Token);\n    await Step(\"slow\", 1000, budget.Token);\n}\ncatch (OperationCanceledException) when (!caller.IsCancellationRequested)\n{\n    Console.WriteLine(\"stopped: operation budget exceeded\");\n}\n\nstatic async Task Step(string name, int ms, CancellationToken token)\n{\n    await Task.Delay(ms, token);\n    Console.WriteLine($\"{name} done\");\n}\n\n// Expected output:\n// fast done\n// stopped: operation budget exceeded"
+        },
+        {
+          "title": "A realistic case: a search page that kept querying",
+          "paragraphs": [
+            "A search box sent a request on every keystroke. Each request ran a slow full-text query. When a user typed a ten-letter word, ten queries ran to completion on the database, although only the last result was shown. Under load, the database spent most of its time on results nobody would see.",
+            "The team passed `HttpContext.RequestAborted` through the endpoint to EF Core's `ToListAsync`, and the front end cancelled the previous request when a new keystroke arrived. When the browser aborted a request, the token fired, and EF Core asked the database provider to cancel the running command. They also added a two-second budget, so a pathological query could not hold a connection indefinitely. Database load dropped by more than half."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Cancellation breaks when one layer drops the token. If a service accepts a token but calls `ToListAsync()` without it, the database query cannot be cancelled, however carefully the rest of the chain was written. Search for async calls that do not pass a token, and treat a missing token as a bug.",
+            "It also breaks when cancellation is mistaken for undo. Cancelling after a write was sent does not mean the write did not happen; the server may have committed it before the cancel arrived. Report such cases as unknown outcomes, and reconcile them with an operation ID.",
+            "Async streams add a resource cost. A consumer that reads slowly keeps the producer's connection or file open for the whole time. Pass the token into the iterator, keep enumeration short, and buffer to a list when the source must be released quickly."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Pass a cancellation token through every layer and to every API that accepts one. Link the caller's token with an operation budget using `CreateLinkedTokenSource` and `CancelAfter`, and use catch filters to tell a timeout from a caller cancellation. Await every task you start, stream with `IAsyncEnumerable` when results arrive gradually, and never treat cancellation as undo."
           ]
         }
       ],
@@ -2180,6 +2216,13 @@
       "takeaway": "Control how much work runs and protect the entire state transition.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Servers handle many requests at once, and background jobs often process many items in parallel. Two things go wrong. Too much concurrency overwhelms a dependency, such as an API with a rate limit or a database with a fixed connection pool. And shared state changed by several threads at once loses updates or ends up in states no single thread would produce.",
+            "C# offers tools for both: limits on how much work runs at a time, and synchronisation for state that several threads touch. The rules are simple to state and easy to get wrong, because bugs appear only under load and rarely in tests. This lesson shows the failure first, then the fix."
+          ]
+        },
+        {
           "title": "Bound work at the source",
           "paragraphs": [
             "Launching one task per input can overload a dependency and consume memory even when individual calls are asynchronous. `Parallel.ForEachAsync` can process a sequence with an explicit maximum degree of parallelism.",
@@ -2202,6 +2245,35 @@
             "An in-process gate is not distributed coordination. Multiple replicas each have their own gate. Use database concurrency tokens, uniqueness constraints or a dedicated distributed design when the invariant spans processes."
           ],
           "example": "// Complete console Program.cs\nusing var gate = new SemaphoreSlim(1, 1);\nawait gate.WaitAsync();\ntry { Console.WriteLine(\"Exclusive section\"); }\nfinally { gate.Release(); }\n// Expected: Exclusive section; dispose only after all users finish."
+        },
+        {
+          "title": "Worked example: a lost update, then a fix",
+          "paragraphs": [
+            "The example increments a shared counter 100,000 times from several threads, first without synchronisation and then with `Interlocked.Increment`. `counter++` looks like one step, but it is a read, an add and a write, and two threads can read the same value and both write back the same result.",
+            "Trace it. With `Parallel.For`, several threads run the loop body at the same time. Without synchronisation, some increments overwrite each other, so the final count is usually less than 100,000; the program prints whether any updates were lost rather than the exact number, which varies between runs. With `Interlocked.Increment`, each increment is a single atomic operation, and the result is exactly 100,000 every time."
+          ],
+          "example": "int unsafeCount = 0;\nParallel.For(0, 100_000, _ => unsafeCount++);\nConsole.WriteLine(unsafeCount < 100_000 ? \"unsynchronised: updates lost\" : \"unsynchronised: no loss this run\");\n\nint safeCount = 0;\nParallel.For(0, 100_000, _ => Interlocked.Increment(ref safeCount));\nConsole.WriteLine($\"Interlocked: {safeCount}\");\n\n// Expected output:\n// unsynchronised: updates lost\n// Interlocked: 100000"
+        },
+        {
+          "title": "A realistic case: a rate-limited partner API",
+          "paragraphs": [
+            "A job enriched 20,000 customer records by calling a partner API. The first version started all 20,000 calls at once with `Task.WhenAll`. The partner allowed ten concurrent requests; the rest were rejected with 429 responses, the job's retries made it worse, and the partner temporarily blocked the company's key.",
+            "The fix used `Parallel.ForEachAsync` with a maximum degree of parallelism of eight, leaving headroom below the partner's limit, and honoured the `Retry-After` header on 429 responses with a single retry. The job took longer to start producing results but finished faster overall, because nothing was rejected. The limit came from the partner's documentation and was confirmed by measuring."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Locks break when the protected state is touched elsewhere without them. If `Add` takes a lock but `Count` reads the dictionary without one, `Count` can see a half-updated structure. Every access to shared mutable state must use the same synchronisation, so keep that state private inside one class.",
+            "They also break across `await`. A `lock` cannot contain an `await`, and the compiler stops you; but a `SemaphoreSlim` can, which makes it tempting to hold it across slow network calls, blocking every other caller. Keep exclusive sections short, and do slow work outside them.",
+            "In-process synchronisation stops at the process boundary. With three server replicas, each has its own lock and its own semaphore, so a check-then-insert can still race across servers. Use the database for invariants that span instances: unique constraints, conditional updates or concurrency tokens."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Limit concurrency to what dependencies can handle, with `Parallel.ForEachAsync` or a shared `SemaphoreSlim`, and choose the limit from documentation and measurement. Use `Interlocked` for single atomic updates and a lock for compound read-check-write steps, protect every access the same way, never hold a gate across slow awaits, and use the database for invariants across servers."
+          ]
         }
       ],
       "exercise": {
@@ -2243,6 +2315,13 @@
       "takeaway": "Validate identity first, then authorize the requested operation on the specific resource.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Security failures in web APIs are rarely broken cryptography. Far more often, the API checks that the user is logged in and forgets to check that the record belongs to them. Changing the ID in a URL from 41 to 42 then returns someone else's data. This class of bug, broken object-level authorization, tops most lists of API security risks.",
+            "ASP.NET Core separates the problem into two steps. Authentication decides who the caller is, using a validated token or cookie. Authorization decides whether that caller may perform this operation on this resource. Both need to be right, and the second needs to be checked on every endpoint that touches a resource."
+          ]
+        },
+        {
           "title": "Delegate identity validation",
           "paragraphs": [
             "Authentication establishes a trusted principal. For bearer tokens, use a configured handler that validates the issuer, audience, signature and lifetime. Decoding a JWT is not authentication. A browser sign-in flow often uses an identity provider and cookies instead.",
@@ -2265,6 +2344,35 @@
             "Fake authentication is useful inside an isolated test host. Never turn on a header-based fake identity in a deployed app. Requests that change state and use cookie authentication also need protection against cross-site request forgery. Restrictive CORS is not authorization."
           ],
           "example": "// Security acceptance matrix:\n// No token -> protected endpoint denies access.\n// Invalid issuer/audience/expired token -> 401.\n// Valid token without write permission -> 403 on policy-protected write.\n// User B requests user A's task -> chosen 403 or 404, no data.\n// User A completes own task -> succeeds.\n// The downloadable local baseline is deliberately unauthenticated; add this layer before deployment."
+        },
+        {
+          "title": "Worked example: an ownership check on every path",
+          "paragraphs": [
+            "The example models an authorization decision for reading and updating tasks. The caller's identity comes from a validated claim, represented here by a `User` record. The decision function returns 401 for no identity, 404 for a task that is missing or owned by someone else, 403 for a reader trying to write, and 200 otherwise.",
+            "Trace the five requests. With no identity, the result is 401 before any data is read. Ana reading her own task gets 200. Ben reading Ana's task gets 404, the same answer as for a task that does not exist, so he cannot learn which IDs are in use. Ana writing without the write permission gets 403. Ana writing with it gets 200. Each branch is a separate test case."
+          ],
+          "example": "var tasks = new Dictionary<int, string> { [41] = \"ana\" };\n\nConsole.WriteLine(Decide(null, 41, write: false));\nConsole.WriteLine(Decide(new User(\"ana\", CanWrite: false), 41, write: false));\nConsole.WriteLine(Decide(new User(\"ben\", CanWrite: true), 41, write: false));\nConsole.WriteLine(Decide(new User(\"ana\", CanWrite: false), 41, write: true));\nConsole.WriteLine(Decide(new User(\"ana\", CanWrite: true), 41, write: true));\n\nint Decide(User? user, int taskId, bool write)\n{\n    if (user is null) return 401;\n    if (!tasks.TryGetValue(taskId, out string? owner) || owner != user.Subject) return 404;\n    if (write && !user.CanWrite) return 403;\n    return 200;\n}\n\nrecord User(string Subject, bool CanWrite);\n\n// Expected output:\n// 401\n// 200\n// 404\n// 403\n// 200"
+        },
+        {
+          "title": "A realistic case: an owner ID in the request body",
+          "paragraphs": [
+            "A task API accepted `{\"title\": \"Read\", \"ownerId\": \"ana\"}` on create, and trusted the `ownerId`. A tester sent a request with someone else's ID and created a task in their account. A similar flaw on update let any authenticated user reassign tasks. The API authenticated every request and still let users act as each other.",
+            "The fix removed `ownerId` from the request record entirely. The endpoint now reads the owner from the validated `sub` claim of the caller's token and sets it on the entity. Every read and update query filters by that owner, and the team added tests in which user B tries each endpoint on user A's task and must receive 404 with no data."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Authorization breaks when it is added endpoint by endpoint. A new endpoint written in a hurry forgets the ownership filter, and nothing fails until someone notices. Apply a fallback policy that requires an authenticated user by default, filter by owner in a shared query method, and keep a test matrix that runs denial cases against every endpoint.",
+            "It also breaks through trust in client-side checks. Hiding a delete button in the user interface does not stop a direct request to the delete endpoint. Every decision must be made on the server, from validated identity and current data.",
+            "Token handling breaks when tokens are decoded instead of validated. Reading claims from a JWT without checking its signature, issuer, audience and expiry accepts any token anyone can write. Use the framework's authentication handler with a configured authority, and never write your own token validation."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Authentication establishes who the caller is through a validated token or cookie; authorization decides what they may do with each resource. Take ownership from validated claims, never from the request body, filter every query by owner, return consistent 404s for resources the caller cannot see, and test denial cases as carefully as success."
+          ]
         }
       ],
       "exercise": {
@@ -2307,6 +2415,13 @@
       "takeaway": "Collect evidence that explains failures without exposing sensitive input.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "When a production service misbehaves, you cannot attach a debugger or add a print statement. You have what the service recorded about itself while it ran: logs, metrics, traces and health checks. If those were not designed in advance, an incident turns into guesswork, and the same problem returns because nobody could see its cause.",
+            "Each signal answers a different question. Metrics show how much and how often, and are cheap to keep for a long time. Logs explain what happened in one case. Traces show where the time went across services. Health checks tell the platform whether to send traffic. This lesson covers what to record and what to keep out."
+          ]
+        },
+        {
           "title": "Log structured events",
           "paragraphs": [
             "A log message template names fields so operators can query them independently of rendered text. Include the operation, stable outcome and correlation context. Prefer a task ID over logging the entire submitted title.",
@@ -2329,6 +2444,35 @@
             "Expose only the detail the caller needs. A public health endpoint should not publish credentials, connection strings or detailed internal exceptions. Test readiness failures and ensure alerts name an actionable symptom rather than every isolated transient error."
           ],
           "example": "// Framework health-check registration and mapping fragments:\nbuilder.Services.AddHealthChecks();\n// After building app:\napp.MapHealthChecks(\"/health/live\");\n// Add a separate tagged custom IHealthCheck for database connectivity,\n// then map readiness with HealthCheckOptions.Predicate selecting readiness tags.\n// Empty health registrations only establish process responsiveness, not database readiness."
+        },
+        {
+          "title": "Worked example: listen to your own metrics",
+          "paragraphs": [
+            "Metrics created with `Meter` record nothing until something listens. The example attaches a `MeterListener` to its own counter and histogram, records three task completions with different outcomes and durations, and prints what the listener received. In production, an OpenTelemetry exporter plays the listener's role.",
+            "Trace it. Two completions succeed and one conflicts, each recorded with an `outcome` tag. The listener receives each measurement with its instrument name and tag. The program sums the counter by outcome and keeps the largest duration from the histogram. The tags are low-cardinality, only two values, so dashboards can group by them without creating thousands of series."
+          ],
+          "example": "using System.Diagnostics.Metrics;\n\nusing var meter = new Meter(\"Learning.Tasks\");\nvar completed = meter.CreateCounter<long>(\"tasks.completed\");\nvar duration = meter.CreateHistogram<double>(\"tasks.duration.ms\");\n\nvar counts = new SortedDictionary<string, long>();\ndouble slowest = 0;\nusing var listener = new MeterListener();\nlistener.InstrumentPublished = (instrument, l) =>\n{\n    if (instrument.Meter.Name == \"Learning.Tasks\") l.EnableMeasurementEvents(instrument);\n};\nlistener.SetMeasurementEventCallback<long>((_, value, tags, _) =>\n{\n    string outcome = (string)tags[0].Value!;\n    counts[outcome] = counts.GetValueOrDefault(outcome) + value;\n});\nlistener.SetMeasurementEventCallback<double>((_, value, _, _) => slowest = Math.Max(slowest, value));\nlistener.Start();\n\nforeach (var (outcome, ms) in new[] { (\"success\", 12.0), (\"conflict\", 30.0), (\"success\", 18.0) })\n{\n    completed.Add(1, new KeyValuePair<string, object?>(\"outcome\", outcome));\n    duration.Record(ms, new KeyValuePair<string, object?>(\"outcome\", outcome));\n}\nConsole.WriteLine(string.Join(\", \", counts.Select(c => $\"{c.Key}={c.Value}\")));\nConsole.WriteLine($\"slowest {slowest} ms\");\n\n// Expected output:\n// conflict=1, success=2\n// slowest 30 ms"
+        },
+        {
+          "title": "A realistic case: an alert on a symptom, not a cause",
+          "paragraphs": [
+            "A team alerted on every logged exception. During a partner outage, the on-call engineer received four hundred alerts in ten minutes, most for retries that later succeeded. The one alert that mattered, that checkout was failing for customers, was buried. After the incident, they could not find the first failure in the noise.",
+            "They rebuilt alerting around user-visible symptoms: the share of checkout requests that fail, and the 95th percentile latency, each measured from metrics with an outcome tag. Exceptions are still logged with structured fields and a trace ID, so when an alert fires, the engineer filters logs by that trace ID and follows the one failing request across services. Alerts dropped to a few per week, each one actionable."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Observability breaks when it leaks data. Logging request bodies, authorization headers or personal details puts secrets in a system many people can read and that keeps data for a long time. Log IDs and outcomes, not content, and review log statements in code review like any other data flow.",
+            "Metrics break through cardinality. Tagging a counter with a user ID or a task ID creates a new time series for every value, which can overwhelm the metrics system and its bill. Keep metric tags to small fixed sets such as outcome, operation and region, and put identifiers in logs or traces.",
+            "Health checks break when they are too broad. A liveness check that fails whenever the database is slow makes the platform restart healthy processes during a database incident, adding a restart storm to the outage. Keep liveness about the process itself, and put dependency checks in readiness."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Use structured logs with named fields for individual events, metrics with low-cardinality tags for rates and distributions, traces to follow one request across services, and separate liveness and readiness checks. Instruments record nothing without a listener or exporter. Alert on user-visible symptoms, and keep secrets and personal data out of every signal."
+          ]
         }
       ],
       "exercise": {
@@ -2369,6 +2513,13 @@
       "takeaway": "Package a tested application and make rollout and recovery explicit.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Code that works on a laptop has not yet delivered anything. Deployment adds new failure points: missing configuration, a runtime version mismatch, a schema change that the old code cannot read, a process killed in the middle of a job. Most outages start with a change being deployed, not with code that was always broken.",
+            "Safe operations come from a few disciplines: build once and configure per environment, apply schema changes that both old and new code can handle, release to a small share of traffic first, shut down gracefully, and know how to roll back before you need to. This lesson walks through each."
+          ]
+        },
+        {
           "title": "Separate build from configuration",
           "paragraphs": [
             "`dotnet publish` produces deployment output. A framework-dependent build needs a supported runtime installed on the host. A self-contained build carries its own runtime, so you must publish it again to get runtime fixes. Neither choice sets up HTTPS or a reverse proxy by itself.",
@@ -2391,6 +2542,35 @@
             "Write a recovery runbook that covers restoring a backup, migration compatibility and how to stop an unsafe rollout. A successful startup does not prove that the deployed app is usable. Send a real authenticated request and run a persistence check."
           ],
           "example": "// BackgroundService fragment, not a complete worker:\nprotected override async Task ExecuteAsync(CancellationToken stoppingToken)\n{\n    using var timer = new PeriodicTimer(TimeSpan.FromSeconds(5));\n    while (await timer.WaitForNextTickAsync(stoppingToken))\n    {\n        // Claim a durable job; await its work with stoppingToken.\n        // Persist progress before acknowledging completion.\n    }\n}\n// Expected during shutdown: cancellation reaches the awaited timer/work."
+        },
+        {
+          "title": "Worked example: fail fast on missing configuration",
+          "paragraphs": [
+            "The example reads required settings at startup and refuses to start if any are missing or invalid, listing every problem at once. It uses a dictionary in place of the configuration system so it runs anywhere; in ASP.NET Core the same checks run with `ValidateOnStart` on bound options.",
+            "Trace the two environments. Staging has every setting, with a valid URL and a positive timeout, so startup continues. Production is missing the audience and has a timeout of zero. Startup stops and prints both problems together. Without this check, the service would start, pass a basic health check, and fail on the first authenticated request, perhaps hours later."
+          ],
+          "example": "var environments = new Dictionary<string, Dictionary<string, string>>\n{\n    [\"staging\"] = new() { [\"Identity:Authority\"] = \"https://id.example\", [\"Identity:Audience\"] = \"task-api\", [\"Http:TimeoutSeconds\"] = \"5\" },\n    [\"production\"] = new() { [\"Identity:Authority\"] = \"https://id.example\", [\"Http:TimeoutSeconds\"] = \"0\" },\n};\nforeach (var (name, settings) in environments)\n{\n    var problems = Validate(settings);\n    Console.WriteLine(problems.Count == 0 ? $\"{name}: starting\" : $\"{name}: refusing to start: {string.Join(\"; \", problems)}\");\n}\n\nstatic List<string> Validate(Dictionary<string, string> s)\n{\n    var problems = new List<string>();\n    if (!Uri.TryCreate(s.GetValueOrDefault(\"Identity:Authority\"), UriKind.Absolute, out _))\n        problems.Add(\"Identity:Authority must be an absolute URL\");\n    if (string.IsNullOrWhiteSpace(s.GetValueOrDefault(\"Identity:Audience\")))\n        problems.Add(\"Identity:Audience is required\");\n    if (!int.TryParse(s.GetValueOrDefault(\"Http:TimeoutSeconds\"), out int t) || t <= 0)\n        problems.Add(\"Http:TimeoutSeconds must be a positive whole number\");\n    return problems;\n}\n\n// Expected output:\n// staging: starting\n// production: refusing to start: Identity:Audience is required; Http:TimeoutSeconds must be a positive whole number"
+        },
+        {
+          "title": "A realistic case: a rename that broke the rollback",
+          "paragraphs": [
+            "A release renamed a column from `Name` to `Title` in one migration and updated the code to match. The new version had a bug, so the team rolled back the code. The old code still read `Name`, which no longer existed, and failed on every request. The rollback made the outage worse, and restoring the column took an hour.",
+            "Their process now uses expand and contract. Release one adds `Title` and writes to both columns. A backfill copies existing values. Release two reads `Title`. Only once release two has been stable for a while does release three drop `Name`. At every step, the previous code version still works against the current schema, so rolling back the code is always safe."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Deployment breaks when builds differ between environments. Rebuilding for production after testing in staging means production runs code that was never tested. Build and publish once, store the artifact, and promote the same artifact through environments with different configuration.",
+            "Shutdown breaks when work lives only in memory. A process stopped during a deployment loses any queued jobs and may leave half-finished work. Pass the host's stopping token to background loops, give requests a drain period, and keep important jobs in durable storage so another instance can resume them.",
+            "Rollback plans break when they are written during the incident. Write the plan before the release, including what to do about data written by the new version, and practise it in staging."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Build once and promote the same artifact, with configuration per environment and secrets outside the code. Validate configuration at startup and refuse to start when it is wrong. Use expand-and-contract schema changes so code rollback stays safe, release to limited traffic first, shut down gracefully with durable jobs, and write the rollback plan in advance."
+          ]
         }
       ],
       "exercise": {
@@ -2432,6 +2612,13 @@
       "takeaway": "Change the bottleneck you can demonstrate and verify the behavior stays correct.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Performance work without measurement is guessing, and guesses are often wrong. Teams spend days optimising a loop that takes a millisecond while the real cost is a database query called once per row. Worse, an optimisation can quietly remove a check, such as authorization in a cache key, and make the system fast and incorrect.",
+            "Good performance work follows a loop: measure a realistic workload, find the largest cost, change one thing, measure again, and rerun the correctness tests. The tools in this lesson, projections, keyset paging, caching, limits and spans, are each useful only when measurement says the cost they address is the one that matters."
+          ]
+        },
+        {
           "title": "Measure a representative workload",
           "paragraphs": [
             "Measure latency distributions, throughput, allocation and dependency time using representative data and concurrency. Warm up the application before comparing steady-state behavior, and record the environment so results can be repeated.",
@@ -2462,6 +2649,34 @@
             "A span can live only on the stack. You cannot store it in a field, capture it in a lambda or hold it across `await`. Use `Memory<T>` for those cases. Reach for spans after a profiler, or the BenchmarkDotNet memory diagnoser, shows that allocation is the problem. They are not a default style."
           ],
           "example": "using System.Globalization;\n\nstring line = \"2026-11-08,sql,45\";\nReadOnlySpan<char> rest = line;              // a view of the string; nothing is copied\n\nint comma = rest.IndexOf(',');\nvar day = DateOnly.ParseExact(rest[..comma], \"yyyy-MM-dd\", CultureInfo.InvariantCulture);\nrest = rest[(comma + 1)..];\n\ncomma = rest.IndexOf(',');\nstring topic = rest[..comma].ToString();    // allocate only the part you keep\nint minutes = int.Parse(rest[(comma + 1)..], CultureInfo.InvariantCulture);\n\nConsole.WriteLine($\"{day:yyyy-MM-dd} {topic} {minutes}\");\n// Expected: 2026-11-08 sql 45"
+        },
+        {
+          "title": "Worked example: offset paging versus keyset paging",
+          "paragraphs": [
+            "The example simulates reading page 500 of a feed ordered by ID, 20 items per page, from a sorted list of 100,000 IDs. It counts how many rows each method must examine. Offset paging, like `Skip(9980).Take(20)`, must step past every earlier row. Keyset paging, like `Where(id > lastSeen).Take(20)`, can jump straight to the starting point with a binary search, as an index lets a database do.",
+            "Trace the counts. Offset paging examines 10,000 rows: the 9,980 it skips plus the 20 it returns. Keyset paging examines about 17 positions to find the start, then reads 20 rows. Both return the same page. On page 5,000 the offset cost grows tenfold while keyset stays the same, which is why deep pages become slow with offset paging and not with keyset."
+          ],
+          "example": "int[] ids = Enumerable.Range(1, 100_000).ToArray();\nint pageSize = 20, page = 500;\n\nint offset = (page - 1) * pageSize;\nint[] byOffset = ids.Skip(offset).Take(pageSize).ToArray();\nConsole.WriteLine($\"offset: examined {offset + pageSize} rows, first id {byOffset[0]}\");\n\nint lastSeen = 9980;\nint steps = 0, low = 0, high = ids.Length;\nwhile (low < high)\n{\n    steps++;\n    int mid = (low + high) / 2;\n    if (ids[mid] <= lastSeen) low = mid + 1; else high = mid;\n}\nint[] byKey = ids[low..(low + pageSize)];\nConsole.WriteLine($\"keyset: {steps} search steps + {pageSize} rows, first id {byKey[0]}\");\nConsole.WriteLine($\"same page: {byOffset.SequenceEqual(byKey)}\");\n\n// Expected output:\n// offset: examined 10000 rows, first id 9981\n// keyset: 17 search steps + 20 rows, first id 9981\n// same page: True"
+        },
+        {
+          "title": "A realistic case: a cache that served the wrong user",
+          "paragraphs": [
+            "A dashboard endpoint was slow, so a developer added output caching keyed by the URL path, `/dashboard`. Response times dropped from 800 milliseconds to 5. The next morning, support received reports that users were seeing someone else's statistics. The first user to load the page after each cache expiry set the content for everyone.",
+            "The cache was rolled back within the hour. The second attempt cached the expensive part, the aggregated statistics per user, keyed by the user's subject claim, with a five-minute lifetime and invalidation when that user completed a task. The team also added a test in which two users request the dashboard in turn and must see different results. The page stayed fast, and correct."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Performance work breaks when benchmarks are not representative. A test with ten rows, a debug build, a cold start or a single user can make the wrong change look best. Use realistic data volumes and concurrency, warm up before measuring, run release builds, and compare percentiles rather than single timings.",
+            "It also breaks when limits are missing. An endpoint without a page size limit, a queue without a maximum length or a cache without a size cap grows until memory runs out under unusual load. Bound every collection that grows with input, and decide what happens when the bound is reached: reject, wait or drop."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Measure a representative workload before changing anything, find the largest cost and change one thing at a time. Project only needed columns, use keyset paging for deep feeds, cache with keys that include every input such as the user, and bound every queue and page. Use spans only where measurement shows allocation matters, and rerun correctness tests after every optimisation."
+          ]
         }
       ],
       "exercise": {
