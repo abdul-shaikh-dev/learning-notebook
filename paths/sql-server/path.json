@@ -157,34 +157,72 @@
       "takeaway": "SQL Server stores the data. A query tool sends instructions to it.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A SQL Server instance is a running database engine. One instance can contain several databases. A database contains objects such as tables, and a schema groups named objects inside it. A row records one thing at a defined level of detail, and columns describe its attributes. In this course, one order row represents one order, not one payment or one customer.",
-            "T-SQL is Microsoft's SQL dialect. `SELECT` retrieves a result. `INSERT`, `UPDATE` and `DELETE` change data. SQL Server Management Studio (SSMS) is a client, not the engine itself. Installing a query tool alone does not create a running server. Connect to an existing local or training SQL Server instance for these exercises. Do not use a production connection from work.",
-            "The browser displays examples and checks your quiz answers. It does not run SQL. Read `setup.sql`, run it in SSMS on your training instance, and keep that query window open. It creates `LearningNotebook` only if it is missing, and it uses session-local `#LN` tables. A second window opens a different session, so its temporary tables are separate."
-          ],
-          "example": ""
+            "Most business data lives in a relational database, and SQL is how you ask it questions. Finance teams reconcile payments with it, analysts build reports from it and applications read and write their records through it. Even if your main language is Python or C#, the database usually does the heavy lifting, and a wrong query gives a confident wrong number.",
+            "Before you can write good queries you need a clear picture of what you are connected to. Many early mistakes are not syntax errors. They come from running a query against the wrong database, reading a result without knowing what one row means, or assuming the rows came back in a meaningful order. This lesson builds that picture and gives you a fixture to practise on safely."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: instances, databases and tables",
           "paragraphs": [
-            "The first statement identifies the database and engine version, so a result is tied to a real environment. The second counts our five sample orders. GO in the download is a client batch separator that SSMS and sqlcmd recognise. It is not a T-SQL statement to send through a database API."
-          ],
-          "example": "SELECT DB_NAME() AS CurrentDatabase, @@VERSION AS EngineVersion;\nSELECT COUNT(*) AS OrderCount FROM #LNOrders;\n-- Expected: LearningNotebook; OrderCount = 5"
+            "A SQL Server instance is a running database engine, a Windows service or a container that listens for connections. One instance can contain several databases. A database contains objects such as tables, views and procedures, and a schema groups named objects inside it. The full name of a table has up to three parts, such as `LearningNotebook.dbo.Orders`: database, schema and object.",
+            "A table stores rows, and every row has the same columns. Each column has a name and a data type. A row records one thing at a defined level of detail, which is called its grain. In this course, one order row represents one order, not one payment or one customer. Knowing the grain of every table is the habit that prevents the most serious reporting errors, and lesson 4 returns to it.",
+            "T-SQL is Microsoft's dialect of SQL. `SELECT` retrieves a result. `INSERT`, `UPDATE` and `DELETE` change data. SQL Server Management Studio (SSMS), Azure Data Studio and `sqlcmd` are clients. They send your text to the engine and display what comes back. Installing a client alone does not give you a running server. Connect to a local or training instance for these exercises, never to a production server from work."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: sessions, batches and results",
           "paragraphs": [
-            "Check the connection and database before a query that changes data. Our examples use fixed, made-up data. A matching row count is evidence about this fixture. It does not prove that a production extract is complete. Closing the session removes its local temporary tables. Run `setup.sql` again to get a fresh fixture."
+            "Each query window in SSMS opens its own session, a connection with its own settings and its own temporary objects. A table whose name starts with `#` is a local temporary table. It lives in `tempdb`, only your session can see it, and it disappears when the session closes. The course fixture uses `#LN` tables so you can experiment without changing any permanent data.",
+            "A script is split into batches by `GO`. `GO` is not T-SQL. SSMS and `sqlcmd` recognise it and send the text between two `GO` lines as one batch. A database API such as a Python driver does not understand it, so you send one batch per call there.",
+            "A query returns a result set: named columns and zero or more rows. SSMS shows it in the Results tab and shows messages such as \"(5 rows affected)\" in the Messages tab. `SET NOCOUNT ON` suppresses those row-count messages, which keeps script output readable. A result set is a table, not a list. Its rows have no order unless the query asks for one with `ORDER BY`.",
+            "The browser shows these examples and checks your quiz answers, but it does not run SQL. Read `setup.sql`, run it in SSMS on your training instance, and keep that query window open. It creates the `LearningNotebook` database only if it is missing and then creates the session-local `#LN` tables. A second window opens a different session, so it cannot see the first window's temporary tables."
+          ]
+        },
+        {
+          "title": "Check where you are connected",
+          "paragraphs": [
+            "Start every session by confirming where you are. The first statement returns the current database and engine version, so a result is tied to a real environment. Expect `LearningNotebook` and a version string that depends on your installation."
           ],
-          "example": ""
+          "example": "SELECT DB_NAME() AS CurrentDatabase, @@VERSION AS EngineVersion;\n-- Expected: LearningNotebook, then your engine version"
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Now read the data. `COUNT(*)` counts rows, `MIN` and `MAX` give the earliest and latest dates and `SUM` adds the amounts. All four are aggregates, so the query returns exactly one row that describes the whole table. The second query names three columns and asks for a stable order.",
+            "Trace it against `setup.sql`. There are five orders, dated 1 to 3 January 2026, and their amounts add up to 390.00. The amount column is `decimal(12,2)`, so the sum keeps two decimal places. The second result lists the orders by identifier because `ORDER BY OrderId` says so, not because of how they were inserted."
+          ],
+          "example": "SELECT COUNT(*) AS OrderCount, MIN(OrderDate) AS FirstDate,\n       MAX(OrderDate) AS LastDate, SUM(Amount) AS Total\nFROM #LNOrders;\n\nSELECT OrderId, CustomerId, Amount\nFROM #LNOrders\nORDER BY OrderId;\n\n-- Expected output:\n-- OrderCount | FirstDate | LastDate | Total\n-- 5 | 2026-01-01 | 2026-01-03 | 390.00\n-- OrderId | CustomerId | Amount\n-- 101 | 1 | 100.00\n-- 102 | 1 | 50.00\n-- 103 | 2 | 80.00\n-- 104 | 2 | 120.00\n-- 105 | 3 | 40.00"
+        },
+        {
+          "title": "A realistic case: inspect an unfamiliar table",
+          "paragraphs": [
+            "At work you will often meet a table you did not design. Before querying it in earnest, find out its columns, their types and whether they allow missing values. The catalogue views answer that. For a temporary table, look in `tempdb.sys.columns`. For a permanent table, use `sys.columns` in its own database, or `INFORMATION_SCHEMA.COLUMNS`.",
+            "The result shows that `Amount` is a `decimal`, so arithmetic on it is exact, and that no column allows `NULL`. Then take a small, ordered sample with `TOP` and `ORDER BY` to see real values. Looking at types and a sample first saves you from surprises such as text dates or amounts stored in cents."
+          ],
+          "example": "SELECT c.name AS ColumnName, TYPE_NAME(c.user_type_id) AS TypeName,\n       c.is_nullable AS Nullable\nFROM tempdb.sys.columns AS c\nWHERE c.object_id = OBJECT_ID(N'tempdb..#LNOrders')\nORDER BY c.column_id;\n\nSELECT TOP (2) OrderId, OrderDate, Amount\nFROM #LNOrders\nORDER BY OrderDate DESC, OrderId;\n\n-- Expected output:\n-- ColumnName | TypeName | Nullable\n-- OrderId | int | 0\n-- CustomerId | int | 0\n-- OrderDate | date | 0\n-- Amount | decimal | 0\n-- OrderId | OrderDate | Amount\n-- 104 | 2026-01-03 | 120.00\n-- 105 | 2026-01-03 | 40.00"
         },
         {
           "title": "Write a small SELECT before counting rows",
           "paragraphs": [
             "Name the columns after `SELECT` and the table after `FROM`. A comma separates columns. `ORDER BY` names the column used to sort the result, and ascending order is the default. The semicolon ends the statement. Start with one column, then add a second before you try the customer exercise."
           ],
-          "example": "SELECT OrderId FROM #LNOrders ORDER BY OrderId;\n-- 101, 102, 103, 104, 105"
+          "example": "SELECT OrderId FROM #LNOrders ORDER BY OrderId;\n\n-- Expected output:\n-- OrderId\n-- 101\n-- 102\n-- 103\n-- 104\n-- 105"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Check the connection and database before any query that changes data. The database drop-down in SSMS and `DB_NAME()` both tell you, and a script that starts with `USE` makes it explicit. A query run against the wrong database can succeed and still be wrong.",
+            "A result without `ORDER BY` may come back in insertion order today and a different order tomorrow, after an index or a parallel plan changes. Never rely on it. Closing the query window removes its temporary tables, so a query in a new window fails with \"Invalid object name\". Run `setup.sql` again for a fresh fixture.",
+            "Our examples use fixed, made-up data. A matching row count is evidence about this fixture. It does not prove that a production extract is complete."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "An instance runs the engine, a database holds schemas and tables, and each table row has a grain. Clients such as SSMS send batches separated by `GO` and display result sets. Temporary `#` tables belong to one session. Confirm where you are connected, inspect a table's columns and a small ordered sample, and always ask for the order you need."
+          ]
         }
       ],
       "exercise": {
@@ -223,27 +261,68 @@
       "takeaway": "A schema expresses what each value means and which rows are valid.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "Use `int` for these identifiers, `decimal(12,2)` for the sample amounts, `date` for dates without a time, and `nvarchar` for Unicode names. Decimal has a fixed precision and scale. It is useful when two decimal places are part of the business contract. It does not solve every rounding decision. Avoid `float` for amounts that must compare exactly to a cent.",
-            "A primary key identifies a row uniquely and cannot contain `NULL`. A foreign key in an ordinary permanent table enforces a link to an existing parent key. A `CHECK` constraint limits the allowed values. A constraint blocks invalid writes. A check in the application alone can be bypassed by another writer. SQL Server does not enforce foreign keys on temporary tables, so our fixture uses explicit validation queries for relationships.",
-            "`NULL` means missing or unknown, not zero and not an empty string. `Email` is optional in the fixture: Ben and Dia have `NULL`. Equality with `NULL` does not produce `TRUE`, so use `IS NULL` or `IS NOT NULL`. Decide whether an unknown amount should stop a report rather than quietly substituting zero."
-          ],
-          "example": ""
+            "A table definition is a promise about the data. It says what kind of value each column holds, which rows are allowed and which values may be missing. When the promise is precise, every query that reads the table can rely on it. When it is loose, every query has to defend itself, and the ones that forget produce wrong totals.",
+            "Choosing types, keys and missing-value rules is not paperwork for a database administrator. It decides whether amounts add up to the cent, whether duplicate customers can appear and whether a report can tell \"no email\" from \"email not collected\". Constraints in the database also protect the data from every program that writes to it, not just the one you wrote."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: data types",
           "paragraphs": [
-            "`COUNT(*)` counts all four customers. `COUNT(Email)` counts the two known emails. The staging fixture allows the unassigned payment for `OrderId` 999 on purpose. A production payment table with an enforced foreign key would reject it. An incoming staging table may keep it for investigation."
-          ],
-          "example": "SELECT COUNT(*) AS Customers, COUNT(Email) AS KnownEmails\nFROM #LNCustomers;\n-- 4, 2\nSELECT CustomerId FROM #LNCustomers\nWHERE Email IS NULL ORDER BY CustomerId;\n-- 2, 4"
+            "Use `int` for identifiers in this range and `bigint` when a table may pass two billion rows. Use `decimal(p,s)` for money and other exact quantities. `decimal(12,2)` stores up to twelve digits, two of them after the decimal point, and adds and compares exactly. `float` and `real` are approximate binary fractions. They suit measurements, not amounts that must reconcile to a cent.",
+            "Use `date` for a calendar date and `datetime2` for a date and time. The older `datetime` type rounds to about three milliseconds, so prefer `datetime2` in new designs. `nvarchar(n)` stores Unicode text and needs the `N` prefix on literals, as in `N'Zoë'`. `varchar` stores text in one code page. `bit` holds 0 or 1, which SQL Server uses for true and false columns.",
+            "Picking the narrowest type that fits the meaning makes rows smaller and catches bad input early. Converting text into the right type happens once, at the edge, rather than in every query."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: keys and constraints",
           "paragraphs": [
-            "A nullable column is a modelling decision, not a convenient default for everything. Define which identifiers are required, whether negative amounts represent refunds, and which currency is being counted. All amounts here are synthetic units in one currency."
+            "A primary key identifies a row uniquely and cannot contain `NULL`. A `UNIQUE` constraint prevents duplicates in other columns, such as an email address. A foreign key in an ordinary permanent table enforces a link to an existing parent key, so an order cannot point at a customer who does not exist. A `CHECK` constraint limits the allowed values, such as `Amount >= 0`. A `DEFAULT` supplies a value when an insert leaves the column out.",
+            "A constraint blocks invalid writes, whoever makes them. A check in the application alone can be bypassed by another program, a manual fix or a bulk load. SQL Server does not enforce foreign keys on temporary tables, so our fixture uses explicit validation queries for relationships. It does enforce primary keys and `CHECK` constraints there, as the example below shows."
+          ]
+        },
+        {
+          "title": "How it works: NULL and three-valued logic",
+          "paragraphs": [
+            "`NULL` means missing or unknown, not zero and not an empty string. `Email` is optional in the fixture: Ben and Dia have `NULL`. A comparison with `NULL` is neither true nor false. It is unknown. `WHERE` keeps only rows whose condition is true, so `Email = NULL` and `Email <> NULL` both keep nothing. Use `IS NULL` or `IS NOT NULL`.",
+            "Aggregates skip `NULL`. `COUNT(*)` counts rows, but `COUNT(Email)` counts only known emails, and `AVG` divides by the number of known values. `COALESCE(Email, N'none')` replaces a missing value for display. Decide deliberately whether an unknown amount should stop a report rather than quietly turning into zero."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The first query counts all four customers and the two known emails. The second shows why `= NULL` fails: the `CASE` expression reaches its `ELSE` branch because the comparison is neither true nor false. The third lists the customers with no email, using the correct test, and `COALESCE` shows a readable label."
           ],
-          "example": ""
+          "example": "SELECT COUNT(*) AS Customers, COUNT(Email) AS KnownEmails\nFROM #LNCustomers;\n\nSELECT CASE WHEN NULL = NULL THEN N'true'\n            WHEN NOT (NULL = NULL) THEN N'false'\n            ELSE N'unknown' END AS NullEqualsNull;\n\nSELECT CustomerId, COALESCE(Email, N'(none)') AS Email\nFROM #LNCustomers\nWHERE Email IS NULL\nORDER BY CustomerId;\n\n-- Expected output:\n-- Customers | KnownEmails\n-- 4 | 2\n-- NullEqualsNull\n-- unknown\n-- CustomerId | Email\n-- 2 | (none)\n-- 4 | (none)"
+        },
+        {
+          "title": "A realistic case: constraints reject bad rows",
+          "paragraphs": [
+            "Here a small staging table declares a primary key and a `CHECK` constraint. The first insert succeeds. The second repeats the key, and the third has a negative amount. Each bad insert is wrapped in `TRY` and `CATCH`, so the script records the error number instead of stopping. Error 2627 is a primary key or unique violation and error 547 is a constraint conflict.",
+            "The final count proves that only the valid row was stored. The rules live with the data, so a careless import cannot slip a duplicate or a negative amount past them."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #Refunds (RefundId int NOT NULL PRIMARY KEY,\n  Amount decimal(12,2) NOT NULL CHECK (Amount >= 0));\nINSERT #Refunds VALUES (1, 25.00);\nBEGIN TRY INSERT #Refunds VALUES (1, 10.00); END TRY\nBEGIN CATCH PRINT CONCAT(N'duplicate key: error ', ERROR_NUMBER()); END CATCH;\nBEGIN TRY INSERT #Refunds VALUES (2, -5.00); END TRY\nBEGIN CATCH PRINT CONCAT(N'negative amount: error ', ERROR_NUMBER()); END CATCH;\nSELECT COUNT(*) AS StoredRows FROM #Refunds;\nDROP TABLE #Refunds;\n\n-- Expected output:\n-- duplicate key: error 2627\n-- negative amount: error 547\n-- StoredRows\n-- 1"
+        },
+        {
+          "title": "Exact and approximate numbers",
+          "paragraphs": [
+            "Binary floating point cannot store 0.1 exactly, so adding two `float` values can miss the sum you expect by a tiny amount. That is enough to fail an equality test or a reconciliation. `decimal` stores the digits you give it, so the same sum is exact. `DATALENGTH` shows another type choice: an `nvarchar` value takes two bytes per character here, and a `varchar` value one."
+          ],
+          "example": "SELECT CASE WHEN CAST(0.1 AS float) + CAST(0.2 AS float) = CAST(0.3 AS float)\n            THEN N'equal' ELSE N'not equal' END AS FloatSum,\n       CASE WHEN CAST(0.1 AS decimal(4,2)) + CAST(0.2 AS decimal(4,2)) = 0.3\n            THEN N'equal' ELSE N'not equal' END AS DecimalSum,\n       DATALENGTH(N'Ada') AS UnicodeBytes, DATALENGTH('Ada') AS SingleByteBytes;\n\n-- Expected output:\n-- FloatSum | DecimalSum | UnicodeBytes | SingleByteBytes\n-- not equal | equal | 6 | 3"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A nullable column is a modelling decision, not a convenient default for everything. If `Amount` allowed `NULL`, a `SUM` would silently skip the unknown rows and look complete. Define which identifiers are required, whether negative amounts represent refunds, and which currency is being counted. All amounts here are synthetic units in one currency.",
+            "Text literals without `N` are converted to the database code page, so characters outside it can turn into question marks. Storing dates or numbers as text defeats sorting, range filters and validation. `NOT IN` with a list that contains `NULL` returns no rows, a trap lesson 6 shows in detail."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Choose types by meaning: `int` keys, `decimal` money, `date` or `datetime2` times and `nvarchar` text. Keys and constraints enforce identity and valid values for every writer. `NULL` means unknown, comparisons with it are unknown, and `IS NULL` is the only reliable test. Aggregates skip `NULL`, so decide what a missing value should mean before you total it."
+          ]
         }
       ],
       "exercise": {
@@ -282,27 +361,61 @@
       "takeaway": "A query needs explicit predicates, units and ordering.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "`SELECT` chooses the output columns. `FROM` names the input rows. `WHERE` keeps the rows that meet a condition. `ORDER BY` is the contract for output order. Without it, an order that looks familiar is not guaranteed. `TOP` without `ORDER BY` does not mean the earliest or largest rows.",
-            "Use AND for conditions that must both hold, and OR for alternatives. Parentheses make mixed expressions unambiguous. Date filters are easier to reason about with an inclusive lower bound and an exclusive upper bound. This also works if a date column later becomes a timestamp.",
-            "`ORDER BY` can use a computed column alias, but `WHERE` in the same query generally cannot, because of SQL's logical binding order. Logical order explains which names are in scope. It is not a picture of the optimiser's physical execution plan."
-          ],
-          "example": ""
+            "Most queries are a filter and a sort over one table. They are also where small mistakes hide. A misplaced `OR` widens a filter, an inclusive date range drops the last day, and a `TOP` without an order returns whatever rows the engine reads first. None of these raise an error. They just return a different answer.",
+            "Writing each part deliberately, with explicit predicates, stated units and a defined order, makes a query correct on purpose. It also makes it readable to the next person, who needs to know which rows were meant to be included."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: the clauses and their logical order",
           "paragraphs": [
-            "Our orders are dated January 1, 2 and 3 of 2026. Filtering before January 3 keeps 101, 102 and 103. Adding Amount >= 80 keeps 101 and 103. The ISO date literal without separators avoids regional confusion between day and month."
-          ],
-          "example": "SELECT OrderId, Amount, Amount * 0.10 AS TenPercent\nFROM #LNOrders\nWHERE OrderDate >= '20260101' AND OrderDate < '20260103'\n  AND Amount >= 80\nORDER BY Amount DESC, OrderId;\n-- 101:100.00,10.0000; 103:80.00,8.0000 (display scale can vary)"
+            "`SELECT` chooses the output columns. `FROM` names the input rows. `WHERE` keeps the rows that meet a condition. `ORDER BY` is the contract for output order. Without it, an order that looks familiar is not guaranteed.",
+            "SQL is written in one order but understood in another. Logically, the engine processes `FROM`, then `WHERE`, then `GROUP BY` and `HAVING`, then `SELECT`, then `ORDER BY`, and finally `TOP` or `OFFSET`. This explains which names are in scope. An alias defined in `SELECT` can be used in `ORDER BY`, which comes later, but not in `WHERE`, which comes earlier. Logical order is not a picture of the physical execution plan. The optimiser may read rows in any order that gives the same result.",
+            "A computed column such as `Amount * 0.10` produces a new value for each row. Give it an alias with `AS`. Arithmetic follows the types involved. Two integers give an integer, so `5/2` is 2. Multiplying a `decimal` by a `decimal` literal keeps more decimal places, which is why the example below shows 10.0000."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: predicates",
           "paragraphs": [
-            "`SELECT *` is convenient during exploration but makes downstream consumers depend on every future column. Integer arithmetic also matters: `5/2` yields 2, whereas `CAST(5 AS decimal(10,2))/2` produces a fractional result. State required rounding at the output boundary."
+            "`AND` requires both conditions and `OR` accepts either. `AND` binds more tightly than `OR`, so `A OR B AND C` means `A OR (B AND C)`. Write parentheses whenever you mix them. `IN (1, 2, 3)` is shorthand for several equalities. `LIKE N'A%'` matches text that starts with A, where `%` stands for any run of characters and `_` for one character.",
+            "Date filters are easiest to reason about as half-open ranges: an inclusive lower bound and an exclusive upper bound, as in `OrderDate >= '20260101' AND OrderDate < '20260103'`. This keeps working if the column later becomes a `datetime2`, where `BETWEEN` and an inclusive end date would miss everything after midnight on the last day. The ISO format without separators, `'20260103'`, is read the same way under every language setting."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Our orders are dated 1, 2 and 3 January 2026. The date range keeps the orders before 3 January: 101, 102 and 103. Adding `Amount >= 80` removes 102, which is 50.00, leaving 101 and 103. `ORDER BY Amount DESC, OrderId` puts the larger amount first, and the second key breaks any tie."
           ],
-          "example": ""
+          "example": "SELECT OrderId, Amount, Amount * 0.10 AS TenPercent\nFROM #LNOrders\nWHERE OrderDate >= '20260101' AND OrderDate < '20260103'\n  AND Amount >= 80\nORDER BY Amount DESC, OrderId;\n\n-- Expected output:\n-- OrderId | Amount | TenPercent\n-- 101 | 100.00 | 10.0000\n-- 103 | 80.00 | 8.0000"
+        },
+        {
+          "title": "A realistic case: label, rank and page results",
+          "paragraphs": [
+            "Reports often need a label computed from a value and a page of results at a time. A `CASE` expression checks its conditions in order and returns the first match, so the 100 or more test must come before the 50 or more test. `OFFSET 1 ROWS FETCH NEXT 3 ROWS ONLY` skips one row and returns the next three, which is how a screen shows page two of a list.",
+            "Paging is only meaningful with a complete order. If two rows had the same amount and no tie-breaker, the same row could appear on two pages or on none. Including `OrderId` makes every position unique."
+          ],
+          "example": "SELECT OrderId, Amount,\n       CASE WHEN Amount >= 100 THEN N'large'\n            WHEN Amount >= 50 THEN N'medium'\n            ELSE N'small' END AS Size\nFROM #LNOrders\nORDER BY Amount DESC, OrderId\nOFFSET 1 ROWS FETCH NEXT 3 ROWS ONLY;\n\n-- Expected output:\n-- OrderId | Amount | Size\n-- 101 | 100.00 | large\n-- 103 | 80.00 | medium\n-- 102 | 50.00 | medium"
+        },
+        {
+          "title": "Precedence and integer arithmetic",
+          "paragraphs": [
+            "The first query intends \"customer 1 or 2, and only amounts of 100 or more\", but without parentheses `AND` binds first. It returns every order for customer 1 plus customer 2's large order. The second query adds the parentheses and returns the two large orders. The last line shows integer division and the fix: make one operand a `decimal` before dividing."
+          ],
+          "example": "SELECT COUNT(*) AS WithoutParentheses FROM #LNOrders\nWHERE CustomerId = 1 OR CustomerId = 2 AND Amount >= 100;\nSELECT COUNT(*) AS WithParentheses FROM #LNOrders\nWHERE (CustomerId = 1 OR CustomerId = 2) AND Amount >= 100;\nSELECT 5 / 2 AS IntegerDivision, CAST(5 AS decimal(10,2)) / 2 AS DecimalDivision;\n\n-- Expected output:\n-- WithoutParentheses\n-- 3\n-- WithParentheses\n-- 2\n-- IntegerDivision | DecimalDivision\n-- 2 | 2.500000"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`TOP` without `ORDER BY` does not mean the earliest or largest rows. It means any rows. `SELECT *` is convenient during exploration but makes downstream consumers depend on every future column, and it reads columns you do not need.",
+            "Wrapping a column in a function, as in `YEAR(OrderDate) = 2026`, gives the right rows but stops an index on that column from being searched. Lesson 18 explains why. Prefer a range on the bare column. Comparing with `NULL` using `=` keeps nothing, and a `LIKE` pattern that starts with `%` has to scan every value. State required rounding at the output boundary rather than rounding in the middle of a calculation."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "The clauses run logically as `FROM`, `WHERE`, `SELECT`, `ORDER BY`, which is why a `SELECT` alias works in `ORDER BY` but not in `WHERE`. Use parentheses when you mix `AND` and `OR`, half-open ranges for dates and a complete `ORDER BY` whenever order, `TOP` or paging matters. Watch the types in arithmetic, because two integers divide to an integer."
+          ]
         }
       ],
       "exercise": {
@@ -341,27 +454,61 @@
       "takeaway": "Before joining, say what one row means on each side.",
       "sections": [
         {
-          "title": "Concept",
+          "title": "Why it matters",
           "paragraphs": [
-            "A customer can have many orders. Joining `CustomerId` therefore produces one output row per matching order, not one per customer. An `INNER JOIN` keeps matches. A `LEFT JOIN` also keeps each left-side row with no match, filling the right-side columns with `NULL`.",
-            "An order can have several payments, and order 101 has payments of 60 and 40. Joining orders directly to payments repeats the order amount for each payment. Summing those repeated amounts would overstate sales. Before you sum money, check a join for key uniqueness, match counts and unmatched rows.",
-            "A filter on a right-hand column in `WHERE` can remove the `NULL`-extended rows of a `LEFT JOIN`. Put a right-side eligibility condition in `ON` when the requirement is to preserve all left rows and attach only qualifying right rows. This is a semantic choice, not a performance trick."
-          ],
-          "example": ""
+            "Real questions span several tables. Which customers ordered? How much of each order was paid? A join combines rows from two tables by a matching key. It is the most useful operation in SQL and also the most common source of wrong totals, because a join can quietly drop rows or repeat them.",
+            "The defence is to know the grain of each side before you join: what one row means. If one side has several rows per key, every matching row on the other side is repeated. Summing a repeated amount overstates it, and the result looks perfectly reasonable. This lesson shows how that happens and how to check for it."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: join types",
           "paragraphs": [
-            "Dia has no order. `LEFT JOIN` keeps her as one row with a `NULL` `OrderId`. Customers 1 and 2 each appear twice, and customers 3 and 4 appear once each, so the output has six rows."
-          ],
-          "example": "SELECT c.CustomerId, c.CustomerName, o.OrderId\nFROM #LNCustomers AS c\nLEFT JOIN #LNOrders AS o ON o.CustomerId = c.CustomerId\nORDER BY c.CustomerId, o.OrderId;\n-- 1/101,1/102,2/103,2/104,3/105,4/NULL"
+            "An `INNER JOIN` returns one output row for each pair of rows whose `ON` condition is true. Rows with no partner are dropped from both sides. A `LEFT JOIN` keeps every row from the left table. Where there is no match it fills the right-side columns with `NULL`. `RIGHT JOIN` is the mirror image and is rarely needed. `FULL JOIN` keeps unmatched rows from both sides, which is useful for comparing two lists.",
+            "Give every table a short alias, such as `c` for customers and `o` for orders, and prefix every column with it. The query is then unambiguous, and a reader can see which table each value comes from."
+          ]
         },
         {
-          "title": "Pitfalls",
+          "title": "How it works: grain and fan-out",
           "paragraphs": [
-            "`DISTINCT` does not repair a join expansion you cannot explain. It can hide duplicate evidence or drop real repeated values. If you want one row per order, aggregate the payments to that level before joining. Lesson 5 introduces grouping, and lesson 6 combines the grouped payments with orders."
+            "A customer can have many orders. Joining customers to orders on `CustomerId` therefore produces one output row per matching order, not one per customer. The output grain is the finer of the two. That is expected and correct, as long as you know it.",
+            "An order can have several payments, and order 101 has payments of 60 and 40. Joining orders directly to payments repeats the order amount for each payment. Summing those repeated amounts would overstate sales. Joining also drops order 104, which has no payment. This growth is called fan-out. Before you sum money, check the join for key uniqueness, match counts and unmatched rows.",
+            "A filter on a right-hand column in `WHERE` can remove the `NULL`-extended rows of a `LEFT JOIN`, turning it back into an inner join. Put a right-side eligibility condition in `ON` when the requirement is to keep all left rows and attach only qualifying right rows. This is a choice about meaning, not a performance trick."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Dia has no order. `LEFT JOIN` keeps her as one row with a `NULL` `OrderId`. Customers 1 and 2 each appear twice, because each has two orders, and customer 3 appears once. The output has six rows for four customers. The grain of the result is one row per customer and order, with one extra row for a customer who has none."
           ],
-          "example": ""
+          "example": "SELECT c.CustomerId, c.CustomerName, o.OrderId\nFROM #LNCustomers AS c\nLEFT JOIN #LNOrders AS o ON o.CustomerId = c.CustomerId\nORDER BY c.CustomerId, o.OrderId;\n\n-- Expected output:\n-- CustomerId | CustomerName | OrderId\n-- 1 | Ada | 101\n-- 1 | Ada | 102\n-- 2 | Ben | 103\n-- 2 | Ben | 104\n-- 3 | Chen | 105\n-- 4 | Dia | NULL"
+        },
+        {
+          "title": "A realistic case: a join that changes the total",
+          "paragraphs": [
+            "The true order total is 390.00. Join orders to payments and sum the order amount, and you get 370.00. Two errors cancel partly. Order 101 is counted twice, adding an extra 100.00, and order 104 disappears, removing 120.00. A total that is close to the right one is the most dangerous kind, because nobody questions it.",
+            "The checks expose it. Counting rows against distinct order keys shows that five joined rows hold only four orders, so the join fanned out. The anti-match counts show one order with no payment and one payment whose order does not exist. Run checks like these before you trust any total that crosses a join."
+          ],
+          "example": "SELECT SUM(Amount) AS TrueTotal FROM #LNOrders;\n\nSELECT SUM(o.Amount) AS JoinedTotal, COUNT(*) AS JoinedRows,\n       COUNT(DISTINCT o.OrderId) AS DistinctOrders\nFROM #LNOrders AS o\nJOIN #LNPayments AS p ON p.OrderId = o.OrderId;\n\nSELECT\n  (SELECT COUNT(*) FROM #LNOrders AS o\n   WHERE NOT EXISTS (SELECT 1 FROM #LNPayments AS p WHERE p.OrderId = o.OrderId)) AS UnpaidOrders,\n  (SELECT COUNT(*) FROM #LNPayments AS p\n   WHERE NOT EXISTS (SELECT 1 FROM #LNOrders AS o WHERE o.OrderId = p.OrderId)) AS OrphanPayments;\n\n-- Expected output:\n-- TrueTotal\n-- 390.00\n-- JoinedTotal | JoinedRows | DistinctOrders\n-- 370.00 | 5 | 4\n-- UnpaidOrders | OrphanPayments\n-- 1 | 1"
+        },
+        {
+          "title": "ON and WHERE in a LEFT JOIN",
+          "paragraphs": [
+            "Both queries ask for every customer with their orders of 100 or more. The first puts the amount test in `ON`. Every customer is kept, and only qualifying orders are attached, so Ben has 104 and Chen and Dia have `NULL`. The second puts the same test in `WHERE`, which runs after the join. Rows with a `NULL` amount fail it, so Chen and Dia vanish and the `LEFT JOIN` behaves like an inner join."
+          ],
+          "example": "SELECT c.CustomerName, o.OrderId\nFROM #LNCustomers AS c\nLEFT JOIN #LNOrders AS o\n  ON o.CustomerId = c.CustomerId AND o.Amount >= 100\nORDER BY c.CustomerId;\n\nSELECT c.CustomerName, o.OrderId\nFROM #LNCustomers AS c\nLEFT JOIN #LNOrders AS o ON o.CustomerId = c.CustomerId\nWHERE o.Amount >= 100\nORDER BY c.CustomerId;\n\n-- Expected output:\n-- CustomerName | OrderId\n-- Ada | 101\n-- Ben | 104\n-- Chen | NULL\n-- Dia | NULL\n-- CustomerName | OrderId\n-- Ada | 101\n-- Ben | 104"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "`DISTINCT` does not repair a join expansion you cannot explain. It can hide duplicate evidence or drop real repeated values, such as two genuine payments of the same amount. If you want one row per order, aggregate the payments to that level before joining. Lesson 5 introduces grouping, and lesson 6 combines the grouped payments with orders.",
+            "Joining on the wrong column, or on only part of a composite key, multiplies rows in the same silent way. A join on a nullable column never matches its `NULL` rows. An `INNER JOIN` placed after a `LEFT JOIN` can remove the rows the left join was meant to keep."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Before joining, state the grain of each side and the key that links them. `INNER JOIN` keeps matches and `LEFT JOIN` also keeps unmatched left rows. A key with several rows on one side repeats the other side, so check row counts against distinct keys and count unmatched rows in both directions before summing. Right-side conditions belong in `ON` when every left row must survive."
+          ]
         }
       ],
       "exercise": {
