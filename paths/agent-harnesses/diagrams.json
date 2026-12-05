@@ -108,7 +108,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "state-machine": {
@@ -238,7 +238,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "approval": {
@@ -343,7 +343,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "idempotent-effects": {
@@ -448,7 +448,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "checkpoints": {
@@ -650,7 +650,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "concurrency": {
@@ -762,7 +762,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "replay": {
@@ -867,7 +867,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   },
   "operations": {
@@ -979,7 +979,7 @@
       }
     ],
     "textExampleSections": [
-      1
+      2
     ]
   }
 }
