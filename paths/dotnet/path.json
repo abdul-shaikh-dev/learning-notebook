@@ -797,6 +797,13 @@
       "takeaway": "Compose filtering, ordering and projection without hiding when work executes.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Much everyday code filters, sorts, groups and transforms collections. Written with loops, each of those needs a temporary list, a counter or a nested `if`, and the intent gets lost in the mechanics. LINQ expresses the same work as a short pipeline that reads like a description: the passing scores, highest first, as text.",
+            "The convenience hides one important detail: when the work actually runs. Many LINQ operators do nothing until the result is enumerated, and some queries are not run in C# at all but translated to SQL. Knowing which is which explains the most common LINQ surprises, from a query that sees changed data to one that runs twice."
+          ]
+        },
+        {
           "title": "A query pipeline",
           "paragraphs": [
             "LINQ extension methods work on sequences. `Where` filters, `OrderBy` sorts, and `Select` transforms each item. A lambda such as `n => n >= 60` defines the operation for an item.",
@@ -811,6 +818,36 @@
             "LINQ over in-memory collections executes C#. LINQ through a database provider is translated and supports a provider-specific subset. Do not assume every helper method can become SQL."
           ],
           "example": "var titles = new List<string> { \"Read\", \"Practice\" };\nstring? match = titles.FirstOrDefault(t => t.StartsWith(\"Z\"));\nConsole.WriteLine(match ?? \"No match\");\n// Expected: No match"
+        },
+        {
+          "title": "Worked example: deferred execution in action",
+          "paragraphs": [
+            "The example builds a query over a list but does not enumerate it straight away. A counter inside the `Where` lambda records how many times the filter runs. The source list is then changed, and the query is enumerated twice.",
+            "Trace it. Creating the query runs nothing, so the counter is still 0. After adding 95 to the list, the first enumeration sees all four scores, runs the filter four times and finds three passes, including the new one. The second enumeration runs the filter four more times. Calling `ToList` once and reusing the list would have run the filter only once and fixed the result at that moment."
+          ],
+          "example": "var scores = new List<int> { 90, 40, 75 };\nint checks = 0;\nvar passing = scores.Where(s => { checks++; return s >= 60; });\nConsole.WriteLine($\"after building: {checks} checks\");\nscores.Add(95);\nConsole.WriteLine($\"first count: {passing.Count()}, checks {checks}\");\nConsole.WriteLine($\"second count: {passing.Count()}, checks {checks}\");\nvar snapshot = passing.ToList();\nscores.Add(100);\nConsole.WriteLine($\"snapshot: {snapshot.Count}, live query: {passing.Count()}\");\n\n// Expected output:\n// after building: 0 checks\n// first count: 3, checks 4\n// second count: 3, checks 8\n// snapshot: 3, live query: 4"
+        },
+        {
+          "title": "A realistic case: grouping orders for a report",
+          "paragraphs": [
+            "A sales report needs the total and number of orders per customer, largest total first, for orders in the last month. With LINQ that is one pipeline: `Where` on the date, `GroupBy` on the customer, `Select` into a record with `Sum` and `Count`, then `OrderByDescending` on the total. The report code is short enough to review at a glance.",
+            "When the same query moved from a list in memory to Entity Framework Core, it was translated to a single SQL statement with `GROUP BY`, and the database did the work. One helper method inside the `Select`, which formatted the customer's name, could not be translated, and EF Core threw at run time. Moving the formatting after the query, once the data was in memory, fixed it. LINQ looks the same in both places, but the rules for what is allowed are different."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "LINQ breaks through repeated enumeration. A query over an expensive source, such as a file or a database, runs again each time it is enumerated, so calling `Count()` and then looping over it reads the source twice. Materialise with `ToList` or `ToArray` when you need the results more than once.",
+            "It also breaks on empty and missing results. `First`, `Single`, `Max` and `Average` throw on an empty sequence, and `Single` also throws when there is more than one match. Choose the operator that states your expectation, and use `FirstOrDefault` or check `Any` when an empty result is normal.",
+            "Finally, readability has limits. A pipeline of twelve chained calls with nested lambdas is harder to debug than a loop. Break long queries into named steps, each a variable with a clear name, so you can inspect intermediate results."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "LINQ composes filtering, sorting, grouping and projection into readable pipelines. Most operators are deferred, so the query runs when enumerated and sees the source as it is then. Materialise results you reuse, pick terminal operators that state your expectation about empty and multiple matches, and remember that database LINQ is translated and supports less.",
+            "When a query surprises you, ask two questions: when did it actually run, and where did it run, in C# or in the database?"
+          ]
         }
       ],
       "exercise": {
@@ -851,6 +888,13 @@
       "takeaway": "Store instants as DateTimeOffset in UTC, inject time through TimeProvider, and serialize with System.Text.Json options that reject unexpected input.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Dates and JSON are where many production bugs live. A meeting appears an hour off after a clock change. A deadline computed on a server in one country is wrong for a user in another. An API accepts a misspelled field silently and stores a default. These bugs pass every test written on one machine in one time zone with well-formed data.",
+            "The tools in .NET are good if you choose the right type for each meaning. An instant, a calendar date and a duration are different things. Likewise, deserialising JSON checks its shape, not whether the values make sense. This lesson's goal is to make those distinctions automatic."
+          ]
+        },
+        {
           "title": "Instants and calendar dates",
           "paragraphs": [
             "`DateTimeOffset` identifies one instant together with its offset from UTC, so it compares correctly across time zones. `DateTime` has a `Kind` that is easy to lose, which makes it a common source of bugs that are off by hours. `DateOnly` is a calendar day with no time, which suits a due date or a birthday. `TimeSpan` is a duration.",
@@ -873,6 +917,35 @@
             "By default unknown JSON properties are ignored and missing ones get default values. `JsonUnmappedMemberHandling.Disallow` rejects unexpected fields, `required` members reject missing ones, and `JsonStringEnumConverter` writes enums as names rather than numbers. Deserialization checks shape, not business rules, so validate values afterwards."
           ],
           "example": "using System.Text.Json;\nusing System.Text.Json.Serialization;\n\nvar options = new JsonSerializerOptions(JsonSerializerDefaults.Web)\n{\n    UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow,\n    Converters = { new JsonStringEnumConverter(JsonNamingPolicy.CamelCase) }\n};\n\nvar session = new Session(\"SQL\", 45, Level.Review, new DateOnly(2026, 11, 8));\nstring json = JsonSerializer.Serialize(session, options);\nConsole.WriteLine(json);\nConsole.WriteLine(JsonSerializer.Deserialize<Session>(json, options) == session);\n\ntry\n{\n    JsonSerializer.Deserialize<Session>(\"\"\"{\"topic\":\"SQL\",\"minutes\":5,\"level\":\"new\",\"on\":\"2026-11-08\",\"extra\":1}\"\"\", options);\n}\ncatch (JsonException)\n{\n    Console.WriteLine(\"Unknown property rejected\");\n}\n\nenum Level { New, Review }\nrecord Session(string Topic, int Minutes, Level Level, DateOnly On);\n// Expected:\n// {\"topic\":\"SQL\",\"minutes\":45,\"level\":\"review\",\"on\":\"2026-11-08\"}\n// True\n// Unknown property rejected"
+        },
+        {
+          "title": "Worked example: a due date across time zones",
+          "paragraphs": [
+            "A task is due at the end of 31 March for a learner in New York. The example stores the deadline as a UTC instant, then checks whether submissions are on time. One submission is made late in the evening in New York, which is already 1 April in UTC.",
+            "Trace it. The end of 31 March in New York, which observes daylight time at that date, is 04:00 UTC on 1 April. The first submission, at 03:30 UTC on 1 April, is before the deadline and therefore on time, even though a naive comparison of UTC dates would say it was a day late. The second submission, at 04:30 UTC, is late. Converting to the learner's zone only for display gives a correct, readable result."
+          ],
+          "example": "var newYork = TimeZoneInfo.FindSystemTimeZoneById(\"America/New_York\");\nvar localEnd = new DateTime(2027, 4, 1, 0, 0, 0, DateTimeKind.Unspecified);\nvar deadline = new DateTimeOffset(localEnd, newYork.GetUtcOffset(localEnd)).ToUniversalTime();\nConsole.WriteLine($\"deadline UTC {deadline:yyyy-MM-dd HH:mm}\");\n\nDateTimeOffset[] submissions =\n[\n    new(2027, 4, 1, 3, 30, 0, TimeSpan.Zero),\n    new(2027, 4, 1, 4, 30, 0, TimeSpan.Zero),\n];\nforeach (var at in submissions)\n{\n    var local = TimeZoneInfo.ConvertTime(at, newYork);\n    Console.WriteLine($\"{local:yyyy-MM-dd HH:mm} New York: {(at < deadline ? \"on time\" : \"late\")}\");\n}\n\n// Expected output:\n// deadline UTC 2027-04-01 04:00\n// 2027-03-31 23:30 New York: on time\n// 2027-04-01 00:30 New York: late"
+        },
+        {
+          "title": "A realistic case: a misspelled field in an API request",
+          "paragraphs": [
+            "A mobile app sent `{\"minuets\": 30}` to a study-log API because of a typo in one release. The API used default serializer settings, so the unknown property was ignored and `Minutes` was 0. Thousands of sessions were stored with zero minutes before anyone noticed the totals dropping.",
+            "The team turned on `UnmappedMemberHandling.Disallow` and marked required properties with `required`, so the typo now produces a 400 response naming the bad field. They also validate values after deserialisation, rejecting negative minutes and dates in the future. A strict contract made the next client bug visible on the first request instead of after a month."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Date handling breaks with `DateTime.Now` and unspecified kinds. `Now` returns the server's local time, which differs between machines and jumps at daylight saving changes. A `DateTime` with `Kind` unspecified is interpreted differently by different APIs. Store `DateTimeOffset` in UTC, use `DateOnly` for calendar days, and convert at the edges.",
+            "Time zone IDs also differ by platform. Recent .NET versions accept IANA names such as `America/New_York` on Windows as well as Linux, but older runtimes and some environments only know Windows names. Test zone lookups in the environment you deploy to.",
+            "JSON breaks when shape is mistaken for validity. A request can deserialise perfectly and still contain a negative amount, an empty title or a date in 1900. Validate business rules after deserialisation, and return a clear error that names the field."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Store instants as UTC `DateTimeOffset`, calendar days as `DateOnly` and durations as `TimeSpan`. Convert to a person's zone only for display, and depend on `TimeProvider` so time can be tested. Serialise with explicit options, reject unknown and missing members where the contract is strict, and validate values after deserialising."
+          ]
         }
       ],
       "exercise": {
@@ -925,6 +998,13 @@
       "takeaway": "await represents waiting for an operation without synchronously blocking the caller.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Most server work is waiting: for a database, an HTTP call, a file. If a thread sits blocked during each wait, a busy web server runs out of threads and requests queue up, even though the CPU is idle. Asynchronous code releases the thread while waiting and picks the work up again when the result arrives.",
+            "`async` and `await` make that pattern read almost like ordinary sequential code. The cost is a few rules that, when broken, cause deadlocks, lost exceptions or work that keeps running after nobody wants it. This lesson covers those rules and the cancellation model that lets callers stop work they no longer need."
+          ]
+        },
+        {
           "title": "Tasks and await",
           "paragraphs": [
             "An `async` method commonly returns `Task` or `Task<T>`. `await` suspends that method until the operation completes and then retrieves its result or propagates its exception.",
@@ -946,6 +1026,35 @@
             "Complete the console exercise first. You can return to this optional HTTP example after the integration-checks lesson.",
             "The HTTP-boundary lab uses a `TaskCompletionSource` to confirm that the handler has started, then cancels the caller's token. The handler waits on a cancellable operation. The test awaits the task and observes `OperationCanceledException`. The started signal controls the order of the test without relying on a timed delay.",
             "Passing this check shows token propagation through this in-process adapter. It does not prove a remote service stopped work or rolled back a write. A caller cancelling after a remote commit can still have an unknown result. Distinguish cancelling the wait from undoing an operation."
+          ]
+        },
+        {
+          "title": "Worked example: sequential versus concurrent waits",
+          "paragraphs": [
+            "Three independent lookups each take about 100 milliseconds. Awaiting them one after another takes about 300 milliseconds in total. Starting all three first and then awaiting `Task.WhenAll` lets the waits overlap, so the total is close to the slowest one. A `Stopwatch` measures both, and the output rounds to the nearest 100 milliseconds so it is stable.",
+            "Trace it. In the sequential version, the second lookup does not start until the first finishes. In the concurrent version, all three tasks are created before any `await`, so their delays run at the same time, and `WhenAll` completes when the last one does. The results arrive in the order the tasks were listed, not the order they finished. This only helps when the operations really are independent."
+          ],
+          "example": "using System.Diagnostics;\n\nvar watch = Stopwatch.StartNew();\nawait Lookup(\"a\");\nawait Lookup(\"b\");\nawait Lookup(\"c\");\nConsole.WriteLine($\"sequential ~{Round(watch.ElapsedMilliseconds)} ms\");\n\nwatch.Restart();\nstring[] results = await Task.WhenAll(Lookup(\"a\"), Lookup(\"b\"), Lookup(\"c\"));\nConsole.WriteLine($\"concurrent ~{Round(watch.ElapsedMilliseconds)} ms: {string.Join(\",\", results)}\");\n\nstatic async Task<string> Lookup(string key)\n{\n    await Task.Delay(100);\n    return key.ToUpperInvariant();\n}\n\nstatic long Round(long ms) => (ms + 50) / 100 * 100;\n\n// Expected output:\n// sequential ~300 ms\n// concurrent ~100 ms: A,B,C"
+        },
+        {
+          "title": "A realistic case: a web page that blocked on async code",
+          "paragraphs": [
+            "An older ASP.NET application called an asynchronous HTTP client and then used `.Result` to get the value inside a synchronous controller. Under light load it worked. Under heavy load, requests started timing out: threads were blocked waiting on results, and the work needed to complete those results was queued behind them. In older frameworks with a synchronisation context, the same pattern could deadlock outright.",
+            "The fix was to make the controller action `async` and `await` the call all the way up, the rule often called async all the way. Throughput improved immediately, because threads were released during each HTTP wait. The team also passed the request's `CancellationToken` to the client, so when a user closed the page, the outgoing call stopped too."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Async code breaks when tasks are started and forgotten. A task that is never awaited can fail without anyone seeing the exception, and its work may still be running when the request ends. Await every task you start, or hand it to something that owns background work and observes its failures.",
+            "It also breaks when cancellation is not passed along. A method that accepts a `CancellationToken` but calls other async methods without it cannot actually be cancelled. Pass the token to every call that accepts one, and remember that cancelling a wait does not undo work already done on another system.",
+            "Finally, async does not make CPU-bound work faster. Wrapping a heavy calculation in `Task.Run` inside a web request only moves it to another thread from the same pool. Use async for waiting on I/O, and measure before moving computation around."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "`async` and `await` release threads while waiting on I/O and resume afterwards. Await all the way up instead of blocking with `.Result` or `.Wait`, start independent operations together and await `Task.WhenAll`, pass cancellation tokens to every call, and await every task you start so failures are observed."
           ]
         }
       ],
@@ -987,6 +1096,13 @@
       "takeaway": "Program against the behavior you need and preserve type information.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Code that depends directly on a specific class, such as a SQL Server repository, can only run where that class works. Tests need a database, and switching storage means rewriting callers. Depending on an interface instead lets callers use any implementation that keeps the contract, including a simple in-memory one in tests.",
+            "Generics solve a related problem for algorithms and collections. Without them, a reusable method either works on `object`, losing type safety and needing casts, or is copied for each type. With them, one implementation works for many types and the compiler still checks every use. Both features are about writing code once and being precise about what it needs."
+          ]
+        },
+        {
           "title": "Separate callers from storage",
           "paragraphs": [
             "An interface specifies operations a caller can use. A service accepting that interface can work with a memory implementation in a focused test and a database implementation in the app. The implementations must preserve the same observable contract, including missing results and cancellation behavior.",
@@ -1009,6 +1125,34 @@
             "A result of `null` can mean missing when that is documented. Do not use `default(T)` as a general failure signal, because zero can be a valid value. A Try method or a result type can tell success apart from absence without an exception."
           ],
           "example": "// Complete console Program.cs\nvar items = new List<int> { 1, 2 };\nIReadOnlyList<int> view = items;\nitems.Add(3);\nConsole.WriteLine(view.Count);\nvar snapshot = items.ToArray();\nitems.Add(4);\nConsole.WriteLine(snapshot.Length);\n// Expected: 3 then 3"
+        },
+        {
+          "title": "Worked example: one contract test, two implementations",
+          "paragraphs": [
+            "The `ITaskStore` interface below has two implementations: one backed by a dictionary and one that keeps a list. A single `CheckContract` method runs the same checks against any `ITaskStore`: adding a task returns an ID, finding it returns the title, finding an unknown ID returns null, and IDs are never reused.",
+            "Trace the run. Both stores pass the first three checks. The list store calculates the next ID as the current count plus one, so after one task is removed, the next task reuses an existing ID. The shared check catches it for the list store only. Without one contract test run against every implementation, that difference would surface as a bug in production."
+          ],
+          "example": "foreach (ITaskStore store in new ITaskStore[] { new DictionaryStore(), new ListStore() })\n    Console.WriteLine($\"{store.GetType().Name}: {CheckContract(store)}\");\n\nstatic string CheckContract(ITaskStore store)\n{\n    int a = store.Add(\"Read\");\n    if (store.Find(a) != \"Read\") return \"find failed\";\n    if (store.Find(999) is not null) return \"missing id not null\";\n    int b = store.Add(\"Write\");\n    store.Remove(a);\n    int c = store.Add(\"Test\");\n    return c == a || c == b ? \"id reused\" : \"ok\";\n}\n\ninterface ITaskStore\n{\n    int Add(string title);\n    string? Find(int id);\n    void Remove(int id);\n}\n\nsealed class DictionaryStore : ITaskStore\n{\n    private readonly Dictionary<int, string> items = new();\n    private int next = 1;\n    public int Add(string title) { items[next] = title; return next++; }\n    public string? Find(int id) => items.GetValueOrDefault(id);\n    public void Remove(int id) => items.Remove(id);\n}\n\nsealed class ListStore : ITaskStore\n{\n    private readonly List<(int Id, string Title)> items = new();\n    public int Add(string title) { int id = items.Count + 1; items.Add((id, title)); return id; }\n    public string? Find(int id) => items.Where(i => i.Id == id).Select(i => i.Title).FirstOrDefault();\n    public void Remove(int id) => items.RemoveAll(i => i.Id == id);\n}\n\n// Expected output:\n// DictionaryStore: ok\n// ListStore: id reused"
+        },
+        {
+          "title": "A realistic case: a generic result type",
+          "paragraphs": [
+            "A team's service methods returned `null` for not found, threw for validation errors and returned values otherwise. Callers handled the three cases inconsistently, and some treated `null` as success. They introduced a small generic `Result<T>` with `Ok(T value)` and `Fail(string error)` and made every service method return one.",
+            "Because `Result<T>` is generic, one type covers tasks, users and reports, and the compiler checks that a `Result<TaskItem>` holds a task. Callers now pattern-match on success or failure, and the not-found case can no longer be mistaken for a value. The team kept exceptions for truly unexpected failures, such as a lost database connection."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Interfaces break when they leak details of one implementation. A storage interface whose methods return an `IQueryable` from Entity Framework, or an HTTP status code, ties every caller to that technology, and an in-memory version cannot honestly implement it. Design the interface from what callers need, in domain terms.",
+            "Generics break when constraints are missing or too loose. A generic method that needs comparison but has no `IComparable<T>` constraint ends up casting or using reflection, and fails at run time for types that do not support it. State every operation the algorithm needs as a constraint, so the compiler rejects unsuitable types."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Interfaces let callers depend on the behaviour they need, so implementations can change and tests can use simple versions. Run one contract test against every implementation. Generics let one algorithm or container work for many types with full type checking; state the operations they need as constraints, and keep implementation details out of interfaces."
+          ]
         }
       ],
       "exercise": {
@@ -1049,6 +1193,13 @@
       "takeaway": "Make ownership explicit so cleanup and lazy work do not conflict.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Files, network sockets, database connections and locks are limited. If a program opens them and forgets to release them, it eventually cannot open more: a file stays locked, the connection pool runs dry, a server stops accepting work. The garbage collector frees memory, but it does not promptly close these resources.",
+            "`IDisposable` and `using` give each resource a clear end. The harder part is ownership: deciding which code is responsible for closing each resource. Most resource bugs come from two pieces of code that each think the other will close something, or both try to."
+          ]
+        },
+        {
           "title": "Own what you create",
           "paragraphs": [
             "A method that creates a disposable resource usually owns its cleanup. A method that receives a stream may only borrow it, so document whether it closes the stream. using turns leaving the scope into cleanup, even after an exception.",
@@ -1071,6 +1222,35 @@
             "Long-lived `HttpClient` ownership differs from creating and disposing one for every request. In ASP.NET Core, IHttpClientFactory can manage handlers while giving named or typed clients configuration. A client configured with a timeout still needs caller cancellation propagated."
           ],
           "example": "// ASP.NET Core registration and endpoint fragments, not a complete project.\nbuilder.Services.AddHttpClient(\"catalog\", client =>\n{\n    client.BaseAddress = new Uri(\"https://example.com/\");\n    client.Timeout = TimeSpan.FromSeconds(5);\n});\napp.MapGet(\"/catalog-status\", async (IHttpClientFactory factory, CancellationToken token) =>\n{\n    using var response = await factory.CreateClient(\"catalog\").GetAsync(\"status\", token);\n    return Results.StatusCode((int)response.StatusCode);\n});\n// Remote endpoint is illustrative; no specific status is guaranteed."
+        },
+        {
+          "title": "Worked example: cleanup order with nested resources",
+          "paragraphs": [
+            "The example opens two resources inside each other and throws an exception in the middle of the work. Each resource prints a line when it is disposed. `using` declarations dispose in reverse order of creation when the scope ends, including when it ends because of an exception.",
+            "Trace it. The connection opens, then the transaction opens inside it. The work throws `InvalidOperationException`. Before the exception reaches the `catch`, the transaction is disposed first, then the connection, because the transaction was created last. The catch block then reports the failure. Both resources were released even though the work failed halfway."
+          ],
+          "example": "try\n{\n    using var connection = new Resource(\"connection\");\n    using var transaction = new Resource(\"transaction\");\n    Console.WriteLine(\"working\");\n    throw new InvalidOperationException(\"save failed\");\n}\ncatch (InvalidOperationException ex)\n{\n    Console.WriteLine($\"caught: {ex.Message}\");\n}\n\nsealed class Resource : IDisposable\n{\n    private readonly string name;\n    public Resource(string name) { this.name = name; Console.WriteLine($\"open {name}\"); }\n    public void Dispose() => Console.WriteLine($\"dispose {name}\");\n}\n\n// Expected output:\n// open connection\n// open transaction\n// working\n// dispose transaction\n// dispose connection\n// caught: save failed"
+        },
+        {
+          "title": "A realistic case: exhausted sockets",
+          "paragraphs": [
+            "A service created a new `HttpClient` inside a `using` block for every outgoing request. It looked tidy. Under load, the server ran out of available network ports, because each disposed client's connections lingered in a closing state for a while at the operating-system level. Requests started failing with socket errors.",
+            "The fix was to stop creating clients per request and use `IHttpClientFactory`, which pools and reuses the underlying handlers and refreshes them periodically so DNS changes are noticed. The service now asks the factory for a client each time, and the factory owns the expensive part. Disposing was correct in principle; the ownership of the connection pool was in the wrong place."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Ownership breaks when a method disposes something it borrowed. If a helper receives a `Stream` and wraps it in `using`, the caller's next use of that stream throws `ObjectDisposedException`. Dispose only what you create, and when an API takes ownership, say so in its name or documentation, as `leaveOpen` parameters on some .NET readers do.",
+            "It also breaks with lazy sequences. Returning `reader.ReadLines()` style enumerations from inside a `using` block hands the caller a sequence whose source closes as the method returns. Materialise the results inside the scope, or make the iterator itself own the resource so it closes when enumeration finishes.",
+            "Dependency injection adds lifetimes. A singleton that captures a scoped service, such as a database context, keeps using it after the request that created it has ended and disposed it. Match lifetimes so that longer-lived services never hold shorter-lived ones."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Disposable objects hold resources the garbage collector does not close promptly. Whoever creates one disposes it, usually with `using`, which runs on every exit path and disposes in reverse order. Do not dispose what you borrowed, materialise lazy results before their source closes, use `await using` for async cleanup and keep DI lifetimes compatible."
+          ]
         }
       ],
       "exercise": {
@@ -1111,6 +1291,13 @@
       "takeaway": "Represent variable behavior explicitly without hiding side effects.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Many methods differ only in one small decision: which items to keep, how to sort, what to do with each result. Without a way to pass behaviour as a value, each variation becomes another method or another `if` branch. Delegates let you pass the decision itself, as a lambda or a method, so the surrounding code is written once.",
+            "Pattern matching tackles the other side: inspecting data of different shapes. Instead of chains of type checks and casts, a switch expression states each shape and its result in one place, and the compiler can warn about cases you missed. Together they make variable behaviour explicit and readable."
+          ]
+        },
+        {
           "title": "Pass an operation",
           "paragraphs": [
             "Func<T, TResult> represents a callable operation producing a result. Action<T> represents an operation without a result. Passing a predicate makes filtering reusable without hard-coding each business rule.",
@@ -1133,6 +1320,35 @@
             "Events are notifications, not an implicit transaction. Unsubscribe long-lived publishers when a short-lived subscriber ends. Avoid `async void` event handlers for application workflows whose completion must be awaited."
           ],
           "example": "// Complete console Program.cs\nvar tasks = new[] { new Item(2, \"A\"), new Item(1, \"Z\") };\nFunc<Item, int> priority = task => task.Id;\nConsole.WriteLine(tasks.OrderBy(priority).First().Title);\nrecord Item(int Id, string Title);\n// Expected: Z"
+        },
+        {
+          "title": "Worked example: pricing rules as a switch expression",
+          "paragraphs": [
+            "The `Shipping` method below prices a parcel using a switch expression with property and relational patterns. Each line states one rule: express is a flat 15, heavy parcels over 20 kilograms cost 25, international parcels cost 12, and everything else costs 5. Rules are checked from top to bottom, and the first match wins.",
+            "Trace the four parcels. The express parcel matches the first rule regardless of weight. The 30-kilogram parcel is not express, so it matches the heavy rule. The international parcel of 2 kilograms skips the first two rules and matches the third. The domestic parcel of 2 kilograms falls through to the default. Moving the international rule above the heavy rule would change the price of a heavy international parcel, so the order is part of the policy."
+          ],
+          "example": "Parcel[] parcels =\n[\n    new(1, true, false),\n    new(30, false, false),\n    new(2, false, true),\n    new(2, false, false),\n];\nforeach (var p in parcels)\n    Console.WriteLine($\"{p}: {Shipping(p)}\");\n\nstatic int Shipping(Parcel parcel) => parcel switch\n{\n    { Express: true } => 15,\n    { Kilograms: > 20 } => 25,\n    { International: true } => 12,\n    _ => 5,\n};\n\nrecord Parcel(int Kilograms, bool Express, bool International);\n\n// Expected output:\n// Parcel { Kilograms = 1, Express = True, International = False }: 15\n// Parcel { Kilograms = 30, Express = False, International = False }: 25\n// Parcel { Kilograms = 2, Express = False, International = True }: 12\n// Parcel { Kilograms = 2, Express = False, International = False }: 5"
+        },
+        {
+          "title": "A realistic case: a captured loop variable",
+          "paragraphs": [
+            "A scheduler built a list of `Action` delegates, one per job, by capturing a counter inside a `for` loop: `actions.Add(() => Run(i))`. Every delegate ran the last job. The lambdas had captured the variable `i` itself, not its value at each iteration, and by the time they ran, `i` held its final value.",
+            "Copying the value into a local variable inside the loop body, `int job = i;`, gave each lambda its own variable. `foreach` loops already create a new variable per iteration in modern C#, which is why the bug appears with `for` and not with `foreach`. The general lesson is that a lambda shares the variables it captures, so capture values that will not change, or pass them as parameters."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Delegates break when they hide side effects. A predicate passed to `Where` that also writes to a log or a database runs every time the query is enumerated, sometimes many more times than expected. Keep delegates passed into queries pure, and make operations with effects explicit methods on explicit dependencies.",
+            "Switch expressions break when the fallback hides new cases. If a new enum value is added and the switch ends in `_ => 0`, the new value silently gets zero. Where every case should be handled, leave out the discard and let the compiler warn, or throw in the fallback with a message naming the unexpected value.",
+            "Events, a delegate-based feature, break through lifetimes. A short-lived object that subscribes to a long-lived publisher's event and never unsubscribes stays in memory as long as the publisher does. Unsubscribe when the subscriber's work ends."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Delegates such as `Func` and `Action` pass behaviour as a value, so one method can serve many rules. Lambdas share the variables they capture. Switch expressions with property and relational patterns state each data shape and its result in order, first match wins. Keep delegates pure, make fallbacks deliberate and unsubscribe from events."
+          ]
         }
       ],
       "exercise": {
@@ -1171,6 +1387,13 @@
       "takeaway": "A test proves a specific behavior using inputs and assertions.",
       "sections": [
         {
+          "title": "Why this matters",
+          "paragraphs": [
+            "Every change to working code risks breaking something that used to work. Without tests, the only way to know is to try everything by hand, which nobody does thoroughly, so bugs reach users. A test suite checks the important behaviour automatically in seconds, every time anything changes.",
+            "Tests also document behaviour. A test named `Passing_threshold` with cases 59 and 60 says more precisely what passing means than any comment. Writing the test first often exposes a vague rule before any code is written. This lesson covers the mechanics of .NET test projects and the judgement about what to test."
+          ]
+        },
+        {
           "title": "Create separate projects",
           "paragraphs": [
             "Put reusable logic in a class library and tests in a test project. The reference lets the tests call the library. Package restore needs network access. Inspect the generated files and package versions instead of assuming that templates never change.",
@@ -1185,6 +1408,36 @@
             "A passing test is evidence for its cases, not proof that all inputs work. Start with a failing assertion to confirm the test is discovered, then restore the correct expectation."
           ],
           "example": "// TaskLogic/Rules.cs\nnamespace TaskLogic;\npublic static class Rules { public static bool IsPassing(int score) => score >= 60; }\n\n// TaskLogic.Tests/RulesTests.cs\nusing Xunit;\npublic class RulesTests\n{\n    [Theory]\n    [InlineData(59, false)]\n    [InlineData(60, true)]\n    public void Passing_threshold(int score, bool expected)\n        => Assert.Equal(expected, TaskLogic.Rules.IsPassing(score));\n}\n// Expected: both theory cases pass"
+        },
+        {
+          "title": "Worked example: boundary cases in a table",
+          "paragraphs": [
+            "The program below is a tiny test runner, standing in for xUnit's `[Theory]` so it runs as a single file. It checks a grade function against a table of inputs and expected results, including both sides of each boundary, and reports which cases fail.",
+            "Trace the table. The function has a bug: it uses `>` instead of `>=` for the 70 boundary. Cases 69 and 71 pass, because they are on the clear sides of the boundary. Case 70, exactly on the boundary, fails and is reported with its expected and actual values. A test that only checked a typical score such as 85 would have missed it. Boundaries are where off-by-one errors live."
+          ],
+          "example": "(int Score, string Expected)[] cases =\n[\n    (59, \"fail\"), (60, \"pass\"), (69, \"pass\"), (70, \"merit\"), (71, \"merit\"), (100, \"merit\"),\n];\nint failures = 0;\nforeach (var (score, expected) in cases)\n{\n    string actual = Grade(score);\n    if (actual != expected)\n    {\n        failures++;\n        Console.WriteLine($\"FAIL {score}: expected {expected}, got {actual}\");\n    }\n}\nConsole.WriteLine($\"{cases.Length - failures} passed, {failures} failed\");\n\nstatic string Grade(int score) => score > 70 ? \"merit\" : score >= 60 ? \"pass\" : \"fail\";\n\n// Expected output:\n// FAIL 70: expected merit, got pass\n// 5 passed, 1 failed"
+        },
+        {
+          "title": "A realistic case: tests that broke on every refactor",
+          "paragraphs": [
+            "A team wrote tests that mocked every collaborator of a service and verified the exact sequence of calls: the repository was called once with these arguments, then the logger, then the cache. When a developer combined two repository calls into one for performance, forty tests failed, although the service's behaviour was unchanged. The team started skipping tests during refactors.",
+            "They rewrote the tests around behaviour. Given this input and this starting data, the service returns this result and the store contains these records afterwards. An in-memory implementation of the repository replaced most mocks. Refactors no longer broke tests, and the tests caught real regressions, because they checked what callers and users actually see."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Tests break when they depend on things that change. Tests that read the system clock, use random numbers without a seed, depend on the order of a dictionary or call a real network service pass on one machine and fail on another, or fail one day in a hundred. Inject time with `TimeProvider`, seed randomness and replace external services at a clear boundary.",
+            "A passing suite also breaks trust when it tests the wrong thing. A test that asserts nothing, or asserts on a value the test itself set up, always passes. Make each new test fail once on purpose, by breaking the code or the expectation, to confirm it actually checks something, then restore it.",
+            "Coverage numbers break in the same way. A line can be executed by a test without its result being checked. Use coverage to find untested code, not as proof that tested code is correct."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Keep reusable logic in a library and tests in a separate project that references it. Test normal inputs and both sides of every boundary, assert on behaviour callers can see rather than on internal call sequences, and remove dependencies on time, randomness and networks. Make each new test fail once to prove it checks something.",
+            "A good test suite is fast enough to run on every change and precise enough that a failure tells you what broke without opening the code."
+          ]
         }
       ],
       "exercise": {
