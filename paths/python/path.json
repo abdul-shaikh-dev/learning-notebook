@@ -1839,41 +1839,76 @@
       "takeaway": "A function remembers the variables it closes over, and a decorator is a function that wraps another function at definition time.",
       "sections": [
         {
-          "title": "Scope",
+          "title": "Why it matters",
           "paragraphs": [
-            "Python looks names up in four scopes, in order: Local, Enclosing function, Global (the module) and Built-in. Assigning to a name anywhere in a function makes it local for the whole function, so `count += 1` on a module-level `count` raises `UnboundLocalError`.",
-            "`global` and `nonlocal` declare that an assignment targets the module or the enclosing function instead. Use `nonlocal` for small pieces of private state. Prefer passing values in and returning them out over `global`."
+            "Decorators appear all over real Python code. Web frameworks register routes with `@app.get`. Test runners mark cases with `@pytest.mark.parametrize`. The standard library gives you `@dataclass`, `@property` and `@functools.lru_cache`. If you only know that the `@` line \"adds a feature\", every one of these is magic, and you cannot debug one when it misbehaves.",
+            "Under every decorator are two simpler ideas: how Python decides which variable a name refers to, and how a nested function keeps using variables from the function that created it. Once those two ideas are clear, a decorator is just a function call you can read line by line. You can then write your own for timing, logging, validation or retrying, and you can predict what will go wrong."
+          ]
+        },
+        {
+          "title": "How it works: scope",
+          "paragraphs": [
+            "Python looks names up in four scopes, in order: Local, Enclosing function, Global (the module) and Built-in. This is often called the LEGB rule. A name used inside a function is first looked for among that function's own variables, then in any function it is nested inside, then at module level, and finally among built-ins such as `len` and `print`.",
+            "The compiler decides which names are local before the function runs. Assigning to a name anywhere in a function makes it local for the whole function, even on lines before the assignment. So `count += 1` on a module-level `count` raises `UnboundLocalError`: the name is local, and it has no value yet.",
+            "`global` and `nonlocal` declare that an assignment targets the module or the enclosing function instead. Use `nonlocal` for small pieces of private state. Prefer passing values in and returning them out over `global`, because a function that changes a module variable is harder to test and to reason about.",
+            "The example shows both sides. `broken` fails because `count` is local. `make_counter` returns a `step` function whose `nonlocal count` refers to the variable of the `make_counter` call that created it. Each call to `make_counter` makes a fresh `count`, so `tick` and `other` count independently."
           ],
           "example": "count = 0\n\ndef broken():\n    try:\n        count += 1\n    except UnboundLocalError:\n        return \"count is local here, and unassigned\"\n\nprint(broken())\n\ndef make_counter():\n    count = 0\n    def step():\n        nonlocal count\n        count += 1\n        return count\n    return step\n\ntick = make_counter()\ntick()\ntick()\nprint(tick())\nother = make_counter()\nprint(other())\n\n# Expected output:\n# count is local here, and unassigned\n# 3\n# 1"
         },
         {
-          "title": "Closures",
+          "title": "How it works: closures",
           "paragraphs": [
-            "A nested function that uses a variable from its enclosing function keeps that variable alive after the outer call returns. Each call of the outer function creates fresh variables, so `threshold(30)` and `threshold(60)` give independent checks.",
-            "Closures capture variables, not values. Functions created in a loop all see the loop variable's final value. Bind the current value with a default argument (`lambda i=i: i`), or create each function with a factory call."
+            "A nested function that uses a variable from its enclosing function keeps that variable alive after the outer call returns. The pair of function and remembered variables is a closure. Each call of the outer function creates fresh variables, so `threshold(30)` and `threshold(60)` give independent checks.",
+            "Closures capture variables, not values. The inner function looks the variable up when it runs, not when it was created. Functions created in a loop therefore all see the loop variable's final value. Bind the current value with a default argument (`lambda i=i: i`), because defaults are evaluated once when the function is defined. A factory call such as `threshold(limit)` also works, since each call has its own variable.",
+            "Closures are a light alternative to a small class. A class with one method and a few fixed settings can often become a function that returns a configured inner function. When the state grows, or several operations share it, a class with named attributes is clearer."
           ],
           "example": "def threshold(limit):\n    def check(minutes):\n        return minutes >= limit\n    return check\n\nis_long = threshold(30)\nprint([m for m in [10, 30, 45] if is_long(m)])\n\nlate = [lambda: i for i in range(3)]\nprint([f() for f in late])\nbound = [lambda i=i: i for i in range(3)]\nprint([f() for f in bound])\n\n# Expected output:\n# [30, 45]\n# [2, 2, 2]\n# [0, 1, 2]"
         },
         {
-          "title": "Decorators",
+          "title": "How it works: decorators",
           "paragraphs": [
-            "`@retry(times=3)` above `def fetch` means `fetch = retry(times=3)(fetch)`. A decorator receives a function and returns a replacement, usually a wrapper that accepts `*args, **kwargs`, does something around the call and returns the original result. `functools.wraps` copies the name and docstring so tracebacks and help still describe the real function.",
-            "A decorator that takes arguments is a factory that returns the actual decorator. Stacked decorators apply from the bottom up. So below, `fetch.calls` counts calls to the retrying wrapper, not the separate attempts. Retrying is safe only for operations that can be repeated without repeating an effect."
+            "Functions are ordinary objects. You can pass one as an argument, return one from a function and store attributes on one. A decorator is a function that receives a function and returns a replacement. Writing `@counted` above `def fetch` means exactly `fetch = counted(fetch)`, run once when the `def` statement executes.",
+            "The replacement is usually a wrapper closure. It accepts `*args, **kwargs` so it can forward any arguments, does something before or after the call and returns the original result. Because it closes over `func`, it can call the original function every time.",
+            "`@retry(times=3)` has a call in it, so it is evaluated first: `retry(times=3)` returns the real decorator, which then receives `fetch`. That is why a decorator with arguments has three levels of functions. `functools.wraps` copies the name, docstring and other metadata so tracebacks and `help` still describe the real function. It also sets `__wrapped__`, which points at the original.",
+            "Stacked decorators apply from the bottom up. Below, `retry` wraps `fetch` first and `counted` wraps the result. So `fetch.calls` counts calls to the retrying wrapper, not the separate attempts. Retrying is safe only for operations that can be repeated without repeating an effect, such as reading a record. Retrying a payment could charge twice."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Trace the call. `fetch(\"ada\")` runs the `counted` wrapper, which adds one to `calls` and calls the `retry` wrapper. The first attempt pops a `ConnectionError` and raises it, the `except` catches it, and attempt 1 is not the last, so the loop continues. The second attempt fails the same way. The third finds the list empty and returns the record, which travels back through both wrappers unchanged.",
+            "The last line proves what `functools.wraps` did. Without it, `fetch.__name__` would be \"wrapper\" and the docstring would be `None`."
           ],
           "example": "import functools\n\ndef counted(func):\n    @functools.wraps(func)\n    def wrapper(*args, **kwargs):\n        wrapper.calls += 1\n        return func(*args, **kwargs)\n    wrapper.calls = 0\n    return wrapper\n\ndef retry(times):\n    def decorate(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            for attempt in range(1, times + 1):\n                try:\n                    return func(*args, **kwargs)\n                except ConnectionError:\n                    if attempt == times:\n                        raise\n        return wrapper\n    return decorate\n\nfailures = [ConnectionError(), ConnectionError()]\n\n@counted\n@retry(times=3)\ndef fetch(name):\n    \"\"\"Return a record, failing while failures remain.\"\"\"\n    if failures:\n        raise failures.pop()\n    return {\"name\": name}\n\nprint(fetch(\"ada\"))\nprint(fetch.calls, fetch.__name__, fetch.__doc__)\n\n# Expected output:\n# {'name': 'ada'}\n# 1 fetch Return a record, failing while failures remain."
         },
         {
+          "title": "A realistic case: recording calls without hiding failures",
+          "paragraphs": [
+            "A common real decorator records each call for later inspection, such as an audit trail or a debugging log. It must preserve the original behaviour exactly. It returns the original result, and it lets exceptions continue after recording them. A decorator that catches an exception and returns `None` silently changes the contract of every function it touches.",
+            "Here `recorded` is a decorator factory. It receives the list to write into, so tests can pass a fresh list instead of relying on module-level state. The `try` block records \"ok\" or the exception type name, and the bare `raise` continues the original exception with its traceback. `__wrapped__` lets a test call the undecorated function directly."
+          ],
+          "example": "import functools\n\ndef recorded(log):\n    def decorate(func):\n        @functools.wraps(func)\n        def wrapper(*args, **kwargs):\n            try:\n                result = func(*args, **kwargs)\n            except Exception as error:\n                log.append((func.__name__, args, type(error).__name__))\n                raise\n            log.append((func.__name__, args, \"ok\"))\n            return result\n        return wrapper\n    return decorate\n\ncalls = []\n\n@recorded(calls)\ndef average(values):\n    return sum(values) / len(values)\n\nprint(average([10, 20]))\ntry:\n    average([])\nexcept ZeroDivisionError:\n    print(\"error still raised\")\nprint(calls)\nprint(average.__wrapped__([4]))\nprint(len(calls))\n\n# Expected output:\n# 15.0\n# error still raised\n# [('average', ([10, 20],), 'ok'), ('average', ([],), 'ZeroDivisionError')]\n# 4.0\n# 2"
+        },
+        {
           "title": "Decorators from the standard library",
           "paragraphs": [
-            "`functools.lru_cache` stores results by argument, which turns repeated recursive work into lookups. Use it only for functions whose result depends on their hashable arguments alone. Caching a function that reads a file or the clock returns stale answers. `functools.partial` fixes some arguments of a function to make a simpler one.",
-            "You have already met `@property` and `@dataclass`. `@staticmethod` and `@classmethod` are decorators too. A class method receives the class, so it is a natural place for alternative constructors such as `Session.from_row(row)`."
+            "`functools.lru_cache` stores results by argument, which turns repeated recursive work into lookups. Use it only for functions whose result depends on their hashable arguments alone. Caching a function that reads a file or the clock returns stale answers. `cache_info()` reports hits and misses, and `cache_clear()` empties the cache. `functools.partial` fixes some arguments of a function to make a simpler one.",
+            "You have already met `@property` and `@dataclass`. `@staticmethod` and `@classmethod` are decorators too. A class method receives the class, so it is a natural place for alternative constructors such as `Session.from_row(row)`. `@dataclass` shows that a decorator can also return the same object after changing it, rather than a wrapper."
           ],
           "example": "import functools\n\n@functools.lru_cache(maxsize=None)\ndef paths(rows, cols):\n    if rows == 1 or cols == 1:\n        return 1\n    return paths(rows - 1, cols) + paths(rows, cols - 1)\n\nprint(paths(10, 10))\nprint(paths.cache_info().hits > 0)\n\ndef scaled(value, factor):\n    return value * factor\n\nto_hours = functools.partial(scaled, factor=1 / 60)\nprint(to_hours(90))\n\n# Expected output:\n# 48620\n# True\n# 1.5"
         },
         {
-          "title": "Pitfalls",
+          "title": "Where it breaks",
           "paragraphs": [
-            "Decorator code outside the wrapper runs once, when the `def` statement executes, usually at import time. Forgetting `functools.wraps` makes every decorated function report the name `wrapper`. `lru_cache` on a method keeps every `self` it has seen alive for as long as the cache exists."
+            "Decorator code outside the wrapper runs once, when the `def` statement executes, usually at import time. Opening a connection there happens even if the function is never called. Forgetting `functools.wraps` makes every decorated function report the name \"wrapper\", which makes tracebacks and logs misleading.",
+            "A wrapper with a fixed parameter list, such as `def wrapper(x)`, breaks callers that pass keyword arguments or extra arguments. Use `*args, **kwargs` unless you deliberately check the signature. A wrapper that forgets `return` makes every decorated function return `None`.",
+            "`lru_cache` on a method keeps every `self` it has seen alive for as long as the cache exists, and mutable arguments such as lists cannot be cached at all because they are not hashable. A closure over a loop variable sees its final value. Stateful decorators, like the counter above, share their state across every call in the program, which can surprise tests that run in sequence."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Names resolve Local, Enclosing, Global, then Built-in, and any assignment makes a name local unless `nonlocal` or `global` says otherwise. A closure keeps variables from the enclosing call alive and reads them when it runs. A decorator is a function that takes a function and returns a replacement, and `@name` is shorthand for reassigning the function. Use `functools.wraps`, forward `*args, **kwargs`, return the result and let exceptions continue."
           ]
         }
       ],
