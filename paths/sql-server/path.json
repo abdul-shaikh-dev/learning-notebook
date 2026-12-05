@@ -2133,31 +2133,70 @@
       "takeaway": "Shred JSON into typed columns at the boundary, give MERGE a unique source, and let temporal tables record history.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
+          "paragraphs": [
+            "Modern systems exchange data as JSON, and sooner or later a database has to accept it, produce it or both. Keeping a target table in step with a source is another everyday job, and so is answering \"what did this row look like last month?\". SQL Server has a feature for each: JSON functions, `MERGE` and system-versioned temporal tables.",
+            "Each feature saves code and each has sharp edges. JSON paths quietly return `NULL` for mistakes, `MERGE` fails or misbehaves when its source has duplicates, and temporal history grows forever. This lesson shows how they work and where to be careful."
+          ]
+        },
+        {
+          "title": "How it works: JSON",
           "paragraphs": [
             "SQL Server stores JSON as text (`nvarchar`), and SQL Server 2025 also adds a native `json` type. `ISJSON` validates it. `OPENJSON ... WITH (...)` turns an array into typed rows, which is the place to convert and validate an incoming document. `JSON_VALUE` extracts a scalar, and `JSON_QUERY` extracts an object or array. `FOR JSON PATH` turns a result set into JSON.",
-            "JSON paths are lax by default, so a missing property or the wrong kind of value returns `NULL`. Prefix the path with `strict` to raise an error instead. Lax mode is handy for optional fields and dangerous for required ones.",
-            "`MERGE` compares a source with a target and can insert, update and delete in one statement. `OUTPUT $action` reports what happened to each row. Each target row may be matched by at most one source row, so deduplicate the source first. Under concurrent callers, take `HOLDLOCK` (serializable) on the target or two sessions can both decide to insert the same key.",
-            "A system-versioned temporal table has two `datetime2` period columns maintained by the engine and a history table. Every update or delete copies the old version into history, and `FOR SYSTEM_TIME AS OF` reads the table as it was at a UTC instant. The engine records history without application code."
-          ],
-          "example": ""
+            "JSON paths are lax by default, so a missing property or the wrong kind of value returns `NULL`. Prefix the path with `strict` to raise an error instead. Lax mode is handy for optional fields and dangerous for required ones, because a misspelt property name looks exactly like a missing value."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: MERGE and temporal tables",
           "paragraphs": [
-            "`OPENJSON` returns order 106 with its note, and order 101 with a `NULL` note because the property is missing. Lax `JSON_VALUE` returns `NULL` for an object, and `JSON_QUERY` returns the object. A `strict` path to a missing property raised error 13608 on SQL Server 2025.",
-            "The `MERGE` updates 102, inserts 106 and deletes 103, because 103 is in the target but not the source. 101 matches with the same amount and the `AND t.Amount <> s.Amount` condition skips it. The temporal script reads the price before and after an update and finds two versions, then turns versioning off so it can drop its tables."
-          ],
-          "example": "DECLARE @doc nvarchar(max) = N'[{\"orderId\":101,\"amount\":\"100.00\"},{\"orderId\":106,\"amount\":\"75.50\",\"note\":\"new\"}]';\nSELECT j.OrderId, j.Amount, j.Note\nFROM OPENJSON(@doc) WITH (OrderId int '$.orderId', Amount decimal(12,2) '$.amount', Note nvarchar(50) '$.note') AS j;\n--101/100.00/NULL, 106/75.50/new\nSELECT JSON_VALUE(N'{\"order\":{\"id\":101}}', '$.order') AS ObjectAsScalar,\n JSON_QUERY(N'{\"order\":{\"id\":101}}', '$.order') AS ObjectAsJson;\n--NULL/{\"id\":101}\nSELECT OrderId, Amount FROM #LNOrders WHERE OrderId IN (101,102) ORDER BY OrderId FOR JSON PATH;\n--[{\"OrderId\":101,\"Amount\":100.00},{\"OrderId\":102,\"Amount\":50.00}]\n\nSELECT OrderId, Amount INTO #Target FROM #LNOrders WHERE OrderId IN (101,102,103);\nDECLARE @Changes TABLE(Action nvarchar(10), OrderId int);\nMERGE #Target WITH (HOLDLOCK) AS t\nUSING (VALUES (101,100.00),(102,55.00),(106,75.50)) AS s(OrderId, Amount)\n ON t.OrderId = s.OrderId\nWHEN MATCHED AND t.Amount <> s.Amount THEN UPDATE SET Amount = s.Amount\nWHEN NOT MATCHED BY TARGET THEN INSERT(OrderId, Amount) VALUES(s.OrderId, s.Amount)\nWHEN NOT MATCHED BY SOURCE THEN DELETE\nOUTPUT $action, COALESCE(inserted.OrderId, deleted.OrderId) INTO @Changes;\nSELECT Action, OrderId FROM @Changes ORDER BY OrderId;\n--UPDATE/102, DELETE/103, INSERT/106\nDROP TABLE #Target;\n\nCREATE TABLE dbo.LNPrice(\n ProductId int NOT NULL PRIMARY KEY, Price decimal(12,2) NOT NULL,\n ValidFrom datetime2 GENERATED ALWAYS AS ROW START NOT NULL,\n ValidTo datetime2 GENERATED ALWAYS AS ROW END NOT NULL,\n PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo))\nWITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.LNPriceHistory));\nINSERT dbo.LNPrice(ProductId, Price) VALUES (1, 10.00);\nWAITFOR DELAY '00:00:00.050';\nDECLARE @Before datetime2 = SYSUTCDATETIME();\nWAITFOR DELAY '00:00:00.050';\nUPDATE dbo.LNPrice SET Price = 12.00 WHERE ProductId = 1;\nSELECT Price FROM dbo.LNPrice WHERE ProductId = 1;                                  --12.00\nSELECT Price FROM dbo.LNPrice FOR SYSTEM_TIME AS OF @Before WHERE ProductId = 1;    --10.00\nSELECT COUNT(*) FROM dbo.LNPrice FOR SYSTEM_TIME ALL WHERE ProductId = 1;           --2\nALTER TABLE dbo.LNPrice SET (SYSTEM_VERSIONING = OFF);\nDROP TABLE dbo.LNPrice, dbo.LNPriceHistory;"
+            "`MERGE` compares a source with a target on a key and can insert, update and delete in one statement. `WHEN MATCHED` handles keys on both sides, `WHEN NOT MATCHED BY TARGET` handles new source rows and `WHEN NOT MATCHED BY SOURCE` handles target rows that are no longer in the source. `OUTPUT $action` reports what happened to each row. Each target row may be matched by at most one source row, so deduplicate the source first. Under concurrent callers, take `HOLDLOCK` (serializable) on the target or two sessions can both decide to insert the same key.",
+            "A system-versioned temporal table has two `datetime2` period columns maintained by the engine and a history table. Every update or delete copies the old version into history, and `FOR SYSTEM_TIME AS OF` reads the table as it was at a UTC instant. The engine records history without application code, so no writer can forget it."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "Worked example",
+          "paragraphs": [
+            "`OPENJSON` reads the array and the `WITH` clause gives each property a name, a SQL type and a path. Order 106 arrives with its note, and order 101 has a `NULL` note because the property is missing. The amounts arrive as text and become `decimal` values on the way in. Lax `JSON_VALUE` returns `NULL` when asked for an object, and `JSON_QUERY` returns the object. `FOR JSON PATH` turns two order rows back into an array, using the column names as property names.",
+            "The final check shows the strict path. Asking strictly for a property that does not exist raises error 13608 instead of quietly returning `NULL`."
+          ],
+          "example": "DECLARE @doc nvarchar(max) = N'[{\"orderId\":101,\"amount\":\"100.00\"},{\"orderId\":106,\"amount\":\"75.50\",\"note\":\"new\"}]';\nSELECT j.OrderId, j.Amount, j.Note\nFROM OPENJSON(@doc) WITH (OrderId int '$.orderId', Amount decimal(12,2) '$.amount', Note nvarchar(50) '$.note') AS j;\n\nSELECT JSON_VALUE(N'{\"order\":{\"id\":101}}', '$.order') AS ObjectAsScalar,\n       JSON_QUERY(N'{\"order\":{\"id\":101}}', '$.order') AS ObjectAsJson;\n\nSELECT (SELECT OrderId, Amount FROM #LNOrders WHERE OrderId IN (101, 102)\n        ORDER BY OrderId FOR JSON PATH) AS OrdersJson;\n\nDECLARE @one nvarchar(100) = N'{\"orderId\":101}', @amount nvarchar(20);\nBEGIN TRY\n  SET @amount = JSON_VALUE(@one, 'strict $.amount');\nEND TRY\nBEGIN CATCH PRINT CONCAT(N'strict path failed: error ', ERROR_NUMBER()); END CATCH;\n\n-- Expected output:\n-- OrderId | Amount | Note\n-- 101 | 100.00 | NULL\n-- 106 | 75.50 | new\n-- ObjectAsScalar | ObjectAsJson\n-- NULL | {\"id\":101}\n-- OrdersJson\n-- [{\"OrderId\":101,\"Amount\":100.00},{\"OrderId\":102,\"Amount\":50.00}]\n-- strict path failed: error 13608"
+        },
+        {
+          "title": "A realistic case: synchronise a table with MERGE",
+          "paragraphs": [
+            "A nightly job makes a copy of three orders match the latest source. The source changes 102, adds 106 and no longer contains 103. `MERGE` updates 102, inserts 106 and deletes 103. Order 101 matches with the same amount, and the `AND t.Amount <> s.Amount` condition skips it, so it is not rewritten for nothing. `OUTPUT` captures every action into a table variable, which gives the job its own log.",
+            "The final query shows the target now equals the source. `HOLDLOCK` matters only when several sessions run the merge at once, but it costs little and prevents two of them inserting the same new key."
+          ],
+          "example": "SET NOCOUNT ON;\nSELECT OrderId, Amount INTO #Target FROM #LNOrders WHERE OrderId IN (101, 102, 103);\nDECLARE @Changes TABLE (Action nvarchar(10), OrderId int);\nMERGE #Target WITH (HOLDLOCK) AS t\nUSING (VALUES (101, 100.00), (102, 55.00), (106, 75.50)) AS s (OrderId, Amount)\n  ON t.OrderId = s.OrderId\nWHEN MATCHED AND t.Amount <> s.Amount THEN UPDATE SET Amount = s.Amount\nWHEN NOT MATCHED BY TARGET THEN INSERT (OrderId, Amount) VALUES (s.OrderId, s.Amount)\nWHEN NOT MATCHED BY SOURCE THEN DELETE\nOUTPUT $action, COALESCE(inserted.OrderId, deleted.OrderId) INTO @Changes;\nSELECT Action, OrderId FROM @Changes ORDER BY OrderId;\nSELECT OrderId, Amount FROM #Target ORDER BY OrderId;\nDROP TABLE #Target;\n\n-- Expected output:\n-- Action | OrderId\n-- UPDATE | 102\n-- DELETE | 103\n-- INSERT | 106\n-- OrderId | Amount\n-- 101 | 100.00\n-- 102 | 55.00\n-- 106 | 75.50"
+        },
+        {
+          "title": "A duplicate source row stops MERGE",
+          "paragraphs": [
+            "If the source holds two rows for the same key, `MERGE` cannot decide which one should update the target row. It fails with error 8672 and changes nothing. That is better than guessing, but the job still stops. Deduplicate the source by its business key first, and decide on purpose which version wins."
+          ],
+          "example": "SET NOCOUNT ON;\nSELECT OrderId, Amount INTO #Target FROM #LNOrders WHERE OrderId IN (101, 102);\nBEGIN TRY\n  MERGE #Target AS t\n  USING (VALUES (102, 55.00), (102, 60.00)) AS s (OrderId, Amount)\n    ON t.OrderId = s.OrderId\n  WHEN MATCHED THEN UPDATE SET Amount = s.Amount;\nEND TRY\nBEGIN CATCH PRINT CONCAT(N'merge refused: error ', ERROR_NUMBER()); END CATCH;\nSELECT Amount FROM #Target WHERE OrderId = 102;\nDROP TABLE #Target;\n\n-- Expected output:\n-- merge refused: error 8672\n-- Amount\n-- 50.00"
+        },
+        {
+          "title": "Keep row history with a temporal table",
+          "paragraphs": [
+            "The script creates a temporal price table, inserts a price of 10.00, notes the time, and updates the price to 12.00. The current table shows 12.00. `FOR SYSTEM_TIME AS OF` the noted time shows 10.00 from history, and `FOR SYSTEM_TIME ALL` counts both versions. The short delays keep the two versions at different instants. Versioning must be turned off before the tables can be dropped.",
+            "Run it in your training database, not `tempdb`. It creates and drops two permanent tables, `dbo.LNPrice` and `dbo.LNPriceHistory`."
+          ],
+          "example": "CREATE TABLE dbo.LNPrice (\n  ProductId int NOT NULL PRIMARY KEY, Price decimal(12,2) NOT NULL,\n  ValidFrom datetime2 GENERATED ALWAYS AS ROW START NOT NULL,\n  ValidTo datetime2 GENERATED ALWAYS AS ROW END NOT NULL,\n  PERIOD FOR SYSTEM_TIME (ValidFrom, ValidTo))\nWITH (SYSTEM_VERSIONING = ON (HISTORY_TABLE = dbo.LNPriceHistory));\nINSERT dbo.LNPrice (ProductId, Price) VALUES (1, 10.00);\nWAITFOR DELAY '00:00:00.050';\nDECLARE @Before datetime2 = SYSUTCDATETIME();\nWAITFOR DELAY '00:00:00.050';\nUPDATE dbo.LNPrice SET Price = 12.00 WHERE ProductId = 1;\nSELECT Price AS CurrentPrice FROM dbo.LNPrice WHERE ProductId = 1;\nSELECT Price AS PriceBefore FROM dbo.LNPrice FOR SYSTEM_TIME AS OF @Before WHERE ProductId = 1;\nSELECT COUNT(*) AS Versions FROM dbo.LNPrice FOR SYSTEM_TIME ALL WHERE ProductId = 1;\nALTER TABLE dbo.LNPrice SET (SYSTEM_VERSIONING = OFF);\nDROP TABLE dbo.LNPrice, dbo.LNPriceHistory;\n-- Results: CurrentPrice 12.00, PriceBefore 10.00, Versions 2"
+        },
+        {
+          "title": "Where it breaks",
           "paragraphs": [
             "Keep JSON at the edges. Turn it into typed, constrained columns when the fields are known and queried. Also store the raw document when you need to replay or audit exactly what arrived. Filtering on `JSON_VALUE` in every query cannot use an ordinary index unless you add a computed column and index it.",
-            "`MERGE` is compact but has a long history of documented restrictions and fixed defects, and it fails with error 8672 when two source rows match one target row. Separate `UPDATE` and `INSERT ... WHERE NOT EXISTS` statements inside one transaction are a common, easier-to-reason-about alternative. Either way, the source must be unique by key.",
+            "`MERGE` is compact but has a long history of documented restrictions and fixed defects. Separate `UPDATE` and `INSERT ... WHERE NOT EXISTS` statements inside one transaction are a common, easier-to-reason-about alternative. Either way, the source must be unique by key, and `WHEN NOT MATCHED BY SOURCE THEN DELETE` deletes every target row missing from a partial source.",
             "Temporal periods use the transaction's start time in UTC. When one transaction inserts a row and then updates it, the history row has a period of zero length. In a rolled-back test it was in the history table, yet `FOR SYSTEM_TIME ALL` returned only the current row. History grows without limit unless you set a retention policy or archive it. Schema changes must be applied to both tables."
-          ],
-          "example": ""
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Shred incoming JSON with `OPENJSON ... WITH` into typed columns, use `strict` paths for required fields and produce JSON with `FOR JSON PATH`. `MERGE` inserts, updates and deletes in one statement, needs a source that is unique by key and benefits from `HOLDLOCK` under concurrency. Temporal tables keep every version automatically and answer \"as of\" questions, at the cost of growing history."
+          ]
         }
       ],
       "exercise": {
@@ -2218,40 +2257,74 @@
       "takeaway": "Compare like-for-like workload evidence before deciding that a plan change caused a slowdown.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "An actual plan reports runtime observations for one execution. When enabled and capturing the workload, Query Store retains earlier queries, plans and runtime statistics. Use it to compare behavior over time. Check the server version, permissions and database settings before assuming Query Store is available.",
+            "\"The report got slow\" is one of the most common production complaints, and one of the easiest to misdiagnose. Maybe each run got slower because the plan changed. Maybe each run is the same and there are twice as many runs. Maybe a blocking session made everything wait. Each cause has a different fix, and fixing the wrong one wastes days.",
+            "An actual plan describes one execution. Query Store keeps a history of queries, plans and runtime statistics, so you can compare this week with last week. This lesson is about using that evidence carefully: comparing like with like, weighting averages correctly and treating plan forcing as a mitigation rather than a cure."
+          ]
+        },
+        {
+          "title": "How it works: Query Store",
+          "paragraphs": [
+            "An actual plan reports runtime observations for one execution. When enabled and capturing the workload, Query Store retains earlier queries, plans and runtime statistics inside the database. Use it to compare behaviour over time. Check the server version, permissions and database settings before assuming Query Store is available, and remember it does not run in `master` or `tempdb`.",
+            "Query Store records each query's text, each plan the optimiser produced for it and, per plan and time interval, statistics such as execution count, average and maximum duration, CPU and logical reads. A query that suddenly has a new plan with much worse per-execution figures is a plan regression. Query Store can force the earlier plan, and SQL Server can do so automatically with automatic tuning."
+          ]
+        },
+        {
+          "title": "How it works: reading the evidence",
+          "paragraphs": [
             "Start with a symptom. Which query, time interval, parameters, row counts and workload changed? CPU, duration, logical reads, waits and execution count describe different costs. A rise in total duration might come from more executions, not slower single calls.",
-            "Query Store runtime statistics are aggregated by interval and execution type. If you combine records, weight the averages by execution count. Do not average the averages. Active intervals can have several entries for one plan, so use the documented aggregation level."
-          ],
-          "example": ""
+            "Query Store runtime statistics are aggregated by interval and execution type. If you combine records, weight the averages by execution count. Do not average the averages. Active intervals can have several entries for one plan, so use the documented aggregation level.",
+            "Parameter sensitivity is a common cause of a sudden regression. A plan compiled for a rare value suits small results, and when it is reused for a common value it does far too much work, or the reverse. SQL Server 2022 can keep several plans for one parameterised query, but the first step is still to identify which values are slow."
+          ]
         },
         {
-          "title": "Example",
+          "title": "Worked example",
           "paragraphs": [
-            "The diagnostic queries read options and known plans. An empty plan result can come from the capture settings, a new database or a lack of matching workload. It does not prove that no queries ran. Do not turn on or reconfigure Query Store on a shared system for this lesson.",
-            "Synthetic incident: `planA` averages 5 ms for 100 executions and `planB` averages 50 ms for 2. Combined mean is (500+100)/102, about 5.882 ms, not 27.5 ms. This arithmetic lesson is independent of whether your training database has captured plans."
+            "Here is the trap in miniature. One plan ran in two intervals: 1,000 executions averaging 4 ms, and 10 executions averaging 40 ms. The simple mean of the two averages says 22 ms. The real average per execution is the total time divided by total executions: 4,400 ms over 1,010, about 4.36 ms. The slow interval had few runs, so it barely moves the true figure.",
+            "The query computes both from a table variable that stands in for Query Store rows. The weighted form, `SUM(average * count) / SUM(count)`, is the one to use whenever you combine intervals or plans."
           ],
-          "example": "--Read-only diagnostics in the selected training database; permission may be required.\nSELECT DB_NAME() AS DatabaseName,actual_state_desc,desired_state_desc,\n current_storage_size_mb,max_storage_size_mb\nFROM sys.database_query_store_options;\nSELECT TOP(10) q.query_id,p.plan_id,p.is_forced_plan,qt.query_sql_text\nFROM sys.query_store_query q\nJOIN sys.query_store_query_text qt ON qt.query_text_id=q.query_text_id\nJOIN sys.query_store_plan p ON p.query_id=q.query_id\nORDER BY q.query_id DESC,p.plan_id DESC;\n--State, row count and contents depend on the instance; no fixed result is promised."
+          "example": "DECLARE @Runtime TABLE (IntervalId int, Executions int, AvgDurationMs decimal(12,3));\nINSERT @Runtime VALUES (1, 1000, 4.000), (2, 10, 40.000);\n\nSELECT CAST(AVG(AvgDurationMs) AS decimal(12,2)) AS MeanOfAverages,\n       CAST(SUM(AvgDurationMs * Executions) / SUM(Executions) AS decimal(12,2)) AS WeightedMean\nFROM @Runtime;\n\n-- Expected output:\n-- MeanOfAverages | WeightedMean\n-- 22.00 | 4.36"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: volume growth or regression?",
           "paragraphs": [
-            "Plan forcing can be an operational mitigation, not proof of a permanent fix. Record why a prior plan is appropriate, its failure modes, how to unforce it, and what metric will trigger rollback. Parameter skew, statistics changes and blocking may require different remedies. This course does not force any plan."
+            "Two queries both take about twice as long in total this week. Split each change into two ratios: how many more executions there were, and how much slower each execution became. Query A ran twice as often at nearly the same speed, so it is a capacity question, not a plan problem. Query B ran the same number of times, but each run became eight times slower, which is what a plan regression looks like.",
+            "Only Query B deserves a look at its plans. Forcing an old plan on Query A would change nothing, because its plan is fine."
           ],
-          "example": ""
+          "example": "DECLARE @Weekly TABLE (QueryName nvarchar(10), Week int, Executions int, AvgMs decimal(12,2));\nINSERT @Weekly VALUES (N'Query A', 1, 1000, 5.00), (N'Query A', 2, 2000, 5.20),\n                      (N'Query B', 1, 500, 2.50), (N'Query B', 2, 500, 20.00);\n\nSELECT w1.QueryName,\n       CAST(1.0 * w2.Executions / w1.Executions AS decimal(6,2)) AS ExecutionRatio,\n       CAST(w2.AvgMs / w1.AvgMs AS decimal(6,2)) AS PerExecutionRatio,\n       CAST((w2.Executions * w2.AvgMs) / (w1.Executions * w1.AvgMs) AS decimal(6,2)) AS TotalRatio\nFROM @Weekly AS w1\nJOIN @Weekly AS w2 ON w2.QueryName = w1.QueryName AND w2.Week = 2\nWHERE w1.Week = 1\nORDER BY w1.QueryName;\n\n-- Expected output:\n-- QueryName | ExecutionRatio | PerExecutionRatio | TotalRatio\n-- Query A | 2.00 | 1.04 | 2.08\n-- Query B | 1.00 | 8.00 | 8.00"
+        },
+        {
+          "title": "Read Query Store in your training database",
+          "paragraphs": [
+            "These diagnostic queries read options and known plans. An empty plan result can come from the capture settings, a new database or a lack of matching workload. It does not prove that no queries ran. Do not turn on or reconfigure Query Store on a shared system for this lesson."
+          ],
+          "example": "-- Read-only diagnostics in the selected training database; permission may be required.\nSELECT DB_NAME() AS DatabaseName, actual_state_desc, desired_state_desc,\n       current_storage_size_mb, max_storage_size_mb\nFROM sys.database_query_store_options;\nSELECT TOP (10) q.query_id, p.plan_id, p.is_forced_plan, qt.query_sql_text\nFROM sys.query_store_query AS q\nJOIN sys.query_store_query_text AS qt ON qt.query_text_id = q.query_text_id\nJOIN sys.query_store_plan AS p ON p.query_id = q.query_id\nORDER BY q.query_id DESC, p.plan_id DESC;\n-- State, row count and contents depend on the instance; no fixed result is promised."
         },
         {
           "title": "Runnable opt-in engine experiment",
           "paragraphs": [
-            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections. The existing session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
-            "The lab contrasts dirty and committed reads. It shows a lost update from a stale read-modify-write and an atomic increment that fixes it. It also forces a low-priority deadlock victim whose whole transaction rolls back. The Query Store script captures repeated identical query text before and after an index, and returns the stored plans, runtime intervals and metrics. It does not promise a particular speedup or plan shape."
+            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections, because the session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
+            "For this lesson, use its Query Store script. It captures repeated identical query text before and after an index, and returns the stored plans, runtime intervals and metrics. It does not promise a particular speedup or plan shape."
           ]
         },
         {
           "title": "Match the measured workload reliably",
           "paragraphs": [
             "The downloadable lab identifies its dedicated procedure by `object_id` in Query Store. Exact text matching can miss automatically parameterized statements, while an inspection query can accidentally match its own text. Require captured successful runtime executions for the workload, not merely a matching query-text row. See `engine-verification.md` for the reproduced defect and negative control."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Plan forcing can be an operational mitigation, not proof of a permanent fix. Record why a prior plan is appropriate, its failure modes, how to unforce it, and what metric will trigger rollback. Parameter skew, statistics changes and blocking may require different remedies. This course does not force any plan.",
+            "Duration includes time spent waiting for locks, so a query that was blocked looks slow without any plan change. Query Store keeps wait statistics too, and they often explain a \"regression\" that the plan does not. Comparing a busy Monday with a quiet Sunday compares workloads, not plans."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Start from a symptom and compare the same query, interval and parameters. Split total time into execution count and time per execution before blaming a plan, and always weight averages by execution count. Query Store keeps the history needed for that comparison. Treat plan forcing as a documented, reversible mitigation, and check waits and blocking before you conclude the plan changed."
           ]
         }
       ],
@@ -2306,42 +2379,74 @@
       "takeaway": "Reading a value and later writing a replacement creates a concurrency contract.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "Imagine two users read an amount of 100. One saves 110. The other saves 120 based on the earlier 100. A blind \"last writer wins\" rule may erase the first decision. Decide whether overwriting is allowed, whether updates add up, or whether stale writes must be rejected.",
-            "Optimistic concurrency checks a version captured with the original read. This lab uses an integer Revision column. Production SQL Server often uses rowversion, a binary version token that the database generates. It is not a date or a wall-clock time. The update includes both the key and the expected version. Zero affected rows means the data is missing or has changed.",
-            "Pessimistic locking can instead protect the read-modify-write unit, with blocking and deadlock trade-offs. Snapshot reads reduce some reader/writer interference but do not remove the need to decide conflicting write behavior. Avoid presenting any isolation setting as a universal race fix."
-          ],
-          "example": ""
-        },
-        {
-          "title": "Example",
-          "paragraphs": [
-            "The sequential script simulates two requests that both hold revision 1. The first succeeds and moves the row to 2. The second affects zero rows. This checks what the filter is meant to do, but it is not a live test with two sessions.",
-            "In a real concurrency test, coordinate two sessions on a dedicated shared fixture, record start/commit ordering and expected results, and test retry/cancel paths. Our session-local tables intentionally cannot demonstrate cross-session contention."
-          ],
-          "example": "IF OBJECT_ID('tempdb..#LNVersionWork') IS NOT NULL DROP TABLE #LNVersionWork;\nCREATE TABLE #LNVersionWork(Id int NOT NULL PRIMARY KEY,Amount decimal(12,2) NOT NULL,Revision int NOT NULL);\nINSERT #LNVersionWork VALUES(1,100,1);\nDECLARE @OriginalRevision int=1;\nUPDATE #LNVersionWork SET Amount=110,Revision=Revision+1 WHERE Id=1 AND Revision=@OriginalRevision;\nSELECT @@ROWCOUNT AS FirstUpdate; --1\nUPDATE #LNVersionWork SET Amount=120,Revision=Revision+1 WHERE Id=1 AND Revision=@OriginalRevision;\nSELECT @@ROWCOUNT AS StaleUpdate; --0\nSELECT * FROM #LNVersionWork; --1,110,2"
-        },
-        {
-          "title": "Tradeoffs",
-          "paragraphs": [
-            "A version conflict is not an instruction to retry the same business decision blindly. Reload the current record and either merge, ask the user or reject according to policy. If a network error makes commit outcome uncertain, look up an operation identifier before repeating a non-idempotent effect."
-          ],
-          "example": ""
-        },
-        {
-          "title": "Runnable opt-in engine experiment",
-          "paragraphs": [
-            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections. The existing session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
-            "The lab contrasts dirty and committed reads. It shows a lost update from a stale read-modify-write and an atomic increment that fixes it. It also forces a low-priority deadlock victim whose whole transaction rolls back. The Query Store script captures repeated identical query text before and after an index, and returns the stored plans, runtime intervals and metrics. It does not promise a particular speedup or plan shape."
+            "Imagine two users read an amount of 100. One saves 110. The other saves 120 based on the earlier 100. A blind \"last writer wins\" rule may erase the first decision, and nobody is told. This is a lost update, and it happens in every application that reads a value, lets someone think about it and writes a replacement.",
+            "No database setting removes the problem by itself, because the database cannot know whether overwriting is acceptable. You have to decide: is overwriting allowed, do the updates add up, or must stale writes be rejected? This lesson shows how to make that decision explicit and enforce it."
           ]
+        },
+        {
+          "title": "How it works: optimistic concurrency",
+          "paragraphs": [
+            "Optimistic concurrency checks a version captured with the original read. This lab uses an integer `Revision` column. Production SQL Server often uses `rowversion`, a binary version token that the database generates and changes automatically on every update. It is not a date or a wall-clock time.",
+            "The update includes both the key and the expected version in its `WHERE` clause, and increments the revision. If someone else changed the row in the meantime, the version no longer matches and the update affects zero rows. Zero affected rows means the data is missing or has changed, and the application must tell the user or reload, never report success."
+          ]
+        },
+        {
+          "title": "How it works: other strategies",
+          "paragraphs": [
+            "When the change is arithmetic, avoid the read entirely. `UPDATE ... SET Balance = Balance + 10` reads and writes in one statement under a lock, so two concurrent increments both count. A conditional write such as `SET Free = Free - 1 WHERE Free > 0` keeps a rule true at the moment of writing.",
+            "Pessimistic locking can instead protect the read-modify-write unit, for example by reading with `UPDLOCK` inside a transaction, with blocking and deadlock trade-offs. Snapshot reads reduce some reader and writer interference but do not remove the need to decide conflicting write behaviour. Avoid presenting any isolation setting as a universal race fix."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The sequential script simulates two requests that both read revision 1. The first update matches the key and revision 1, changes the amount to 110 and moves the revision to 2. The second request still holds revision 1, so its update matches nothing and affects zero rows. The final row keeps the first decision. This checks what the filter is meant to do, but it is not a live test with two sessions."
+          ],
+          "example": "IF OBJECT_ID('tempdb..#LNVersionWork') IS NOT NULL DROP TABLE #LNVersionWork;\nCREATE TABLE #LNVersionWork (Id int NOT NULL PRIMARY KEY, Amount decimal(12,2) NOT NULL, Revision int NOT NULL);\nINSERT #LNVersionWork VALUES (1, 100, 1);\nDECLARE @OriginalRevision int = 1;\nUPDATE #LNVersionWork SET Amount = 110, Revision = Revision + 1\nWHERE Id = 1 AND Revision = @OriginalRevision;\nSELECT @@ROWCOUNT AS FirstUpdate;\nUPDATE #LNVersionWork SET Amount = 120, Revision = Revision + 1\nWHERE Id = 1 AND Revision = @OriginalRevision;\nSELECT @@ROWCOUNT AS StaleUpdate;\nSELECT Id, Amount, Revision FROM #LNVersionWork;\n\n-- Expected output:\n-- FirstUpdate\n-- 1\n-- StaleUpdate\n-- 0\n-- Id | Amount | Revision\n-- 1 | 110.00 | 2"
+        },
+        {
+          "title": "A realistic case: rowversion and a clear conflict message",
+          "paragraphs": [
+            "A `rowversion` column changes automatically on every update, so the application cannot forget to increment it. The procedure takes the version the user saw. If the update affects zero rows, it checks whether the row still exists, so the caller gets either \"not found\" or \"changed by someone else\" instead of a vague failure.",
+            "The first save uses the version that was read and succeeds. The second save reuses that same old version and is refused as a conflict. The third asks for a record that does not exist. Each outcome is distinct, which is what a user interface needs to respond sensibly."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #Notes (NoteId int PRIMARY KEY, Body nvarchar(50) NOT NULL, Version rowversion);\nINSERT #Notes (NoteId, Body) VALUES (1, N'draft');\nGO\nCREATE PROCEDURE #SaveNote @NoteId int, @Body nvarchar(50), @SeenVersion binary(8)\nAS\nBEGIN\n  SET NOCOUNT ON;\n  UPDATE #Notes SET Body = @Body WHERE NoteId = @NoteId AND Version = @SeenVersion;\n  IF @@ROWCOUNT = 1 PRINT CONCAT(N'saved ', @Body);\n  ELSE IF EXISTS (SELECT 1 FROM #Notes WHERE NoteId = @NoteId) PRINT N'conflict: changed by someone else';\n  ELSE PRINT N'not found';\nEND;\nGO\nDECLARE @seen binary(8) = (SELECT Version FROM #Notes WHERE NoteId = 1);\nEXEC #SaveNote 1, N'first edit', @seen;\nEXEC #SaveNote 1, N'second edit', @seen;\nEXEC #SaveNote 2, N'missing', @seen;\nSELECT Body FROM #Notes WHERE NoteId = 1;\n\n-- Expected output:\n-- saved first edit\n-- conflict: changed by someone else\n-- not found\n-- Body\n-- first edit"
+        },
+        {
+          "title": "Keep a rule true at the moment of writing",
+          "paragraphs": [
+            "Reserving the last free seats is a race if you read the count, check it and then write. The conditional update puts the check inside the write: it only decrements when a seat is free. Three requests for two seats succeed twice and then affect zero rows, so the count can never go below zero, however the requests interleave."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #Seats (BlockId int PRIMARY KEY, Free int NOT NULL CHECK (Free >= 0));\nINSERT #Seats VALUES (1, 2);\nDECLARE @attempt int = 1, @got int;\nWHILE @attempt <= 3\nBEGIN\n  UPDATE #Seats SET Free = Free - 1 WHERE BlockId = 1 AND Free > 0;\n  SET @got = @@ROWCOUNT;\n  PRINT CONCAT(N'request ', @attempt, CASE WHEN @got = 1 THEN N': reserved' ELSE N': sold out' END);\n  SET @attempt += 1;\nEND;\nSELECT Free FROM #Seats;\n\n-- Expected output:\n-- request 1: reserved\n-- request 2: reserved\n-- request 3: sold out\n-- Free\n-- 0"
         },
         {
           "title": "Predict a two-session schedule before running it",
           "paragraphs": [
             "At version 8, the balance is 100. Session A reads it and plans +10. B reads it and plans +20. If both send unconditional replacement values, A can write 110 and B then writes 120, which loses 10. With a version filter, the second replacement affects zero rows. That result is a conflict that needs a fresh decision. It is not a success with an unchanged row.",
             "Use `session-a.sql` and `session-b.sql` from the concurrency lab. Pause at the supplied points, and note the order of reads, writes and commits. An atomic `UPDATE` with `balance = balance + delta` fixes this particular arithmetic race. It does not protect a rule that involves several rows or an external payment.",
-            "Change the task to reserving the last free seat. Decide which condition must still be true at the write, and which constraint stays as the final guard. A test with two successful reads in sequence is not evidence about concurrency. Keep both sessions open at the documented interleaving."
+            "A test with two successful reads in sequence is not evidence about concurrency. Keep both sessions open at the documented interleaving."
+          ]
+        },
+        {
+          "title": "Runnable opt-in engine experiment",
+          "paragraphs": [
+            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections, because the session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
+            "For this lesson, run the lost update schedule. It shows a stale read-modify-write losing one change, and an atomic increment that keeps both."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A version conflict is not an instruction to retry the same business decision blindly. Reload the current record and either merge, ask the user or reject according to policy. If a network error makes commit outcome uncertain, look up an operation identifier before repeating a non-idempotent effect.",
+            "A version check only protects the row it filters on. A rule that spans rows, such as \"total allocations must not exceed the budget\", needs a lock on the budget row or a constraint the database can check. An application that reads the version, then forgets to send it with the update, has no protection at all, and nothing fails to warn you."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A read followed by a later write is a concurrency contract. Optimistic concurrency sends the version that was read and treats zero affected rows as a conflict to report, not a success. `rowversion` maintains the version automatically. Arithmetic changes and conditional writes avoid the race by checking at the moment of writing. Prove concurrent behaviour with two real sessions, not two sequential statements."
           ]
         }
       ],
@@ -2381,34 +2486,66 @@
       "takeaway": "A deadlock is a cycle of waits. Recovery needs reasoning about both the database and the application.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "Blocking means one operation waits for another. A deadlock is a cycle in which no participant can make progress. SQL Server picks a victim and rolls back its transaction, and error 1205 marks a deadlock victim. A command timeout is a different event and can leave the transaction in a different state.",
-            "Use the deadlock graph to identify resources, owners, waiters, statements and transaction boundaries. Do not assume the shortest displayed statement caused the whole problem. Access paths, lock escalation, isolation and triggers can affect the locks acquired.",
-            "A common mitigation is consistent access order and shorter transactions, plus appropriate access paths. It is a risk reduction, not an absolute guarantee. Retrying should be bounded, include backoff/jitter and repeat the complete safe unit after rollback, not only the last statement of a multi-step operation."
-          ],
-          "example": ""
+            "Any busy database sees occasional deadlocks. They are not a sign of a broken engine. They are the engine resolving an impossible wait by cancelling one participant. What matters is what happens next: does the application retry the whole operation safely, retry only half of it, retry forever, or show the user a confusing error?",
+            "Handling deadlocks well needs two kinds of reasoning. In the database, you find out which resources were locked in which order and reduce the chance of a cycle. In the application, you retry only what is safe to repeat, a bounded number of times, and you treat an unknown outcome differently from a known failure."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: blocking and deadlocks",
           "paragraphs": [
-            "The two-session schedule shows a simple cycle. It is deliberately written as a reasoning artifact instead of a script that could leave sessions waiting. Draw the dependency edges and propose a consistent access order.",
-            "If the operation also sends an email or calls a payment API, a database rollback cannot undo that external effect. Use a durable outbox or another explicit delivery and idempotency contract. A general retry loop around all the application code can repeat effects."
-          ],
-          "example": "--Reasoning exercise, NOT executable SQL and not an induced deadlock.\nSession A: BEGIN; lock order 101; request order 102.\nSession B: BEGIN; lock order 102; request order 101.\nA waits for B; B waits for A -> cycle.\nCandidate change: both sessions access 101 then 102 in a short transaction.\nStill test actual plans/lock resources: consistent logical ordering reduces risk,\nbut does not prove all deadlocks impossible."
+            "Blocking means one operation waits for a lock another holds. It resolves when the holder finishes. A deadlock is a cycle in which no participant can make progress: A waits for B and B waits for A. SQL Server's lock monitor detects the cycle, picks a victim, usually the transaction that is cheapest to roll back, and rolls back its transaction. Error 1205 marks a deadlock victim. A command timeout is a different event and can leave the transaction in a different state.",
+            "Use the deadlock graph to identify resources, owners, waiters, statements and transaction boundaries. The built-in `system_health` extended events session records recent deadlock graphs. Do not assume the shortest displayed statement caused the whole problem. Access paths, lock escalation, isolation and triggers can affect the locks acquired."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: prevention and retries",
           "paragraphs": [
-            "Collect evidence before you add hints. Lowering isolation can change correctness, and it may not fix conflicts between writers. A known deadlock victim that was rolled back is different from an unknown outcome after a lost connection. The second case needs a check of the operation's status."
+            "A common mitigation is consistent access order and shorter transactions, plus access paths that touch fewer rows. If every transaction updates order 101 before order 102, two of them cannot each hold the lock the other needs. This is a risk reduction, not an absolute guarantee.",
+            "Retrying should be bounded, include backoff with jitter and repeat the complete safe unit after rollback, not only the last statement of a multi-step operation. Only some errors deserve a retry. A deadlock victim was rolled back cleanly and can try again. A validation error will fail the same way every time. A lost connection near the commit leaves the outcome unknown, so check the stored operation status before repeating anything."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The two-session schedule shows a simple cycle. It is deliberately written as a reasoning artifact instead of a script that could leave sessions waiting. Draw the dependency edges and propose a consistent access order. Session A holds 101 and wants 102. Session B holds 102 and wants 101. Neither can continue, so SQL Server will choose one as the victim."
           ],
-          "example": ""
+          "example": "-- Reasoning exercise, NOT executable SQL and not an induced deadlock.\nSession A: BEGIN; lock order 101; request order 102.\nSession B: BEGIN; lock order 102; request order 101.\nA waits for B; B waits for A, which is a cycle.\nCandidate change: both sessions access 101 then 102 in a short transaction.\nStill test actual plans and lock resources: consistent logical ordering reduces risk,\nbut does not prove all deadlocks impossible."
+        },
+        {
+          "title": "A realistic case: a bounded retry around the whole unit",
+          "paragraphs": [
+            "This T-SQL loop retries the complete transaction up to three times. A one-session script cannot cause a real deadlock, so the work raises error 51205 as a stand-in on its first two attempts. In real code the retryable test is `ERROR_NUMBER() = 1205`. Each failure rolls back the whole unit before waiting, and the wait grows with each attempt. The third attempt succeeds and commits.",
+            "The second call fails with a validation error, which is not retryable, so it stops at once instead of wasting two more attempts. The loop rethrows any error it will not retry, so callers still see the real failure."
+          ],
+          "example": "SET NOCOUNT ON;\nSET XACT_ABORT ON;\nCREATE TABLE #Imports (ImportId int PRIMARY KEY);\nGO\nCREATE PROCEDURE #ImportWithRetry @ImportId int, @TransientFailures int, @Invalid bit\nAS\nBEGIN\n  DECLARE @attempt int = 1;\n  WHILE @attempt <= 3\n  BEGIN\n    BEGIN TRY\n      BEGIN TRAN;\n      INSERT #Imports VALUES (@ImportId);\n      IF @Invalid = 1 THROW 51400, N'Invalid import data.', 1;\n      IF @attempt <= @TransientFailures THROW 51205, N'Stand-in for deadlock 1205.', 1;\n      COMMIT;\n      PRINT CONCAT(N'import ', @ImportId, N' committed on attempt ', @attempt);\n      RETURN;\n    END TRY\n    BEGIN CATCH\n      IF @@TRANCOUNT > 0 ROLLBACK;\n      IF ERROR_NUMBER() IN (1205, 51205) AND @attempt < 3\n      BEGIN\n        PRINT CONCAT(N'attempt ', @attempt, N' was a deadlock victim, retrying');\n        DECLARE @wait char(12) = CONCAT('00:00:00.0', 10 * @attempt);\n        WAITFOR DELAY @wait;\n        SET @attempt += 1;\n      END\n      ELSE THROW;\n    END CATCH;\n  END;\nEND;\nGO\nEXEC #ImportWithRetry 1, 2, 0;\nBEGIN TRY EXEC #ImportWithRetry 2, 0, 1; END TRY\nBEGIN CATCH PRINT CONCAT(N'import 2 stopped: ', ERROR_MESSAGE()); END CATCH;\nSELECT ImportId FROM #Imports;\n\n-- Expected output:\n-- attempt 1 was a deadlock victim, retrying\n-- attempt 2 was a deadlock victim, retrying\n-- import 1 committed on attempt 3\n-- import 2 stopped: Invalid import data.\n-- ImportId\n-- 1"
+        },
+        {
+          "title": "Find recent deadlock graphs",
+          "paragraphs": [
+            "The `system_health` session keeps recent deadlock reports in a ring buffer. This query lists them with their time. Open the XML in SSMS to see the graph of processes and resources. It needs `VIEW SERVER STATE` permission, and the result depends on what has happened on your instance, so no fixed output is promised."
+          ],
+          "example": "SELECT x.event.value('@timestamp', 'datetime2') AS DeadlockTimeUtc,\n       x.event.query('.') AS DeadlockReport\nFROM (SELECT CAST(t.target_data AS xml) AS TargetData\n      FROM sys.dm_xe_session_targets AS t\n      JOIN sys.dm_xe_sessions AS s ON s.address = t.event_session_address\n      WHERE s.name = N'system_health' AND t.target_name = N'ring_buffer') AS rb\nCROSS APPLY rb.TargetData.nodes('RingBufferTarget/event[@name=\"xml_deadlock_report\"]') AS x (event)\nORDER BY DeadlockTimeUtc DESC;"
         },
         {
           "title": "Runnable opt-in engine experiment",
           "paragraphs": [
-            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections. The existing session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
-            "The lab contrasts dirty and committed reads. It shows a lost update from a stale read-modify-write and an atomic increment that fixes it. It also forces a low-priority deadlock victim whose whole transaction rolls back. The Query Store script captures repeated identical query text before and after an index, and returns the stored plans, runtime intervals and metrics. It does not promise a particular speedup or plan shape."
+            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections, because the session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
+            "For this lesson, run the deadlock schedule. It forces a low-priority deadlock victim whose whole transaction rolls back, and shows the error the victim receives."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "Collect evidence before you add hints. Lowering isolation can change correctness, and it may not fix conflicts between writers. A known deadlock victim that was rolled back is different from an unknown outcome after a lost connection. The second case needs a check of the operation's status.",
+            "If the operation also sends an email or calls a payment API, a database rollback cannot undo that external effect. Use a durable outbox or another explicit delivery and idempotency contract. A general retry loop around all the application code can repeat effects, and an unbounded one can turn a short incident into an outage."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A deadlock is a cycle of waits, and SQL Server breaks it by rolling back a victim with error 1205. Read the deadlock graph, access shared rows in a consistent order and keep transactions short. Retry only retryable errors, a bounded number of times with growing waits, and always repeat the whole unit after rollback. Check the status of an unknown outcome before repeating it, and send external effects through an outbox."
           ]
         }
       ],
