@@ -72,11 +72,11 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
  assert.equal(tools.lessonExample(lesson,local,5,course),'<pre class="example">print(1)</pre><p class="example-local">Runs locally: &lt;threads>.</p>','A local-only example stays highlighted Python and says why');
  // Data: the four Python-based courses run their examples, and every named module is a published course file.
  const paths=require(path.resolve('scripts/manifest.cjs')).readPaths();
- assert.deepEqual(paths.filter(p=>p.runExamples).map(p=>p.id).sort(),['data-structures-algorithms','design-patterns','practical-maths-statistics','python']);
+ assert.deepEqual(paths.filter(p=>p.runExamples).map(p=>p.id).sort(),['data-structures-algorithms','design-patterns','practical-maths-statistics','python','system-design']);
  for(const p of paths)for(const l of Array.isArray(p.lessons)?p.lessons:[])for(const s of l.sections||[])if(s.exampleRunLocally)assert.ok((p.runExamples||l.runExamples)&&s.example&&!s.exampleFormat&&/^Runs locally: .{20,}/.test(s.exampleRunLocally),p.id+'/'+l.id+': a local-only example gives its reason');
  for(const p of paths)for(const l of Array.isArray(p.lessons)?p.lessons:[])for(const s of l.sections||[])for(const file of s.exampleFiles||[]){assert.ok((p.runExamples||l.runExamples)&&p.publicFiles.includes(file),p.id+'/'+l.id+': '+file);assert.match(s.example,new RegExp('^(from|import) '+file.split('/').pop().replace('.py','')+'\\b','m'));}
  // Labs (#134): single lessons opt in where their course's other examples are not Python.
- assert.deepEqual(paths.flatMap(p=>(Array.isArray(p.lessons)?p.lessons:[]).filter(l=>l.runExamples).map(l=>p.id+'/'+l.id)).sort(),['cloud-infrastructure/autoscaling-across-clouds','messaging-events/cqrs','messaging-events/event-sourcing','messaging-events/retry-budget','system-design/consistent-hashing']);
+ assert.deepEqual(paths.flatMap(p=>(Array.isArray(p.lessons)?p.lessons:[]).filter(l=>l.runExamples).map(l=>p.id+'/'+l.id)).sort(),['cloud-infrastructure/autoscaling-across-clouds','messaging-events/cqrs','messaging-events/event-sourcing','messaging-events/retry-budget']);
  for(const p of paths)for(const l of Array.isArray(p.lessons)?p.lessons:[])if(l.runExamples)assert.ok(l.sections.some(s=>s.example&&!s.exampleFormat&&/^# Try it: change/m.test(s.example)),p.id+'/'+l.id+': the lab marks what to change');
  console.log('PASS: lesson example runner: course and lesson opt-in, runnable examples only, local-only reasons, run mode, practice modules, assert-only results, edit, Ctrl+Enter, stop, 5-second limit, load failures, cleanup and rendering.');
 })().catch(e=>{console.error(e);process.exitCode=1;});
