@@ -2586,28 +2586,66 @@
       "takeaway": "Parameters prevent one class of injection. Authorisation limits what a caller may do.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "Use parameters for values such as customer identifiers and amounts. A parameter cannot stand in for a table name or an `ORDER BY` column name. If you need a dynamic structure, pick it from a fixed allowlist and quote the identifier. Keep the values as parameters.",
-            "A login authenticates at server scope and a database user represents access in a database, subject to the platform's authentication model. Roles group permissions. Grant the narrow operations the application requires, such as execution of a vetted procedure, instead of `db_owner` or `sysadmin` for convenience.",
-            "Execution through a procedure can involve ownership chaining or other execution-context rules. Dynamic SQL can behave differently from static statements in that permission model. Test with the intended low-privilege identity, not only an administrator account."
-          ],
-          "example": ""
+            "Lesson 8 showed that parameters stop values from becoming SQL. Real applications also need things a parameter cannot carry, such as a user-chosen sort column, and they run under an identity with some set of permissions. If that identity is `db_owner`, any mistake anywhere, from a missed injection to a buggy delete, can damage everything.",
+            "Security in the database has two layers. The first is building SQL safely so callers can only ask for what you meant to allow. The second is least privilege, so that even a successful attack or a bug can reach only a narrow set of objects. Neither layer replaces the other."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: values and identifiers",
           "paragraphs": [
-            "The example allows only `Amount` or `OrderId` as a sort column, and passes `@Minimum` separately. `QUOTENAME` quotes identifiers. It does not decide whether a caller may request an identifier. That is what the allowlist is for.",
-            "The exercise changes no users or grants. For a real training permissions lab, have an administrator provision a dedicated user/role and test allowed/denied actions against a disposable schema. Do not create a powerful account as a shortcut."
-          ],
-          "example": "DECLARE @RequestedSort sysname=N'Amount',@Minimum decimal(12,2)=80;\nIF @RequestedSort NOT IN(N'Amount',N'OrderId') OR @RequestedSort IS NULL\n THROW 51200,'Unsupported sort column.',1;\nDECLARE @Sql nvarchar(max)=N'SELECT OrderId,Amount FROM #LNOrders WHERE Amount>=@Min ORDER BY '\n +QUOTENAME(@RequestedSort)+CASE WHEN @RequestedSort=N'Amount' THEN N',OrderId;' ELSE N';' END;\nEXEC sys.sp_executesql @Sql,N'@Min decimal(12,2)',@Min=@Minimum;\n--103/80,101/100,104/120. Values are parameters; identifier is allowlisted then quoted."
+            "Use parameters for values such as customer identifiers and amounts. A parameter cannot stand in for a table name or an `ORDER BY` column name, because those are part of the query's structure, which is fixed before values are bound. If you need a dynamic structure, pick it from a fixed allowlist and quote the identifier. Keep the values as parameters.",
+            "`QUOTENAME` wraps an identifier in square brackets and doubles any closing bracket inside it, so a hostile name cannot close the bracket and add its own SQL. It makes an identifier syntactically safe. It does not decide whether a caller may request that identifier, which is the allowlist's job. Without the allowlist, a caller could sort by, or probe, any column in the table."
+          ]
         },
         {
-          "title": "Tradeoffs",
+          "title": "How it works: principals and permissions",
           "paragraphs": [
-            "SQL text and parameter values in diagnostics may contain sensitive business data. Use synthetic data here and define who can read query history. Passwords and connection tokens belong in an appropriate secret store, not inside a stored procedure, browser path or committed script."
+            "A login authenticates at server scope and a database user represents access in a database, subject to the platform's authentication model. Roles group permissions, so you grant to a role and add users to it. `GRANT` allows an action, `DENY` forbids it even if a role grants it, and `REVOKE` removes an earlier grant or deny. Grant the narrow operations the application requires, such as `EXECUTE` on a vetted procedure or `SELECT` on a view, instead of `db_owner` or `sysadmin` for convenience.",
+            "Ownership chaining lets a user read through a view or run a procedure without permission on the underlying tables, when the module and the tables have the same owner. That is how a view can be the only door into a table. Dynamic SQL breaks the chain, because the built string is checked against the caller's own permissions. Test with the intended low-privilege identity, not only an administrator account."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The requested sort column comes from a caller. The `IF` rejects anything except `Amount` or `OrderId`, including `NULL`. Only then is the name quoted and added to the SQL text. `@Minimum` never enters the text. It is passed to `sys.sp_executesql` as a typed parameter. Sorting by `Amount` with `OrderId` as the tie-breaker returns 103, 101 and 104."
           ],
-          "example": ""
+          "example": "DECLARE @RequestedSort sysname = N'Amount', @Minimum decimal(12,2) = 80;\nIF @RequestedSort NOT IN (N'Amount', N'OrderId') OR @RequestedSort IS NULL\n  THROW 51200, 'Unsupported sort column.', 1;\nDECLARE @Sql nvarchar(max) = N'SELECT OrderId, Amount FROM #LNOrders WHERE Amount >= @Min ORDER BY '\n  + QUOTENAME(@RequestedSort) + CASE WHEN @RequestedSort = N'Amount' THEN N', OrderId;' ELSE N';' END;\nEXEC sys.sp_executesql @Sql, N'@Min decimal(12,2)', @Min = @Minimum;\n\n-- Expected output:\n-- OrderId | Amount\n-- 103 | 80.00\n-- 101 | 100.00\n-- 104 | 120.00"
+        },
+        {
+          "title": "What QUOTENAME does with a hostile name",
+          "paragraphs": [
+            "A name that tries to close the bracket and add a statement stays one identifier after quoting, because the inner closing bracket is doubled. Used as a sort column, it would only cause an \"invalid column name\" error. The allowlist rejects it before that, which is the clearer contract. `QUOTENAME` returns `NULL` for input longer than 128 characters, so a check for `NULL` belongs in the allowlist too."
+          ],
+          "example": "SELECT QUOTENAME(N'Amount') AS Plain,\n       QUOTENAME(N'Amount]; DROP TABLE #LNOrders; --') AS Hostile;\n\n-- Expected output:\n-- Plain | Hostile\n-- [Amount] | [Amount]]; DROP TABLE #LNOrders; --]"
+        },
+        {
+          "title": "A realistic case: a view as the only door",
+          "paragraphs": [
+            "Run this only in a training database where you may create users. Everything happens inside a transaction that rolls back, so no user, role or object remains. It creates a table, a view that hides one column, a role with `SELECT` on the view only, and a user without a login in that role. `EXECUTE AS USER` then runs as that user.",
+            "Reading the view works, through the ownership chain. Reading the table directly fails with error 229, permission denied. `REVERT` returns to your own identity before the rollback. This is the shape of a least-privilege design: the application identity can do exactly what the view allows and nothing else."
+          ],
+          "example": "SET NOCOUNT ON;\nBEGIN TRAN;\nCREATE TABLE dbo.LNSecureOrders (OrderId int PRIMARY KEY, Amount decimal(12,2), InternalNote nvarchar(50));\nINSERT dbo.LNSecureOrders VALUES (101, 100.00, N'priority customer');\nEXEC (N'CREATE VIEW dbo.LNPublicOrders AS SELECT OrderId, Amount FROM dbo.LNSecureOrders;');\nCREATE ROLE ln_demo_reader;\nGRANT SELECT ON dbo.LNPublicOrders TO ln_demo_reader;\nCREATE USER ln_demo_probe WITHOUT LOGIN;\nALTER ROLE ln_demo_reader ADD MEMBER ln_demo_probe;\n\nEXECUTE AS USER = N'ln_demo_probe';\nSELECT OrderId, Amount FROM dbo.LNPublicOrders;\nBEGIN TRY\n  SELECT InternalNote FROM dbo.LNSecureOrders;\nEND TRY\nBEGIN CATCH PRINT CONCAT(N'direct table read refused: error ', ERROR_NUMBER()); END CATCH;\nREVERT;\nROLLBACK;\n\n-- Expected output:\n-- OrderId | Amount\n-- 101 | 100.00\n-- direct table read refused: error 229"
+        },
+        {
+          "title": "The permanent permissions lab",
+          "paragraphs": [
+            "For a lab with objects that persist, follow `schema-permissions-lab.md`. It runs in a disposable database named with the `LearningNotebookLab_` prefix, creates a schema, a reader role and a test user without a login, and checks one allowed read and one denied insert. Clean up with `schema-permissions-cleanup.sql` only after you check its names. Do not create a powerful account as a shortcut."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "SQL text and parameter values in diagnostics may contain sensitive business data. Use synthetic data here and define who can read query history. Passwords and connection tokens belong in an appropriate secret store, not inside a stored procedure, browser path or committed script.",
+            "Dynamic SQL inside a procedure runs with the caller's permissions, not the owner's, so a procedure that works for an administrator can fail for the application. Fix it with a narrow grant or module signing, not by granting the application `db_owner`. `EXECUTE AS OWNER` on a module is powerful and should be reviewed like any privilege escalation. Forgetting `REVERT` leaves the session running as the impersonated user."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Pass values as parameters. Choose identifiers from an allowlist, then quote them with `QUOTENAME`. Grant narrow permissions to roles, prefer views and procedures as the only doors into tables and rely on ownership chaining to keep table permissions closed. Test every design as the low-privilege identity, and remember that dynamic SQL is checked against the caller's own permissions."
+          ]
         }
       ],
       "exercise": {
@@ -2646,28 +2684,61 @@
       "takeaway": "A migration is a data and compatibility change with evidence and a recovery plan.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "An expand-and-contract migration first adds compatible structure, deploys writers/readers that understand it, backfills existing rows, validates them, and only later removes obsolete structure. Renaming or dropping a column while older application instances still use it can break a rolling deployment.",
-            "A migration history needs stable identifiers and a record of what was applied. An existence check alone is not enough, because a column can exist with the wrong type, nullability or meaning. Check the expected preconditions, and fail visibly when the real schema differs.",
-            "Backfilling currency shows the danger of a convenient default. In this made-up fixture we declare USD. Real records need authoritative evidence of currency. For a large table, plan limited batches and consider log growth, locks and application compatibility. Do not assume that one giant `UPDATE` is harmless."
-          ],
-          "example": ""
+            "Applications and databases change on different schedules. During a rolling deployment, old and new versions of the application run side by side against one database. A migration that renames a column breaks every old instance the moment it runs. A migration that fills a new column with a guessed default quietly corrupts the data it was meant to improve.",
+            "A safe migration treats a schema change as a data change and a compatibility change at the same time. It has preconditions, verification and a recovery plan, and it is recorded so that it runs exactly once in every environment."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: expand and contract",
           "paragraphs": [
-            "The lab changes only a temporary copy. It adds a nullable column, fills it under the fixture contract, verifies no `NULL` remains, then tightens nullability. Count and amount stay 5 and 390.",
+            "An expand-and-contract migration first adds compatible structure, deploys writers and readers that understand it, backfills existing rows, validates them, and only later removes obsolete structure. Renaming or dropping a column while older application instances still use it can break a rolling deployment.",
+            "Each step is small and reversible on its own. Adding a nullable column is quick and old code ignores it. Making it `NOT NULL` comes only after every writer fills it and every existing row has a value. Dropping the old column is the last step, once nothing reads it."
+          ]
+        },
+        {
+          "title": "How it works: history, preconditions and batches",
+          "paragraphs": [
+            "A migration history needs stable identifiers and a record of what was applied, usually a table with one row per migration. An existence check alone is not enough, because a column can exist with the wrong type, nullability or meaning. Check the expected preconditions, and fail visibly when the real schema differs.",
+            "Backfilling currency shows the danger of a convenient default. In this made-up fixture we declare USD. Real records need authoritative evidence of currency. For a large table, plan limited batches and consider log growth, locks and application compatibility. A single `UPDATE` of a hundred million rows holds its locks and log space until it finishes, and rolling it back takes as long again."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "The lab changes only a temporary copy. It adds a nullable column, fills it under the fixture contract, verifies no `NULL` remains, then tightens nullability. The `THROW` stops the migration if the backfill missed any row, before the `NOT NULL` change would fail with a less helpful error. The final check shows that the count and amount stay 5 and 390.00, so the migration added information without changing existing data.",
             "This shows the shape of a migration. It is not a production deployment script. Index rebuilds and schema changes may need stronger locks and features that depend on the version. Verify on a representative training environment."
           ],
-          "example": "IF OBJECT_ID('tempdb..#LNMigrationWork') IS NOT NULL DROP TABLE #LNMigrationWork;\nSELECT OrderId,Amount INTO #LNMigrationWork FROM #LNOrders;\nALTER TABLE #LNMigrationWork ADD CurrencyCode char(3) NULL;\n--Fixture contract explicitly says one synthetic currency; choose USD only for this lab.\nUPDATE #LNMigrationWork SET CurrencyCode='USD' WHERE CurrencyCode IS NULL;\nIF EXISTS(SELECT 1 FROM #LNMigrationWork WHERE CurrencyCode IS NULL)\n THROW 51210,'Backfill incomplete.',1;\nALTER TABLE #LNMigrationWork ALTER COLUMN CurrencyCode char(3) NOT NULL;\nSELECT COUNT(*) AS Rows,SUM(Amount) AS Total FROM #LNMigrationWork; --5/390"
+          "example": "SET NOCOUNT ON;\nIF OBJECT_ID('tempdb..#LNMigrationWork') IS NOT NULL DROP TABLE #LNMigrationWork;\nSELECT OrderId, Amount INTO #LNMigrationWork FROM #LNOrders;\nALTER TABLE #LNMigrationWork ADD CurrencyCode char(3) NULL;\n-- The fixture contract says one synthetic currency; choose USD only for this lab.\nUPDATE #LNMigrationWork SET CurrencyCode = 'USD' WHERE CurrencyCode IS NULL;\nIF EXISTS (SELECT 1 FROM #LNMigrationWork WHERE CurrencyCode IS NULL)\n  THROW 51210, 'Backfill incomplete.', 1;\nALTER TABLE #LNMigrationWork ALTER COLUMN CurrencyCode char(3) NOT NULL;\nSELECT COUNT(*) AS Rows, SUM(Amount) AS Total FROM #LNMigrationWork;\n\n-- Expected output:\n-- Rows | Total\n-- 5 | 390.00"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: backfill in batches",
           "paragraphs": [
-            "A down migration cannot always restore lost data or reverse a business transformation. Define recovery in terms of backups, a compatible application rollback and a forward repair. Do not change migration files after release. Add a corrective migration instead of rewriting the history that was applied."
+            "On a large table, fill the new column a batch at a time. Each `UPDATE TOP (n)` changes at most n rows that still need a value, commits, and reports its count. The loop stops when a batch changes nothing. Here the batch size is 2, so five rows take three batches. In production you might use thousands of rows per batch and a short pause between batches so other work can run.",
+            "Each batch is its own short transaction, so locks are released quickly and the log can be reused between batches. If the job stops halfway, rerunning it continues where it left off, because the `WHERE` clause only picks rows that are still empty."
           ],
-          "example": ""
+          "example": "SET NOCOUNT ON;\nSELECT OrderId, Amount INTO #LNBatchWork FROM #LNOrders;\nALTER TABLE #LNBatchWork ADD CurrencyCode char(3) NULL;\nDECLARE @batch int = 0, @changed int = 1;\nWHILE @changed > 0\nBEGIN\n  UPDATE TOP (2) #LNBatchWork SET CurrencyCode = 'USD' WHERE CurrencyCode IS NULL;\n  SET @changed = @@ROWCOUNT;\n  IF @changed > 0\n  BEGIN\n    SET @batch += 1;\n    PRINT CONCAT(N'batch ', @batch, N': ', @changed, N' rows');\n  END;\nEND;\nSELECT COUNT(*) AS StillMissing FROM #LNBatchWork WHERE CurrencyCode IS NULL;\n\n-- Expected output:\n-- batch 1: 2 rows\n-- batch 2: 2 rows\n-- batch 3: 1 rows\n-- StillMissing\n-- 0"
+        },
+        {
+          "title": "Record each migration and check its preconditions",
+          "paragraphs": [
+            "A migration runner keeps a history table. Before applying migration 0007, it checks whether 0007 is already recorded, then whether the schema matches what the migration expects. Here the column must exist as `char(3)`. Running the script twice applies the change once and then reports that it was already applied. A precondition failure would stop with a clear message instead of guessing."
+          ],
+          "example": "SET NOCOUNT ON;\nCREATE TABLE #SchemaVersions (MigrationId char(4) PRIMARY KEY, AppliedAtUtc datetime2(0) NOT NULL);\nSELECT OrderId, Amount INTO #LNVersionedWork FROM #LNOrders;\nALTER TABLE #LNVersionedWork ADD CurrencyCode char(3) NULL;\nGO\nIF EXISTS (SELECT 1 FROM #SchemaVersions WHERE MigrationId = '0007')\n  PRINT N'0007 already applied';\nELSE\nBEGIN\n  IF NOT EXISTS (SELECT 1 FROM tempdb.sys.columns\n                 WHERE object_id = OBJECT_ID(N'tempdb..#LNVersionedWork')\n                   AND name = N'CurrencyCode' AND TYPE_NAME(user_type_id) = N'char' AND max_length = 3)\n    THROW 51220, N'Precondition failed: CurrencyCode char(3) not found.', 1;\n  UPDATE #LNVersionedWork SET CurrencyCode = 'USD' WHERE CurrencyCode IS NULL;\n  INSERT #SchemaVersions VALUES ('0007', SYSUTCDATETIME());\n  PRINT N'0007 applied';\nEND;\nGO 2\n\n-- Expected output:\n-- 0007 applied\n-- 0007 already applied"
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "A down migration cannot always restore lost data or reverse a business transformation. Define recovery in terms of backups, a compatible application rollback and a forward repair. Do not change migration files after release. Add a corrective migration instead of rewriting the history that was applied.",
+            "Adding a `NOT NULL` column with a default to a large table, changing a column type or creating an index can lock the table for a long time on some editions and versions. Check the documented behaviour for your version and test on a copy of realistic size. A migration that passes on an empty development database tells you little about production."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Change schemas by expand and contract: add compatible structure, deploy code that uses it, backfill in batches, validate, tighten and remove the old structure last. Record every migration in a history table, check real preconditions such as type and nullability, and fail visibly. Never edit an applied migration. Plan recovery as backup plus a forward fix."
+          ]
         }
       ],
       "exercise": {
@@ -2707,32 +2778,63 @@
       "takeaway": "A backup plan is defined by the restore it allows. Test the restore sequence against the data loss and downtime you can accept.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
           "paragraphs": [
-            "Start from two numbers agreed with the system's owner. The recovery point objective is how much recent work may be lost. The recovery time objective is how long a restore may take. The backup schedule and recovery model follow from them, not the other way round.",
-            "The recovery model decides what the transaction log keeps. Under `SIMPLE`, log space is reused after checkpoints, there are no log backups, and you can only restore to the moment of a full or differential backup. Under `FULL`, every change stays in the log until a log backup copies it, which allows a restore to any point covered by an unbroken chain of log backups. `BULK_LOGGED` minimises logging for some bulk operations, at the cost of point-in-time restore inside those log backups.",
-            "A full backup copies the whole database. A differential copies the pages changed since the last full backup. A log backup copies the log records since the previous log backup, which forms a chain. A typical restore goes like this: the last full backup `WITH NORECOVERY`, the latest differential `WITH NORECOVERY`, every later log backup in order, and finally `WITH RECOVERY`. `STOPAT` ends the log replay at a chosen time.",
-            "Before restoring over a damaged database, take a tail-log backup (`BACKUP LOG ... WITH NORECOVERY`) so the changes since the last log backup are not lost. A `FULL` database whose log is never backed up grows its log file without limit."
-          ],
-          "example": ""
+            "Every database will eventually need a restore: a disk fails, a deployment corrupts data or someone runs a `DELETE` without a `WHERE`. Whether that day is an inconvenience or a disaster depends on decisions made long before. How much work can you afford to lose? How long can the system be down? Has anyone ever tried the restore?",
+            "A backup plan is only as good as the restore it allows. This lesson starts from the business limits, chooses the recovery model and schedule that meet them, and practises the restore sequence on a database you can throw away."
+          ]
         },
         {
-          "title": "Example",
+          "title": "How it works: objectives and recovery models",
           "paragraphs": [
-            "Run this only on a database or instance you own and can throw away. It creates `LearningNotebookLab_Restore`, takes a full backup with two payments, adds a third payment and backs up the log. Restoring the full backup and the log returns three payments. Restoring only the full backup returns two.",
+            "Start from two numbers agreed with the system's owner. The recovery point objective (RPO) is how much recent work may be lost. The recovery time objective (RTO) is how long a restore may take. The backup schedule and recovery model follow from them, not the other way round.",
+            "The recovery model decides what the transaction log keeps. Under `SIMPLE`, log space is reused after checkpoints, there are no log backups, and you can only restore to the moment of a full or differential backup. Under `FULL`, every change stays in the log until a log backup copies it, which allows a restore to any point covered by an unbroken chain of log backups. `BULK_LOGGED` minimises logging for some bulk operations, at the cost of point-in-time restore inside those log backups."
+          ]
+        },
+        {
+          "title": "How it works: backup types and the restore sequence",
+          "paragraphs": [
+            "A full backup copies the whole database. A differential copies the pages changed since the last full backup. A log backup copies the log records since the previous log backup, which forms a chain. With log backups every 15 minutes, the worst-case loss is about 15 minutes plus any time before the failure is noticed.",
+            "A typical restore goes like this: the last full backup `WITH NORECOVERY`, the latest differential `WITH NORECOVERY`, every later log backup in order, and finally `WITH RECOVERY`. `NORECOVERY` leaves the database waiting for more backups. `RECOVERY` finishes and opens it. `STOPAT` ends the log replay at a chosen time, which is how you restore to the moment before a mistaken delete.",
+            "Before restoring over a damaged database, take a tail-log backup (`BACKUP LOG ... WITH NORECOVERY`) so the changes since the last log backup are not lost. A `FULL` database whose log is never backed up grows its log file without limit."
+          ]
+        },
+        {
+          "title": "Worked example",
+          "paragraphs": [
+            "Run this only on a database or instance you own and can throw away. It creates `LearningNotebookLab_Restore`, takes a full backup with two payments, adds a third payment and backs up the log. Restoring the full backup and the log returns three payments. Restoring only the full backup returns two. The difference is exactly the work the log backup protected.",
             "`WITH REPLACE` overwrote the database without a tail-log backup. The demonstration wants that, but on a real system it would discard every change since the last log backup. The files are written to the instance's default backup folder. Delete them when you finish."
           ],
-          "example": "-- Disposable training instance only.\nUSE master;\nCREATE DATABASE LearningNotebookLab_Restore;\nALTER DATABASE LearningNotebookLab_Restore SET RECOVERY FULL;\nGO\nUSE LearningNotebookLab_Restore;\nCREATE TABLE dbo.Payment(PaymentId int PRIMARY KEY, Amount decimal(12,2) NOT NULL);\nINSERT dbo.Payment VALUES (201, 60.00), (202, 40.00);\nBACKUP DATABASE LearningNotebookLab_Restore TO DISK = N'LNRestore_full.bak' WITH INIT, CHECKSUM;\nINSERT dbo.Payment VALUES (203, 50.00);\nBACKUP LOG LearningNotebookLab_Restore TO DISK = N'LNRestore_log.trn' WITH INIT, CHECKSUM;\nGO\nUSE master;\nRESTORE DATABASE LearningNotebookLab_Restore FROM DISK = N'LNRestore_full.bak' WITH REPLACE, NORECOVERY;\nRESTORE LOG LearningNotebookLab_Restore FROM DISK = N'LNRestore_log.trn' WITH RECOVERY;\nSELECT COUNT(*) FROM LearningNotebookLab_Restore.dbo.Payment;   --3\nRESTORE DATABASE LearningNotebookLab_Restore FROM DISK = N'LNRestore_full.bak' WITH REPLACE, RECOVERY;\nSELECT COUNT(*) FROM LearningNotebookLab_Restore.dbo.Payment;   --2\nGO\nUSE master;\nDROP DATABASE LearningNotebookLab_Restore;"
+          "example": "-- Disposable training instance only.\nUSE master;\nCREATE DATABASE LearningNotebookLab_Restore;\nALTER DATABASE LearningNotebookLab_Restore SET RECOVERY FULL;\nGO\nUSE LearningNotebookLab_Restore;\nCREATE TABLE dbo.Payment (PaymentId int PRIMARY KEY, Amount decimal(12,2) NOT NULL);\nINSERT dbo.Payment VALUES (201, 60.00), (202, 40.00);\nBACKUP DATABASE LearningNotebookLab_Restore TO DISK = N'LNRestore_full.bak' WITH INIT, CHECKSUM;\nINSERT dbo.Payment VALUES (203, 50.00);\nBACKUP LOG LearningNotebookLab_Restore TO DISK = N'LNRestore_log.trn' WITH INIT, CHECKSUM;\nGO\nUSE master;\nRESTORE DATABASE LearningNotebookLab_Restore FROM DISK = N'LNRestore_full.bak' WITH REPLACE, NORECOVERY;\nRESTORE LOG LearningNotebookLab_Restore FROM DISK = N'LNRestore_log.trn' WITH RECOVERY;\nSELECT COUNT(*) AS PaymentsAfterLog FROM LearningNotebookLab_Restore.dbo.Payment;\nRESTORE DATABASE LearningNotebookLab_Restore FROM DISK = N'LNRestore_full.bak' WITH REPLACE, RECOVERY;\nSELECT COUNT(*) AS PaymentsFullOnly FROM LearningNotebookLab_Restore.dbo.Payment;\nGO\nUSE master;\nDROP DATABASE LearningNotebookLab_Restore;\n-- Results: PaymentsAfterLog 3, PaymentsFullOnly 2"
         },
         {
-          "title": "Tradeoffs",
+          "title": "A realistic case: choose the files for a restore",
+          "paragraphs": [
+            "Under pressure, the hardest part of a restore is choosing the right files. This query works from a backup history like the one in `msdb.dbo.backupset`, here a table variable so it runs anywhere. To recover to 09:40 it takes the last full backup before then, the last differential after that full backup, and then every log backup after the differential up to and including the first one that finishes after 09:40. That last log is replayed with `STOPAT`.",
+            "The result is the restore order: full at 00:00, differential at 08:00, then logs at 08:30, 09:00, 09:30 and 10:00. The 07:30 log is skipped because the differential already contains its changes. Practising this choice on history data is far better than learning it during an outage."
+          ],
+          "example": "DECLARE @Target datetime2(0) = '2026-03-10T09:40:00';\nDECLARE @History TABLE (FileName nvarchar(40), Kind char(1), FinishedAt datetime2(0));\nINSERT @History VALUES (N'full_0000.bak', 'D', '2026-03-10T00:00:00'), (N'diff_0400.bak', 'I', '2026-03-10T04:00:00'),\n  (N'diff_0800.bak', 'I', '2026-03-10T08:00:00'), (N'log_0730.trn', 'L', '2026-03-10T07:30:00'),\n  (N'log_0830.trn', 'L', '2026-03-10T08:30:00'), (N'log_0900.trn', 'L', '2026-03-10T09:00:00'),\n  (N'log_0930.trn', 'L', '2026-03-10T09:30:00'), (N'log_1000.trn', 'L', '2026-03-10T10:00:00'),\n  (N'log_1030.trn', 'L', '2026-03-10T10:30:00');\n\nDECLARE @Full datetime2(0) = (SELECT MAX(FinishedAt) FROM @History WHERE Kind = 'D' AND FinishedAt <= @Target);\nDECLARE @Diff datetime2(0) = (SELECT MAX(FinishedAt) FROM @History WHERE Kind = 'I' AND FinishedAt > @Full AND FinishedAt <= @Target);\nDECLARE @LastLog datetime2(0) = (SELECT MIN(FinishedAt) FROM @History WHERE Kind = 'L' AND FinishedAt >= @Target);\n\nSELECT FileName, Kind\nFROM @History\nWHERE (Kind = 'D' AND FinishedAt = @Full)\n   OR (Kind = 'I' AND FinishedAt = @Diff)\n   OR (Kind = 'L' AND FinishedAt > COALESCE(@Diff, @Full) AND FinishedAt <= @LastLog)\nORDER BY FinishedAt;\n\n-- Expected output:\n-- FileName | Kind\n-- full_0000.bak | D\n-- diff_0800.bak | I\n-- log_0830.trn | L\n-- log_0900.trn | L\n-- log_0930.trn | L\n-- log_1000.trn | L"
+        },
+        {
+          "title": "Read your real backup history",
+          "paragraphs": [
+            "SQL Server records every backup in `msdb`. This read-only query lists the most recent ones with their type: D for full, I for differential and L for log. An empty result on a database you care about is itself a finding. The rows depend on your instance, so no fixed output is promised."
+          ],
+          "example": "SELECT TOP (20) database_name, type, backup_finish_date, recovery_model\nFROM msdb.dbo.backupset\nORDER BY backup_finish_date DESC;"
+        },
+        {
+          "title": "Where it breaks",
           "paragraphs": [
             "`WITH CHECKSUM` and `RESTORE VERIFYONLY` check that a backup file can be read and is internally consistent. They do not prove that a restore gives a usable database. Only a regular, timed test restore, followed by `DBCC CHECKDB` and a business check such as a row count, shows that the plan meets its objectives.",
             "A backup kept on the same disk or server as the database is lost with it. Copy backups to separate storage, and keep at least one copy that the database's own credentials cannot delete. Encrypt backups that leave the server, and keep the certificate needed to restore them somewhere else.",
-            "An ad hoc full backup taken during the day resets the base for later differential backups. Use `COPY_ONLY` for one-off copies so the scheduled chain stays intact. SQL Server Express has no SQL Server Agent, so schedule its backups with the operating system's task scheduler and monitor that they succeed.",
-            "Availability groups, log shipping and managed cloud databases reduce downtime, but they also replicate mistakes such as a mistaken `DELETE`. Keep point-in-time backups alongside them."
-          ],
-          "example": ""
+            "An ad hoc full backup taken during the day resets the base for later differential backups. Use `COPY_ONLY` for one-off copies so the scheduled chain stays intact. SQL Server Express has no SQL Server Agent, so schedule its backups with the operating system's task scheduler and monitor that they succeed. Availability groups, log shipping and managed cloud databases reduce downtime, but they also replicate mistakes such as a mistaken `DELETE`. Keep point-in-time backups alongside them."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "Agree the RPO and RTO first, then choose the recovery model and schedule. `FULL` recovery with regular log backups allows point-in-time restore. Restore the last full, the latest differential and every later log in order with `NORECOVERY`, taking a tail-log backup first when you can, and finish `WITH RECOVERY`. A plan is proven only by a timed test restore followed by `DBCC CHECKDB` and a business check."
+          ]
         }
       ],
       "exercise": {
@@ -2794,49 +2896,18 @@
       "takeaway": "A production-shaped pipeline accounts for every input and proves its replay behavior.",
       "sections": [
         {
-          "title": "Model",
+          "title": "Why it matters",
+          "paragraphs": [
+            "This capstone joins the second half of the course into one realistic job: importing payment events from an untrusted source into a ledger, so that every input is accounted for and a rerun changes nothing. It uses typed parsing, business keys, conflict detection, window functions, transactions, replay safety and reconciliation.",
+            "The deliverable is not just a query that runs. It is evidence: counts for every disposition, ledger totals before and after a replay, an explanation of the conflict policy and an honest list of what a production version would still need."
+          ]
+        },
+        {
+          "title": "The brief",
           "paragraphs": [
             "Download `advanced-lab.sql` and `advanced-solutions.sql`. Run the foundation setup first, then the advanced fixture in the same SQL session. This second fixture differs from the foundation payments on purpose. Its six raw rows include an exact duplicate, an orphan and an invalid amount. Do not compare its accepted amount of 215 with the earlier matched total of 265 as if they were the same dataset.",
             "Keep raw rows immutable for the run. Parse types while retaining original text, identify conflicting payloads per business key, distinguish duplicate copies, then classify invalid and orphan records before loading accepted events. A rejected row must remain traceable to its `RawRowId` and reason.",
             "The downloadable solution uses a cautious conflict rule. Different amount strings under the same event key are conflicts, even when they might parse to equal amounts. It allows decimal scale conversion during parsing. These are explicit teaching policies, not general rules for financial imports. Add a stricter rule for input format and scale if the source contract needs one."
-          ],
-          "example": ""
-        },
-        {
-          "title": "Example",
-          "paragraphs": [
-            "The first pass gives accepted 3, duplicate 1, orphan 1 and invalid 1. The ledger receives E001=100, E002=70 and E003=45, which total 215. A replay inserts zero rows and keeps the same total. The report keeps all five orders, and the net outstanding is 175.",
-            "Add a contradictory E002=75 as a separate raw row, only in a copy or session you can throw away. Both E002 observations are classed as a conflict. The loader does not resolve them by picking the largest amount. If the original 70 was already loaded, quarantine does not withdraw it automatically. An authorised correction or reversal policy must reconcile the ledger with the new evidence."
-          ],
-          "example": "--In the same SSMS session:\n--1 Run setup.sql\n--2 Run advanced-lab.sql\n--3 Run advanced-solutions.sql twice\n--Verify: first run InsertedNow=3; second run 0; ledger 3/215; report 5 rows, net 175.\n--Read the downloadable solution for full classification and transaction SQL."
-        },
-        {
-          "title": "Tradeoffs",
-          "paragraphs": [
-            "The exercise demonstrates logical replay handling in one session. A real loader must add durable batches, enforced keys, concurrent-writer tests, transaction retry behavior, access controls and monitoring. Local temporary tables cannot establish durable crash recovery or cross-session locking correctness.",
-            "Submit evidence, not only a final query. Include disposition counts, ledger keys and totals, checks before and after the replay, a proposed concurrency policy, a migration plan and a least-privilege boundary. Mark tests that need a real engine as not run until you actually run them."
-          ],
-          "example": ""
-        },
-        {
-          "title": "Runnable opt-in engine experiment",
-          "paragraphs": [
-            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections. The existing session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
-            "The lab contrasts dirty and committed reads. It shows a lost update from a stale read-modify-write and an atomic increment that fixes it. It also forces a low-priority deadlock victim whose whole transaction rolls back. The Query Store script captures repeated identical query text before and after an index, and returns the stored plans, runtime intervals and metrics. It does not promise a particular speedup or plan shape."
-          ]
-        },
-        {
-          "title": "Visible decimal normalization",
-          "paragraphs": [
-            "Run `rounding-lab.sql`. Raw 1.004 becomes 1.00 as `decimal(12,2)`, and raw 1.005 becomes 1.01. Under this loader policy, both are accepted scale conversions. Malformed, blank and negative amounts are rejected. The loader result shows `AmountText` and `ParsedAmount` side by side. Rejecting values with too many decimal places needs a separate policy."
-          ]
-        },
-        {
-          "title": "Diagnose a plausible reconciliation result",
-          "paragraphs": [
-            "A join duplicates one 100-unit order and drops a different 100-unit order. The total remains correct, but the report is wrong. Reconcile business keys and multiplicity as well as aggregate amounts. Count source-only, target-only and duplicated IDs before declaring that a zero total difference means success.",
-            "Build this fixture with temporary tables in a separate query window. The source IDs are A=100, B=100 and C=50. The faulty output is A=100, A=100 and C=50. Both sums are 250, and both row counts are three. Group by ID to show that A appears twice and B is missing. Repair the join instead of applying `DISTINCT` blindly, because real orders with equal values must stay separate.",
-            "Apply the test to a replayed batch. A second run must keep the same IDs and values. Changed content under an existing batch identity must follow the explicit conflict policy. Submit real engine output for these cases. Reading the source does not show isolation or rollback behaviour."
           ]
         },
         {
@@ -2844,6 +2915,49 @@
           "paragraphs": [
             "First return only `RawRowId` and `ParsedAmount`. `TRY_CONVERT` returns `NULL` when a supported conversion fails. `NULLIF` turns a blank trimmed field into `NULL` before conversion. Next, add the known-order join and classify the invalid and orphan rows. Only then add `ROW_NUMBER` partitioned by `EventId` to tell repeated copies apart. Apply the conflict rule within a key before the duplicate rule, so that conflicting copies are not accepted as duplicates without notice.",
             "Check the six dispositions before adding `INSERT` or `BEGIN TRAN`. The earlier CTE, window, CASE and replay lessons supply these separate parts. After the classification is correct, insert only accepted events, then test the second pass. This order gives a wrong classification a smaller place to hide."
+          ]
+        },
+        {
+          "title": "Worked example: the run you should reproduce",
+          "paragraphs": [
+            "The first pass gives accepted 3, duplicate 1, orphan 1 and invalid 1. The ledger receives E001=100, E002=70 and E003=45, which total 215. A replay inserts zero rows and keeps the same total. The report keeps all five orders, and the net outstanding is 175.",
+            "Add a contradictory E002=75 as a separate raw row, only in a copy or session you can throw away. Both E002 observations are classed as a conflict. The loader does not resolve them by picking the largest amount. If the original 70 was already loaded, quarantine does not withdraw it automatically. An authorised correction or reversal policy must reconcile the ledger with the new evidence."
+          ],
+          "example": "-- In the same SSMS session:\n-- 1 Run setup.sql\n-- 2 Run advanced-lab.sql\n-- 3 Run advanced-solutions.sql twice\n-- Verify: first run InsertedNow = 3; second run 0; ledger 3 rows, 215; report 5 rows, net 175.\n-- Read the downloadable solution for full classification and transaction SQL."
+        },
+        {
+          "title": "A realistic case: a total that hides a wrong report",
+          "paragraphs": [
+            "A join duplicates one 100-unit order and drops a different 100-unit order. The total remains correct, but the report is wrong. The script builds that case: the source holds A=100, B=100 and C=50, and the faulty output holds A=100, A=100 and C=50. Both sums are 250, and both row counts are three, so the usual checks pass.",
+            "Comparing counts per business key exposes it. A `FULL JOIN` of per-key counts shows A twice in the output, B missing and C correct. Repair the join instead of applying `DISTINCT` blindly, because real orders with equal values must stay separate. Run this comparison on your capstone output too, before declaring that a zero total difference means success."
+          ],
+          "example": "DECLARE @Source TABLE (Id char(1), Amount int);\nDECLARE @Output TABLE (Id char(1), Amount int);\nINSERT @Source VALUES ('A', 100), ('B', 100), ('C', 50);\nINSERT @Output VALUES ('A', 100), ('A', 100), ('C', 50);\n\nSELECT (SELECT SUM(Amount) FROM @Source) AS SourceTotal, (SELECT SUM(Amount) FROM @Output) AS OutputTotal,\n       (SELECT COUNT(*) FROM @Source) AS SourceRows, (SELECT COUNT(*) FROM @Output) AS OutputRows;\n\nSELECT COALESCE(s.Id, o.Id) AS Id, COALESCE(s.Copies, 0) AS InSource, COALESCE(o.Copies, 0) AS InOutput\nFROM (SELECT Id, COUNT(*) AS Copies FROM @Source GROUP BY Id) AS s\nFULL JOIN (SELECT Id, COUNT(*) AS Copies FROM @Output GROUP BY Id) AS o ON o.Id = s.Id\nWHERE COALESCE(s.Copies, 0) <> COALESCE(o.Copies, 0)\nORDER BY Id;\n\n-- Expected output:\n-- SourceTotal | OutputTotal | SourceRows | OutputRows\n-- 250 | 250 | 3 | 3\n-- Id | InSource | InOutput\n-- A | 1 | 2\n-- B | 1 | 0"
+        },
+        {
+          "title": "Replays and amount parsing",
+          "paragraphs": [
+            "Apply the same key-level comparison to a replayed batch. A second run must keep the same IDs and values. Changed content under an existing batch identity must follow the explicit conflict policy. Submit real engine output for these cases. Reading the source does not show isolation or rollback behaviour.",
+            "The parsing policy matters for replays too. Run `rounding-lab.sql` to see it: raw 1.004 becomes 1.00 and raw 1.005 becomes 1.01 as `decimal(12,2)`, and malformed, blank and negative amounts are rejected. If that rule changed between two runs, a replayed row could be judged a conflict with itself."
+          ]
+        },
+        {
+          "title": "Runnable opt-in engine experiment",
+          "paragraphs": [
+            "The downloadable `concurrency-lab.md` gives a dedicated database you can throw away. It needs an explicit opt-in, and it has two guarded session scripts, timed schedules, expected assertions and cleanup that checks ownership. Use separate A and B connections, because the session-local `#LN` tables cannot show a race on a shared row. Record the real engine results. Do not label the expected schedule as run evidence.",
+            "For the capstone, use it to test your concurrency policy: what happens when two loader sessions see the same new event at the same time, and which constraint stops the second insert."
+          ]
+        },
+        {
+          "title": "Where it breaks",
+          "paragraphs": [
+            "The exercise demonstrates logical replay handling in one session. A real loader must add durable batches, enforced keys, concurrent-writer tests, transaction retry behavior, access controls and monitoring. Local temporary tables cannot establish durable crash recovery or cross-session locking correctness.",
+            "Submit evidence, not only a final query. Include disposition counts, ledger keys and totals, checks before and after the replay, a proposed concurrency policy, a migration plan and a least-privilege boundary. Mark tests that need a real engine as not run until you actually run them."
+          ]
+        },
+        {
+          "title": "Recap",
+          "paragraphs": [
+            "A production-shaped import keeps raw input, parses it into typed values with the original text alongside, classifies every row as accepted, duplicate, conflict, invalid or orphan, and loads only accepted events in one transaction. A replay must insert nothing. Reconcile by business key and multiplicity, not only by totals, and present the evidence along with the limits of a single-session test."
           ]
         }
       ],
